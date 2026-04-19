@@ -2,3 +2,11 @@
 .obsidian/workspace.json
 .obsidian/app.json
 .obsidian/workspace-mobile.json
+.obsidian/plugins/obsidian-outliner/data.json
+.obsidian/plugins/calendar/data.json
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
