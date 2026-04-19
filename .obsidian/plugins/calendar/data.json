@@ -1,0 +1,10 @@
+{
+  "shouldConfirmBeforeCreate": true,
+  "weekStart": "locale",
+  "wordsPerDot": 250,
+  "showWeeklyNote": true,
+  "weeklyNoteFormat": "gggg-[W]ww",
+  "weeklyNoteTemplate": "Технический продакт-менеджмент/_templates/weekly_review_template.md",
+  "weeklyNoteFolder": "weekly",
+  "localeOverride": "system-default"
+}

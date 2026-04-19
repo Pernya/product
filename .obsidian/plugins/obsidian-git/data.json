@@ -1,0 +1,14 @@
+{
+  "autoBackupInterval": 60,
+  "autoBackupAfterFileChange": false,
+  "autoPullInterval": 0,
+  "autoPullOnBoot": false,
+  "autoPushInterval": 0,
+  "autoPushOnBoot": false,
+  "commitMessage": "vault backup: {{date}}",
+  "commitDateFormat": "YYYY-MM-DD HH:mm",
+  "pullBeforePush": false,
+  "disablePush": true,
+  "disablePopups": false,
+  "showStatusBar": true
+}

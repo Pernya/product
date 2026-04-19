@@ -1,0 +1,6 @@
+{
+  "folder": "daily",
+  "template": "Технический продакт-менеджмент/_templates/daily_template.md",
+  "format": "YYYY-MM-DD",
+  "autorun": false
+}

@@ -1,0 +1,80 @@
+---
+title: "00 Карта темы — Продуктовая аналитика (Auto-MOC)"
+tags: [moc, auto, product-analytics]
+---
+# 🗺 Карта темы: Продуктовая аналитика и бизнес-анализ
+
+> [!info] Этот документ обновляется автоматически
+> Любая новая заметка с тегом `product-analytics` в вашем хранилище мгновенно появляется здесь. Вам не нужно редактировать этот файл руками.
+
+---
+
+## 📊 По статусу (Что изучить дальше)
+
+```dataview
+TABLE status AS "Статус", learning_stage AS "Уровень", pm_value AS "Ценность PM"
+FROM "Технический продакт-менеджмент"
+WHERE contains(tags, "product-analytics") AND file.name != this.file.name
+SORT choice(status = "backlog", 0, choice(status = "in-progress", 1, 2)) ASC, pm_value DESC
+```
+
+---
+
+## 🔴 Высокая ценность для PM
+
+```dataview
+TABLE module AS "Модуль", learning_stage AS "Уровень", status AS "Статус"
+FROM "Технический продакт-менеджмент"
+WHERE contains(tags, "product-analytics") AND pm_value = "high"
+SORT learning_stage ASC
+```
+
+---
+
+## 📚 По модулям
+
+### Основы продукта
+```dataview
+LIST
+FROM "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/01 Основы продукта"
+SORT file.name ASC
+```
+
+### Метрики и аналитика
+```dataview
+LIST
+FROM "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/02 Метрики и аналитика"
+SORT file.name ASC
+```
+
+### Эксперименты (A/B тесты)
+```dataview
+LIST
+FROM "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/03 Эксперименты"
+SORT file.name ASC
+```
+
+### Приоритизация и Roadmap
+```dataview
+LIST
+FROM "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/04 Приоритизация и roadmap"
+SORT file.name ASC
+```
+
+### Процессы и Delivery
+```dataview
+LIST
+FROM "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/05 Процессы и delivery"
+SORT file.name ASC
+```
+
+---
+
+## 💡 Инсайты и эксперименты
+
+```dataview
+TABLE hypothesis_status AS "Статус гипотезы", date_created AS "Дата"
+FROM "Технический продакт-менеджмент"
+WHERE kind = "insight" AND contains(tags, "product-analytics")
+SORT date_created DESC
+```
