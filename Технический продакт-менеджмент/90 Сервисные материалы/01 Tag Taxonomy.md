@@ -19,6 +19,7 @@ tags:
 - `machine-learning` — ML/Data Science домен.
 - `product-analytics` — продуктовая аналитика.
 - `business-analysis` — бизнес-анализ и delivery-мышление.
+- `software-engineering` — инженерная база, платформенный стек и разработка ПО.
 
 ## Типы заметок
 - `index`
@@ -41,6 +42,16 @@ tags:
 - `visualization`
 - `delivery`
 - `data-quality`
+- `python`
+- `bash`
+- `postgres`
+- `docker`
+- `kubernetes`
+- `devops`
+- `itsm`
+- `itil`
+- `security`
+- `sdlc`
 
 ## Правила
 - Не создавать новые теги ради одной заметки, если это можно выразить `kind`, `module` или `domain`.
