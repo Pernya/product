@@ -1,5 +1,90 @@
 {
-  "choices": [],
+  "choices": [
+    {
+      "id": "99c6c35c-9f67-4637-815a-5fe5c15eb9fe",
+      "name": "📄 Теоретическая заметка",
+      "type": "Template",
+      "command": false,
+      "templatePath": "Технический продакт-менеджмент/_templates/TPM - Теоретическая заметка.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:Название заметки}}"
+      },
+      "folder": {
+        "enabled": false,
+        "folders": [],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsMode": "Increment the file name",
+      "setFileExistsBehavior": false
+    },
+    {
+      "id": "fe4295f2-c0f0-441f-b17c-dd23f0038f4b",
+      "name": "💡 Инсайт / Эксперимент",
+      "type": "Template",
+      "command": false,
+      "templatePath": "Технический продакт-менеджмент/_templates/TPM - Инсайт и эксперимент.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:Название гипотезы}}"
+      },
+      "folder": {
+        "enabled": false,
+        "folders": [],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsMode": "Increment the file name",
+      "setFileExistsBehavior": false
+    },
+    {
+      "id": "e9b38be2-ae5d-4097-af28-876eef5d4a9d",
+      "name": "📥 Материал из Inbox",
+      "type": "Template",
+      "command": false,
+      "templatePath": "Технический продакт-менеджмент/_templates/TPM - Материал из Inbox.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:Название статьи}}"
+      },
+      "folder": {
+        "enabled": false,
+        "folders": [],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsMode": "Increment the file name",
+      "setFileExistsBehavior": false
+    }
+  ],
   "inputPrompt": "single-line",
   "persistInputPromptDrafts": true,
   "useSelectionAsCaptureValue": true,

@@ -15,7 +15,7 @@ tags:
 - machine learning / data science;
 - product analytics / business analysis.
 
-Стартовая точка: [[00 Home]].
+Стартовая точка: [[Home]].
 
 ## Структура
 - `Технический продакт-менеджмент/Архитектура предприятия`
