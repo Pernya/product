@@ -69,6 +69,7 @@ flowchart TD
 - cadence: `600s`
 - использует:
   - `codex exec --oss --local-provider ollama`
+  - direct `Ollama JSON mode` как fallback, если local Codex OSS не может работать с текущей моделью
   - `faster-whisper` для voice
 
 ## Файлы реализации

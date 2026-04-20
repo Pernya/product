@@ -9,6 +9,7 @@
 - подхватывает raw capture-notes из `Технический продакт-менеджмент/Inbox/Telegram`
 - для `voice` пытается локально сделать транскрипт
 - запускает `codex exec --oss --local-provider ollama` для enrichment
+- если local Codex OSS не может использовать текущую модель, падает в direct `Ollama JSON mode`
 - при однозначном домене создаёт draft note внутри соответствующего домена
 - если тема спорная, оставляет note в `Inbox` с `review_required: true`
 

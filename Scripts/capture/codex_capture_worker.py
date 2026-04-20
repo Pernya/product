@@ -13,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
 
+import requests
 import yaml
 
 
@@ -20,6 +21,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 VAULT_ROOT = Path(os.getenv("OBSIDIAN_VAULT", SCRIPT_DIR.parents[1])).resolve()
 CODEX_BIN = os.getenv("CODEX_BIN", "/Applications/Codex.app/Contents/Resources/codex")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3-coder:30b")
+OLLAMA_ENDPOINT = os.getenv("OLLAMA_ENDPOINT", "http://127.0.0.1:11434/api/chat")
 GIT_REMOTE = os.getenv("CAPTURE_GIT_REMOTE", "origin")
 GIT_BRANCH = os.getenv("CAPTURE_GIT_BRANCH", "main")
 LOG_LEVEL = os.getenv("CAPTURE_LOG_LEVEL", "INFO").upper()
@@ -56,6 +58,9 @@ ENRICH_SCHEMA = SCRIPT_DIR / "schemas" / "enrich.schema.json"
 FILE_SCHEMA = SCRIPT_DIR / "schemas" / "file.schema.json"
 
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n?(.*)$", re.DOTALL)
+TOKEN_RE = re.compile(r"[\w-]{4,}", re.UNICODE)
+
+_NOTE_INDEX: list[tuple[Path, set[str], str]] | None = None
 
 
 @dataclass
@@ -145,6 +150,39 @@ def write_note(note: Note) -> None:
     note.path.write_text(payload, encoding="utf-8")
 
 
+def tokenize(text: str) -> set[str]:
+    return {token.lower() for token in TOKEN_RE.findall(text) if len(token) >= 4}
+
+
+def build_note_index() -> list[tuple[Path, set[str], str]]:
+    global _NOTE_INDEX
+    if _NOTE_INDEX is not None:
+        return _NOTE_INDEX
+
+    index: list[tuple[Path, set[str], str]] = []
+    root = VAULT_ROOT / "Технический продакт-менеджмент"
+    if not root.exists():
+        _NOTE_INDEX = []
+        return _NOTE_INDEX
+
+    for path in root.rglob("*.md"):
+        if path.name == "README.md" and "Inbox/Telegram" in path.as_posix():
+            continue
+        rel = path.relative_to(VAULT_ROOT).as_posix()
+        if rel.startswith("Технический продакт-менеджмент/Inbox/Telegram/"):
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        preview = "\n".join(text.splitlines()[:20])
+        tokens = tokenize(path.stem + " " + preview)
+        index.append((path, tokens, path.stem))
+
+    _NOTE_INDEX = index
+    return _NOTE_INDEX
+
+
 def list_capture_notes() -> list[Path]:
     if not INBOX_ROOT.exists():
         return []
@@ -153,6 +191,33 @@ def list_capture_notes() -> list[Path]:
         for path in INBOX_ROOT.rglob("*.md")
         if path.name != "README.md"
     )
+
+
+def suggest_candidate_links(note: Note, limit: int = 12) -> list[str]:
+    tokens = tokenize(" ".join([
+        str(note.frontmatter.get("title", "")),
+        extract_section(note.body, "Raw Payload"),
+        extract_section(note.body, "Transcript"),
+        extract_section(note.body, "Structured Summary"),
+    ]))
+    if not tokens:
+        return []
+
+    scored: list[tuple[int, Path, str]] = []
+    for path, path_tokens, stem in build_note_index():
+        if path == note.path:
+            continue
+        overlap = len(tokens & path_tokens)
+        if overlap <= 0:
+            continue
+        scored.append((overlap, path, stem))
+
+    scored.sort(key=lambda item: (-item[0], item[1].as_posix()))
+    candidates = []
+    for _, path, stem in scored[:limit]:
+        rel = path.relative_to(VAULT_ROOT).as_posix()
+        candidates.append(f"[[{rel}|{stem}]]")
+    return candidates
 
 
 def extract_section(body: str, title: str) -> str:
@@ -296,6 +361,40 @@ def run_codex_json(prompt: str, schema_path: Path) -> dict[str, Any]:
         output_path.unlink(missing_ok=True)
 
 
+def run_ollama_json(prompt: str, schema_path: Path) -> dict[str, Any]:
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    response = requests.post(
+        OLLAMA_ENDPOINT,
+        json={
+            "model": OLLAMA_MODEL,
+            "stream": False,
+            "format": schema,
+            "options": {
+                "temperature": 0.2
+            },
+            "messages": [
+                {
+                    "role": "user",
+                    "content": prompt,
+                }
+            ],
+        },
+        timeout=300,
+    )
+    response.raise_for_status()
+    payload = response.json().get("message", {}).get("content", "").strip()
+    payload = payload.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+    return json.loads(payload)
+
+
+def generate_structured_json(prompt: str, schema_path: Path) -> dict[str, Any]:
+    try:
+        return run_codex_json(prompt, schema_path)
+    except Exception as exc:  # pragma: no cover - local model/runtime dependent
+        logging.warning("Codex local OSS failed; falling back to direct Ollama JSON mode: %s", exc)
+        return run_ollama_json(prompt, schema_path)
+
+
 def mark_failed(note: Note, reason: str) -> None:
     note.frontmatter["capture_stage"] = "failed"
     note.frontmatter["processed"] = False
@@ -338,24 +437,39 @@ def maybe_transcribe_voice(note: Note) -> tuple[bool, str]:
 
 
 def build_enrich_prompt(note: Note) -> str:
+    candidate_links = suggest_candidate_links(note)
+    raw_payload = extract_section(note.body, "Raw Payload") or "-"
+    transcript = extract_section(note.body, "Transcript") or "-"
     return f"""
 Ты работаешь внутри Obsidian vault технического продакт-менеджера.
-Прочитай note `{note.relpath}` и, если нужно, посмотри на связанные заметки в этом же vault.
+Ниже уже дано содержимое capture-note. Не нужно читать файлы с диска и не нужно вызывать инструменты.
 
 Твоя задача:
 1. Выделить суть capture-заметки.
 2. Подобрать теги для этого vault.
 3. Выбрать один `domain_candidate` строго из допустимых значений.
 4. Решить, можно ли безопасно auto-file, или нужен review.
-5. Предложить `suggested_links` только для реально существующих заметок vault.
+5. Выбрать `suggested_links` только из списка candidate_links.
 
 Правила:
 - Не выдумывай источники и ссылки.
 - Не создавай новые файлы.
-- Не меняй note.
 - Работай кратко, но профессионально.
-- `suggested_links` должны быть в формате wikilink label или path-like wikilink target, например `[[Технический продакт-менеджмент/...|Label]]`.
+- `suggested_links` должны быть подмножеством candidate_links.
 - Если заметка бытовая и не годится в домен без ручной проверки, ставь `filing_recommendation = needs_review`.
+
+capture_note_path: {note.relpath}
+capture_type: {note.frontmatter.get("capture_type", "text")}
+source_url: {note.frontmatter.get("source_url", "")}
+
+raw_payload:
+{raw_payload}
+
+transcript:
+{transcript}
+
+candidate_links:
+{json.dumps(candidate_links, ensure_ascii=False)}
 """.strip()
 
 
@@ -364,9 +478,11 @@ def build_file_prompt(note: Note) -> str:
         f"- {domain}: {path.relative_to(VAULT_ROOT).as_posix()}"
         for domain, path in DOMAIN_DRAFTS.items()
     )
+    summary = extract_section(note.body, "Structured Summary") or "-"
+    suggested_links = extract_section(note.body, "Suggested Links") or "-"
     return f"""
 Ты работаешь внутри Obsidian vault технического продакт-менеджера.
-Прочитай enriched capture-note `{note.relpath}` и подготовь содержимое domain draft.
+Ниже уже дано содержимое enriched capture-note. Не нужно читать файлы с диска и не нужно вызывать инструменты.
 
 Безопасные draft-папки:
 {drafts_description}
@@ -380,7 +496,18 @@ def build_file_prompt(note: Note) -> str:
 - Не изменяй существующие canonical notes.
 - Не выдумывай ссылки и факты.
 - Не создавай новые файлы сам, только верни структурированный JSON.
+- related_links должны опираться на suggested_links или на уже присутствующие в note wikilinks.
 - Если заметка многодоменная, бытовая, неструктурная или слишком неясная — используй `needs_review`.
+
+capture_note_path: {note.relpath}
+domain_candidate: {note.frontmatter.get("domain_candidate", "")}
+filing_recommendation: {note.frontmatter.get("filing_recommendation", "")}
+
+structured_summary:
+{summary}
+
+suggested_links:
+{suggested_links}
 """.strip()
 
 
@@ -394,7 +521,7 @@ def enrich_note(note: Note) -> tuple[bool, list[Path]]:
             logging.warning("Voice note %s remains raw: %s", note.relpath, response)
             return False, []
 
-    payload = run_codex_json(build_enrich_prompt(note), ENRICH_SCHEMA)
+    payload = generate_structured_json(build_enrich_prompt(note), ENRICH_SCHEMA)
 
     note.frontmatter["title"] = payload["title"]
     note.frontmatter["domain_candidate"] = payload["domain_candidate"]
@@ -475,7 +602,7 @@ def file_note(note: Note) -> tuple[bool, list[Path]]:
         logging.info("Marked %s for review", note.relpath)
         return True, [note.path]
 
-    payload = run_codex_json(build_file_prompt(note), FILE_SCHEMA)
+    payload = generate_structured_json(build_file_prompt(note), FILE_SCHEMA)
     if payload["action"] != "auto_file":
         note.frontmatter["review_required"] = True
         write_note(note)
