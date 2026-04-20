@@ -2,9 +2,34 @@
 
 ## Which mode to use
 
-- If `n8n` runs in Docker: use `telegram_capture_queue_mode.md`
+- If `n8n` runs in Docker: use `telegram_capture_queue_mode.json` for import and `telegram_capture_queue_mode.md` as the step-by-step explainer
 - If `n8n` runs natively on macOS: use `telegram_capture_local_mode.md`
 - If you need old GitHub raw-ingress blueprint: use `telegram_capture_v1.json`
+
+## `telegram_capture_queue_mode.json`
+
+Это импортируемый blueprint для Docker-safe queue mode:
+
+`Telegram -> n8n (Docker) -> /automation/inbox/task-*.json -> macOS worker -> Codex.app`
+
+Что уже покрыто:
+
+- `Telegram Trigger`
+- allowlist по `user_id` и `supergroup`
+- фильтр `/capture` для группового чата
+- детерминированный `task_id`, завязанный на `chat_id + message_id`
+- запись `task-*.tmp`
+- атомарный `mv` в `task-*.json`
+- Telegram ack после постановки задачи в очередь
+
+Что нужно проверить после импорта:
+
+1. Telegram credentials в `Telegram Trigger`
+2. Telegram credentials в `Ack Queued`
+3. env vars:
+   - `TELEGRAM_ALLOWED_USER_ID`
+   - `TELEGRAM_ALLOWED_GROUP_ID`
+   - `AUTOMATION_QUEUE_ROOT`
 
 ## `telegram_capture_v1.json`
 

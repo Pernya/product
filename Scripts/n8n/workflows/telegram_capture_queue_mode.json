@@ -1,0 +1,285 @@
+{
+  "name": "Telegram Capture Queue Mode",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "description": "Docker-safe Telegram ingress: write task JSON into /automation/inbox and let the macOS queue worker run Codex.app."
+  },
+  "nodes": [
+    {
+      "id": "telegram-trigger",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        120
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "normalize-telegram-update",
+      "name": "Normalize Telegram Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -500,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const msg = $json.message ?? {};\nconst chat = msg.chat ?? {};\nconst from = msg.from ?? {};\nconst text = (msg.text ?? msg.caption ?? '').trim();\nconst scope = (chat.type ?? 'unknown') === 'private' ? 'dm' : 'supergroup';\n\nreturn {\n  json: {\n    telegram_message_id: String(msg.message_id ?? ''),\n    telegram_chat_id: String(chat.id ?? ''),\n    telegram_user_id: String(from.id ?? ''),\n    telegram_username: from.username ?? '',\n    telegram_scope: scope,\n    raw_text: text,\n    message_date: msg.date ?? Math.floor(Date.now() / 1000)\n  }\n};"
+      }
+    },
+    {
+      "id": "allowed-sender-and-chat",
+      "name": "Allowed Sender And Chat",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "combineOperation": "all",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.telegram_user_id === $env.TELEGRAM_ALLOWED_USER_ID }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.telegram_chat_id === $env.TELEGRAM_ALLOWED_GROUP_ID }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "capture-intent",
+      "name": "Capture Intent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        20,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "combineOperation": "all",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.raw_text.startsWith('/capture') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "build-task-payload",
+      "name": "Build Task Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "function slugify(value) {\n  return String(value || '')\n    .toLowerCase()\n    .replace(/[^\\p{L}\\p{N}\\s-]+/gu, ' ')\n    .trim()\n    .replace(/\\s+/g, '-')\n    .slice(0, 40) || 'task';\n}\n\nfunction safeId(value) {\n  return String(value || '')\n    .replace(/[^\\p{L}\\p{N}._-]+/gu, '_')\n    .replace(/^-+/, 'neg_')\n    .slice(0, 80) || 'id';\n}\n\nconst raw = $json.raw_text || '';\nconst cleaned = $json.telegram_scope === 'supergroup'\n  ? raw.replace(/^\\/capture\\s*/i, '').trim()\n  : raw;\n\nconst ts = new Date(($json.message_date || Math.floor(Date.now() / 1000)) * 1000);\nconst iso = ts.toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nconst compact = iso.replace(/:/g, '-');\nconst chatId = safeId($json.telegram_chat_id);\nconst messageId = safeId($json.telegram_message_id);\nconst taskId = `${compact}_${chatId}_${messageId}_${slugify(cleaned)}`;\nconst queueRoot = $env.AUTOMATION_QUEUE_ROOT || '/automation';\n\nconst prompt = [\n  'Обработай входящее сообщение из Telegram внутри Obsidian vault.',\n  'Если это содержательная заметка или материал для базы знаний, разложи информацию по существующим notes или создай корректный draft.',\n  'Если это короткий capture, сохрани и структурируй его безопасно.',\n  '',\n  `telegram_scope: ${$json.telegram_scope}`,\n  `telegram_chat_id: ${$json.telegram_chat_id}`,\n  `telegram_message_id: ${$json.telegram_message_id}`,\n  '',\n  'raw_text:',\n  cleaned || '-',\n].join('\\n');\n\nconst task = {\n  task_id: taskId,\n  created_at: iso,\n  source: 'n8n',\n  type: 'codex_job',\n  payload: {\n    prompt,\n  },\n};\n\nreturn {\n  json: {\n    ...$json,\n    cleaned_text: cleaned,\n    task_id: taskId,\n    task_path_tmp: `${queueRoot}/inbox/task-${taskId}.tmp`,\n    task_path_json: `${queueRoot}/inbox/task-${taskId}.json`,\n    task_json: JSON.stringify(task, null, 2) + '\\n',\n  }\n};"
+      }
+    },
+    {
+      "id": "convert-task-json-to-file",
+      "name": "Convert Task JSON To File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        120
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "task_json",
+        "binaryPropertyName": "data",
+        "options": {
+          "encoding": "utf8",
+          "fileName": "={{`task-${$json.task_id}.tmp`}}"
+        }
+      }
+    },
+    {
+      "id": "write-task-tmp",
+      "name": "Write Task Tmp",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        840,
+        120
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{$json.task_path_tmp}}",
+        "dataPropertyName": "data",
+        "options": {}
+      }
+    },
+    {
+      "id": "atomic-rename-tmp-to-json",
+      "name": "Atomic Rename Tmp To Json",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        120
+      ],
+      "parameters": {
+        "command": "=/bin/sh -lc 'mv \"{{$json.task_path_tmp}}\" \"{{$json.task_path_json}}\"'"
+      }
+    },
+    {
+      "id": "ack-queued",
+      "name": "Ack Queued",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        120
+      ],
+      "parameters": {
+        "operation": "sendMessage",
+        "chatId": "={{$json.telegram_chat_id}}",
+        "text": "=Task queued for Codex:\\n{{$json.task_id}}"
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Telegram Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Telegram Update": {
+      "main": [
+        [
+          {
+            "node": "Allowed Sender And Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Allowed Sender And Chat": {
+      "main": [
+        [
+          {
+            "node": "Capture Intent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Capture Intent": {
+      "main": [
+        [
+          {
+            "node": "Build Task Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Build Task Payload": {
+      "main": [
+        [
+          {
+            "node": "Convert Task JSON To File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Task JSON To File": {
+      "main": [
+        [
+          {
+            "node": "Write Task Tmp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Task Tmp": {
+      "main": [
+        [
+          {
+            "node": "Atomic Rename Tmp To Json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atomic Rename Tmp To Json": {
+      "main": [
+        [
+          {
+            "node": "Ack Queued",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -109,6 +109,13 @@ function slugify(value) {
     .slice(0, 40) || 'task';
 }
 
+function safeId(value) {
+  return String(value || '')
+    .replace(/[^\p{L}\p{N}._-]+/gu, '_')
+    .replace(/^-+/, 'neg_')
+    .slice(0, 80) || 'id';
+}
+
 const raw = $json.raw_text || '';
 const cleaned = $json.telegram_scope === 'supergroup'
   ? raw.replace(/^\/capture\s*/i, '').trim()
@@ -117,7 +124,10 @@ const cleaned = $json.telegram_scope === 'supergroup'
 const ts = new Date(($json.message_date || Math.floor(Date.now() / 1000)) * 1000);
 const iso = ts.toISOString().replace(/\.\d{3}Z$/, 'Z');
 const compact = iso.replace(/:/g, '-');
-const taskId = `${compact}_${slugify(cleaned)}`;
+const chatId = safeId($json.telegram_chat_id);
+const messageId = safeId($json.telegram_message_id);
+const taskId = `${compact}_${chatId}_${messageId}_${slugify(cleaned)}`;
+const queueRoot = $env.AUTOMATION_QUEUE_ROOT || '/automation';
 
 const prompt = [
   'Обработай входящее сообщение из Telegram внутри Obsidian vault.',
@@ -146,8 +156,8 @@ return {
     ...$json,
     cleaned_text: cleaned,
     task_id: taskId,
-    task_path_tmp: `/automation/inbox/task-${taskId}.tmp`,
-    task_path_json: `/automation/inbox/task-${taskId}.json`,
+    task_path_tmp: `${queueRoot}/inbox/task-${taskId}.tmp`,
+    task_path_json: `${queueRoot}/inbox/task-${taskId}.json`,
     task_json: JSON.stringify(task, null, 2) + '\\n',
   }
 };

@@ -24,7 +24,8 @@ Primary сценарий для Docker mode:
 - `workflows/telegram_capture_v1.json` — импортируемый workflow blueprint
 - `workflows/README.md` — routing по доступным workflow mode
 - `workflows/telegram_capture_local_mode.md` — old native-macOS mode
-- `workflows/telegram_capture_queue_mode.md` — Docker-safe queue mode
+- `workflows/telegram_capture_queue_mode.md` — Docker-safe queue mode, пошагово по нодам
+- `workflows/telegram_capture_queue_mode.json` — импортируемый Docker-safe queue blueprint
 
 ## Поддерживаемые режимы
 
@@ -42,7 +43,8 @@ Primary сценарий для Docker mode:
 - публичный `https://` URL поверх локального `n8n`
 - bind mount `${LOCAL_VAULT_PATH}/automation:/automation`
 - локальный worker `Scripts/automation/codex_queue_worker.py`
-- queue-mode workflow из `workflows/telegram_capture_queue_mode.md`
+- queue-mode workflow из `workflows/telegram_capture_queue_mode.json`
+- при необходимости подробная расшифровка из `workflows/telegram_capture_queue_mode.md`
 
 ### 2. Native n8n + direct Codex
 
@@ -60,7 +62,7 @@ docker compose up -d
 
 1. зайди в `https://<N8N_HOST>`
 2. создай Telegram credentials в `n8n`
-3. импортируй `workflows/telegram_capture_v1.json`
+3. для Docker queue mode импортируй `workflows/telegram_capture_queue_mode.json`
 4. подставь реальные credentials и переменные окружения
 5. активируй workflow
 
