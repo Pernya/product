@@ -279,6 +279,7 @@ def run_codex_json(prompt: str, schema_path: Path) -> dict[str, Any]:
         "never",
         "--cd",
         str(VAULT_ROOT),
+        "--skip-git-repo-check",
         "--output-schema",
         str(schema_path),
         "--output-last-message",
@@ -293,6 +294,16 @@ def run_codex_json(prompt: str, schema_path: Path) -> dict[str, Any]:
         return json.loads(payload)
     finally:
         output_path.unlink(missing_ok=True)
+
+
+def mark_failed(note: Note, reason: str) -> None:
+    note.frontmatter["capture_stage"] = "failed"
+    note.frontmatter["processed"] = False
+    note.body = upsert_section(note.body, "Filing Actions", list_to_bullets([
+        f"Worker failed: {reason}",
+        "Исправить причину и вернуть note в capture_stage: raw или enriched.",
+    ]))
+    write_note(note)
 
 
 def maybe_transcribe_voice(note: Note) -> tuple[bool, str]:
@@ -510,16 +521,29 @@ def process_notes(mode: str) -> tuple[list[Path], list[Path]]:
         if note.frontmatter.get("capture_source") != "telegram":
             continue
 
-        if mode in {"all", "enrich"}:
-            changed, paths = enrich_note(note)
-            if changed:
-                enriched_paths.extend(paths)
-
-        if mode in {"all", "file"}:
+        try:
+            if mode in {"all", "enrich"}:
+                changed, paths = enrich_note(note)
+                if changed:
+                    enriched_paths.extend(paths)
+        except Exception as exc:  # pragma: no cover - depends on local codex runtime
+            logging.exception("Failed to enrich %s", note.relpath)
             note = load_note(path)
-            changed, paths = file_note(note)
-            if changed:
-                filed_paths.extend(paths)
+            mark_failed(note, str(exc))
+            enriched_paths.append(path)
+            continue
+
+        try:
+            if mode in {"all", "file"}:
+                note = load_note(path)
+                changed, paths = file_note(note)
+                if changed:
+                    filed_paths.extend(paths)
+        except Exception as exc:  # pragma: no cover - depends on local codex runtime
+            logging.exception("Failed to file %s", note.relpath)
+            note = load_note(path)
+            mark_failed(note, str(exc))
+            filed_paths.append(path)
     return enriched_paths, filed_paths
 
 
