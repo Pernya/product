@@ -8,7 +8,6 @@
   "obsidian-tracker",
   "google-calendar",
   "obsidian-plugin-update-tracker",
-  "google-drive-sync",
   "image-converter",
   "obsidian-checklist-plugin",
   "notebook-navigator",
@@ -22,5 +21,6 @@
   "obsidian-excalidraw-plugin",
   "advanced-canvas",
   "hints-plugin",
-  "telegram-sync"
+  "telegram-sync",
+  "ics"
 ]

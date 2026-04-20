@@ -7,6 +7,24 @@ tags: [inbox, readme]
 > [!important] Принцип
 > Inbox — временное хранилище. Материалы сюда попадают автоматически из Readwise/Omnivore и вручную. Ваша задача — обработать каждый файл и перевести в нужный домен.
 
+## 🤖 Telegram Capture + Codex
+
+Внешний capture из Telegram теперь тоже живёт в `Inbox`, но отдельным контуром:
+
+```
+Telegram -> n8n -> GitHub API -> Inbox/Telegram
+                       ↓
+                local Codex worker
+                       ↓
+              enrichment / filing / review
+```
+
+- Telegram-сообщения попадают в `Технический продакт-менеджмент/Inbox/Telegram`
+- Голосовые вложения попадают в `Технический продакт-менеджмент/Inbox/_attachments/telegram`
+- Пока note не обработан окончательно, он остаётся с `processed: false`
+- После enrichment note уже виден как структурированный, но всё ещё остаётся в Inbox до filing
+- Описание всей архитектуры: [[Технический продакт-менеджмент/90 Сервисные материалы/05 Архитектура Capture для Obsidian|Архитектура Capture для Obsidian]]
+
 ## 🔗 Авто-импорт: Readwise → Obsidian (рекомендуется)
 
 1. Зарегистрируйтесь на [readwise.io](https://readwise.io)

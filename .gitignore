@@ -4,6 +4,13 @@
 .obsidian/workspace-mobile.json
 .obsidian/plugins/obsidian-outliner/data.json
 .obsidian/plugins/calendar/data.json
+Scripts/capture/.env
+Scripts/capture/.venv/
+Scripts/capture/logs/
+Scripts/capture/__pycache__/
+Scripts/n8n/.env
+Scripts/telegram_bot/.env
+Scripts/telegram_bot/__pycache__/
 *.png
 *.jpg
 *.jpeg
