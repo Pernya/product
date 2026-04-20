@@ -1,0 +1,71 @@
+---
+title: "06 Архитектура Automation Queue для n8n и Codex"
+kind: "service"
+domain: "vault"
+status: "evergreen"
+tags:
+  - automation
+  - n8n
+  - codex
+  - queue
+related:
+  - "[[Технический продакт-менеджмент/90 Сервисные материалы/05 Архитектура Capture для Obsidian|05 Архитектура Capture для Obsidian]]"
+  - "[[Технический продакт-менеджмент/00 Мой рабочий процесс (Workflow)|Мой Workflow]]"
+---
+# Архитектура Automation Queue для n8n и Codex
+
+> [!summary]
+> Если `n8n` работает в Docker, а `Codex.app` доступен только на macOS-хосте, канонический путь интеграции — не прямой `Execute Command`, а файловая очередь `automation/` c event-driven worker на хосте.
+
+## Цель
+
+- принять событие в `n8n`
+- безопасно сформировать задачу для `Codex`
+- не вызывать `Codex.app` из Docker-контейнера
+- обеспечить идемпотентность и устойчивость к сбоям
+
+## Поток
+
+```mermaid
+flowchart TD
+    A["Telegram / Webhook / внешний источник"] --> B["n8n (Docker)"]
+    B --> C["automation/inbox/task-*.json"]
+    C --> D["worker (macOS, launchd + file events)"]
+    D --> E["Codex.app"]
+    E --> F["automation/results + automation/state"]
+    D --> G["automation/done or automation/failed"]
+```
+
+## Структура очереди
+
+- `automation/inbox`
+- `automation/processing`
+- `automation/done`
+- `automation/failed`
+- `automation/results`
+- `automation/state`
+- `automation/locks`
+- `automation/logs`
+
+## Принцип работы
+
+1. `n8n` пишет задачу сначала во временный файл `task-<id>.tmp`.
+2. Затем атомарно переименовывает его в `task-<id>.json`.
+3. Worker на macOS реагирует на файловое событие и запускает reconcile.
+4. Worker валидирует задачу, берёт lock, переводит её в `processing/` и запускает `Codex`.
+5. Результат сохраняется в `results/`, состояние — в `state/`.
+6. Исходный task-file уходит в `done/` или `failed/`.
+
+## Почему это канонический путь для Docker mode
+
+- контейнер `n8n` не может безопасно вызывать `Codex.app` на хосте
+- прямая модель `Execute Command -> Codex` подходит только для native `n8n` на macOS
+- файловая очередь даёт идемпотентность, recovery и отделяет ingress от execution
+
+## Основные артефакты
+
+- `Scripts/automation/codex_queue_worker.py`
+- `Scripts/automation/run_queue_worker.sh`
+- `Scripts/automation/com.pernya.codex-automation-queue.plist`
+- `Scripts/n8n/workflows/telegram_capture_queue_mode.md`
+- `automation/`

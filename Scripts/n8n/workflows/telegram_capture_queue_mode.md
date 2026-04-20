@@ -1,0 +1,213 @@
+# Telegram Capture Queue Mode
+
+Docker-safe mode:
+
+`Telegram -> n8n (Docker) -> /automation/inbox/task-*.json -> worker (macOS) -> Codex.app`
+
+Use this mode when:
+
+- `n8n` runs in Docker
+- `Codex.app` is only available on the macOS host
+- direct `Execute Command -> Codex` from the container is not possible
+
+## Preconditions
+
+- `docker-compose.yml` mounts `${LOCAL_VAULT_PATH}/automation:/automation`
+- local worker is installed from `Scripts/automation/`
+- Telegram credentials exist in `n8n`
+- public HTTPS hostname is already working for `Telegram Trigger`
+
+## Queue contract
+
+Task file:
+
+`/automation/inbox/task-<task_id>.json`
+
+Temporary write:
+
+`/automation/inbox/task-<task_id>.tmp`
+
+Payload:
+
+```json
+{
+  "task_id": "2026-04-21T12-30-15Z_abc123",
+  "created_at": "2026-04-21T12:30:15Z",
+  "source": "n8n",
+  "type": "codex_job",
+  "payload": {
+    "prompt": "..."
+  }
+}
+```
+
+## Nodes in order
+
+1. `Telegram Trigger`
+2. `Code — Normalize Telegram Update`
+3. `IF — Allowed Sender And Chat`
+4. `IF — Capture Intent`
+5. `Code — Build Task Payload`
+6. `Convert to File — JSON To Binary`
+7. `Read/Write Files From Disk — Write Task Tmp`
+8. `Execute Command — Atomic Rename Tmp To Json`
+9. `Telegram — Ack`
+
+## 1. Telegram Trigger
+
+- Updates: `Message`
+- Credentials: your Telegram bot
+
+## 2. Code — Normalize Telegram Update
+
+```javascript
+const msg = $json.message ?? {};
+const chat = msg.chat ?? {};
+const from = msg.from ?? {};
+const text = (msg.text ?? msg.caption ?? '').trim();
+const scope = (chat.type ?? 'unknown') === 'private' ? 'dm' : 'supergroup';
+
+return {
+  json: {
+    telegram_message_id: String(msg.message_id ?? ''),
+    telegram_chat_id: String(chat.id ?? ''),
+    telegram_user_id: String(from.id ?? ''),
+    telegram_scope: scope,
+    raw_text: text,
+    message_date: msg.date ?? Math.floor(Date.now() / 1000),
+  }
+};
+```
+
+## 3. IF — Allowed Sender And Chat
+
+```javascript
+={{ 
+  $json.telegram_user_id === $env.TELEGRAM_ALLOWED_USER_ID &&
+  ($json.telegram_scope === 'dm' || $json.telegram_chat_id === $env.TELEGRAM_ALLOWED_GROUP_ID)
+}}
+```
+
+## 4. IF — Capture Intent
+
+```javascript
+={{ 
+  $json.telegram_scope === 'dm' ||
+  $json.raw_text.startsWith('/capture')
+}}
+```
+
+## 5. Code — Build Task Payload
+
+```javascript
+function slugify(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]+/gu, ' ')
+    .trim()
+    .replace(/\s+/g, '-')
+    .slice(0, 40) || 'task';
+}
+
+const raw = $json.raw_text || '';
+const cleaned = $json.telegram_scope === 'supergroup'
+  ? raw.replace(/^\/capture\s*/i, '').trim()
+  : raw;
+
+const ts = new Date(($json.message_date || Math.floor(Date.now() / 1000)) * 1000);
+const iso = ts.toISOString().replace(/\.\d{3}Z$/, 'Z');
+const compact = iso.replace(/:/g, '-');
+const taskId = `${compact}_${slugify(cleaned)}`;
+
+const prompt = [
+  'Обработай входящее сообщение из Telegram внутри Obsidian vault.',
+  'Если это содержательная заметка или материал для базы знаний, разложи информацию по существующим notes или создай корректный draft.',
+  'Если это короткий capture, сохрани и структурируй его безопасно.',
+  '',
+  `telegram_scope: ${$json.telegram_scope}`,
+  `telegram_message_id: ${$json.telegram_message_id}`,
+  '',
+  'raw_text:',
+  cleaned || '-',
+].join('\\n');
+
+const task = {
+  task_id: taskId,
+  created_at: iso,
+  source: 'n8n',
+  type: 'codex_job',
+  payload: {
+    prompt,
+  },
+};
+
+return {
+  json: {
+    ...$json,
+    cleaned_text: cleaned,
+    task_id: taskId,
+    task_path_tmp: `/automation/inbox/task-${taskId}.tmp`,
+    task_path_json: `/automation/inbox/task-${taskId}.json`,
+    task_json: JSON.stringify(task, null, 2) + '\\n',
+  }
+};
+```
+
+## 6. Convert to File — JSON To Binary
+
+- Operation: `Convert to Text File`
+- Input Field: `task_json`
+- File Name:
+
+```javascript
+={{`task-${$json.task_id}.tmp`}}
+```
+
+- Output Binary Field: `data`
+
+## 7. Read/Write Files From Disk — Write Task Tmp
+
+- Operation: `Write File`
+- Binary Property: `data`
+- File Path:
+
+```javascript
+={{$json.task_path_tmp}}
+```
+
+## 8. Execute Command — Atomic Rename Tmp To Json
+
+This command runs inside the `n8n` container and only renames a file inside the mounted queue.
+
+```bash
+/bin/sh -lc 'mv "{{$json.task_path_tmp}}" "{{$json.task_path_json}}"'
+```
+
+## 9. Telegram — Ack
+
+- Operation: `Send Message`
+- Chat ID:
+
+```javascript
+={{$json.telegram_chat_id}}
+```
+
+- Text:
+
+```text
+Task queued for Codex:
+{{$json.task_id}}
+```
+
+## What happens next
+
+The local worker:
+
+- catches the new `.json` file via file system event
+- validates the task
+- takes a lock
+- moves the task to `processing/`
+- runs `Codex.app`
+- writes `results/task-<id>.json`
+- moves the task to `done/` or `failed/`
+- updates `state/task-<id>.json`

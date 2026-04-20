@@ -1,5 +1,11 @@
 # Workflows
 
+## Which mode to use
+
+- If `n8n` runs in Docker: use `telegram_capture_queue_mode.md`
+- If `n8n` runs natively on macOS: use `telegram_capture_local_mode.md`
+- If you need old GitHub raw-ingress blueprint: use `telegram_capture_v1.json`
+
 ## `telegram_capture_v1.json`
 
 Это импортируемый базовый blueprint для raw ingress. Для локального `n8n` его нужно довести до сценария:
@@ -27,7 +33,7 @@
    - `GITHUB_CAPTURE_BASE`
    - `GITHUB_ATTACHMENT_BASE`
 
-## Preferred local mode
+## Native macOS mode
 
 Если `n8n` работает на том же Mac, где лежит vault, preferred схема такая:
 
@@ -46,6 +52,14 @@
 Полная точная сборка local-mode по нодам лежит в:
 
 - `Scripts/n8n/workflows/telegram_capture_local_mode.md`
+
+## Docker queue mode
+
+Если `n8n` работает в Docker, direct `Execute Command -> Codex` больше не считается каноническим путём. Используй:
+
+- `Scripts/n8n/workflows/telegram_capture_queue_mode.md`
+- `Scripts/automation/codex_queue_worker.py`
+- `automation/` как файловую очередь
 
 ## Voice attachment branch
 

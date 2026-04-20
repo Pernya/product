@@ -1,0 +1,580 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import re
+import signal
+import socket
+import subprocess
+import tempfile
+import threading
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from watchdog.events import FileSystemEvent, FileSystemEventHandler
+from watchdog.observers import Observer
+
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+VAULT_ROOT = Path(os.getenv("OBSIDIAN_VAULT", str(SCRIPT_DIR.parents[1]))).resolve()
+QUEUE_ROOT = Path(os.getenv("AUTOMATION_QUEUE_ROOT", str(VAULT_ROOT / "automation"))).resolve()
+CODEX_BIN = os.getenv("CODEX_BIN", "/Applications/Codex.app/Contents/Resources/codex")
+CODEX_MODEL = os.getenv("CODEX_MODEL", "gpt-5.4")
+CODEX_SANDBOX = os.getenv("AUTOMATION_CODEX_SANDBOX", "workspace-write")
+CODEX_TIMEOUT_SECONDS = int(os.getenv("AUTOMATION_CODEX_TIMEOUT_SECONDS", "1800"))
+LOG_LEVEL = os.getenv("AUTOMATION_LOG_LEVEL", "INFO").upper()
+HOSTNAME = socket.gethostname()
+
+INBOX_DIR = QUEUE_ROOT / "inbox"
+PROCESSING_DIR = QUEUE_ROOT / "processing"
+DONE_DIR = QUEUE_ROOT / "done"
+FAILED_DIR = QUEUE_ROOT / "failed"
+RESULTS_DIR = QUEUE_ROOT / "results"
+STATE_DIR = QUEUE_ROOT / "state"
+LOCKS_DIR = QUEUE_ROOT / "locks"
+LOGS_DIR = QUEUE_ROOT / "logs"
+
+TASK_FILE_RE = re.compile(r"^task-(?P<task_id>.+)\.json$")
+
+
+class TaskValidationError(RuntimeError):
+    pass
+
+
+@dataclass
+class TaskEnvelope:
+    task_id: str
+    safe_task_id: str
+    created_at: str
+    source: str
+    task_type: str
+    payload: dict[str, Any]
+    prompt: str
+    path: Path
+    raw: dict[str, Any]
+
+
+@dataclass
+class CodexRunResult:
+    command: list[str]
+    exit_code: int
+    final_message: str
+    stdout: str
+    stderr: str
+    started_at: str
+    finished_at: str
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def configure_logging() -> None:
+    logging.basicConfig(
+        level=getattr(logging, LOG_LEVEL, logging.INFO),
+        format="%(asctime)s %(levelname)s %(message)s",
+    )
+
+
+def ensure_directories() -> None:
+    for path in (
+        QUEUE_ROOT,
+        INBOX_DIR,
+        PROCESSING_DIR,
+        DONE_DIR,
+        FAILED_DIR,
+        RESULTS_DIR,
+        STATE_DIR,
+        LOCKS_DIR,
+        LOGS_DIR,
+    ):
+        path.mkdir(parents=True, exist_ok=True)
+
+
+def safe_task_id(task_id: str) -> str:
+    normalized = re.sub(r"[^A-Za-z0-9._-]+", "_", task_id).strip("._-")
+    return normalized or "task"
+
+
+def task_filename(task: TaskEnvelope | str) -> str:
+    value = task.safe_task_id if isinstance(task, TaskEnvelope) else safe_task_id(task)
+    return f"task-{value}.json"
+
+
+def task_lock_filename(task: TaskEnvelope | str) -> str:
+    value = task.safe_task_id if isinstance(task, TaskEnvelope) else safe_task_id(task)
+    return f"task-{value}.lock"
+
+
+def state_path(task: TaskEnvelope | str) -> Path:
+    return STATE_DIR / task_filename(task)
+
+
+def result_path(task: TaskEnvelope | str) -> Path:
+    return RESULTS_DIR / task_filename(task)
+
+
+def lock_path(task: TaskEnvelope | str) -> Path:
+    return LOCKS_DIR / task_lock_filename(task)
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+        temp_path = Path(handle.name)
+    temp_path.replace(path)
+
+
+def process_exists(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def read_lock_metadata(path: Path) -> dict[str, Any] | None:
+    if not path.exists():
+        return None
+    try:
+        return read_json(path)
+    except Exception:
+        logging.warning("Malformed lock file detected: %s", path)
+        return {}
+
+
+def break_stale_lock(path: Path) -> bool:
+    metadata = read_lock_metadata(path)
+    if metadata is None:
+        return False
+
+    pid = metadata.get("pid")
+    host = metadata.get("host")
+    if host and host != HOSTNAME:
+        return False
+    if isinstance(pid, int) and process_exists(pid):
+        return False
+
+    path.unlink(missing_ok=True)
+    logging.warning("Removed stale lock: %s", path.name)
+    return True
+
+
+def acquire_lock(task: TaskEnvelope) -> bool:
+    target = lock_path(task)
+    for _ in range(2):
+        try:
+            fd = os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            if not break_stale_lock(target):
+                return False
+            continue
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(
+                {
+                    "task_id": task.task_id,
+                    "safe_task_id": task.safe_task_id,
+                    "pid": os.getpid(),
+                    "host": HOSTNAME,
+                    "acquired_at": utc_now(),
+                },
+                handle,
+                ensure_ascii=False,
+                indent=2,
+            )
+            handle.write("\n")
+        return True
+    return False
+
+
+def release_lock(task: TaskEnvelope) -> None:
+    lock_path(task).unlink(missing_ok=True)
+
+
+def load_state(task: TaskEnvelope | str) -> dict[str, Any] | None:
+    path = state_path(task)
+    if not path.exists():
+        return None
+    try:
+        return read_json(path)
+    except Exception as exc:
+        logging.warning("Failed to read state %s: %s", path.name, exc)
+        return None
+
+
+def write_state(task: TaskEnvelope | str, status: str, **extra: Any) -> None:
+    existing = load_state(task) or {}
+    payload = {
+        **existing,
+        "task_id": task.task_id if isinstance(task, TaskEnvelope) else str(task),
+        "status": status,
+        **extra,
+    }
+    write_json_atomic(state_path(task), payload)
+
+
+def load_task(path: Path) -> TaskEnvelope:
+    if path.suffix != ".json":
+        raise TaskValidationError("Only .json files are valid tasks.")
+
+    try:
+        payload = read_json(path)
+    except json.JSONDecodeError as exc:
+        raise TaskValidationError(f"Invalid JSON: {exc}") from exc
+
+    if not isinstance(payload, dict):
+        raise TaskValidationError("Task payload must be a JSON object.")
+
+    task_id = str(payload.get("task_id", "")).strip()
+    created_at = str(payload.get("created_at", "")).strip()
+    source = str(payload.get("source", "")).strip()
+    task_type = str(payload.get("type", "")).strip()
+    task_payload = payload.get("payload")
+
+    if not task_id:
+        raise TaskValidationError("task_id is required.")
+    if not created_at:
+        raise TaskValidationError("created_at is required.")
+    if not source:
+        raise TaskValidationError("source is required.")
+    if task_type != "codex_job":
+        raise TaskValidationError(f"Unsupported task type: {task_type!r}")
+    if not isinstance(task_payload, dict):
+        raise TaskValidationError("payload must be an object.")
+
+    prompt = str(task_payload.get("prompt", "")).strip()
+    if not prompt:
+        raise TaskValidationError("payload.prompt is required.")
+
+    return TaskEnvelope(
+        task_id=task_id,
+        safe_task_id=safe_task_id(task_id),
+        created_at=created_at,
+        source=source,
+        task_type=task_type,
+        payload=task_payload,
+        prompt=prompt,
+        path=path,
+        raw=payload,
+    )
+
+
+def archive_duplicate(path: Path, task: TaskEnvelope, final_status: str) -> None:
+    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    target_dir = DONE_DIR if final_status == "done" else FAILED_DIR
+    target = target_dir / f"task-{task.safe_task_id}.duplicate-{timestamp}.json"
+    path.replace(target)
+    logging.info("Archived duplicate task %s -> %s", path.name, target.name)
+
+
+def archive_invalid_task(path: Path, reason: str) -> None:
+    stem = safe_task_id(path.stem)
+    target = FAILED_DIR / f"task-{stem}.json"
+    if target.exists():
+        target = FAILED_DIR / f"task-{stem}.{datetime.now().strftime('%Y%m%d-%H%M%S')}.json"
+    path.replace(target)
+    write_json_atomic(
+        STATE_DIR / f"task-{stem}.json",
+        {
+            "task_id": stem,
+            "status": "failed",
+            "started_at": utc_now(),
+            "finished_at": utc_now(),
+            "error": reason,
+            "task_file": target.relative_to(QUEUE_ROOT).as_posix(),
+        },
+    )
+    logging.error("Moved invalid task %s to failed: %s", path.name, reason)
+
+
+def run_codex(task: TaskEnvelope) -> CodexRunResult:
+    started_at = utc_now()
+    with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as handle:
+        output_path = Path(handle.name)
+
+    cmd = [
+        CODEX_BIN,
+        "exec",
+        "--model",
+        CODEX_MODEL,
+        "--sandbox",
+        CODEX_SANDBOX,
+        "--cd",
+        str(VAULT_ROOT),
+        "--skip-git-repo-check",
+        "--ephemeral",
+        "--color",
+        "never",
+        "--output-last-message",
+        str(output_path),
+        task.prompt,
+    ]
+
+    try:
+        result = subprocess.run(
+            cmd,
+            cwd=VAULT_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=CODEX_TIMEOUT_SECONDS,
+            check=False,
+        )
+        final_message = output_path.read_text(encoding="utf-8").strip() if output_path.exists() else ""
+        return CodexRunResult(
+            command=cmd,
+            exit_code=result.returncode,
+            final_message=final_message,
+            stdout=result.stdout,
+            stderr=result.stderr,
+            started_at=started_at,
+            finished_at=utc_now(),
+        )
+    finally:
+        output_path.unlink(missing_ok=True)
+
+
+def write_result(task: TaskEnvelope, result: CodexRunResult, status: str, error: str | None = None) -> Path:
+    payload = {
+        "task_id": task.task_id,
+        "status": status,
+        "source": task.source,
+        "type": task.task_type,
+        "started_at": result.started_at,
+        "finished_at": result.finished_at,
+        "command": result.command,
+        "exit_code": result.exit_code,
+        "final_message": result.final_message,
+        "stdout": result.stdout,
+        "stderr": result.stderr,
+    }
+    if error:
+        payload["error"] = error
+
+    target = result_path(task)
+    write_json_atomic(target, payload)
+    return target
+
+
+def move_task_file(path: Path, target_dir: Path, task: TaskEnvelope) -> Path:
+    target = target_dir / task_filename(task)
+    if target.exists():
+        target = target_dir / f"task-{task.safe_task_id}.{datetime.now().strftime('%Y%m%d-%H%M%S')}.json"
+    path.replace(target)
+    return target
+
+
+def process_task_file(path: Path) -> None:
+    try:
+        task = load_task(path)
+    except TaskValidationError as exc:
+        archive_invalid_task(path, str(exc))
+        return
+
+    existing_state = load_state(task)
+    if existing_state and existing_state.get("status") in {"done", "failed"}:
+        archive_duplicate(path, task, str(existing_state.get("status")))
+        return
+
+    if not acquire_lock(task):
+        logging.info("Task %s is already locked; skipping.", task.task_id)
+        return
+
+    started_at = utc_now()
+    processing_path = path
+    try:
+        write_state(
+            task,
+            "processing",
+            started_at=started_at,
+            queue_file=path.relative_to(QUEUE_ROOT).as_posix(),
+        )
+        processing_path = move_task_file(path, PROCESSING_DIR, task)
+        task = TaskEnvelope(**{**task.__dict__, "path": processing_path})
+
+        result = run_codex(task)
+        result_file = write_result(
+            task,
+            result,
+            status="done" if result.exit_code == 0 else "failed",
+            error=None if result.exit_code == 0 else "Codex exited with non-zero status.",
+        )
+
+        if result.exit_code == 0:
+            final_path = move_task_file(processing_path, DONE_DIR, task)
+            write_state(
+                task,
+                "done",
+                started_at=started_at,
+                finished_at=result.finished_at,
+                result_file=result_file.relative_to(QUEUE_ROOT).as_posix(),
+                task_file=final_path.relative_to(QUEUE_ROOT).as_posix(),
+            )
+            logging.info("Task %s completed.", task.task_id)
+        else:
+            final_path = move_task_file(processing_path, FAILED_DIR, task)
+            write_state(
+                task,
+                "failed",
+                started_at=started_at,
+                finished_at=result.finished_at,
+                result_file=result_file.relative_to(QUEUE_ROOT).as_posix(),
+                task_file=final_path.relative_to(QUEUE_ROOT).as_posix(),
+                error="Codex exited with non-zero status.",
+            )
+            logging.error("Task %s failed with exit code %s.", task.task_id, result.exit_code)
+    except Exception as exc:
+        finished_at = utc_now()
+        failure_result = CodexRunResult(
+            command=[],
+            exit_code=1,
+            final_message="",
+            stdout="",
+            stderr=str(exc),
+            started_at=started_at,
+            finished_at=finished_at,
+        )
+        result_file = write_result(task, failure_result, status="failed", error=str(exc))
+        if processing_path.exists():
+            final_path = move_task_file(processing_path, FAILED_DIR, task)
+        else:
+            final_path = FAILED_DIR / task_filename(task)
+        write_state(
+            task,
+            "failed",
+            started_at=started_at,
+            finished_at=finished_at,
+            result_file=result_file.relative_to(QUEUE_ROOT).as_posix(),
+            task_file=final_path.relative_to(QUEUE_ROOT).as_posix(),
+            error=str(exc),
+        )
+        logging.exception("Task %s failed with exception.", task.task_id)
+    finally:
+        release_lock(task)
+
+
+def recover_processing_tasks() -> None:
+    for path in sorted(PROCESSING_DIR.glob("*.json")):
+        try:
+            task = load_task(path)
+        except TaskValidationError as exc:
+            archive_invalid_task(path, f"Invalid processing task: {exc}")
+            continue
+
+        existing_state = load_state(task)
+        if existing_state and existing_state.get("status") in {"done", "failed"}:
+            target_dir = DONE_DIR if existing_state["status"] == "done" else FAILED_DIR
+            final_path = move_task_file(path, target_dir, task)
+            logging.info("Recovered already finalized task %s -> %s", task.task_id, final_path.name)
+            continue
+
+        current_lock = lock_path(task)
+        if current_lock.exists() and not break_stale_lock(current_lock):
+            logging.info("Processing task %s still has an active lock; leaving it in place.", task.task_id)
+            continue
+
+        requeued = move_task_file(path, INBOX_DIR, task)
+        write_state(
+            task,
+            "new",
+            requeued_at=utc_now(),
+            queue_file=requeued.relative_to(QUEUE_ROOT).as_posix(),
+        )
+        logging.warning("Requeued stale processing task %s", task.task_id)
+
+
+def reconcile_inbox() -> None:
+    recover_processing_tasks()
+    for path in sorted(INBOX_DIR.glob("*.json")):
+        process_task_file(path)
+
+
+class InboxEventHandler(FileSystemEventHandler):
+    def __init__(self, wake: threading.Event) -> None:
+        super().__init__()
+        self.wake = wake
+
+    def on_any_event(self, event: FileSystemEvent) -> None:
+        if event.is_directory:
+            return
+        candidates = [getattr(event, "src_path", ""), getattr(event, "dest_path", "")]
+        for candidate in candidates:
+            if candidate and (candidate.endswith(".json") or candidate.endswith(".tmp")):
+                self.wake.set()
+                return
+
+
+class QueueWorker:
+    def __init__(self) -> None:
+        self.stop_event = threading.Event()
+        self.wake_event = threading.Event()
+        self.observer: Observer | None = None
+
+    def stop(self, signum: int | None = None, frame: Any | None = None) -> None:
+        logging.info("Stopping automation queue worker.")
+        self.stop_event.set()
+        self.wake_event.set()
+        if self.observer is not None:
+            self.observer.stop()
+
+    def run_once(self) -> None:
+        ensure_directories()
+        reconcile_inbox()
+
+    def run_forever(self) -> None:
+        ensure_directories()
+        reconcile_inbox()
+        self.observer = Observer()
+        self.observer.schedule(InboxEventHandler(self.wake_event), str(INBOX_DIR), recursive=False)
+        self.observer.start()
+        logging.info("Watching queue inbox: %s", INBOX_DIR)
+        while not self.stop_event.is_set():
+            self.wake_event.wait()
+            self.wake_event.clear()
+            if self.stop_event.is_set():
+                break
+            try:
+                reconcile_inbox()
+            except Exception:
+                logging.exception("Reconcile failed.")
+        if self.observer is not None:
+            self.observer.join(timeout=5)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Event-driven automation queue worker for Codex.app.")
+    parser.add_argument("--once", action="store_true", help="Run startup reconcile once and exit.")
+    return parser.parse_args()
+
+
+def main() -> int:
+    configure_logging()
+    args = parse_args()
+    ensure_directories()
+
+    worker = QueueWorker()
+    signal.signal(signal.SIGINT, worker.stop)
+    signal.signal(signal.SIGTERM, worker.stop)
+
+    if args.once:
+        worker.run_once()
+        return 0
+
+    worker.run_forever()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

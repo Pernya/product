@@ -1,0 +1,17 @@
+inbox/*
+processing/*
+done/*
+failed/*
+results/*
+state/*
+locks/*
+logs/*
+!inbox/.gitkeep
+!processing/.gitkeep
+!done/.gitkeep
+!failed/.gitkeep
+!results/.gitkeep
+!state/.gitkeep
+!locks/.gitkeep
+!logs/.gitkeep
+!README.md
