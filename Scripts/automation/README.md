@@ -14,6 +14,7 @@ Core guarantees:
 - locks and state files make processing idempotent
 - startup reconcile recovers stale `processing/` tasks
 - periodic reconcile closes the gap if a file system event is missed, without turning the worker into a busy-loop poller
+- worker can use an ASCII symlink workdir for `Codex.app`, so the vault may stay in its current path even if it contains Cyrillic characters
 
 ## Setup
 

@@ -26,6 +26,7 @@ QUEUE_ROOT = Path(os.getenv("AUTOMATION_QUEUE_ROOT", str(VAULT_ROOT / "automatio
 CODEX_BIN = os.getenv("CODEX_BIN", "/Applications/Codex.app/Contents/Resources/codex")
 CODEX_MODEL = os.getenv("CODEX_MODEL", "gpt-5.4")
 CODEX_SANDBOX = os.getenv("AUTOMATION_CODEX_SANDBOX", "workspace-write")
+CODEX_WORKDIR_OVERRIDE = os.getenv("AUTOMATION_CODEX_WORKDIR", "").strip()
 CODEX_TIMEOUT_SECONDS = int(os.getenv("AUTOMATION_CODEX_TIMEOUT_SECONDS", "1800"))
 RECONCILE_INTERVAL_SECONDS = int(os.getenv("AUTOMATION_RECONCILE_INTERVAL_SECONDS", "30"))
 LOG_LEVEL = os.getenv("AUTOMATION_LOG_LEVEL", "INFO").upper()
@@ -41,6 +42,8 @@ LOCKS_DIR = QUEUE_ROOT / "locks"
 LOGS_DIR = QUEUE_ROOT / "logs"
 
 TASK_FILE_RE = re.compile(r"^task-(?P<task_id>.+)\.json$")
+DEFAULT_CODEX_WORKDIR = Path.home() / ".codex" / "workspace_aliases" / "obsidian_vault"
+CODEX_WORKDIR = VAULT_ROOT
 
 
 class TaskValidationError(RuntimeError):
@@ -95,6 +98,37 @@ def ensure_directories() -> None:
         LOGS_DIR,
     ):
         path.mkdir(parents=True, exist_ok=True)
+
+
+def resolve_codex_workdir() -> Path:
+    if CODEX_WORKDIR_OVERRIDE:
+        candidate = Path(CODEX_WORKDIR_OVERRIDE).expanduser()
+        if candidate.exists():
+            return candidate.resolve()
+        logging.warning(
+            "AUTOMATION_CODEX_WORKDIR does not exist: %s. Falling back to auto-generated alias.",
+            candidate,
+        )
+
+    alias = DEFAULT_CODEX_WORKDIR
+    alias.parent.mkdir(parents=True, exist_ok=True)
+
+    if alias.is_symlink():
+        try:
+            if alias.resolve() == VAULT_ROOT:
+                return alias
+        except FileNotFoundError:
+            pass
+        alias.unlink(missing_ok=True)
+    elif alias.exists():
+        logging.warning(
+            "Codex alias path is occupied by a regular file or directory: %s. Using original vault path.",
+            alias,
+        )
+        return VAULT_ROOT
+
+    alias.symlink_to(VAULT_ROOT, target_is_directory=True)
+    return alias
 
 
 def safe_task_id(task_id: str) -> str:
@@ -314,7 +348,7 @@ def run_codex(task: TaskEnvelope) -> CodexRunResult:
         "--sandbox",
         CODEX_SANDBOX,
         "--cd",
-        str(VAULT_ROOT),
+        str(CODEX_WORKDIR),
         "--skip-git-repo-check",
         "--ephemeral",
         "--color",
@@ -327,7 +361,7 @@ def run_codex(task: TaskEnvelope) -> CodexRunResult:
     try:
         result = subprocess.run(
             cmd,
-            cwd=VAULT_ROOT,
+            cwd=CODEX_WORKDIR,
             capture_output=True,
             text=True,
             timeout=CODEX_TIMEOUT_SECONDS,
@@ -568,9 +602,12 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> int:
+    global CODEX_WORKDIR
     configure_logging()
     args = parse_args()
     ensure_directories()
+    CODEX_WORKDIR = resolve_codex_workdir()
+    logging.info("Codex workdir: %s -> %s", CODEX_WORKDIR, VAULT_ROOT)
 
     worker = QueueWorker()
     signal.signal(signal.SIGINT, worker.stop)
