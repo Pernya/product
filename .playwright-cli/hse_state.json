@@ -1,0 +1,150 @@
+{
+  "cookies": [
+    {
+      "name": "sso_redirect_url",
+      "value": "https://hse.ispringlearn.ru/",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": 1776648615.123884,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "browser_has_local_storage_support",
+      "value": "true",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "is_cookie_policy_accepted",
+      "value": "accepted",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": 1808183997.834777,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "login_form_email",
+      "value": "sepernyaev%40edu.hse.ru",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "onboarding_popup_was_shown",
+      "value": "0",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_lk",
+      "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJpIjoiMTY1YjAyN2UtM2M1Ny0xMWYxLTljYzAtMWVkNTQ2NTJkOTFmIiwidSI6IjZkNjRiYTExLWE1YzQtMTFmMC04MWVlLTdhZjg3NmMwNTYxNiIsInQiOjAsImV4cCI6MTc3OTI0MDAxNn0.e6_-pGJ_agXMW_m9npPsDzUj4_gjtXa2QORc4V2oiHE",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": 1779240016.12404,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "learnsid",
+      "value": "j3h3iffvj98h39cvestlukdeld",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "locale",
+      "value": "ru-RU",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "user_id",
+      "value": "93483",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_cfuvid",
+      "value": "lFsXM2P1L8GEZS3Tq81xA9iB7T5w8X3XyO34Z9nJfq8-1776648019.6438498-1.0.1.1-RAUW_1azKG_4GNJVvY9cs4VVyzg4.plS0kfO14UT8MQ",
+      "domain": ".vimeo.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "st",
+      "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJ1IjoiNmQ2NGJhMTEtYTVjNC0xMWYwLTgxZWUtN2FmODc2YzA1NjE2IiwiYSI6ImlzbHJ1LTEwMTIzMDY5IiwiZXhwIjoxNzc2NjUwMjg4fQ.OQDOqG_d7ktU8G_JRdr238q1AQJcsVrfwpZqr9ISKV8",
+      "domain": "hse.ispringlearn.ru",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://hse.ispringlearn.ru",
+      "localStorage": [
+        {
+          "name": "fromUrl",
+          "value": ""
+        },
+        {
+          "name": "ispring::session",
+          "value": "{\"data\":1776647993579,\"timestamp\":1776648187702}"
+        },
+        {
+          "name": "ispring::learn::account-features::islru-10123069::",
+          "value": "{\"data\":{\"features\":[{\"id\":\"gamification\",\"enabled\":true,\"available\":true},{\"id\":\"meeting_started_notification\",\"enabled\":true,\"available\":false},{\"id\":\"show_video_playback_speed_picker\",\"enabled\":true,\"available\":false},{\"id\":\"progress_achievement_report\",\"enabled\":true,\"available\":false},{\"id\":\"user_import_allow_deletes\",\"enabled\":false,\"available\":false},{\"id\":\"telemetry\",\"enabled\":false,\"available\":false},{\"id\":\"on_the_job_training\",\"enabled\":true,\"available\":true},{\"id\":\"user_dashboard\",\"enabled\":false,\"available\":false},{\"id\":\"knowledge_base\",\"enabled\":true,\"available\":true},{\"id\":\"user_certificate_admin_notification\",\"enabled\":false,\"available\":false},{\"id\":\"birthday\",\"enabled\":false,\"available\":true},{\"id\":\"supervisor_dashboard\",\"enabled\":false,\"available\":true},{\"id\":\"microsoft_exchange_integration\",\"enabled\":false,\"available\":true},{\"id\":\"notifications\",\"enabled\":true,\"available\":false},{\"id\":\"notify_by_sms_in_admin_portal\",\"enabled\":true,\"available\":false},{\"id\":\"messaging\",\"enabled\":true,\"available\":true},{\"id\":\"portfolio\",\"enabled\":false,\"available\":false},{\"id\":\"catalog\",\"enabled\":true,\"available\":true},{\"id\":\"reports\",\"enabled\":false,\"available\":true},{\"id\":\"learning_goal\",\"enabled\":false,\"available\":true},{\"id\":\"ispring_id_authentication\",\"enabled\":false,\"available\":false},{\"id\":\"knowledge_base_ai_overview\",\"enabled\":true,\"available\":true},{\"id\":\"pulse\",\"enabled\":false,\"available\":false},{\"id\":\"custom_roles\",\"enabled\":false,\"available\":true},{\"id\":\"ms_teams_integration\",\"enabled\":false,\"available\":true},{\"id\":\"zoom_integration\",\"enabled\":false,\"available\":false},{\"id\":\"learner_progress_extended_export\",\"enabled\":false,\"available\":false},{\"id\":\"import_users_via_email\",\"enabled\":false,\"available\":true},{\"id\":\"report_templates\",\"enabled\":true,\"available\":false},{\"id\":\"default_push_notifications\",\"enabled\":true,\"available\":false},{\"id\":\"remark\",\"enabled\":false,\"available\":false},{\"id\":\"navigation_menu\",\"enabled\":false,\"available\":true},{\"id\":\"ai_course_gen\",\"enabled\":false,\"available\":false},{\"id\":\"lms\",\"enabled\":false,\"available\":true},{\"id\":\"export_users_qr_code\",\"enabled\":true,\"available\":false},{\"id\":\"two_factor_authentication\",\"enabled\":false,\"available\":true},{\"id\":\"antivirus\",\"enabled\":true,\"available\":false},{\"id\":\"footer_links\",\"enabled\":true,\"available\":false},{\"id\":\"messenger\",\"enabled\":true,\"available\":true},{\"id\":\"webinarru_integration\",\"enabled\":true,\"available\":false},{\"id\":\"calendar_feed\",\"enabled\":true,\"available\":false},{\"id\":\"course_library\",\"enabled\":false,\"available\":false},{\"id\":\"messenger_restricted_user_scope\",\"enabled\":false,\"available\":false},{\"id\":\"group_filter\",\"enabled\":false,\"available\":false},{\"id\":\"development_plan\",\"enabled\":true,\"available\":true},{\"id\":\"course_questions\",\"enabled\":false,\"available\":true},{\"id\":\"advanced_learning_path_time_limit_options\",\"enabled\":false,\"available\":false},{\"id\":\"trainings\",\"enabled\":false,\"available\":true},{\"id\":\"amplitude\",\"enabled\":true,\"available\":false},{\"id\":\"ai_docs\",\"enabled\":true,\"available\":true},{\"id\":\"orgchart\",\"enabled\":true,\"available\":true},{\"id\":\"user_signup\",\"enabled\":true,\"available\":true},{\"id\":\"award\",\"enabled\":false,\"available\":true},{\"id\":\"owner_welcome_scenario\",\"enabled\":false,\"available\":false},{\"id\":\"intercom\",\"enabled\":false,\"available\":false},{\"id\":\"content_management\",\"enabled\":false,\"available\":true},{\"id\":\"show_field_info_ids_instead_of_names\",\"enabled\":true,\"available\":false},{\"id\":\"show_mobile_app_download_offer\",\"enabled\":true,\"available\":false},{\"id\":\"mail_template\",\"enabled\":true,\"available\":false},{\"id\":\"msteams_to_learn_integration\",\"enabled\":true,\"available\":false},{\"id\":\"show_appraisal_title_without_360\",\"enabled\":false,\"available\":false},{\"id\":\"customize_invitation_sms_message\",\"enabled\":true,\"available\":false},{\"id\":\"ai_assist\",\"enabled\":true,\"available\":true},{\"id\":\"new_employees\",\"enabled\":false,\"available\":true},{\"id\":\"statistics_events_buffer\",\"enabled\":true,\"available\":false},{\"id\":\"export_full_user_data\",\"enabled\":false,\"available\":false},{\"id\":\"report_content_visibility_filter\",\"enabled\":false,\"available\":false},{\"id\":\"sso_yandexid\",\"enabled\":false,\"available\":true},{\"id\":\"webinar_integration\",\"enabled\":false,\"available\":true},{\"id\":\"competency\",\"enabled\":true,\"available\":false},{\"id\":\"content_assignment_via_import\",\"enabled\":false,\"available\":false},{\"id\":\"captcha\",\"enabled\":false,\"available\":false},{\"id\":\"news\",\"enabled\":true,\"available\":true},{\"id\":\"messenger_group_chats\",\"enabled\":true,\"available\":true},{\"id\":\"certificates\",\"enabled\":false,\"available\":true}]},\"timestamp\":1776647993562}"
+        },
+        {
+          "name": "ispring::learn::birthday-settings::6d64ba11-a5c4-11f0-81ee-7af876c05616",
+          "value": "{\"data\":{\"featureEnabled\":false,\"notifications\":{\"enabled\":false}},\"timestamp\":1776648121860}"
+        },
+        {
+          "name": "ispring::learn::account-features::islru-10123069::6d64ba11-a5c4-11f0-81ee-7af876c05616",
+          "value": "{\"data\":{\"features\":[{\"id\":\"content_assignment_via_import\",\"enabled\":false,\"available\":false},{\"id\":\"competency\",\"enabled\":true,\"available\":false},{\"id\":\"orgchart\",\"enabled\":true,\"available\":true},{\"id\":\"gamification\",\"enabled\":true,\"available\":true},{\"id\":\"notify_by_sms_in_admin_portal\",\"enabled\":true,\"available\":false},{\"id\":\"owner_welcome_scenario\",\"enabled\":false,\"available\":false},{\"id\":\"user_signup\",\"enabled\":true,\"available\":true},{\"id\":\"development_plan\",\"enabled\":true,\"available\":true},{\"id\":\"content_management\",\"enabled\":false,\"available\":true},{\"id\":\"custom_roles\",\"enabled\":false,\"available\":true},{\"id\":\"remark\",\"enabled\":false,\"available\":false},{\"id\":\"notifications\",\"enabled\":true,\"available\":false},{\"id\":\"webinarru_integration\",\"enabled\":true,\"available\":false},{\"id\":\"knowledge_base\",\"enabled\":true,\"available\":true},{\"id\":\"user_import_allow_deletes\",\"enabled\":false,\"available\":false},{\"id\":\"learning_goal\",\"enabled\":false,\"available\":true},{\"id\":\"user_certificate_admin_notification\",\"enabled\":false,\"available\":false},{\"id\":\"ai_assist\",\"enabled\":true,\"available\":true},{\"id\":\"msteams_to_learn_integration\",\"enabled\":true,\"available\":false},{\"id\":\"show_mobile_app_download_offer\",\"enabled\":true,\"available\":false},{\"id\":\"reports\",\"enabled\":false,\"available\":true},{\"id\":\"report_content_visibility_filter\",\"enabled\":false,\"available\":false},{\"id\":\"microsoft_exchange_integration\",\"enabled\":false,\"available\":true},{\"id\":\"export_users_qr_code\",\"enabled\":true,\"available\":false},{\"id\":\"export_full_user_data\",\"enabled\":false,\"available\":false},{\"id\":\"award\",\"enabled\":false,\"available\":true},{\"id\":\"catalog\",\"enabled\":true,\"available\":true},{\"id\":\"pulse\",\"enabled\":false,\"available\":false},{\"id\":\"default_push_notifications\",\"enabled\":true,\"available\":false},{\"id\":\"calendar_feed\",\"enabled\":true,\"available\":false},{\"id\":\"portfolio\",\"enabled\":false,\"available\":false},{\"id\":\"news\",\"enabled\":true,\"available\":true},{\"id\":\"ai_docs\",\"enabled\":true,\"available\":true},{\"id\":\"mail_template\",\"enabled\":true,\"available\":false},{\"id\":\"certificates\",\"enabled\":false,\"available\":true},{\"id\":\"knowledge_base_ai_overview\",\"enabled\":true,\"available\":true},{\"id\":\"zoom_integration\",\"enabled\":false,\"available\":false},{\"id\":\"advanced_learning_path_time_limit_options\",\"enabled\":false,\"available\":false},{\"id\":\"trainings\",\"enabled\":false,\"available\":true},{\"id\":\"antivirus\",\"enabled\":true,\"available\":false},{\"id\":\"ai_course_gen\",\"enabled\":false,\"available\":false},{\"id\":\"captcha\",\"enabled\":false,\"available\":false},{\"id\":\"telemetry\",\"enabled\":false,\"available\":false},{\"id\":\"show_appraisal_title_without_360\",\"enabled\":false,\"available\":false},{\"id\":\"webinar_integration\",\"enabled\":false,\"available\":true},{\"id\":\"messaging\",\"enabled\":true,\"available\":true},{\"id\":\"messenger_restricted_user_scope\",\"enabled\":false,\"available\":false},{\"id\":\"show_field_info_ids_instead_of_names\",\"enabled\":true,\"available\":false},{\"id\":\"course_library\",\"enabled\":false,\"available\":false},{\"id\":\"statistics_events_buffer\",\"enabled\":true,\"available\":false},{\"id\":\"meeting_started_notification\",\"enabled\":true,\"available\":false},{\"id\":\"ispring_id_authentication\",\"enabled\":false,\"available\":false},{\"id\":\"learner_progress_extended_export\",\"enabled\":false,\"available\":false},{\"id\":\"on_the_job_training\",\"enabled\":true,\"available\":true},{\"id\":\"group_filter\",\"enabled\":false,\"available\":false},{\"id\":\"sso_yandexid\",\"enabled\":false,\"available\":true},{\"id\":\"navigation_menu\",\"enabled\":false,\"available\":true},{\"id\":\"birthday\",\"enabled\":false,\"available\":true},{\"id\":\"course_questions\",\"enabled\":false,\"available\":true},{\"id\":\"footer_links\",\"enabled\":true,\"available\":false},{\"id\":\"messenger_group_chats\",\"enabled\":true,\"available\":true},{\"id\":\"intercom\",\"enabled\":false,\"available\":false},{\"id\":\"messenger\",\"enabled\":true,\"available\":true},{\"id\":\"user_dashboard\",\"enabled\":false,\"available\":false},{\"id\":\"lms\",\"enabled\":false,\"available\":true},{\"id\":\"new_employees\",\"enabled\":false,\"available\":true},{\"id\":\"show_video_playback_speed_picker\",\"enabled\":true,\"available\":false},{\"id\":\"customize_invitation_sms_message\",\"enabled\":true,\"available\":false},{\"id\":\"supervisor_dashboard\",\"enabled\":false,\"available\":true},{\"id\":\"amplitude\",\"enabled\":true,\"available\":false},{\"id\":\"two_factor_authentication\",\"enabled\":false,\"available\":true},{\"id\":\"report_templates\",\"enabled\":true,\"available\":false},{\"id\":\"progress_achievement_report\",\"enabled\":true,\"available\":false},{\"id\":\"import_users_via_email\",\"enabled\":false,\"available\":true},{\"id\":\"ms_teams_integration\",\"enabled\":false,\"available\":true}]},\"timestamp\":1776648181584}"
+        }
+      ]
+    },
+    {
+      "origin": "https://challenges.cloudflare.com",
+      "localStorage": [
+        {
+          "name": "cf.turnstile.u",
+          "value": "ZfNVnbENTquE5CDlOCavLZaT3XjOL2DSRM0_st2TAEM-1776648021-1.3.1.1-DF4pEsU2Q.gT3aDs40A9Hb3nLHaek.McQMdqTC9RZfwnN2kBvNuQnt5I2pmhZxDUqV1y1m3mZ_3s3ULXEmjX0A"
+        }
+      ]
+    }
+  ]
+}

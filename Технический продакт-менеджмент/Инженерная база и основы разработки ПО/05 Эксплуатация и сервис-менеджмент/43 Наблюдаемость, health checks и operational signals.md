@@ -1,0 +1,94 @@
+---
+title: "43 Наблюдаемость, health checks и operational signals"
+kind: "concept"
+module: "Эксплуатация и сервис-менеджмент"
+domain: "software-engineering"
+learning_stage: "advanced"
+pm_value: "high"
+source_pages: ""
+source_docs:
+  - "smoke.sh"
+  - "README.Docker.md"
+  - "k8s api.yaml"
+depends_on:
+  - "32 DevOps, CI-CD и операционная готовность"
+related:
+  - "42 Release, smoke tests, load tests и incident response"
+status: "evergreen"
+mastery: "understood"
+date_created: 2026-04-19
+tags:
+  - technical-product-management
+  - software-engineering
+  - observability
+---
+
+# 43 Наблюдаемость, health checks и operational signals
+
+> [!summary]
+> Наблюдаемость нужна, чтобы продукт не просто работал, а был управляемым. Эта заметка про сигналы, которые дают команде право говорить, что сервис действительно жив, готов и стабилен.
+
+## Минимальный набор сигналов
+- `health`
+- `readiness`
+- `liveness`
+- логи
+- метрики нагрузки
+- smoke tests
+- load tests
+
+## Разница между health и readiness
+### Health
+Отвечает на вопрос: процесс жив?
+
+### Readiness
+Отвечает на вопрос: можно ли уже пускать на него трафик?
+
+Это принципиально разные вещи. Сервис может быть жив, но не готов:
+- не применились миграции;
+- не поднялась Kafka;
+- не подключился Redis;
+- прогревается модель;
+- не подгрузился конфиг.
+
+## В `mstu`
+### Compose
+Проверяются:
+- `/health`
+- `/api/v2/health`
+
+### Kubernetes
+У API есть:
+- `startupProbe`
+- `readinessProbe`
+- `livenessProbe`
+
+## Логи как сигнал
+В `smoke.sh` есть проверка startup markers в логах consumers. Это очень полезный operational pattern:
+- одного статуса `running` недостаточно;
+- по логу можно увидеть, действительно ли consumer/worker инициализировался.
+
+## Monitoring stack
+В compose есть:
+- `Grafana`
+- `Loki`
+- `Promtail`
+
+То есть у проекта уже есть контур:
+- сбор логов;
+- хранение логов;
+- визуализация и расследование.
+
+## Что должен спрашивать техпродакт
+- какие есть health endpoints?
+- чем readiness отличается от liveness в этом сервисе?
+- какие ошибки алертят команду?
+- где смотреть логи во время инцидента?
+- какой сигнал считается release gate?
+
+## Главная мысль
+Наблюдаемость — это не дашборд ради дашборда. Это система вопросов:
+- живо ли?
+- готово ли?
+- деградирует ли?
+- почему именно деградирует?

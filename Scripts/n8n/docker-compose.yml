@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: n8n_obsidian
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      # Настройки n8n
+      - GENERIC_TIMEZONE=Europe/Moscow
+      - TZ=Europe/Moscow
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      # Флаг для использования вебхуков в Telegram через туннель n8n
+      - EXECUTIONS_DATA_SAVE_ON_ERROR=all
+      - EXECUTIONS_DATA_SAVE_ON_SUCCESS=none
+      - EXECUTIONS_DATA_SAVE_ON_PROGRESS=true
+      - EXECUTIONS_DATA_MAX_AGE=168
+    command: start --tunnel
+    volumes:
+      # Сохраняем базу данных и креденшиалы n8n на твоем диске
+      - ~/.n8n:/home/node/.n8n
+      # МАГИЯ: Даем полный доступ к твоему хранилищу Обсидиана
+      # Внутри n8n папка будет называться /obsidian
+      - "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан:/obsidian"
+
+volumes:
+  n8n_data:

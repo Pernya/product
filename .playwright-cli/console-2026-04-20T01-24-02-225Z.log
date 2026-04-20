@@ -1,0 +1,15 @@
+[    2190ms] [LOG] Starting Moodle session timeout warning. @ https://sdo.bmstu.ru/lib/requirejs.php/-1/core/network.js:7
+[   18116ms] TypeError: (0 , _repository.getUserPreference) is not a function
+    at https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:993
+    at initializeTheme (https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:1099)
+    at _exports.init (https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:1538)
+    at https://sdo.bmstu.ru/course/view.php?id=266:1805:99
+    at Object.execCb (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1696:33)
+    at Module.check (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:883:51)
+    at Module.<anonymous> (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1139:34)
+    at https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:134:23
+    at https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1189:21
+    at each (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:59:31)
+[   18126ms] [LOG] Starting Moodle session timeout warning. @ https://sdo.bmstu.ru/lib/requirejs.php/-1/core/network.js:7
+[   18410ms] [WARNING] (Yandex Maps JS API): Invalid API key @ https://api-maps.yandex.ru/2.1/?lang=ru_RU:0
+[   18745ms] [WARNING] reCAPTCHA couldn't find user-provided function: onloadReCaptchaInvisible @ https://www.gstatic.com/recaptcha/releases/gTpTIWhbKpxADzTzkcabhXN4/recaptcha__ru.js:639

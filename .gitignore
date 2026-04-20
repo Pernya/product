@@ -10,3 +10,9 @@
 *.gif
 *.webp
 *.mp4
+
+
+
+
+# Ignore Smart Environment folder
+.smart-env

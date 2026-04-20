@@ -1,0 +1,18 @@
+[    1817ms] [INFO] Version: 2.109.0-embed @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    1847ms] [INFO] Version: 2.109.0-embed @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    1901ms] [WARNING] reCAPTCHA couldn't find user-provided function: onloadReCaptchaInvisible @ https://www.gstatic.com/recaptcha/releases/gTpTIWhbKpxADzTzkcabhXN4/recaptcha__ru.js:639
+[    1952ms] [WARNING] (Yandex Maps JS API): Invalid API key @ https://api-maps.yandex.ru/2.1/?lang=ru_RU:0
+[    2422ms] TypeError: (0 , _repository.getUserPreference) is not a function
+    at https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:993
+    at initializeTheme (https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:1099)
+    at _exports.init (https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:1538)
+    at https://sdo.bmstu.ru/course/view.php?id=266&section=11:1156:99
+    at Object.execCb (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1696:33)
+    at Module.check (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:883:51)
+    at Module.<anonymous> (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1139:34)
+    at https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:134:23
+    at https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1189:21
+    at each (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:59:31)
+[    2432ms] [LOG] Starting Moodle session timeout warning. @ https://sdo.bmstu.ru/lib/requirejs.php/-1/core/network.js:7
+[    5684ms] [WARNING] The resource https://yastatic.net/partner-code-bundles/1304631/vas-bundles/bundles-es2017/loader.bundle.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://rutube.ru/play/embed/8bdbe84e55ed4a24991be3e79427cbf6/?p=6J6m66XC-aQmJv-eboI8Fg:0
+[   11580ms] [WARNING] The resource https://yastatic.net/partner-code-bundles/1304631/vas-bundles/bundles-es2017/loader.bundle.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://rutube.ru/play/embed/fc8df039a0df34d5472ff0d16d409537/?p=Rfxfg4h9usB2IvcPVo7bEg:0

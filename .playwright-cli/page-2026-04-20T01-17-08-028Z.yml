@@ -1,0 +1,687 @@
+- generic [ref=e2]:
+  - text: ✖
+  - generic [ref=e4]:
+    - paragraph [ref=e6]:
+      - text: Мы используем файлы cookies для улучшения работы сайта НИУ ВШЭ и большего удобства его использования. Более подробную информацию об использовании файлов cookies можно найти
+      - link "здесь" [ref=e7] [cursor=pointer]:
+        - /url: https://www.hse.ru/cookie.html
+      - text: ", наши правила обработки персональных данных –"
+      - link "здесь" [ref=e8] [cursor=pointer]:
+        - /url: https://www.hse.ru/data_protection_regulation
+      - text: . Продолжая пользоваться сайтом, вы подтверждаете, что были проинформированы об использовании файлов cookies сайтом НИУ ВШЭ и согласны с нашими правилами обработки персональных данных. Вы можете отключить файлы cookies в настройках Вашего браузера.
+    - generic [ref=e9] [cursor=pointer]: ✖
+  - generic [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]:
+          - list [ref=e14]:
+            - listitem [ref=e15]:
+              - link "Программа развития" [ref=e16] [cursor=pointer]:
+                - /url: https://strategy.hse.ru/
+            - listitem [ref=e17]:
+              - link "Преподаватели и сотрудники" [ref=e18] [cursor=pointer]:
+                - /url: https://www.hse.ru/org/persons/
+            - listitem [ref=e19]:
+              - link "Факультеты и институты" [ref=e20] [cursor=pointer]:
+                - /url: https://www.hse.ru/education/faculty/
+            - listitem [ref=e21]:
+              - link "Выпускники" [ref=e22] [cursor=pointer]:
+                - /url: https://alumni.hse.ru/
+            - listitem [ref=e23]:
+              - link "Спасибо, Вышка" [ref=e24] [cursor=pointer]:
+                - /url: https://spasibo.hse.ru/
+            - listitem [ref=e25]:
+              - link "«Вышка для своих»" [ref=e26] [cursor=pointer]:
+                - /url: https://www.hse.ru/our/
+          - generic [ref=e27]:
+            - generic [ref=e29] [cursor=pointer]:
+              - generic [ref=e30]: Кампус в
+              - img [ref=e31]
+              - generic [ref=e33]: Москве
+            - generic "Версия для слабовидящих" [ref=e35] [cursor=pointer]:
+              - link "Версия для слабовидящих" [ref=e36]:
+                - /url: https://www.hse.ru/?vision=enabled
+                - img "Версия для слабовидящих" [ref=e37]
+            - link "Личный кабинет сотрудника ВШЭ" [ref=e40] [cursor=pointer]:
+              - /url: https://www.hse.ru/lkuser/
+              - insertion [ref=e41]:
+                - img "Личный кабинет сотрудника ВШЭ" [ref=e42]
+            - generic [ref=e46] [cursor=pointer]:
+              - text: РУС
+              - img [ref=e47]
+        - generic [ref=e49]:
+          - link "Национальный исследовательский университет «Высшая школа экономики»" [ref=e50] [cursor=pointer]:
+            - /url: https://www.hse.ru/
+            - img [ref=e51]
+          - list [ref=e59]:
+            - listitem [ref=e60]:
+              - link "Поступление" [ref=e61] [cursor=pointer]:
+                - /url: https://www.hse.ru/abitur
+            - listitem [ref=e62]:
+              - link "Образование" [ref=e63] [cursor=pointer]:
+                - /url: https://www.hse.ru/eduland
+            - listitem [ref=e64]:
+              - link "Наука" [ref=e65] [cursor=pointer]:
+                - /url: https://www.hse.ru/science/
+            - listitem [ref=e66]:
+              - link "Экспертиза" [ref=e67] [cursor=pointer]:
+                - /url: https://www.hse.ru/expertise/
+            - listitem [ref=e68]:
+              - link "О Вышке" [ref=e69] [cursor=pointer]:
+                - /url: https://www.hse.ru/info/
+          - generic [ref=e71]:
+            - button "Поиск" [ref=e72] [cursor=pointer]:
+              - img [ref=e73]
+            - textbox "Поиск" [ref=e76]
+      - generic [ref=e77]:
+        - list [ref=e79]:
+          - listitem [ref=e80]:
+            - heading "Высшая школа экономики в национальном мессенджере МАХ" [level=3] [ref=e82]:
+              - link "Высшая школа экономики в национальном мессенджере МАХ" [ref=e83] [cursor=pointer]:
+                - /url: https://www.hse.ru/hse_max/
+                - img "Высшая школа экономики в национальном мессенджере МАХ" [ref=e84]
+          - listitem [ref=e85]:
+            - generic [ref=e86]:
+              - heading "Раннее приглашение к поступлению" [level=3] [ref=e87]:
+                - img "Раннее приглашение к поступлению" [ref=e89]
+              - link "Прием заявок до 13 мая" [ref=e90] [cursor=pointer]:
+                - /url: https://ma.hse.ru/earlyinvitation?utm_source=portal_hse&utm_medium=main&utm_campaign=banner&utm_content=earlyinvitation&utm_term=ma
+                - text: Прием заявок до 13 мая
+                - img [ref=e91]
+          - listitem [ref=e93]:
+            - heading "Беспилотные системы технологии будущего" [level=3] [ref=e95]:
+              - link "Беспилотные системы технологии будущего" [ref=e96] [cursor=pointer]:
+                - /url: https://www.hse.ru/vbs
+                - text: Беспилотные системы
+                - text: технологии будущего
+          - listitem [ref=e97]:
+            - generic [ref=e98]:
+              - heading "День открытых дверей Московского института электроники и математики НИУ ВШЭ" [level=3] [ref=e99]:
+                - link "День открытых дверей Московского института электроники и математики НИУ ВШЭ" [ref=e100] [cursor=pointer]:
+                  - /url: https://miem.hse.ru/announcements/1137409378.html
+              - paragraph [ref=e102]: 17 мая, Москва, ул. Таллинская, 34
+          - listitem [ref=e103]:
+            - generic [ref=e104]:
+              - heading "Открыт набор на программы дополнительного и бизнес-образования" [level=3] [ref=e105]:
+                - link "Открыт набор на программы дополнительного и бизнес-образования" [ref=e106] [cursor=pointer]:
+                  - /url: https://busedu.hse.ru/
+                  - text: Открыт набор на программы дополнительного и бизнес-образования
+              - link "Подробнее" [ref=e107] [cursor=pointer]:
+                - /url: https://busedu.hse.ru/
+                - text: Подробнее
+                - img [ref=e108]
+          - listitem [ref=e110]:
+            - heading "Высшая школа экономики в национальном мессенджере МАХ" [level=3] [ref=e112]:
+              - link "Высшая школа экономики в национальном мессенджере МАХ" [ref=e113] [cursor=pointer]:
+                - /url: https://www.hse.ru/hse_max/
+                - img "Высшая школа экономики в национальном мессенджере МАХ" [ref=e114]
+          - listitem [ref=e115]:
+            - generic [ref=e116]:
+              - heading "Раннее приглашение к поступлению" [level=3] [ref=e117]:
+                - img "Раннее приглашение к поступлению" [ref=e119]
+              - link "Прием заявок до 13 мая" [ref=e120] [cursor=pointer]:
+                - /url: https://ma.hse.ru/earlyinvitation?utm_source=portal_hse&utm_medium=main&utm_campaign=banner&utm_content=earlyinvitation&utm_term=ma
+                - text: Прием заявок до 13 мая
+                - img [ref=e121]
+        - generic:
+          - button "prev" [ref=e123] [cursor=pointer]:
+            - text: prev
+            - img [ref=e124]
+          - button "next" [ref=e126] [cursor=pointer]:
+            - text: next
+            - img [ref=e127]
+        - generic [ref=e129]:
+          - button [ref=e130] [cursor=pointer]
+          - button [ref=e133] [cursor=pointer]
+          - button [ref=e134] [cursor=pointer]
+          - button [ref=e135] [cursor=pointer]
+          - button [ref=e136] [cursor=pointer]
+    - generic [ref=e138]:
+      - generic [ref=e139]:
+        - heading "Вышка.Главное" [level=2] [ref=e140]
+        - link "Все новости" [ref=e141] [cursor=pointer]:
+          - /url: https://www.hse.ru/news/
+          - text: Все новости
+          - img [ref=e142]
+      - list [ref=e144]:
+        - listitem [ref=e145]:
+          - link "Университетская жизнь" [ref=e148] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/life/
+          - 'heading "Главные новинки: Издательский дом ВШЭ на ярмарке non/fictio№" [level=3] [ref=e149]':
+            - 'link "Главные новинки: Издательский дом ВШЭ на ярмарке non/fictio№" [ref=e150] [cursor=pointer]':
+              - /url: https://www.hse.ru/news/life/1150060643.html
+          - paragraph [ref=e152]: Издательский дом Высшей школы экономики традиционно принял участие в весенней Международной ярмарке интеллектуальной литературы non/fictio№. Здесь были представлены более 400 издательств со всей страны, прошли три сотни мероприятий. ИД ВШЭ организовал презентацию своих новинок, и в центре внимания оказалась книга Перри Андерсона«Спектр. От правых до левых в мире идей».
+        - listitem [ref=e153]:
+          - link "Университетская жизнь" [ref=e156] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/life/
+          - heading "«Ветераны — это уцелевший оплот памяти о войне»" [level=3] [ref=e157]:
+            - link "«Ветераны — это уцелевший оплот памяти о войне»" [ref=e158] [cursor=pointer]:
+              - /url: https://www.hse.ru/news/life/1150063298.html
+          - paragraph [ref=e160]: "15 апреля в Центре культур НИУ ВШЭ состоялась 3-я Международная студенческая военно-патриотическая конференция на тему «Великая Отечественная война: от трагического начала до Великой Победы». Ее организовал Военный учебный центр НИУ ВШЭ под руководством Героя России полковника Владимира Коргутова при содействии других подразделений университета."
+        - listitem [ref=e161]:
+          - link "Наука" [ref=e164] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/science/
+          - 'heading "Исследование НИУ ВШЭ: ИИ может вытеснить психологов-консультантов" [level=3] [ref=e165]':
+            - 'link "Исследование НИУ ВШЭ: ИИ может вытеснить психологов-консультантов" [ref=e166] [cursor=pointer]':
+              - /url: https://www.hse.ru/news/science/1150061006.html
+          - paragraph [ref=e168]: "Профессиональные психологи считают, что дальнейшее развитие генеративных моделей приведет к практически полному вытеснению психологов-консультантов. Однако заменить психотерапевтов, работающих со сложными проблемами, они не смогут. Об этом говорится в докладе «ИИ как психолог: практики обращения за психологической помощью к сервисам генеративного искусственного интеллекта» доцента Института медиа факультета креативных индустрий НИУ ВШЭ, аккредитованного гештальт-терапевта Алексея Джуры."
+        - listitem [ref=e169]:
+          - link "Экспертиза" [ref=e172] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/expertise/
+          - 'heading "Транспорт и города: ФГРР ВШЭ стал соорганизатором Первого Международного транспортно-логистического форума" [level=3] [ref=e173]':
+            - 'link "Транспорт и города: ФГРР ВШЭ стал соорганизатором Первого Международного транспортно-логистического форума" [ref=e174] [cursor=pointer]':
+              - /url: https://www.hse.ru/news/expertise/1149825304.html
+          - paragraph [ref=e176]: "Факультет городского и регионального развития НИУ ВШЭ выступил партнером по организации Первого Международного транспортно-логистического форума, прошедшего в Санкт-Петербурге в начале апреля и собравшего более 6 тысяч участников из 82 стран. При поддержке факультета прошла, в частности, ключевая сессия «Беспилотное будущее: как беспилотный транспорт меняет представление об организации пространства от города до государства», модератором которой выступил глава Минтранса России Андрей Никитин."
+        - listitem [ref=e177]:
+          - link "Наука" [ref=e180] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/science/
+          - heading "Как формируется основа человеческого капитала" [level=3] [ref=e181]:
+            - link "Как формируется основа человеческого капитала" [ref=e182] [cursor=pointer]:
+              - /url: https://www.hse.ru/news/science/1149882392.html
+          - paragraph [ref=e184]: Благополучие детей и молодежи становится центральной темой научной и государственной повестки. На XXVI Апрельской международной научной конференции в НИУ ВШЭ эксперты представили результаты масштабных исследований о состоянии молодежи, структуре семей и государственных расходах. Участники согласились, что без комплексного анализа этих факторов невозможно формировать эффективные решения.
+        - listitem [ref=e185]:
+          - link "Университетская жизнь" [ref=e188] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/life/
+          - 'heading "Будущее российского геймдева: в Москве подвели итоги финала НТО" [level=3] [ref=e189]':
+            - 'link "Будущее российского геймдева: в Москве подвели итоги финала НТО" [ref=e190] [cursor=pointer]':
+              - /url: https://www.hse.ru/news/life/1149518443.html
+          - paragraph [ref=e192]: В Москве определили лучших разработчиков компьютерных игр среди школьников 8–11-х классов со всей России. Финал самого популярного направления Национальной технологической олимпиады (НТО) «Разработка компьютерных игр» в этом году вышел на новый уровень. Соревнования завершились масштабным фестивалем геймдева «Мечтай по-крупному» на площадке Высшей школы экономики. В центре этого события 78 финалистов НТО боролись за победу, представляя свои проекты профессиональному сообществу.
+        - listitem [ref=e193]:
+          - link "Экспертиза" [ref=e196] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/expertise/
+          - heading "НИУ ВШЭ и «Яндекс» предложили метод ускорения нейросетей для генерации изображений" [level=3] [ref=e197]:
+            - link "НИУ ВШЭ и «Яндекс» предложили метод ускорения нейросетей для генерации изображений" [ref=e198] [cursor=pointer]:
+              - /url: https://www.hse.ru/news/expertise/1149483719.html
+          - paragraph [ref=e200]: Команда ученых НИУ ВШЭ и Yandex Research предложила метод, который снижает вычислительные затраты и ускоряет генерацию изображений в диффузионных моделях без потери качества. Речь идет о моделях, которые сегодня задают стандарт в задачах генерации изображений, однако их использование ограничено высокой нагрузкой на вычисления, говорится в сообщении компании.
+        - listitem [ref=e201]:
+          - link "Наука" [ref=e204] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/science/
+          - heading "Эксперты НИУ ВШЭ изучают, как студенты выбирают стратегии работы с ИИ в учебе" [level=3] [ref=e205]:
+            - link "Эксперты НИУ ВШЭ изучают, как студенты выбирают стратегии работы с ИИ в учебе" [ref=e206] [cursor=pointer]:
+              - /url: https://www.hse.ru/news/science/1149481932.html
+          - paragraph [ref=e208]: ИИ становится неотъемлемой частью учебного процесса, но его использование вызывает у студентов двойственные чувства. Для одних технологии становятся спасателем, снижающим тревогу перед дедлайном, другие опасаются, что постоянная помощь алгоритмов приведет к потере навыка самостоятельного мышления. Об этом говорится в докладе «Стратегии и психологические корреляты использования ИИ в учебной деятельности», представленном на XXVI Апрельской международной научной конференции.
+        - listitem [ref=e209]:
+          - link "Свободное общение" [ref=e212] [cursor=pointer]:
+            - /url: https://www.hse.ru/news/communication/
+          - heading "«Адреналин, комьюнити, возможность путешествовать»" [level=3] [ref=e213]:
+            - link "«Адреналин, комьюнити, возможность путешествовать»" [ref=e214] [cursor=pointer]:
+              - /url: https://www.hse.ru/news/communication/1149203066.html
+          - paragraph [ref=e216]: Формирование активного спортивного сообщества в университете — один из приоритетов развития Высшей школы экономики. От легкой атлетики и футбола до академической гребли и айкидо — в Вышке действует множество секций и клубов. Евгений Канаев, заместитель начальника Управления интеграционных решений ВШЭ, увлекается плаванием. На его счету разные дистанции и многодневные марафоны. Сейчас он готовится к новому личному рекорду — 24-часовому непрерывному заплыву, который пройдет в Десногорске.
+    - generic [ref=e219]:
+      - heading "Вышка.Сообщество" [level=2] [ref=e221]
+      - paragraph [ref=e223]: Онлайн-сообщество Высшей школы экономики насчитывает несколько сотен тысяч подписчиков. Мы объединяем абитуриентов, студентов, выпускников, сотрудников и партнеров университета, предоставляя им самые важные и интересные новости в каналах и пабликах на всех актуальных онлайн-площадках.
+      - link "Перейти" [ref=e225] [cursor=pointer]:
+        - /url: https://www.hse.ru/hse_community
+    - generic [ref=e228]:
+      - generic [ref=e229]:
+        - heading "Мероприятия" [level=2] [ref=e230]
+        - link "Все мероприятия" [ref=e231] [cursor=pointer]:
+          - /url: https://www.hse.ru/announcements/
+          - text: Все мероприятия
+          - img [ref=e232]
+      - list [ref=e234]:
+        - listitem [ref=e235]:
+          - generic [ref=e236]:
+            - generic [ref=e237]: "20"
+            - img [ref=e238]
+            - generic [ref=e240]: "21"
+            - generic [ref=e241]: апреля
+          - heading "V Международная научно-практическая конференция «Языки, образование, развитие» (HSE LED Conference)" [level=3] [ref=e242]:
+            - link "V Международная научно-практическая конференция «Языки, образование, развитие» (HSE LED Conference)" [ref=e243] [cursor=pointer]:
+              - /url: https://led.hse.ru/
+          - generic [ref=e245]:
+            - img [ref=e246]
+            - text: Онлайн
+        - listitem [ref=e248]:
+          - generic [ref=e249]:
+            - generic [ref=e250]: "20"
+            - img [ref=e251]
+            - generic [ref=e253]: "27"
+            - generic [ref=e254]: апреля
+          - heading "XXX Юбилейная межвузовская научно-техническая конференция студентов, аспирантов и молодых специалистов им. Е.В. Арменского" [level=3] [ref=e255]:
+            - link "XXX Юбилейная межвузовская научно-техническая конференция студентов, аспирантов и молодых специалистов им. Е.В. Арменского" [ref=e256] [cursor=pointer]:
+              - /url: https://miem.hse.ru/armntk/
+          - generic [ref=e258]:
+            - img [ref=e259]
+            - text: Таллинская улица, 34, Россия, Москва
+        - listitem [ref=e261]:
+          - generic [ref=e262]:
+            - generic [ref=e263]: "20"
+            - generic [ref=e264]: апреля
+          - 'heading "Семинар Департамента медиа: доклад Елены Кудрявцевой «Битый синтаксис»: сражение за интериоризацию смыслов»" [level=3] [ref=e265]':
+            - 'link "Семинар Департамента медиа: доклад Елены Кудрявцевой «Битый синтаксис»: сражение за интериоризацию смыслов»" [ref=e266] [cursor=pointer]':
+              - /url: https://spb.hse.ru/humart/media/announcements/1143131029.html
+          - generic [ref=e267]:
+            - generic [ref=e268]:
+              - img [ref=e269]
+              - text: Начало в 14:00
+            - generic [ref=e271]:
+              - img [ref=e272]
+              - text: Онлайн
+        - listitem [ref=e274]:
+          - generic [ref=e275]:
+            - generic [ref=e276]: "20"
+            - generic [ref=e277]: апреля
+          - heading "Защита кандидатской диссертации Ильи Колнина «Чжэн Хэ и раннеминские морские экспедиции (1405–1433) в исторической политике КНР (1978–2025)»" [level=3] [ref=e278]:
+            - link "Защита кандидатской диссертации Ильи Колнина «Чжэн Хэ и раннеминские морские экспедиции (1405–1433) в исторической политике КНР (1978–2025)»" [ref=e279] [cursor=pointer]:
+              - /url: https://www.hse.ru/science/disscoun/council_international/announcements/1137393439.html
+          - generic [ref=e280]:
+            - generic [ref=e281]:
+              - img [ref=e282]
+              - text: Начало в 14:00
+            - generic [ref=e284]:
+              - img [ref=e285]
+              - text: улица Малая Ордынка, 17, Россия, Москва
+        - listitem [ref=e287]:
+          - generic [ref=e288]:
+            - generic [ref=e289]: "20"
+            - generic [ref=e290]: апреля
+          - 'heading "Семинар ANR-Lab: доклад Марины Шутовой «Социологический анализ факторов управления профессиональной репутацией»" [level=3] [ref=e291]':
+            - 'link "Семинар ANR-Lab: доклад Марины Шутовой «Социологический анализ факторов управления профессиональной репутацией»" [ref=e292] [cursor=pointer]':
+              - /url: https://anr.hse.ru/announcements/1148006892.html
+          - generic [ref=e293]:
+            - generic [ref=e294]:
+              - img [ref=e295]
+              - text: Начало в 15:00
+            - generic [ref=e297]:
+              - img [ref=e298]
+              - text: Онлайн
+        - listitem [ref=e300]:
+          - generic [ref=e301]:
+            - generic [ref=e302]: "20"
+            - generic [ref=e303]: апреля
+          - 'heading "Первый открытый студенческий семинар факультета креативных индустрий: «Искусственный интеллект и алгоритмические культуры в современной коммуникации»" [level=3] [ref=e304]':
+            - 'link "Первый открытый студенческий семинар факультета креативных индустрий: «Искусственный интеллект и алгоритмические культуры в современной коммуникации»" [ref=e305] [cursor=pointer]':
+              - /url: https://cmd.hse.ru/media/announcements/1140630021.html
+          - generic [ref=e306]:
+            - generic [ref=e307]:
+              - img [ref=e308]
+              - text: Начало в 16:00
+            - generic [ref=e310]:
+              - img [ref=e311]
+              - text: Покровский бульвар, д. 11, корп. G Россия, Москва
+      - generic [ref=e313]:
+        - button "Показать еще" [ref=e314] [cursor=pointer]
+        - link "Подписка" [ref=e315] [cursor=pointer]:
+          - /url: https://www.hse.ru/news/announcements/?mode=expand&subscribe=1
+    - generic [ref=e317]:
+      - heading "Вышка — это вся Россия" [level=2] [ref=e319]
+      - img [ref=e322] [cursor=pointer]
+    - generic [ref=e326]:
+      - generic [ref=e327]:
+        - heading "Вышка 360°" [level=2] [ref=e328]
+        - generic [ref=e329] [cursor=pointer]:
+          - text: Показать другое
+          - img [ref=e330]
+      - generic [ref=e334]:
+        - link "Бакалавриат Построй свою индивидуальную образовательную траекторию" [ref=e335] [cursor=pointer]:
+          - /url: https://ba.hse.ru/
+          - generic [ref=e336]:
+            - heading "Бакалавриат" [level=3] [ref=e337]
+            - paragraph [ref=e338]: Построй свою индивидуальную образовательную траекторию
+            - img [ref=e339]
+        - link "Магистратура Отличная основа для академической карьеры и карьеры в бизнесе" [ref=e342] [cursor=pointer]:
+          - /url: https://ma.hse.ru/
+          - generic [ref=e344]:
+            - heading "Магистратура" [level=3] [ref=e345]
+            - paragraph [ref=e346]: Отличная основа для академической карьеры и карьеры в бизнесе
+            - img [ref=e347]
+        - link "Дополнительное и бизнес-образование в Вышке Программы повышения квалификации, профессиональной переподготовки, программы двух дипломов" [ref=e350] [cursor=pointer]:
+          - /url: https://busedu.hse.ru/
+          - generic [ref=e351]:
+            - heading "Дополнительное и бизнес-образование в Вышке" [level=3] [ref=e352]
+            - paragraph [ref=e353]: Программы повышения квалификации, профессиональной переподготовки, программы двух дипломов
+            - img [ref=e354]
+        - link "Лицей НИУ ВШЭ Лучшие условия для самореализации одаренных школьников и подготовки к учебе в лучших вузах" [ref=e358] [cursor=pointer]:
+          - /url: https://school.hse.ru/
+          - generic [ref=e359]:
+            - heading "Лицей НИУ ВШЭ" [level=3] [ref=e360]
+            - paragraph [ref=e361]: Лучшие условия для самореализации одаренных школьников и подготовки к учебе в лучших вузах
+            - img [ref=e362]
+        - link "Вышка Онлайн Курсы, специализации, программы бакалавриата и магистратуры в формате онлайн" [ref=e366] [cursor=pointer]:
+          - /url: https://online.hse.ru/
+          - generic [ref=e367]:
+            - heading "Вышка Онлайн" [level=3] [ref=e368]
+            - paragraph [ref=e369]: Курсы, специализации, программы бакалавриата и магистратуры в формате онлайн
+            - img [ref=e370]
+    - generic [ref=e374]:
+      - heading "Цифры и факты" [level=2] [ref=e376]
+      - generic [ref=e377]:
+        - generic [ref=e379]:
+          - generic [ref=e380]:
+            - heading "200+" [level=3] [ref=e381]
+            - paragraph [ref=e382]: студенческих организаций
+          - generic [ref=e383]:
+            - heading "7000+" [level=3] [ref=e384]
+            - paragraph [ref=e385]: студентов участвуют в научной и проектной деятельности
+          - generic [ref=e386]:
+            - heading "63,2 тыс." [level=3] [ref=e387]
+            - paragraph [ref=e388]: студентов и аспирантов
+          - generic [ref=e389]:
+            - heading ">50 тыс." [level=3] [ref=e390]
+            - paragraph [ref=e391]: выпускников ДПО ежегодно
+          - generic [ref=e392]:
+            - heading "95%" [level=3] [ref=e393]
+            - paragraph [ref=e394]: уровень трудоустройства выпускников спустя полгода после окончания университета
+          - generic [ref=e395]:
+            - heading "145,5 тыс." [level=3] [ref=e396]
+            - paragraph [ref=e397]: выпускников программ высшего образования
+          - generic [ref=e398]:
+            - heading "6,6 тыс." [level=3] [ref=e399]
+            - paragraph [ref=e400]: студентов онлайн-программ
+          - generic [ref=e401]:
+            - heading "4,8 тыс." [level=3] [ref=e402]
+            - paragraph [ref=e403]: преподавателей и исследователей
+          - generic [ref=e404]:
+            - heading "200+" [level=3] [ref=e405]
+            - paragraph [ref=e406]: студенческих организаций
+          - generic [ref=e407]:
+            - heading "7000+" [level=3] [ref=e408]
+            - paragraph [ref=e409]: студентов участвуют в научной и проектной деятельности
+          - generic [ref=e410]:
+            - heading "63,2 тыс." [level=3] [ref=e411]
+            - paragraph [ref=e412]: студентов и аспирантов
+          - generic [ref=e413]:
+            - heading ">50 тыс." [level=3] [ref=e414]
+            - paragraph [ref=e415]: выпускников ДПО ежегодно
+          - generic [ref=e416]:
+            - heading "95%" [level=3] [ref=e417]
+            - paragraph [ref=e418]: уровень трудоустройства выпускников спустя полгода после окончания университета
+          - generic [ref=e419]:
+            - heading "145,5 тыс." [level=3] [ref=e420]
+            - paragraph [ref=e421]: выпускников программ высшего образования
+          - generic [ref=e422]:
+            - heading "6,6 тыс." [level=3] [ref=e423]
+            - paragraph [ref=e424]: студентов онлайн-программ
+          - generic [ref=e425]:
+            - heading "4,8 тыс." [level=3] [ref=e426]
+            - paragraph [ref=e427]: преподавателей и исследователей
+        - generic:
+          - button "prev" [ref=e428] [cursor=pointer]:
+            - text: prev
+            - img [ref=e429]
+          - button "next" [ref=e431] [cursor=pointer]:
+            - text: next
+            - img [ref=e432]
+    - generic [ref=e435]:
+      - heading "Контакты" [level=2] [ref=e437]
+      - generic [ref=e438]:
+        - generic [ref=e439]:
+          - paragraph [ref=e440]:
+            - strong [ref=e441]:
+              - link "Главный корпус" [ref=e442] [cursor=pointer]:
+                - /url: https://www.hse.ru/contacts.html
+          - paragraph [ref=e443]: 109028, г. Москва, Покровский бульвар, д. 11
+          - paragraph [ref=e444]: "Справочная:"
+          - paragraph [ref=e445]: + 7 495 771-32-32
+          - paragraph [ref=e446]: "Для соединения с внутренним номером подразделения/сотрудника:"
+          - paragraph [ref=e447]:
+            - text: +7 495 531-00-00
+            - text: + 7 495 772-95-90
+          - paragraph [ref=e448]:
+            - link "Узнать телефонный номер сотрудника" [ref=e449] [cursor=pointer]:
+              - /url: https://www.hse.ru/org/persons/
+          - paragraph [ref=e450]:
+            - text: "Факс: + 7 495 628-79-31"
+            - link "hse@hse.ru" [ref=e451] [cursor=pointer]:
+              - /url: mailto:hse@hse.ru
+        - generic [ref=e452]:
+          - paragraph [ref=e453]:
+            - strong [ref=e454]:
+              - link "Приемная комиссия" [ref=e455] [cursor=pointer]:
+                - /url: https://ba.hse.ru/
+          - paragraph [ref=e456]: Москва, ул. Мясницкая, д. 20
+          - paragraph [ref=e457]:
+            - text: + 7 495 771 32 42
+            - text: + 7 495 916 88 44
+            - link "abitur@hse.ru" [ref=e458] [cursor=pointer]:
+              - /url: mailto:abitur@hse.ru
+          - paragraph [ref=e459]
+          - paragraph [ref=e460]:
+            - link "MyHSEhouse - твои возможности для жизни в большом городе" [ref=e461] [cursor=pointer]:
+              - /url: https://www.hse.ru/my-hse-house/
+              - strong [ref=e462]: MyHSEhouse - твои возможности для жизни в большом городе
+          - paragraph [ref=e463]:
+            - strong [ref=e464]:
+              - link "Общежития" [ref=e465] [cursor=pointer]:
+                - /url: https://www.hse.ru/dormitory/
+          - paragraph [ref=e466]:
+            - strong [ref=e467]:
+              - link "Управление размещения студентов" [ref=e468] [cursor=pointer]:
+                - /url: https://www.hse.ru/sho
+          - paragraph [ref=e469]:
+            - text: + 7 495 531 00 67
+            - link "sho@hse.ru" [ref=e470] [cursor=pointer]:
+              - /url: mailto:sho@hse.ru
+        - generic [ref=e471]:
+          - paragraph [ref=e472]:
+            - strong [ref=e473]:
+              - link "Приемная комиссия для иностранных граждан" [ref=e474] [cursor=pointer]:
+                - /url: https://admissions.hse.ru/
+                - text: Приемная комиссия
+                - text: для иностранных граждан
+          - paragraph [ref=e475]:
+            - text: + 7 495 531 00 59
+            - link "inter@hse.ru" [ref=e476] [cursor=pointer]:
+              - /url: mailto:inter@hse.ru
+          - paragraph [ref=e477]
+          - paragraph [ref=e478]:
+            - link "Управление международного партнёрства" [ref=e479] [cursor=pointer]:
+              - /url: https://ipo.hse.ru/
+          - paragraph [ref=e480]:
+            - link "inter_coop@hse.ru" [ref=e481] [cursor=pointer]:
+              - /url: mailto:inter_coop@hse.ru
+          - paragraph [ref=e482]:
+            - link "Карта зданий" [ref=e483] [cursor=pointer]:
+              - /url: https://www.hse.ru/buildinghse
+            - link "Проложить маршрут" [ref=e484] [cursor=pointer]:
+              - /url: https://www.hse.ru/org/hse/buildinghse/track
+        - generic [ref=e485]:
+          - paragraph [ref=e486]:
+            - strong [ref=e487]:
+              - link "Пресс-служба ВШЭ" [ref=e488] [cursor=pointer]:
+                - /url: https://www.hse.ru/pr/press
+          - paragraph [ref=e489]:
+            - text: + 7 495 772-95-67
+            - text: + 7 495 916-88-67
+            - link "press@hse.ru" [ref=e490] [cursor=pointer]:
+              - /url: mailto:press@hse.ru
+          - paragraph [ref=e491]:
+            - link "Пресс-релизы" [ref=e492] [cursor=pointer]:
+              - /url: https://pr.hse.ru/news
+          - paragraph [ref=e493]:
+            - link "Условия использования материалов" [ref=e494] [cursor=pointer]:
+              - /url: https://www.hse.ru/copyright
+          - paragraph [ref=e495]
+          - paragraph [ref=e496]:
+            - link "Профилактика Covid-19" [ref=e497] [cursor=pointer]:
+              - /url: https://minobrnauki.gov.ru/action/situational_center/
+              - strong [ref=e498]: Профилактика Covid-19
+          - paragraph [ref=e499]: «Горячая линия» Ситуационного центра Минобрнауки
+          - paragraph [ref=e500]: +7 (495) 198-00-00
+    - contentinfo [ref=e501]:
+      - generic [ref=e502]:
+        - list [ref=e503]:
+          - listitem [ref=e504]:
+            - link "О ВЫШКЕ" [ref=e505] [cursor=pointer]:
+              - /url: //www.hse.ru/org/hse/info/
+          - listitem [ref=e506]:
+            - link "Цифры и факты" [ref=e507] [cursor=pointer]:
+              - /url: https://figures.hse.ru/
+          - listitem [ref=e508]:
+            - link "Руководство и структура" [ref=e509] [cursor=pointer]:
+              - /url: //www.hse.ru/orgstructure/
+          - listitem [ref=e510]:
+            - link "Устойчивое развитие в НИУ ВШЭ" [ref=e511] [cursor=pointer]:
+              - /url: https://sustainability.hse.ru/
+          - listitem [ref=e512]:
+            - link "Преподаватели и сотрудники" [ref=e513] [cursor=pointer]:
+              - /url: //www.hse.ru/org/persons/
+          - listitem [ref=e514]:
+            - link "Корпуса и общежития" [ref=e515] [cursor=pointer]:
+              - /url: //www.hse.ru/buildinghse
+          - listitem [ref=e516]:
+            - link "Закупки" [ref=e517] [cursor=pointer]:
+              - /url: https://www.hse.ru/org/hse/aup/procurement/
+          - listitem [ref=e518]:
+            - link "Обращения граждан в НИУ ВШЭ" [ref=e519] [cursor=pointer]:
+              - /url: //www.hse.ru/appeal/
+          - listitem [ref=e520]:
+            - link "Фонд целевого капитала" [ref=e521] [cursor=pointer]:
+              - /url: //endowment.hse.ru/
+          - listitem [ref=e522]:
+            - link "Противодействие коррупции" [ref=e523] [cursor=pointer]:
+              - /url: https://www.hse.ru/anticorruption
+          - listitem [ref=e524]:
+            - link "Сведения о доходах, расходах, об имуществе и обязательствах имущественного характера" [ref=e525] [cursor=pointer]:
+              - /url: https://www.hse.ru/anticorruption/information
+          - listitem [ref=e526]:
+            - link "Сведения об образовательной организации" [ref=e527] [cursor=pointer]:
+              - /url: //www.hse.ru/sveden/
+          - listitem [ref=e528]:
+            - link "Людям с ограниченными возможностями здоровья" [ref=e529] [cursor=pointer]:
+              - /url: https://inclusive.hse.ru/
+          - listitem [ref=e530]:
+            - link "Единая платежная страница" [ref=e531] [cursor=pointer]:
+              - /url: https://pay.hse.ru/
+          - listitem [ref=e532]:
+            - link "Работа в Вышке" [ref=e533] [cursor=pointer]:
+              - /url: https://www.hse.ru/career
+        - list [ref=e534]:
+          - listitem [ref=e535]:
+            - link "ОБРАЗОВАНИЕ" [ref=e536] [cursor=pointer]:
+              - /url: //www.hse.ru/education/
+          - listitem [ref=e537]:
+            - link "Лицей" [ref=e538] [cursor=pointer]:
+              - /url: //school.hse.ru
+          - listitem [ref=e539]:
+            - link "Довузовская подготовка" [ref=e540] [cursor=pointer]:
+              - /url: https://fdp.hse.ru/
+          - listitem [ref=e541]:
+            - link "Олимпиады" [ref=e542] [cursor=pointer]:
+              - /url: //olymp.hse.ru/
+          - listitem [ref=e543]:
+            - link "Прием в бакалавриат" [ref=e544] [cursor=pointer]:
+              - /url: //ba.hse.ru/
+          - listitem [ref=e545]:
+            - link "Вышка+" [ref=e546] [cursor=pointer]:
+              - /url: https://www.hse.ru/plus
+          - listitem [ref=e547]:
+            - link "Прием в магистратуру" [ref=e548] [cursor=pointer]:
+              - /url: //ma.hse.ru/
+          - listitem [ref=e549]:
+            - link "Аспирантура" [ref=e550] [cursor=pointer]:
+              - /url: //aspirantura.hse.ru/
+          - listitem [ref=e551]:
+            - link "Дополнительное образование" [ref=e552] [cursor=pointer]:
+              - /url: //busedu.hse.ru/
+          - listitem [ref=e553]:
+            - link "Центр развития карьеры" [ref=e554] [cursor=pointer]:
+              - /url: https://career.hse.ru/
+          - listitem [ref=e555]:
+            - link "Бизнес-инкубатор ВШЭ" [ref=e556] [cursor=pointer]:
+              - /url: http://inc.hse.ru/
+          - listitem [ref=e557]:
+            - link "Образовательные партнерства" [ref=e558] [cursor=pointer]:
+              - /url: https://dd.hse.ru/
+          - listitem [ref=e559]:
+            - link "Обратная связь и взаимодействие с получателями услуг" [ref=e560] [cursor=pointer]:
+              - /url: https://www.hse.ru/feedback
+          - listitem [ref=e561]:
+            - text: Чтобы оценить условия предоставления услуг, используйте QR-код или
+            - link "перейдите по ссылке" [ref=e562] [cursor=pointer]:
+              - /url: https://bus.gov.ru/qrcode/rate/446215
+            - img [ref=e563]
+        - list [ref=e564]:
+          - listitem [ref=e565]:
+            - link "НАУКА" [ref=e566] [cursor=pointer]:
+              - /url: //www.hse.ru/science/
+          - listitem [ref=e567]:
+            - link "Научные подразделения" [ref=e568] [cursor=pointer]:
+              - /url: //www.hse.ru/science/centers
+          - listitem [ref=e569]:
+            - link "Исследовательские проекты" [ref=e570] [cursor=pointer]:
+              - /url: https://www.hse.ru/org/projects/
+          - listitem [ref=e571]:
+            - link "Мониторинги" [ref=e572] [cursor=pointer]:
+              - /url: //www.hse.ru/monitoring/
+          - listitem [ref=e573]:
+            - link "Диссертационные советы" [ref=e574] [cursor=pointer]:
+              - /url: //www.hse.ru/science/disscoun/
+          - listitem [ref=e575]:
+            - link "Защиты диссертаций" [ref=e576] [cursor=pointer]:
+              - /url: https://aspirantura.hse.ru/defence/announcements/
+          - listitem [ref=e577]:
+            - link "Академическое развитие" [ref=e578] [cursor=pointer]:
+              - /url: //academics.hse.ru/
+          - listitem [ref=e579]:
+            - link "Конкурсы и гранты" [ref=e580] [cursor=pointer]:
+              - /url: //www.hse.ru/science/hsegrants
+          - listitem [ref=e581]:
+            - link "Внешние научно-информационные ресурсы" [ref=e582] [cursor=pointer]:
+              - /url: https://sezam.hse.ru/
+        - list [ref=e583]:
+          - listitem [ref=e584]:
+            - link "РЕСУРСЫ" [ref=e585] [cursor=pointer]:
+              - /url: //publications.hse.ru
+          - listitem [ref=e586]:
+            - link "Библиотека" [ref=e587] [cursor=pointer]:
+              - /url: https://library.hse.ru/
+          - listitem [ref=e588]:
+            - link "Издательский дом ВШЭ" [ref=e589] [cursor=pointer]:
+              - /url: //id.hse.ru
+          - listitem [ref=e590]:
+            - link "Книжный магазин «БукВышка»" [ref=e591] [cursor=pointer]:
+              - /url: //bookshop.hse.ru/
+          - listitem [ref=e592]:
+            - link "Типография" [ref=e593] [cursor=pointer]:
+              - /url: https://print.hse.ru/
+          - listitem [ref=e594]:
+            - link "Медиацентр" [ref=e595] [cursor=pointer]:
+              - /url: https://mc.hse.ru/
+          - listitem [ref=e596]:
+            - link "Журналы ВШЭ" [ref=e597] [cursor=pointer]:
+              - /url: //www.hse.ru/science/journals
+          - listitem [ref=e598]:
+            - link "Публикации" [ref=e599] [cursor=pointer]:
+              - /url: //publications.hse.ru
+      - generic [ref=e600]:
+        - generic [ref=e601]:
+          - paragraph [ref=e602]:
+            - text: © НИУ ВШЭ, 1993–2026
+            - link "Условия использования материалов" [ref=e603] [cursor=pointer]:
+              - /url: https://www.hse.ru/copyright
+            - link "Политика конфиденциальности" [ref=e604] [cursor=pointer]:
+              - /url: https://www.hse.ru/data_protection_regulation
+            - link "Правила применения рекомендательных технологий в НИУ ВШЭ" [ref=e605] [cursor=pointer]:
+              - /url: https://portal.hse.ru/recomtech
+            - link "Карта сайта" [ref=e606] [cursor=pointer]:
+              - /url: https://www.hse.ru/sitemap.html
+          - paragraph [ref=e607]:
+            - text: Шрифты HSE Sans и HSE Slab разработаны в
+            - link "Школе дизайна НИУ ВШЭ" [ref=e608] [cursor=pointer]:
+              - /url: https://design.hse.ru/
+        - list [ref=e609]:
+          - listitem [ref=e610]:
+            - link:
+              - /url: https://vk.com/hse_university
+          - listitem [ref=e611]:
+            - link:
+              - /url: http://youtube.com/user/hse
+          - listitem [ref=e612]:
+            - link:
+              - /url: https://t.me/s/hse_official
+          - listitem [ref=e613]:
+            - link:
+              - /url: https://mp.weixin.qq.com/s/29L98LT97BVRPXwAZ_0rrw
+          - listitem [ref=e614]:
+            - link:
+              - /url: https://weibo.com/hseuniversity
+          - listitem [ref=e615]:
+            - link:
+              - /url: https://www.zhihu.com/org/gao-deng-jing-ji-da-xue-hse-university
+          - listitem [ref=e616]:
+            - link:
+              - /url: https://max.ru/hse_official
+      - link "Редактору" [ref=e618] [cursor=pointer]:
+        - /url: https://www.hse.ru/adm?newportal=1

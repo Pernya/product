@@ -19,27 +19,116 @@ tags:
 # 06 Architecture Repository и Enterprise Continuum
 
 > [!summary]
-> Architecture Repository и Enterprise Continuum делают архитектуру управляемой: один отвечает за хранение и контроль артефактов, второй - за движение от общих building blocks к конкретным решениям.
+> Architecture Repository и Enterprise Continuum делают архитектуру управляемой: один отвечает за хранение и контроль артефактов, второй - за движение от общих building blocks к конкретным решениям. Без этого каждая инициатива снова и снова придумывает уже существующие паттерны и повторяет старые ошибки.
 
 ## Зачем это техпродакту
-- Без repository знания живут в презентациях и чатиках, а не в рабочем контуре принятия решений.
-- Continuum помогает не изобретать архитектуру заново и повторно использовать паттерны и решения.
+- Без repository знания живут в презентациях и чатах, а не в контуре принятия решений.
+- Continuum помогает быстро видеть, что можно reuse, а что действительно нужно строить заново.
 
-## Смысл заметки
-- Repository включает метамодель, capability, architecture landscape, стандарты, reference library, governance log, requirements repository и solution landscape.
-- Architecture Continuum работает с ABB - абстрактными строительными блоками архитектуры.
-- Solutions Continuum работает с SBB - конкретными solution building blocks, уже используемыми или запланированными в организации.
+## Почему недостаточно просто иметь wiki
+Confluence, Notion и таск-трекер сами по себе не образуют architecture repository. Repository нужен, когда организация может ответить:
+- где лежат действующие стандарты;
+- где искать approved patterns;
+- где видны exceptions и change requests;
+- где хранится актуальный landscape;
+- как решения связаны с требованиями и roadmap.
 
-## Как применять
-- Храни архитектурные решения, требования, отклонения и стандарты в одном месте с понятной структурой и версиями.
-- Перед новой инициативой смотри, какие ABB/SBB уже существуют: это сокращает time-to-design и снижает технологическую энтропию.
-- Связывай roadmap и решения с repository, чтобы при изменении стратегии быстро понимать затронутые компоненты.
+Если этого нет, архитектурная память компании становится персональной памятью нескольких людей.
+
+## Что входит в Architecture Repository
+### Standards и reference library
+Там живут:
+- принципы;
+- стандарты;
+- reference architectures;
+- approved patterns;
+- требования к governance.
+
+### Architecture landscape
+Показывает:
+- что существует сейчас;
+- что считается target;
+- что мигрирует;
+- что устаревает.
+
+### Governance log
+Здесь фиксируются:
+- результаты review;
+- exceptions;
+- change requests;
+- post-implementation findings.
+
+### Requirements repository
+Служит точкой связи между stakeholder concerns, NFR и архитектурными решениями.
+
+## Enterprise Continuum на практике
+Continuum нужен, чтобы не путать абстрактный architectural knowledge и конкретные решения.
+
+### Architecture Continuum
+Работает с ABB - Architecture Building Blocks. Это абстракции:
+- паттерны;
+- capability;
+- reference approaches;
+- типовые integration/security/data решения.
+
+### Solutions Continuum
+Работает с SBB - Solution Building Blocks. Это уже конкретные реализации:
+- готовые платформенные сервисы;
+- внедрённые решения;
+- реальные технологические компоненты;
+- существующие шаблоны в компании.
+
+Для техпродакта важно не смешивать эти уровни. ABB отвечает на вопрос “какой подход нам подходит”, SBB - “что у нас уже реально есть и что можно reuse”.
+
+## Пример
+Компания запускает новую notification-platform.
+
+ABB могут быть такими:
+- event-driven delivery;
+- template management;
+- channel abstraction;
+- observability capability.
+
+SBB - это уже конкретика:
+- существующий message broker;
+- выбранный template-engine;
+- current logging stack;
+- имеющийся SMS/email provider layer.
+
+Без такого различения команда либо изобретает заново то, что уже существует, либо пытается притянуть неподходящий старый компонент только потому, что он уже есть.
+
+## Как это использовать в инициативе
+- До архитектурного review проверяй, какие ABB и SBB уже существуют.
+- Фиксируй exceptions и новые решения в repository, а не только в артефактах проекта.
+- Обновляй landscape после delivery, иначе repository быстро устаревает.
+- Связывай roadmap, требования и решения через repository, а не через устные договорённости.
 
 ## Артефакты и результаты
-- Architecture Repository.
-- Reference library и стандарты.
-- Каталог ABB/SBB.
-- Журнал governance и изменения требований.
+- Architecture Repository как рабочая точка правды.
+- Reference library и standards.
+- Каталог ABB и SBB.
+- Governance log и traceability решений.
+
+## Где ошибаются
+- Делают repository складом документов без владельцев.
+- Не различают ABB и SBB.
+- Не обновляют repository после реализации.
+- Ссылаются на “стандарты”, которых никто не может найти.
+- Хранят exceptions устно или локально в проекте.
+
+## Хорошие вопросы
+- Где master-source архитектурных стандартов?
+- Какие ABB/SBB уже существуют под эту инициативу?
+- Какой артефакт должен быть обновлён после review?
+- Где видно срок жизни exception?
+- Кто отвечает за актуальность landscape?
+
+## Чек-лист качества
+- Repository структурирован и имеет owners.
+- Standards, decisions и exceptions связаны.
+- Видны reusable ABB/SBB.
+- Review реально опирается на repository.
+- Landscape обновляется после изменений.
 
 ## Предпосылки
 - [[05 TOGAF и ADM - обзор]]

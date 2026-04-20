@@ -1,0 +1,27 @@
+[    1527ms] [WARNING] reCAPTCHA couldn't find user-provided function: onloadReCaptchaInvisible @ https://www.gstatic.com/recaptcha/releases/gTpTIWhbKpxADzTzkcabhXN4/recaptcha__ru.js:639
+[    1694ms] [WARNING] (Yandex Maps JS API): Invalid API key @ https://api-maps.yandex.ru/2.1/?lang=ru_RU:0
+[    2357ms] TypeError: (0 , _repository.getUserPreference) is not a function
+    at https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:993
+    at initializeTheme (https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:1099)
+    at _exports.init (https://sdo.bmstu.ru/lib/requirejs.php/-1/theme_liquid/darkmode.js:9:1538)
+    at https://sdo.bmstu.ru/course/view.php?id=266&section=8:1339:99
+    at Object.execCb (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1696:33)
+    at Module.check (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:883:51)
+    at Module.<anonymous> (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1139:34)
+    at https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:134:23
+    at https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:1189:21
+    at each (https://sdo.bmstu.ru/lib/javascript.php/-1/lib/requirejs/require.js:59:31)
+[    2416ms] [LOG] Starting Moodle session timeout warning. @ https://sdo.bmstu.ru/lib/requirejs.php/-1/core/network.js:7
+[    2420ms] [INFO] Version: 2.109.0-embed @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    2459ms] [INFO] Version: 2.109.0-embed @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    2495ms] [INFO] Version: 2.109.0-embed @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    2528ms] [INFO] Version: 2.109.0-embed @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    2550ms] [INFO] Version: 2.109.0-embed @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    2571ms] [INFO] Version: 2.109.0-embed @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    3573ms] [INFO] New session_id generated. sessionId: '54934881301776648322_1776648322286' @ https://static.rutube.ru/raichu-embed/index.38c1f23ae05baf269d3b.js:0
+[    7547ms] [WARNING] The resource https://yastatic.net/partner-code-bundles/1304631/vas-bundles/bundles-es2017/loader.bundle.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://rutube.ru/play/embed/12f64f7af83efb0c88025e5b8a54a559/?p=xERY8fzPOEdS4Xw57Ng44w:0
+[    7661ms] [WARNING] The resource https://yastatic.net/partner-code-bundles/1304631/vas-bundles/bundles-es2017/loader.bundle.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://rutube.ru/play/embed/3b7853195ad182b3fc5b38821d2eee34/?p=TB9ESBUGXK2OOtg2fR5jlg:0
+[    7678ms] [WARNING] The resource https://yastatic.net/partner-code-bundles/1304631/vas-bundles/bundles-es2017/loader.bundle.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://rutube.ru/play/embed/0cf4516566c26b40f5b49437108b13f7/?p=3fPkFHtq0RzzvedhwviTdQ:0
+[    7715ms] [WARNING] The resource https://yastatic.net/partner-code-bundles/1304631/vas-bundles/bundles-es2017/loader.bundle.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://rutube.ru/play/embed/40c1a4e9de069472aa1984d7bd34291e/?p=ccDL1DLh0dYuibfCZrfzZw:0
+[    8178ms] [WARNING] The resource https://yastatic.net/partner-code-bundles/1304631/vas-bundles/bundles-es2017/loader.bundle.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://rutube.ru/play/embed/104aa6d1e37df2f0396357cd2aa42a70/?p=dLO1T4drRUUghmWiSnOJlw:0
+[   13718ms] [WARNING] The resource https://yastatic.net/partner-code-bundles/1304631/vas-bundles/bundles-es2017/loader.bundle.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://rutube.ru/play/embed/cc86dc6d155fb36650ef2b17e451f216/?p=09s_zZbnm3dS9VGixJmjzw:0
