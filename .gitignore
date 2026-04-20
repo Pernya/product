@@ -10,6 +10,10 @@ Scripts/capture/.env
 Scripts/capture/.venv/
 Scripts/capture/logs/
 Scripts/capture/__pycache__/
+Scripts/automation/.env
+Scripts/automation/.venv/
+Scripts/automation/logs/
+Scripts/automation/__pycache__/
 Scripts/n8n/.env
 Scripts/n8n/.n8n/
 Scripts/n8n/database.sqlite*
