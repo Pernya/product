@@ -4,8 +4,8 @@
     "dataViewSyntax": false
   },
   "calendars": {
-    "": {
-      "icsName": "",
+    "HSE": {
+      "icsName": "HSE",
       "icsUrl": "https://hse.ispringlearn.ru/public/calendar/feed/ical/60c089e4-a754-11f0-adcb-76b085662110.ics",
       "ownerEmail": "",
       "format": {
@@ -14,12 +14,13 @@
         "icsName": true,
         "summary": true,
         "location": true,
-        "description": false,
+        "description": true,
         "calendarType": "remote",
-        "showAttendees": false,
-        "showOngoing": false,
+        "showAttendees": true,
+        "showOngoing": true,
         "showTransparentEvents": false
-      }
+      },
+      "calendarType": "remote"
     }
   },
   "fieldExtraction": {
