@@ -34,9 +34,25 @@ Scripts/automation/run_queue_worker.sh --once
 4. Install `launchd`:
 
 ```bash
-cp Scripts/automation/com.pernya.codex-automation-queue.plist ~/Library/LaunchAgents/
-launchctl unload ~/Library/LaunchAgents/com.pernya.codex-automation-queue.plist 2>/dev/null || true
-launchctl load ~/Library/LaunchAgents/com.pernya.codex-automation-queue.plist
+Scripts/automation/install_launch_agent.sh
+```
+
+5. Check status:
+
+```bash
+Scripts/automation/queue_status.sh
+```
+
+6. Queue a manual smoke-test task:
+
+```bash
+Scripts/automation/enqueue_test_task.sh
+```
+
+Optional cleanup:
+
+```bash
+Scripts/automation/uninstall_launch_agent.sh
 ```
 
 ## Task format
