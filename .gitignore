@@ -11,9 +11,14 @@ Scripts/capture/.venv/
 Scripts/capture/logs/
 Scripts/capture/__pycache__/
 Scripts/n8n/.env
+Scripts/n8n/.n8n/
+Scripts/n8n/database.sqlite*
 Scripts/telegram_bot/.env
 Scripts/telegram_bot/__pycache__/
 .playwright-cli/
+.env
+.env.*
+!.env.example
 *.png
 *.jpg
 *.jpeg
