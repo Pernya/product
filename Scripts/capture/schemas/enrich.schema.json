@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "applied_interpretation": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "maxItems": 6
+    },
+    "domain_candidate": {
+      "type": "string",
+      "enum": [
+        "Продуктовая аналитика и бизнес-анализ",
+        "Инженерная база и основы разработки ПО",
+        "Машинное обучение и Data Science",
+        "Архитектура предприятия"
+      ]
+    },
+    "filing_recommendation": {
+      "type": "string",
+      "enum": [
+        "auto_file",
+        "needs_review"
+      ]
+    },
+    "suggested_links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6
+    },
+    "backlog_ideas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "applied_interpretation",
+    "tags",
+    "domain_candidate",
+    "filing_recommendation",
+    "suggested_links",
+    "backlog_ideas"
+  ]
+}

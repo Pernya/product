@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "auto_file",
+        "needs_review"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "extracted_facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "applied_interpretation": {
+      "type": "string"
+    },
+    "related_links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8
+    },
+    "recall_prompts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5
+    },
+    "backlog_ideas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5
+    },
+    "review_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "title",
+    "summary",
+    "extracted_facts",
+    "applied_interpretation",
+    "related_links",
+    "recall_prompts",
+    "backlog_ideas",
+    "review_reason"
+  ]
+}

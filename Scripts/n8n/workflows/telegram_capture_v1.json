@@ -1,0 +1,301 @@
+{
+  "name": "Telegram Capture v1",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "description": "Blueprint workflow for Telegram -> GitHub raw capture. Reconnect Telegram credentials and fill env vars before activation."
+  },
+  "nodes": [
+    {
+      "id": "telegram-trigger",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        -680,
+        100
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "normalize-message",
+      "name": "Normalize Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -420,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const message = $json.message || {};\nconst text = (message.text || message.caption || '').trim();\nconst chatType = message.chat?.type || 'unknown';\nconst isVoice = Boolean(message.voice);\nconst urlMatch = text.match(/^https?:\\/\\/\\S+$/i);\nconst captureIntent = chatType === 'supergroup' ? text.startsWith('/capture') : true;\nlet normalizedText = text;\nif (chatType === 'supergroup' && text.startsWith('/capture')) {\n  normalizedText = text.replace(/^\\/capture\\s*/, '').trim();\n}\nconst now = new Date();\nconst yyyy = now.getUTCFullYear();\nconst mm = String(now.getUTCMonth() + 1).padStart(2, '0');\nconst dd = String(now.getUTCDate()).padStart(2, '0');\nconst hh = String(now.getUTCHours()).padStart(2, '0');\nconst mi = String(now.getUTCMinutes()).padStart(2, '0');\nconst ss = String(now.getUTCSeconds()).padStart(2, '0');\nconst timestamp = `${yyyy}-${mm}-${dd} ${hh}${mi}${ss}`;\nconst slugBase = (normalizedText || 'voice-capture').slice(0, 60).replace(/[^\\p{L}\\p{N}\\s-]/gu, '').trim().replace(/\\s+/g, '-').toLowerCase() || 'capture';\nreturn [{\n  json: {\n    captureIntent,\n    chat_id: String(message.chat?.id || ''),\n    from_id: String(message.from?.id || ''),\n    telegram_scope: chatType === 'supergroup' ? 'supergroup' : 'dm',\n    telegram_message_id: String(message.message_id || ''),\n    capture_type: isVoice ? 'voice' : (urlMatch ? 'link' : 'text'),\n    text: normalizedText,\n    source_url: urlMatch ? normalizedText : '',\n    voice_file_id: message.voice?.file_id || '',\n    timestamp,\n    yyyy: String(yyyy),\n    mm,\n    dd,\n    slug: slugBase\n  }\n}];"
+      }
+    },
+    {
+      "id": "allowlist",
+      "name": "Allowlist",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "combineOperation": "all",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.from_id === $env.TELEGRAM_ALLOWED_USER_ID }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "leftValue": "={{ $json.telegram_scope === 'dm' ? true : ($json.chat_id === $env.TELEGRAM_ALLOWED_GROUP_ID && $json.captureIntent) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "route-type",
+      "name": "Route Capture Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        100,
+        100
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{$json.capture_type}}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{$json.capture_type}}",
+                    "rightValue": "link",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{$json.capture_type}}",
+                    "rightValue": "voice",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "build-markdown",
+      "name": "Build Markdown Note",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        360,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const title = $json.capture_type === 'voice' ? 'Telegram voice capture' : (($json.text || 'Telegram capture').slice(0, 80));\nconst notePath = `${$env.GITHUB_CAPTURE_BASE}/${$json.yyyy}/${$json.mm}/${$json.timestamp} - tg - ${$json.capture_type} - ${$json.slug}.md`;\nconst attachmentPath = $json.capture_type === 'voice' ? `${$env.GITHUB_ATTACHMENT_BASE}/${$json.yyyy}/${$json.mm}/${$json.timestamp} - tg-voice.ogg` : '';\nconst content = `---\\ntitle: \\\"${title.replace(/\\\"/g, '\\\\\"')}\\\"\\ndate_created: \\\"${$json.yyyy}-${$json.mm}-${$json.dd}\\\"\\nkind: \\\"source\\\"\\nsource_url: \\\"${$json.source_url || ''}\\\"\\nsource_author: \\\"Telegram\\\"\\ndomain: \\\"\\\"\\nstatus: \\\"inbox\\\"\\nprocessed: false\\ncapture_source: \\\"telegram\\\"\\ncapture_type: \\\"${$json.capture_type}\\\"\\ncapture_stage: \\\"raw\\\"\\ntelegram_scope: \\\"${$json.telegram_scope}\\\"\\ntelegram_message_id: \\\"${$json.telegram_message_id}\\\"\\ntelegram_chat_id: \\\"${$json.chat_id}\\\"\\nattachment_path: \\\"${attachmentPath}\\\"\\ndomain_candidate: \\\"\\\"\\ntags:\\n  - inbox\\n  - source\\n  - telegram\\n---\\n# ${title}\\n\\n## Source\\n- capture_source: telegram\\n- capture_type: ${$json.capture_type}\\n\\n## Raw Payload\\n${$json.text || '-'}\\n\\n## Transcript\\n-\\n\\n## Structured Summary\\n-\\n\\n## Suggested Links\\n-\\n\\n## Filing Actions\\n- [ ] Review and file\\n`;\nreturn [{ json: { ...$json, notePath, attachmentPath, content, githubMessage: `capture(raw): ${$json.capture_type} ${$json.timestamp}` } }];"
+      }
+    },
+    {
+      "id": "create-note",
+      "name": "Create Note via GitHub API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        640,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/{{$env.GITHUB_REPO}}/contents/{{ encodeURIComponent($json.notePath) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.GITHUB_TOKEN}}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={\"message\": $json.githubMessage, \"content\": Buffer.from($json.content).toString('base64'), \"branch\": $env.GITHUB_BRANCH}"
+      }
+    },
+    {
+      "id": "ack-text-link",
+      "name": "Ack Text or Link",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        900,
+        0
+      ],
+      "parameters": {
+        "operation": "sendMessage",
+        "chatId": "={{$json.chat_id}}",
+        "text": "=✅ Capture saved to Obsidian Inbox: {{$json.notePath}}"
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Message": {
+      "main": [
+        [
+          {
+            "node": "Allowlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Allowlist": {
+      "main": [
+        [
+          {
+            "node": "Route Capture Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Route Capture Type": {
+      "main": [
+        [
+          {
+            "node": "Build Markdown Note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Markdown Note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Markdown Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Markdown Note": {
+      "main": [
+        [
+          {
+            "node": "Create Note via GitHub API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Note via GitHub API": {
+      "main": [
+        [
+          {
+            "node": "Ack Text or Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
