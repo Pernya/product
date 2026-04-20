@@ -2,14 +2,16 @@
 
 ## `telegram_capture_v1.json`
 
-Это импортируемый базовый blueprint для `Telegram -> GitHub raw capture`.
+Это импортируемый базовый blueprint для raw ingress. Для локального `n8n` его нужно довести до сценария:
+
+`Telegram -> raw note in vault -> Execute Command -> Codex CLI`
 
 Что уже покрыто:
 
 - `Telegram Trigger`
 - allowlist по `user_id` и `supergroup`
 - routing `text | link | voice`
-- создание raw markdown note через GitHub API
+- создание raw markdown note через GitHub API в remote-режиме
 - Telegram ack после сохранения note
 
 ## Что нужно проверить после импорта
@@ -24,6 +26,22 @@
    - `GITHUB_BRANCH`
    - `GITHUB_CAPTURE_BASE`
    - `GITHUB_ATTACHMENT_BASE`
+
+## Preferred local mode
+
+Если `n8n` работает на том же Mac, где лежит vault, preferred схема такая:
+
+1. Вместо GitHub API-узлов записывать raw note и attachment прямо в vault.
+2. После создания note добавить узел `Execute Command`.
+3. Команда узла:
+
+```bash
+/bin/zsh /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/capture/run_codex_for_note.sh "{{$json.notePath}}"
+```
+
+4. В `notePath` передавать абсолютный путь до только что созданной capture-note.
+
+Это даёт прямой сценарий `local n8n -> Codex -> git push` без Ollama и без отдельного polling-цикла для конкретного note.
 
 ## Voice attachment branch
 
@@ -41,3 +59,13 @@
    - note уже должен ссылаться на `attachment_path`
 
 Причина, почему это вынесено отдельной проверкой: бинарные настройки `HTTP Request` в разных версиях `n8n` отличаются, и после импорта их нужно руками подтвердить в UI.
+
+## Что делает Codex после `Execute Command`
+
+Wrapper `run_codex_for_note.sh` запускает worker по одному note. Дальше worker:
+
+- при необходимости делает STT для `voice`
+- обогащает note через `Codex CLI`
+- выбирает `domain_candidate`
+- либо оставляет note в enriched inbox, либо создаёт domain draft
+- делает commit/push только по capture-managed путям

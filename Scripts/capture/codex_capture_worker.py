@@ -20,8 +20,10 @@ import yaml
 SCRIPT_DIR = Path(__file__).resolve().parent
 VAULT_ROOT = Path(os.getenv("OBSIDIAN_VAULT", SCRIPT_DIR.parents[1])).resolve()
 CODEX_BIN = os.getenv("CODEX_BIN", "/Applications/Codex.app/Contents/Resources/codex")
+CODEX_MODEL = os.getenv("CODEX_MODEL", "gpt-5.4")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3-coder:30b")
 OLLAMA_ENDPOINT = os.getenv("OLLAMA_ENDPOINT", "http://127.0.0.1:11434/api/chat")
+USE_OLLAMA_FALLBACK = os.getenv("CAPTURE_USE_OLLAMA_FALLBACK", "false").lower() == "true"
 GIT_REMOTE = os.getenv("CAPTURE_GIT_REMOTE", "origin")
 GIT_BRANCH = os.getenv("CAPTURE_GIT_BRANCH", "main")
 LOG_LEVEL = os.getenv("CAPTURE_LOG_LEVEL", "INFO").upper()
@@ -332,11 +334,8 @@ def run_codex_json(prompt: str, schema_path: Path) -> dict[str, Any]:
     cmd = [
         CODEX_BIN,
         "exec",
-        "--oss",
-        "--local-provider",
-        "ollama",
         "--model",
-        OLLAMA_MODEL,
+        CODEX_MODEL,
         "--sandbox",
         "read-only",
         "--ephemeral",
@@ -391,7 +390,9 @@ def generate_structured_json(prompt: str, schema_path: Path) -> dict[str, Any]:
     try:
         return run_codex_json(prompt, schema_path)
     except Exception as exc:  # pragma: no cover - local model/runtime dependent
-        logging.warning("Codex local OSS failed; falling back to direct Ollama JSON mode: %s", exc)
+        if not USE_OLLAMA_FALLBACK:
+            raise
+        logging.warning("Codex direct failed; falling back to optional Ollama JSON mode: %s", exc)
         return run_ollama_json(prompt, schema_path)
 
 
@@ -640,12 +641,36 @@ def file_note(note: Note) -> tuple[bool, list[Path]]:
     return True, [note.path, draft_note.path]
 
 
-def process_notes(mode: str) -> tuple[list[Path], list[Path]]:
+def resolve_target_note(note_arg: str) -> Path:
+    candidate = Path(note_arg).expanduser()
+    tried: list[Path] = []
+
+    if candidate.is_absolute():
+        candidate = candidate.resolve()
+        tried.append(candidate)
+        if candidate.exists():
+            return candidate
+    else:
+        for base in (VAULT_ROOT, INBOX_ROOT):
+            resolved = (base / candidate).resolve()
+            tried.append(resolved)
+            if resolved.exists():
+                return resolved
+
+    attempted = ", ".join(str(path) for path in tried)
+    raise FileNotFoundError(f"Capture note not found. Tried: {attempted}")
+
+
+def process_notes(mode: str, target_note: Path | None = None) -> tuple[list[Path], list[Path]]:
     enriched_paths: list[Path] = []
     filed_paths: list[Path] = []
-    for path in list_capture_notes():
+    paths = [target_note] if target_note is not None else list_capture_notes()
+    for path in paths:
+        if path is None:
+            continue
         note = load_note(path)
         if note.frontmatter.get("capture_source") != "telegram":
+            logging.info("Skipping %s because capture_source is not telegram.", note.relpath)
             continue
 
         try:
@@ -679,13 +704,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Local Codex worker for Telegram capture notes.")
     parser.add_argument("--mode", choices=["all", "enrich", "file"], default="all")
     parser.add_argument("--skip-git", action="store_true")
+    parser.add_argument("--note", help="Absolute or vault-relative path to a single capture note.")
     args = parser.parse_args()
 
     git_ready = False
     if not args.skip_git:
         git_ready = git_pull_if_safe()
 
-    enriched_paths, filed_paths = process_notes(args.mode)
+    target_note = resolve_target_note(args.note) if args.note else None
+    enriched_paths, filed_paths = process_notes(args.mode, target_note=target_note)
 
     if args.skip_git:
         return 0

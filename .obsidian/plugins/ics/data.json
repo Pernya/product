@@ -1,0 +1,58 @@
+{
+  "format": {
+    "timeFormat": "HH:mm",
+    "dataViewSyntax": false
+  },
+  "calendars": {
+    "": {
+      "icsName": "",
+      "icsUrl": "https://hse.ispringlearn.ru/public/calendar/feed/ical/60c089e4-a754-11f0-adcb-76b085662110.ics",
+      "ownerEmail": "",
+      "format": {
+        "checkbox": true,
+        "includeEventEndTime": true,
+        "icsName": true,
+        "summary": true,
+        "location": true,
+        "description": false,
+        "calendarType": "remote",
+        "showAttendees": false,
+        "showOngoing": false,
+        "showTransparentEvents": false
+      }
+    }
+  },
+  "fieldExtraction": {
+    "enabled": true,
+    "patterns": [
+      {
+        "name": "Google Meet",
+        "pattern": "GOOGLE-CONFERENCE",
+        "matchType": "contains",
+        "priority": 1,
+        "extractedFieldName": "Video Call URLs"
+      },
+      {
+        "name": "Zoom",
+        "pattern": "zoom.us",
+        "matchType": "contains",
+        "priority": 2,
+        "extractedFieldName": "Video Call URLs"
+      },
+      {
+        "name": "Skype",
+        "pattern": "https:\\/\\/join\\.skype\\.com\\/[a-zA-Z0-9]+",
+        "matchType": "regex",
+        "priority": 3,
+        "extractedFieldName": "Video Call URLs"
+      },
+      {
+        "name": "Microsoft Teams",
+        "pattern": "https:\\/\\/teams\\.microsoft\\.com\\/l\\/meetup-join\\/[^>]+",
+        "matchType": "regex",
+        "priority": 4,
+        "extractedFieldName": "Video Call URLs"
+      }
+    ]
+  }
+}

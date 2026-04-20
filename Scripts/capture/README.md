@@ -1,21 +1,26 @@
 # Local Capture Worker
 
-Локальный worker обслуживает архитектуру:
+Локальный worker обслуживает два совместимых режима:
 
-`Telegram -> n8n -> GitHub API -> Inbox/Telegram -> Codex worker -> enrichment / filing`
+- `Telegram -> local n8n -> local vault write -> Codex worker -> git push`
+- `Telegram -> n8n -> GitHub API -> Inbox/Telegram -> Codex worker -> git pull -> enrichment / filing`
+
+Основной сценарий теперь такой: `n8n` локально вызывает `Codex CLI` напрямую. `Ollama` больше не нужна для базовой работы.
 
 ## Что делает worker
 
 - подхватывает raw capture-notes из `Технический продакт-менеджмент/Inbox/Telegram`
 - для `voice` пытается локально сделать транскрипт
-- запускает `codex exec --oss --local-provider ollama` для enrichment
-- если local Codex OSS не может использовать текущую модель, падает в direct `Ollama JSON mode`
+- запускает обычный `codex exec` для enrichment и filing
+- умеет обрабатывать весь inbox или один конкретный note из `n8n`
+- при желании может использовать `Ollama` только как optional fallback
 - при однозначном домене создаёт draft note внутри соответствующего домена
 - если тема спорная, оставляет note в `Inbox` с `review_required: true`
 
 ## Файлы
 
 - `codex_capture_worker.py` — основной worker
+- `run_codex_for_note.sh` — wrapper для `n8n Execute Command`
 - `stt_runner.py` — локальная транскрибация voice
 - `run_capture_worker.sh` — shell-wrapper для `launchd`
 - `com.pernya.obsidian-capture.plist` — шаблон `LaunchAgent`
@@ -24,8 +29,9 @@
 ## Установка
 
 1. Создайте `Scripts/capture/.env` на основе `.env.example`
-2. Убедитесь, что работает `Ollama`
-3. Установите зависимости voice-STT:
+2. Убедитесь, что локально работает `Codex CLI`
+3. Опционально настройте `Ollama`, только если хочешь offline fallback
+4. Установите зависимости voice-STT:
 
 ```bash
 brew install ffmpeg
@@ -33,13 +39,19 @@ python3 -m venv Scripts/capture/.venv
 Scripts/capture/.venv/bin/pip install -r Scripts/capture/requirements-stt.txt
 ```
 
-4. Протестируйте вручную:
+5. Протестируйте worker вручную:
 
 ```bash
 Scripts/capture/run_capture_worker.sh
 ```
 
-5. Установите `launchd`:
+6. Для точечного запуска из `n8n` используй:
+
+```bash
+Scripts/capture/run_codex_for_note.sh "/абсолютный/или/vault-relative/path/to/note.md"
+```
+
+7. Установите `launchd`:
 
 ```bash
 cp Scripts/capture/com.pernya.obsidian-capture.plist ~/Library/LaunchAgents/
@@ -56,3 +68,10 @@ Worker не делает слепой `git add .`. Он:
 - пропускает `pull/push`, если рабочее дерево грязное вне capture-контура
 
 Это защищает твои ручные изменения в остальных частях vault.
+
+## Что сейчас primary path
+
+- primary: `local n8n -> Execute Command -> run_codex_for_note.sh -> Codex CLI`
+- optional fallback: `Ollama`, только если явно включить `CAPTURE_USE_OLLAMA_FALLBACK=true`
+
+Если у тебя уже поднят локальный `n8n`, именно этот путь и нужно использовать.

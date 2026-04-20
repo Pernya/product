@@ -16,4 +16,4 @@ if [[ ! -x "$PYTHON_BIN" ]]; then
   PYTHON_BIN="$(command -v python3)"
 fi
 
-"$PYTHON_BIN" "$SCRIPT_DIR/codex_capture_worker.py" >> "$LOG_DIR/worker.log" 2>&1
+"$PYTHON_BIN" "$SCRIPT_DIR/codex_capture_worker.py" "$@" >> "$LOG_DIR/worker.log" 2>&1

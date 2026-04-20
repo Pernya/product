@@ -17,14 +17,15 @@ related:
 # Архитектура Capture для Obsidian
 
 > [!summary]
-> Capture делится на два потока: локальный быстрый `daily/Inbox` и внешний `Inbox/Telegram`. `n8n` отвечает только за ingress, а локальный `Codex worker` делает enrichment, filing и review.
+> Capture делится на два потока: локальный быстрый `daily/Inbox` и внешний `Inbox/Telegram`. `n8n` отвечает за ingress и передачу конкретного note в `Codex CLI`, а локальный `Codex worker` делает enrichment, filing и review.
 
 ## Цель
 
 - мгновенно сохранять мысли локально через Raycast
 - принимать текст, ссылки и voice из Telegram
 - не держать тяжёлую AI-обработку в облаке
-- использовать локальный `Codex CLI` и `Ollama`
+- использовать локальный `Codex CLI` как primary processor
+- держать `Ollama` только как optional fallback, а не как обязательную зависимость
 - не ломать текущий `Inbox -> processed -> domain` workflow
 
 ## Поток данных
@@ -33,8 +34,8 @@ related:
 flowchart TD
     A["Raycast Quick Capture"] --> B["daily/YYYY-MM-DD.md -> ## Inbox"]
     C["Telegram DM / Supergroup /capture"] --> D["n8n Telegram Trigger"]
-    D --> E["GitHub API -> Inbox/Telegram + attachments"]
-    E --> F["Local Codex worker"]
+    D --> E["Local raw note + attachments in Inbox/Telegram"]
+    E --> F["Execute Command -> Codex CLI"]
     F --> G["Enriched Inbox note"]
     F --> H["Domain draft or review queue"]
     H --> I["Canonical domain processing"]
@@ -68,9 +69,17 @@ flowchart TD
 - запускается через `launchd`
 - cadence: `600s`
 - использует:
-  - `codex exec --oss --local-provider ollama`
-  - direct `Ollama JSON mode` как fallback, если local Codex OSS не может работать с текущей моделью
+  - обычный `codex exec`
+  - optional `Ollama JSON mode` только если явно включён fallback
   - `faster-whisper` для voice
+
+### Local n8n bridge
+
+- `n8n` может вызывать `Codex` сразу по одному note через:
+  - `Scripts/capture/run_codex_for_note.sh`
+- рекомендуемый сценарий:
+  - `Telegram -> local n8n -> create raw note locally -> Execute Command -> Codex -> git push`
+- если нужен always-on ingress при выключенном Mac, допустим альтернативный remote-режим через GitHub API
 
 ## Файлы реализации
 
@@ -85,7 +94,7 @@ flowchart TD
 ## Важные operational rules
 
 - `n8n` не делает AI и не классифицирует домены
-- `n8n` пишет только raw note и attachment
+- `n8n` пишет raw note и attachment, а затем может сразу вызвать `Codex`
 - `Codex worker` обогащает и при необходимости создаёт domain draft
 - старые canonical notes не переписываются автоматически
 - если git-репозиторий грязный вне capture-области, worker не делает `pull/push`, чтобы не зацепить пользовательские изменения
@@ -94,10 +103,10 @@ flowchart TD
 
 ### Telegram Trigger: `bad webhook: An HTTPS URL must be provided for webhook`
 
-Это означает, что `n8n` поднят без публичного HTTPS. Для Telegram Trigger обязательны:
+Это означает, что `n8n` поднят без публичного HTTPS. Даже если `n8n` локальный, для Telegram Trigger всё равно обязательны:
 
 - `N8N_HOST=<public-domain>`
 - `N8N_PROTOCOL=https`
 - `WEBHOOK_URL=https://<public-domain>/`
 
-`localhost`, plain HTTP и приватный IP для этого trigger не подходят.
+`localhost`, plain HTTP и приватный IP для этого trigger не подходят. Для локального `n8n` нужен tunnel или reverse proxy с валидным `https://` URL.
