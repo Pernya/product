@@ -43,6 +43,10 @@
 
 Это даёт прямой сценарий `local n8n -> Codex -> git push` без Ollama и без отдельного polling-цикла для конкретного note.
 
+Полная точная сборка local-mode по нодам лежит в:
+
+- `Scripts/n8n/workflows/telegram_capture_local_mode.md`
+
 ## Voice attachment branch
 
 Для production-контура добавь после `Route Capture Type -> voice` следующие узлы:

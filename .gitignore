@@ -1,9 +1,11 @@
 .DS_Store
-.obsidian/workspace.json
 .obsidian/app.json
+.obsidian/graph.json
+.obsidian/hotkeys.json
+.obsidian/image-converter-image-alignments.json
+.obsidian/plugins/
+.obsidian/workspace.json
 .obsidian/workspace-mobile.json
-.obsidian/plugins/obsidian-outliner/data.json
-.obsidian/plugins/calendar/data.json
 Scripts/capture/.env
 Scripts/capture/.venv/
 Scripts/capture/logs/
@@ -11,6 +13,7 @@ Scripts/capture/__pycache__/
 Scripts/n8n/.env
 Scripts/telegram_bot/.env
 Scripts/telegram_bot/__pycache__/
+.playwright-cli/
 *.png
 *.jpg
 *.jpeg
@@ -22,4 +25,4 @@ Scripts/telegram_bot/__pycache__/
 
 
 # Ignore Smart Environment folder
-.smart-env
+.smart-env/
