@@ -13,6 +13,7 @@ Core guarantees:
 - every task uses a unique `task_id`
 - locks and state files make processing idempotent
 - startup reconcile recovers stale `processing/` tasks
+- periodic reconcile closes the gap if a file system event is missed, without turning the worker into a busy-loop poller
 
 ## Setup
 
@@ -60,5 +61,5 @@ Payload:
 
 ## Worker mode
 
-- default: long-running watcher
+- default: long-running watcher + periodic reconcile
 - `--once`: startup reconcile + inbox scan, then exit

@@ -73,7 +73,7 @@ docker compose up -d
 - атомарно переименовывает `.tmp -> .json`
 - не обрабатывает задачу сам
 
-## Что делает workflow intentionally не делает
+## Что workflow intentionally не делает
 
 - не вызывает LLM
 - не вызывает локальный Codex
@@ -81,4 +81,4 @@ docker compose up -d
 - не пишет в `daily`
 - не редактирует состояние задач вручную
 
-За это отвечает локальный `Scripts/automation/codex_queue_worker.py`, который следит за `automation/inbox` и сам запускает `Codex.app` на хосте.
+За это отвечает локальный `Scripts/automation/codex_queue_worker.py`, который следит за `automation/inbox`, делает редкий reconcile и сам запускает `Codex.app` на хосте.

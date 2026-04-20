@@ -27,6 +27,7 @@ CODEX_BIN = os.getenv("CODEX_BIN", "/Applications/Codex.app/Contents/Resources/c
 CODEX_MODEL = os.getenv("CODEX_MODEL", "gpt-5.4")
 CODEX_SANDBOX = os.getenv("AUTOMATION_CODEX_SANDBOX", "workspace-write")
 CODEX_TIMEOUT_SECONDS = int(os.getenv("AUTOMATION_CODEX_TIMEOUT_SECONDS", "1800"))
+RECONCILE_INTERVAL_SECONDS = int(os.getenv("AUTOMATION_RECONCILE_INTERVAL_SECONDS", "30"))
 LOG_LEVEL = os.getenv("AUTOMATION_LOG_LEVEL", "INFO").upper()
 HOSTNAME = socket.gethostname()
 
@@ -539,13 +540,20 @@ class QueueWorker:
         self.observer = Observer()
         self.observer.schedule(InboxEventHandler(self.wake_event), str(INBOX_DIR), recursive=False)
         self.observer.start()
-        logging.info("Watching queue inbox: %s", INBOX_DIR)
+        logging.info(
+            "Watching queue inbox: %s (reconcile interval: %ss)",
+            INBOX_DIR,
+            RECONCILE_INTERVAL_SECONDS,
+        )
         while not self.stop_event.is_set():
-            self.wake_event.wait()
+            self.wake_event.wait(timeout=RECONCILE_INTERVAL_SECONDS)
+            triggered = self.wake_event.is_set()
             self.wake_event.clear()
             if self.stop_event.is_set():
                 break
             try:
+                if not triggered:
+                    logging.debug("Running periodic reconcile.")
                 reconcile_inbox()
             except Exception:
                 logging.exception("Reconcile failed.")

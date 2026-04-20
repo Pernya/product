@@ -17,7 +17,7 @@ related:
 # Архитектура Capture для Obsidian
 
 > [!summary]
-> Capture делится на два потока: локальный быстрый `daily/Inbox` и внешний `Inbox/Telegram`. `n8n` отвечает за ingress и передачу конкретного note в `Codex CLI`, а локальный `Codex worker` делает enrichment, filing и review.
+> Capture делится на два потока: локальный быстрый `daily/Inbox` и внешний `Inbox/Telegram`. Для native `n8n` на macOS допустим прямой `Execute Command -> Codex`, но для Docker-контейнера канонический путь теперь: `n8n -> automation queue -> macOS worker -> Codex`.
 
 ## Цель
 
@@ -34,11 +34,16 @@ related:
 flowchart TD
     A["Raycast Quick Capture"] --> B["daily/YYYY-MM-DD.md -> ## Inbox"]
     C["Telegram DM / Supergroup /capture"] --> D["n8n Telegram Trigger"]
-    D --> E["Local raw note + attachments in Inbox/Telegram"]
-    E --> F["Execute Command -> Codex CLI"]
-    F --> G["Enriched Inbox note"]
-    F --> H["Domain draft or review queue"]
-    H --> I["Canonical domain processing"]
+    D --> E{"n8n runtime"}
+    E -->|"native macOS"| F["Local raw note + Execute Command -> Codex CLI"]
+    E -->|"Docker"| G["automation/inbox task-*.json"]
+    G --> H["macOS queue worker"]
+    H --> I["Codex CLI"]
+    F --> J["Enriched Inbox note"]
+    I --> J
+    I --> K["Domain draft or review queue"]
+    F --> K
+    K --> L["Canonical domain processing"]
 ```
 
 ## Контракты
@@ -73,28 +78,49 @@ flowchart TD
   - optional `Ollama JSON mode` только если явно включён fallback
   - `faster-whisper` для voice
 
-### Local n8n bridge
+### Native local n8n bridge
 
 - `n8n` может вызывать `Codex` сразу по одному note через:
   - `Scripts/capture/run_codex_for_note.sh`
-- рекомендуемый сценарий:
+- допустимый сценарий:
   - `Telegram -> local n8n -> create raw note locally -> Execute Command -> Codex -> git push`
-- если нужен always-on ingress при выключенном Mac, допустим альтернативный remote-режим через GitHub API
+- использовать только если `n8n` запущен на macOS-хосте, а не в Docker
+
+### Docker n8n bridge через automation queue
+
+- очередь: `automation/`
+- producer:
+  - `n8n` пишет `task-*.tmp` и атомарно переименовывает в `task-*.json`
+- consumer:
+  - `Scripts/automation/codex_queue_worker.py`
+- модель:
+  - `Telegram -> Docker n8n -> automation/inbox -> macOS worker -> Codex`
+- свойства:
+  - idempotent locks
+  - `state/` registry
+  - `processing/ -> done/failed`
+  - watcher + редкий reconcile вместо постоянного polling
 
 ## Файлы реализации
 
 - `Scripts/n8n/README.md`
 - `Scripts/n8n/docker-compose.yml`
+- `Scripts/n8n/workflows/telegram_capture_queue_mode.md`
 - `Scripts/n8n/workflows/telegram_capture_v1.json`
 - `Scripts/capture/README.md`
 - `Scripts/capture/codex_capture_worker.py`
 - `Scripts/capture/stt_runner.py`
 - `Scripts/capture/com.pernya.obsidian-capture.plist`
+- `Scripts/automation/README.md`
+- `Scripts/automation/codex_queue_worker.py`
+- `Scripts/automation/com.pernya.codex-automation-queue.plist`
 
 ## Важные operational rules
 
 - `n8n` не делает AI и не классифицирует домены
-- `n8n` пишет raw note и attachment, а затем может сразу вызвать `Codex`
+- Docker `n8n` не вызывает `Codex` напрямую
+- native `n8n` на macOS может вызывать `Codex` напрямую
+- Docker `n8n` пишет задачу в `automation/inbox`, а локальный queue worker вызывает `Codex`
 - `Codex worker` обогащает и при необходимости создаёт domain draft
 - старые canonical notes не переписываются автоматически
 - если git-репозиторий грязный вне capture-области, worker не делает `pull/push`, чтобы не зацепить пользовательские изменения
