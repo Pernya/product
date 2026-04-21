@@ -16,10 +16,9 @@ services:
       N8N_PROXY_HOPS: ${N8N_PROXY_HOPS:-1}
       N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
       N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: ${N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS:-true}
-      N8N_RUNNERS_ENABLED: ${N8N_RUNNERS_ENABLED:-true}
       N8N_PYTHON_ENABLED: ${N8N_PYTHON_ENABLED:-false}
       NODES_EXCLUDE: ${NODES_EXCLUDE:-[]}
-      N8N_SECURE_COOKIE: "true"
+      N8N_SECURE_COOKIE: ${N8N_SECURE_COOKIE:-true}
       N8N_DIAGNOSTICS_ENABLED: "false"
       EXECUTIONS_DATA_SAVE_ON_ERROR: all
       EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
@@ -29,6 +28,8 @@ services:
     volumes:
       - n8n_data:/home/node/.n8n
       - ${LOCAL_VAULT_PATH}/automation:/automation
+    ports:
+      - "127.0.0.1:5678:5678"
 
   caddy:
     image: caddy:2
