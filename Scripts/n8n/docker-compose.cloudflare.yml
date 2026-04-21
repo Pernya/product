@@ -1,0 +1,9 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: n8n_cloudflared
+    restart: unless-stopped
+    depends_on:
+      - n8n
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+

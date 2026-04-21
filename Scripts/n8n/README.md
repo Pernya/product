@@ -19,13 +19,17 @@ Primary сценарий для Docker mode:
 ## Что входит в папку
 
 - `docker-compose.yml` — вариант для удалённого `n8n + Caddy`
+- `docker-compose.cloudflare.yml` — optional fallback для `Cloudflare Tunnel`
 - `Caddyfile` — TLS reverse proxy
 - `.env.example` — переменные окружения без секретов
+- `check_public_endpoint.sh` — быстрый DNS/HTTPS smoke test
+- `check_local_endpoint.sh` — локальная проверка UI через `127.0.0.1:5678`
 - `workflows/telegram_capture_v1.json` — импортируемый workflow blueprint
 - `workflows/README.md` — routing по доступным workflow mode
 - `workflows/telegram_capture_local_mode.md` — old native-macOS mode
 - `workflows/telegram_capture_queue_mode.md` — Docker-safe queue mode, пошагово по нодам
 - `workflows/telegram_capture_queue_mode.json` — импортируемый Docker-safe queue blueprint
+- `cloudflare_tunnel.md` — fallback-схема для public hostname через Cloudflare
 
 ## Поддерживаемые режимы
 
@@ -45,6 +49,49 @@ Primary сценарий для Docker mode:
 - локальный worker `Scripts/automation/codex_queue_worker.py`
 - queue-mode workflow из `workflows/telegram_capture_queue_mode.json`
 - при необходимости подробная расшифровка из `workflows/telegram_capture_queue_mode.md`
+- для direct exposure DNS должен реально резолвить `N8N_HOST`, это можно проверить через `./check_public_endpoint.sh`
+
+### 1a. Priority path: direct `A/AAAA + Caddy`
+
+Это основной путь.
+
+Нужно:
+
+- `A` record для `N8N_HOST` на публичный IPv4
+- при наличии IPv6 — `AAAA`
+- проброс `80/443` на машину с Docker
+- `docker-compose.yml` + `Caddyfile`
+
+Запуск:
+
+```bash
+cd /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/n8n
+docker compose up -d
+./check_public_endpoint.sh
+```
+
+Если публичный DNS ещё не готов, локально на этом Mac можно отдельно проверить UI:
+
+```bash
+cd /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/n8n
+./check_local_endpoint.sh
+```
+
+Это только локальная проверка. Для `Telegram Trigger` всё равно нужен реальный публичный DNS.
+
+### 1b. Fallback path: Cloudflare Tunnel
+
+Если direct exposure не получается, есть готовый fallback:
+
+- `docker-compose.cloudflare.yml`
+- `cloudflare_tunnel.md`
+
+Запуск:
+
+```bash
+cd /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/n8n
+docker compose -f docker-compose.yml -f docker-compose.cloudflare.yml up -d
+```
 
 ### 2. Native n8n + direct Codex
 
@@ -65,6 +112,34 @@ docker compose up -d
 3. для Docker queue mode импортируй `workflows/telegram_capture_queue_mode.json`
 4. подставь реальные credentials и переменные окружения
 5. активируй workflow
+
+Для direct exposure проверь:
+
+```bash
+cd /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/n8n
+./check_public_endpoint.sh
+```
+
+Для локального входа в UI до поднятия DNS:
+
+```bash
+cd /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/n8n
+./check_local_endpoint.sh
+```
+
+Потом добавь в `/etc/hosts`:
+
+```text
+127.0.0.1 n8n.pernyaev.ru
+```
+
+И открой:
+
+```text
+http://n8n.pernyaev.ru:5678/
+```
+
+Это не чинит webhook у Telegram, а только даёт локальный доступ к редактору `n8n`.
 
 ## Что должен делать workflow в Docker queue mode
 
