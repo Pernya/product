@@ -18,7 +18,7 @@ Core guarantees:
 
 ## Setup
 
-1. Create `Scripts/automation/.env` from `.env.example`.
+1. Create `Scripts/automation/.env` from the active template `Scripts/automation/.env.example`.
 2. Install worker dependencies:
 
 ```bash

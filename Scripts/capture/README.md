@@ -1,11 +1,11 @@
-# Local Capture Worker
+# Legacy Local Capture Worker
 
-Локальный worker обслуживает два совместимых режима:
+Этот контур оставлен как legacy reference. Он обслуживает два совместимых режима:
 
 - `Telegram -> local n8n -> local vault write -> Codex worker -> git push`
 - `Telegram -> n8n -> GitHub API -> Inbox/Telegram -> Codex worker -> git pull -> enrichment / filing`
 
-Основной сценарий теперь такой: `n8n` локально вызывает `Codex CLI` напрямую. `Ollama` больше не нужна для базовой работы.
+Для текущего production-контура этот путь больше не используется как основной. Канонический путь сейчас: `Scripts/n8n` + `Scripts/automation`.
 
 ## Что делает worker
 
@@ -28,7 +28,7 @@
 
 ## Установка
 
-1. Создайте `Scripts/capture/.env` на основе `.env.example`
+1. Создайте `Scripts/capture/.env` на основе `Scripts/capture/.env.legacy.example`
 2. Убедитесь, что локально работает `Codex CLI`
 3. Опционально настройте `Ollama`, только если хочешь offline fallback
 4. Установите зависимости voice-STT:
@@ -71,7 +71,7 @@ Worker не делает слепой `git add .`. Он:
 
 ## Что сейчас primary path
 
-- primary: `local n8n -> Execute Command -> run_codex_for_note.sh -> Codex CLI`
+- для текущего production-контура это уже не primary path
+- основной production-путь теперь: `Scripts/n8n` + `Scripts/automation`
+- local direct-exec path оставлен только как legacy reference
 - optional fallback: `Ollama`, только если явно включить `CAPTURE_USE_OLLAMA_FALLBACK=true`
-
-Если у тебя уже поднят локальный `n8n`, именно этот путь и нужно использовать.

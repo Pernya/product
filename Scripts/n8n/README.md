@@ -21,12 +21,12 @@ Primary сценарий для Docker mode:
 - `docker-compose.yml` — вариант для удалённого `n8n + Caddy`
 - `docker-compose.cloudflare.yml` — optional fallback для `Cloudflare Tunnel`
 - `Caddyfile` — TLS reverse proxy
-- `.env.example` — переменные окружения без секретов
+- `.env.example` — единственный активный env-шаблон для Docker queue mode
 - `check_public_endpoint.sh` — быстрый DNS/HTTPS smoke test
 - `check_local_endpoint.sh` — локальная проверка UI через `127.0.0.1:5678`
 - `workflows/telegram_capture_v1.json` — импортируемый workflow blueprint
 - `workflows/README.md` — routing по доступным workflow mode
-- `workflows/telegram_capture_local_mode.md` — old native-macOS mode
+- `workflows/telegram_capture_local_mode.md` — legacy native-macOS mode
 - `workflows/telegram_capture_queue_mode.md` — Docker-safe queue mode, пошагово по нодам
 - `workflows/telegram_capture_queue_mode.json` — импортируемый Docker-safe queue blueprint
 - `cloudflare_tunnel.md` — fallback-схема для public hostname через Cloudflare
@@ -46,6 +46,7 @@ Primary сценарий для Docker mode:
 - контейнер `n8n`
 - публичный `https://` URL поверх локального `n8n`
 - bind mount `${LOCAL_VAULT_PATH}/automation:/automation`
+- env из `Scripts/n8n/.env.example`
 - локальный worker `Scripts/automation/codex_queue_worker.py`
 - queue-mode workflow из `workflows/telegram_capture_queue_mode.json`
 - при необходимости подробная расшифровка из `workflows/telegram_capture_queue_mode.md`
@@ -110,7 +111,7 @@ docker compose up -d
 1. зайди в `https://<N8N_HOST>`
 2. создай Telegram credentials в `n8n`
 3. для Docker queue mode импортируй `workflows/telegram_capture_queue_mode.json`
-4. подставь реальные credentials и переменные окружения
+4. подставь реальные credentials и переменные окружения из `Scripts/n8n/.env`
 5. активируй workflow
 
 Для direct exposure проверь:

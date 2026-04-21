@@ -3,8 +3,8 @@
 ## Which mode to use
 
 - If `n8n` runs in Docker: use `telegram_capture_queue_mode.json` for import and `telegram_capture_queue_mode.md` as the step-by-step explainer
-- If `n8n` runs natively on macOS: use `telegram_capture_local_mode.md`
-- If you need old GitHub raw-ingress blueprint: use `telegram_capture_v1.json`
+- If `n8n` runs natively on macOS and you explicitly want the old direct-exec path: use `telegram_capture_local_mode.md` as a legacy reference
+- If you need the old GitHub raw-ingress blueprint: use `telegram_capture_v1.json` as legacy reference
 
 ## `telegram_capture_queue_mode.json`
 
@@ -31,7 +31,7 @@
    - `TELEGRAM_ALLOWED_GROUP_ID`
    - `AUTOMATION_QUEUE_ROOT`
 
-## `telegram_capture_v1.json`
+## `telegram_capture_v1.json` (legacy)
 
 Это импортируемый базовый blueprint для raw ingress. Для локального `n8n` его нужно довести до сценария:
 
@@ -58,7 +58,7 @@
    - `GITHUB_CAPTURE_BASE`
    - `GITHUB_ATTACHMENT_BASE`
 
-## Native macOS mode
+## Native macOS mode (legacy)
 
 Если `n8n` работает на том же Mac, где лежит vault, preferred схема такая:
 
@@ -72,7 +72,7 @@
 
 4. В `notePath` передавать абсолютный путь до только что созданной capture-note.
 
-Это даёт прямой сценарий `local n8n -> Codex -> git push` без Ollama и без отдельного polling-цикла для конкретного note.
+Это даёт прямой сценарий `local n8n -> Codex -> git push` без Ollama и без отдельного polling-цикла для конкретного note, но это больше не основной production-путь.
 
 Полная точная сборка local-mode по нодам лежит в:
 

@@ -107,7 +107,7 @@ flowchart TD
 - `Scripts/n8n/docker-compose.yml`
 - `Scripts/n8n/workflows/telegram_capture_queue_mode.md`
 - `Scripts/n8n/workflows/telegram_capture_v1.json`
-- `Scripts/capture/README.md`
+- `Scripts/capture/README.md` as legacy reference
 - `Scripts/capture/codex_capture_worker.py`
 - `Scripts/capture/stt_runner.py`
 - `Scripts/capture/com.pernya.obsidian-capture.plist`
