@@ -1,0 +1,1121 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Any
+from urllib.parse import urljoin, urlparse
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+import zipfile
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # pragma: no cover - Python < 3.11 fallback
+    import tomli as tomllib  # type: ignore
+
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+VAULT_ROOT = Path(os.getenv("OBSIDIAN_VAULT", str(SCRIPT_DIR.parents[1]))).resolve()
+QUEUE_ROOT = Path(os.getenv("AUTOMATION_QUEUE_ROOT", str(VAULT_ROOT / "automation"))).resolve()
+DEFAULT_REGISTRY = SCRIPT_DIR / "lecture_sources.toml"
+DEFAULT_STATE = QUEUE_ROOT / "state" / "lecture_sync_state.json"
+
+SUPPORTED_TEXT_EXTENSIONS = {".txt", ".md", ".html", ".htm", ".srt", ".vtt"}
+SUPPORTED_SLIDE_EXTENSIONS = {".pptx"}
+SUPPORTED_DOCUMENT_EXTENSIONS = {".pdf"}
+SUPPORTED_MEDIA_EXTENSIONS = {".mp3", ".mp4", ".m4a", ".wav", ".ogg", ".webm", ".mov", ".mkv"}
+SUPPORTED_FILE_EXTENSIONS = (
+    SUPPORTED_TEXT_EXTENSIONS
+    | SUPPORTED_SLIDE_EXTENSIONS
+    | SUPPORTED_DOCUMENT_EXTENSIONS
+    | SUPPORTED_MEDIA_EXTENSIONS
+)
+PPTX_NAMESPACE = {
+    "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+    "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
+}
+TOKEN_RE = re.compile(r"[\wА-Яа-яЁё-]{3,}", re.UNICODE)
+MAX_NOTE_EXCERPT = 1200
+
+
+@dataclass
+class SourceConfig:
+    source_id: str
+    enabled: bool
+    platform: str
+    course: str
+    domain_candidate: str
+    raw_note_folder: Path
+    source_folder: Path
+    inventory_mode: str
+    inventory_url: str | None
+    inventory_path: Path | None
+    inventory_snapshot_path: Path | None
+    watch_folders: list[Path]
+    include_text_patterns: list[str]
+    include_url_patterns: list[str]
+    exclude_text_patterns: list[str]
+    exclude_url_patterns: list[str]
+    integration_targets: list[str]
+    tags: list[str]
+    download_remote: bool
+    queue_without_text: bool
+    cookie_env: str | None
+    headers_env: str | None
+    browser_profile_dir: str | None
+    browser_channel: str | None
+    chrome_root: Path | None
+    notes_subdir_by_month: bool
+
+
+@dataclass
+class LectureItem:
+    item_id: str
+    title: str
+    ref: str
+    ref_kind: str
+    lecture_date: str | None
+    source_url: str | None
+    artifact_path: Path | None
+    discovered_at: str
+
+
+@dataclass
+class MaterializeResult:
+    note_path: Path
+    note_created: bool
+    note_updated: bool
+    transcript_status: str
+    has_extracted_text: bool
+    artifact_path: Path | None
+
+
+class AnchorCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self._current_href: str | None = None
+        self._current_text: list[str] = []
+        self.anchors: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "a":
+            return
+        attr_map = {key.lower(): value for key, value in attrs}
+        href = (attr_map.get("href") or "").strip()
+        if not href:
+            return
+        self._current_href = href
+        self._current_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._current_href is None:
+            return
+        self._current_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() != "a" or self._current_href is None:
+            return
+        text = clean_whitespace(" ".join(self._current_text))
+        self.anchors.append((self._current_href, text))
+        self._current_href = None
+        self._current_text = []
+
+
+class TextExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.chunks: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        if not data.strip():
+            return
+        self.chunks.append(data)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() in {"p", "div", "br", "li", "h1", "h2", "h3", "h4"}:
+            self.chunks.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in {"p", "div", "li", "section", "article"}:
+            self.chunks.append("\n")
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def clean_whitespace(value: str) -> str:
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def slugify(value: str, limit: int = 80) -> str:
+    value = re.sub(r"[^\w\s-]", "", value, flags=re.UNICODE).strip().lower()
+    value = re.sub(r"[-\s]+", "-", value)
+    return value[:limit] or "lecture"
+
+
+def safe_task_id(value: str) -> str:
+    normalized = re.sub(r"[^A-Za-z0-9._-]+", "_", value).strip("._-")
+    return normalized or "lecture_task"
+
+
+def tokenize(value: str) -> set[str]:
+    return {token.lower() for token in TOKEN_RE.findall(value)}
+
+
+def ensure_dir(path: Path) -> None:
+    path.mkdir(parents=True, exist_ok=True)
+
+
+def resolve_path(value: str | None) -> Path | None:
+    if not value:
+        return None
+    candidate = Path(value).expanduser()
+    if candidate.is_absolute():
+        return candidate.resolve()
+    return (VAULT_ROOT / candidate).resolve()
+
+
+def to_vault_relative(path: Path | None) -> str:
+    if path is None:
+        return ""
+    try:
+        return path.resolve().relative_to(VAULT_ROOT).as_posix()
+    except Exception:
+        return str(path)
+
+
+def load_registry(path: Path) -> list[SourceConfig]:
+    if not path.exists():
+        raise SystemExit(f"Registry file does not exist: {path}")
+
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    items = data.get("source", [])
+    if not isinstance(items, list):
+        raise SystemExit("Registry must contain [[source]] entries.")
+
+    configs: list[SourceConfig] = []
+    for raw in items:
+        if not isinstance(raw, dict):
+            continue
+        raw_note_folder = resolve_path(str(raw.get("raw_note_folder", "")).strip())
+        if raw_note_folder is None:
+            raise SystemExit("Each source must define raw_note_folder.")
+        source_folder = resolve_path(str(raw.get("source_folder", "")).strip())
+        if source_folder is None:
+            source_folder = (raw_note_folder.parent / "_source" / "lectures" / str(raw.get("id", "source"))).resolve()
+
+        inventory_path = resolve_path(str(raw.get("inventory_path", "")).strip())
+        inventory_snapshot_path = resolve_path(str(raw.get("inventory_snapshot_path", "")).strip())
+        if inventory_snapshot_path is None:
+            inventory_snapshot_path = (source_folder / "_inventory" / f"{str(raw.get('id', 'source')).strip()}.html").resolve()
+        watch_folders = [path for path in (resolve_path(str(value)) for value in raw.get("watch_folders", [])) if path]
+        configs.append(
+            SourceConfig(
+                source_id=str(raw.get("id", "")).strip(),
+                enabled=bool(raw.get("enabled", False)),
+                platform=str(raw.get("platform", "")).strip() or "unknown",
+                course=str(raw.get("course", "")).strip() or str(raw.get("id", "")).strip(),
+                domain_candidate=str(raw.get("domain_candidate", "")).strip() or raw_note_folder.parent.name,
+                raw_note_folder=raw_note_folder,
+                source_folder=source_folder,
+                inventory_mode=str(raw.get("inventory_mode", "")).strip() or "directory_scan",
+                inventory_url=str(raw.get("inventory_url", "")).strip() or None,
+                inventory_path=inventory_path,
+                inventory_snapshot_path=inventory_snapshot_path,
+                watch_folders=watch_folders,
+                include_text_patterns=[str(item) for item in raw.get("include_text_patterns", [])],
+                include_url_patterns=[str(item) for item in raw.get("include_url_patterns", [])],
+                exclude_text_patterns=[str(item) for item in raw.get("exclude_text_patterns", [])],
+                exclude_url_patterns=[str(item) for item in raw.get("exclude_url_patterns", [])],
+                integration_targets=[str(item) for item in raw.get("integration_targets", [])],
+                tags=[str(item) for item in raw.get("tags", [])],
+                download_remote=bool(raw.get("download_remote", False)),
+                queue_without_text=bool(raw.get("queue_without_text", False)),
+                cookie_env=str(raw.get("cookie_env", "")).strip() or None,
+                headers_env=str(raw.get("headers_env", "")).strip() or None,
+                browser_profile_dir=str(raw.get("browser_profile_dir", "")).strip() or None,
+                browser_channel=str(raw.get("browser_channel", "")).strip() or "chrome",
+                chrome_root=resolve_path(str(raw.get("chrome_root", "")).strip()),
+                notes_subdir_by_month=bool(raw.get("notes_subdir_by_month", True)),
+            )
+        )
+
+    seen_ids: set[str] = set()
+    for config in configs:
+        if not config.source_id:
+            raise SystemExit("Each source must define id.")
+        if config.source_id in seen_ids:
+            raise SystemExit(f"Duplicate source id: {config.source_id}")
+        seen_ids.add(config.source_id)
+    return configs
+
+
+def load_state(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {"version": 1, "sources": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_state(path: Path, state: dict[str, Any]) -> None:
+    ensure_dir(path.parent)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        json.dump(state, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+        temp_path = Path(handle.name)
+    temp_path.replace(path)
+
+
+def extract_date(value: str) -> str | None:
+    patterns = [
+        re.compile(r"\b(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})\b"),
+        re.compile(r"\b(\d{1,2})[.](\d{1,2})[.](20\d{2})\b"),
+    ]
+    for pattern in patterns:
+        match = pattern.search(value)
+        if not match:
+            continue
+        if pattern.pattern.startswith(r"\b(20"):
+            year, month, day = match.groups()
+        else:
+            day, month, year = match.groups()
+        return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
+    return None
+
+
+def hash_item(source_id: str, ref: str, title: str) -> str:
+    digest = hashlib.sha1(f"{source_id}|{ref}|{title}".encode("utf-8")).hexdigest()
+    return f"{source_id}-{digest[:14]}"
+
+
+def compile_patterns(values: list[str]) -> list[re.Pattern[str]]:
+    return [re.compile(value, re.IGNORECASE) for value in values if value.strip()]
+
+
+def matches_item(
+    title: str,
+    ref: str,
+    include_text: list[re.Pattern[str]],
+    include_url: list[re.Pattern[str]],
+    exclude_text: list[re.Pattern[str]],
+    exclude_url: list[re.Pattern[str]],
+) -> bool:
+    title_value = title or ""
+    ref_value = ref or ""
+
+    if include_text and not any(pattern.search(title_value) for pattern in include_text):
+        if not include_url or not any(pattern.search(ref_value) for pattern in include_url):
+            return False
+    elif include_url and not any(pattern.search(ref_value) for pattern in include_url):
+        if include_text and not any(pattern.search(title_value) for pattern in include_text):
+            return False
+
+    if any(pattern.search(title_value) for pattern in exclude_text):
+        return False
+    if any(pattern.search(ref_value) for pattern in exclude_url):
+        return False
+    return True
+
+
+def read_remote_text(url: str, source: SourceConfig) -> str:
+    headers: dict[str, str] = {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+        "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+    }
+    browser_cookie_header = load_browser_cookie_header(url, source)
+    if browser_cookie_header:
+        headers["Cookie"] = browser_cookie_header
+    if source.cookie_env:
+        cookie = os.getenv(source.cookie_env, "").strip()
+        if cookie:
+            headers["Cookie"] = cookie
+    if source.headers_env:
+        raw = os.getenv(source.headers_env, "").strip()
+        if raw:
+            try:
+                extra = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                raise SystemExit(f"{source.headers_env} must contain valid JSON headers.") from exc
+            if isinstance(extra, dict):
+                headers.update({str(key): str(value) for key, value in extra.items()})
+
+    request = Request(url, headers=headers)
+    with urlopen(request, timeout=30) as response:
+        charset = response.headers.get_content_charset() or "utf-8"
+        return response.read().decode(charset, errors="replace")
+
+
+def load_browser_cookie_header(url: str, source: SourceConfig) -> str | None:
+    if not source.browser_profile_dir:
+        return None
+    try:
+        import browser_cookie3  # type: ignore
+    except Exception as exc:
+        raise SystemExit(
+            "browser_cookie3 is required for browser-backed sources. "
+            "Use Scripts/automation/run_lecture_sync.sh or install browser-cookie3 in the active Python runtime."
+        ) from exc
+
+    chrome_root = source.chrome_root or (Path.home() / "Library/Application Support/Google/Chrome")
+    cookie_file = chrome_root / source.browser_profile_dir / "Cookies"
+    if not cookie_file.exists():
+        raise SystemExit(f"{source.source_id}: cookie file does not exist: {cookie_file}")
+
+    domain = urlparse(url).hostname or ""
+    jar = browser_cookie3.chrome(cookie_file=str(cookie_file), domain_name=domain)
+    parts = [f"{cookie.name}={cookie.value}" for cookie in jar if cookie.value]
+    return "; ".join(parts) if parts else None
+
+
+def discover_from_html(source: SourceConfig, html_text: str, base_url: str | None) -> list[LectureItem]:
+    collector = AnchorCollector()
+    collector.feed(html_text)
+    include_text = compile_patterns(source.include_text_patterns)
+    include_url = compile_patterns(source.include_url_patterns)
+    exclude_text = compile_patterns(source.exclude_text_patterns)
+    exclude_url = compile_patterns(source.exclude_url_patterns)
+
+    items: dict[str, LectureItem] = {}
+    discovered_at = utc_now()
+    for href, text in collector.anchors:
+        resolved = urljoin(base_url, href) if base_url else href
+        title = text or guess_title_from_ref(resolved)
+        if not matches_item(title, resolved, include_text, include_url, exclude_text, exclude_url):
+            continue
+        lecture_date = extract_date(f"{title} {resolved}")
+        item = LectureItem(
+            item_id=hash_item(source.source_id, resolved, title),
+            title=title,
+            ref=resolved,
+            ref_kind="url",
+            lecture_date=lecture_date,
+            source_url=resolved if resolved.startswith("http") else base_url,
+            artifact_path=None,
+            discovered_at=discovered_at,
+        )
+        items[item.item_id] = item
+    return sorted(items.values(), key=lambda item: item.title.lower())
+
+
+def guess_title_from_ref(ref: str) -> str:
+    parsed = urlparse(ref)
+    last = parsed.path.rstrip("/").split("/")[-1]
+    last = re.sub(r"[-_]+", " ", last)
+    last = re.sub(r"\.[A-Za-z0-9]{2,5}$", "", last)
+    return clean_whitespace(last) or "Untitled lecture"
+
+
+def discover_from_directory(source: SourceConfig) -> list[LectureItem]:
+    items: list[LectureItem] = []
+    discovered_at = utc_now()
+    roots = source.watch_folders or [source.source_folder]
+    seen: set[Path] = set()
+    for root in roots:
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob("*")):
+            if not path.is_file():
+                continue
+            if path.suffix.lower() not in SUPPORTED_FILE_EXTENSIONS:
+                continue
+            resolved = path.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            title = re.sub(r"[_-]+", " ", path.stem)
+            items.append(
+                LectureItem(
+                    item_id=hash_item(source.source_id, str(resolved), title),
+                    title=clean_whitespace(title),
+                    ref=str(resolved),
+                    ref_kind="file",
+                    lecture_date=extract_date(path.name),
+                    source_url=None,
+                    artifact_path=resolved,
+                    discovered_at=discovered_at,
+                )
+            )
+    return items
+
+
+def discover_from_json_manifest(source: SourceConfig, payload: str, base_url: str | None) -> list[LectureItem]:
+    raw = json.loads(payload)
+    items: list[LectureItem] = []
+    discovered_at = utc_now()
+    if not isinstance(raw, list):
+        return items
+    for entry in raw:
+        if not isinstance(entry, dict):
+            continue
+        title = clean_whitespace(str(entry.get("title", "")))
+        ref = clean_whitespace(str(entry.get("url", "") or entry.get("path", "")))
+        if not title and not ref:
+            continue
+        if not title:
+            title = guess_title_from_ref(ref)
+        resolved_ref = urljoin(base_url, ref) if base_url and ref.startswith("/") else ref
+        artifact_path = resolve_path(str(entry.get("artifact_path", "")).strip())
+        lecture_date = str(entry.get("date", "")).strip() or extract_date(f"{title} {resolved_ref}")
+        ref_kind = "url" if resolved_ref.startswith("http") else "file"
+        items.append(
+            LectureItem(
+                item_id=hash_item(source.source_id, resolved_ref or title, title),
+                title=title,
+                ref=resolved_ref or title,
+                ref_kind=ref_kind,
+                lecture_date=lecture_date or None,
+                source_url=resolved_ref if resolved_ref.startswith("http") else base_url,
+                artifact_path=artifact_path,
+                discovered_at=discovered_at,
+            )
+        )
+    return items
+
+
+def discover_items(source: SourceConfig) -> list[LectureItem]:
+    mode = source.inventory_mode
+    if mode == "directory_scan":
+        return discover_from_directory(source)
+    if mode == "html_url":
+        if not source.inventory_url:
+            return []
+        html_text = read_remote_text(source.inventory_url, source)
+        return discover_from_html(source, html_text, source.inventory_url)
+    if mode == "local_html":
+        if not source.inventory_path or not source.inventory_path.exists():
+            return []
+        html_text = source.inventory_path.read_text(encoding="utf-8", errors="replace")
+        base_url = source.inventory_url or None
+        return discover_from_html(source, html_text, base_url)
+    if mode == "browser_session_html":
+        html_path = snapshot_browser_inventory(source)
+        if not html_path.exists():
+            return []
+        html_text = html_path.read_text(encoding="utf-8", errors="replace")
+        base_url = source.inventory_url or None
+        return discover_from_html(source, html_text, base_url)
+    if mode == "json_manifest":
+        if source.inventory_url:
+            payload = read_remote_text(source.inventory_url, source)
+            return discover_from_json_manifest(source, payload, source.inventory_url)
+        if source.inventory_path and source.inventory_path.exists():
+            payload = source.inventory_path.read_text(encoding="utf-8", errors="replace")
+            return discover_from_json_manifest(source, payload, None)
+        return []
+    raise SystemExit(f"Unsupported inventory mode: {mode}")
+
+
+def snapshot_browser_inventory(source: SourceConfig) -> Path:
+    if not source.inventory_url:
+        raise SystemExit(f"{source.source_id}: inventory_url is required for browser_session_html.")
+    if not source.browser_profile_dir:
+        raise SystemExit(f"{source.source_id}: browser_profile_dir is required for browser_session_html.")
+
+    output_html = source.inventory_snapshot_path
+    if output_html is None:
+        raise SystemExit(f"{source.source_id}: inventory_snapshot_path could not be resolved.")
+    output_json = output_html.with_suffix(".json")
+    ensure_dir(output_html.parent)
+
+    cmd = [
+        "npm",
+        "exec",
+        "--yes",
+        "--package=playwright",
+        "--",
+        "node",
+        str(SCRIPT_DIR / "browser_session_snapshot.js"),
+        "--url",
+        source.inventory_url,
+        "--output-html",
+        str(output_html),
+        "--output-json",
+        str(output_json),
+        "--profile-dir",
+        source.browser_profile_dir,
+        "--channel",
+        source.browser_channel or "chrome",
+    ]
+    chrome_root = source.chrome_root or (Path.home() / "Library/Application Support/Google/Chrome")
+    cmd.extend(["--chrome-root", str(chrome_root)])
+    completed = subprocess.run(cmd, cwd=VAULT_ROOT, capture_output=True, text=True, check=False)
+    if completed.returncode != 0:
+        raise SystemExit(
+            f"{source.source_id}: browser session snapshot failed.\nSTDOUT:\n{completed.stdout}\nSTDERR:\n{completed.stderr}"
+        )
+    return output_html
+
+
+def find_candidate_artifact(source: SourceConfig, item: LectureItem) -> Path | None:
+    if item.artifact_path and item.artifact_path.exists():
+        return item.artifact_path.resolve()
+
+    if item.ref_kind == "url" and source.download_remote and is_downloadable_url(item.ref):
+        return download_remote_artifact(source, item)
+
+    if not source.watch_folders:
+        return None
+
+    item_tokens = tokenize(item.title)
+    if item.lecture_date:
+        item_tokens |= tokenize(item.lecture_date)
+    best_score = 0
+    best_path: Path | None = None
+    for root in source.watch_folders:
+        if not root.exists():
+            continue
+        for path in root.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in SUPPORTED_FILE_EXTENSIONS:
+                continue
+            path_tokens = tokenize(path.stem)
+            score = len(item_tokens & path_tokens)
+            if item.lecture_date and item.lecture_date in path.name:
+                score += 3
+            if score > best_score:
+                best_score = score
+                best_path = path.resolve()
+    if best_score >= 2:
+        return best_path
+    return None
+
+
+def is_downloadable_url(url: str) -> bool:
+    suffix = Path(urlparse(url).path).suffix.lower()
+    return suffix in SUPPORTED_FILE_EXTENSIONS
+
+
+def download_remote_artifact(source: SourceConfig, item: LectureItem) -> Path | None:
+    target_dir = stage_dir(source, item)
+    ensure_dir(target_dir)
+    filename = Path(urlparse(item.ref).path).name or f"{slugify(item.title)}.bin"
+    target = target_dir / filename
+    if target.exists():
+        return target
+
+    headers = {"User-Agent": "Codex Lecture Sync/1.0"}
+    if source.cookie_env:
+        cookie = os.getenv(source.cookie_env, "").strip()
+        if cookie:
+            headers["Cookie"] = cookie
+    if source.headers_env:
+        raw = os.getenv(source.headers_env, "").strip()
+        if raw:
+            extra = json.loads(raw)
+            if isinstance(extra, dict):
+                headers.update({str(key): str(value) for key, value in extra.items()})
+
+    request = Request(item.ref, headers=headers)
+    with urlopen(request, timeout=60) as response, target.open("wb") as handle:
+        shutil.copyfileobj(response, handle)
+    return target
+
+
+def stage_dir(source: SourceConfig, item: LectureItem) -> Path:
+    date_value = item.lecture_date or utc_now()[:10]
+    year, month, *_ = date_value.split("-")
+    return source.source_folder / year / month / slugify(item.title)
+
+
+def stage_artifact(source: SourceConfig, item: LectureItem, artifact_path: Path | None) -> Path | None:
+    if artifact_path is None:
+        return None
+    resolved = artifact_path.resolve()
+    try:
+        resolved.relative_to(VAULT_ROOT)
+        return resolved
+    except Exception:
+        pass
+
+    target_dir = stage_dir(source, item)
+    ensure_dir(target_dir)
+    target = target_dir / resolved.name
+    if not target.exists():
+        shutil.copy2(resolved, target)
+    return target
+
+
+def html_to_text(payload: str) -> str:
+    parser = TextExtractor()
+    parser.feed(payload)
+    text = html.unescape("".join(parser.chunks))
+    lines = [clean_whitespace(line) for line in text.splitlines()]
+    return "\n".join(line for line in lines if line)
+
+
+def read_caption_file(path: Path) -> str:
+    lines: list[str] = []
+    for raw_line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.isdigit():
+            continue
+        if line.upper() == "WEBVTT":
+            continue
+        if "-->" in line:
+            lines.append(f"[{line}]")
+            continue
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def extract_pptx_text(path: Path) -> str:
+    chunks: list[str] = []
+    with zipfile.ZipFile(path) as archive:
+        slide_names = sorted(name for name in archive.namelist() if name.startswith("ppt/slides/slide") and name.endswith(".xml"))
+        for index, name in enumerate(slide_names, start=1):
+            data = archive.read(name)
+            root = ET.fromstring(data)
+            texts = [node.text.strip() for node in root.findall(".//a:t", PPTX_NAMESPACE) if node.text and node.text.strip()]
+            if not texts:
+                continue
+            chunks.append(f"### Slide {index}")
+            chunks.append("\n".join(texts))
+    return "\n\n".join(chunks).strip()
+
+
+def extract_pdf_text(path: Path) -> tuple[str, str]:
+    if shutil.which("pdftotext") is None:
+        return ("", "artifact_saved_needs_pdf_ocr")
+    with tempfile.TemporaryDirectory() as temp_dir:
+        output = Path(temp_dir) / "out.txt"
+        cmd = ["pdftotext", "-layout", str(path), str(output)]
+        completed = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if completed.returncode != 0 or not output.exists():
+            return ("", "artifact_saved_pdf_extract_failed")
+        text = output.read_text(encoding="utf-8", errors="replace").strip()
+        return (text, "pdf_text_extracted" if text else "artifact_saved_pdf_empty")
+
+
+def transcribe_media(path: Path) -> tuple[str, str]:
+    try:
+        from faster_whisper import WhisperModel
+    except Exception:
+        return ("", "artifact_saved_needs_stt_runtime")
+
+    input_path = path
+    temp_wav: Path | None = None
+    if path.suffix.lower() != ".wav":
+        if shutil.which("ffmpeg") is None:
+            return ("", "artifact_saved_needs_ffmpeg")
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as handle:
+            temp_wav = Path(handle.name)
+        cmd = ["ffmpeg", "-y", "-i", str(path), "-vn", "-ac", "1", "-ar", "16000", str(temp_wav)]
+        completed = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if completed.returncode != 0:
+            temp_wav.unlink(missing_ok=True)
+            return ("", "artifact_saved_ffmpeg_failed")
+        input_path = temp_wav
+
+    try:
+        model_name = os.getenv("WHISPER_MODEL", "small")
+        device = os.getenv("WHISPER_DEVICE", "cpu")
+        model = WhisperModel(model_name, device=device, compute_type="int8")
+        segments, _ = model.transcribe(str(input_path), beam_size=5, vad_filter=True)
+        rendered: list[str] = []
+        for segment in segments:
+            text = clean_whitespace(segment.text)
+            if not text:
+                continue
+            rendered.append(f"[{seconds_to_clock(segment.start)}] {text}")
+        transcript = "\n".join(rendered).strip()
+        return (transcript, "media_transcribed" if transcript else "artifact_saved_media_empty")
+    except Exception:
+        return ("", "artifact_saved_stt_failed")
+    finally:
+        if temp_wav is not None:
+            temp_wav.unlink(missing_ok=True)
+
+
+def seconds_to_clock(value: float) -> str:
+    whole = int(value)
+    hours, remainder = divmod(whole, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    if hours:
+        return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+    return f"{minutes:02d}:{seconds:02d}"
+
+
+def extract_text_from_artifact(path: Path | None) -> tuple[str, str]:
+    if path is None or not path.exists():
+        return ("", "metadata_only")
+    suffix = path.suffix.lower()
+    if suffix in {".txt", ".md"}:
+        text = path.read_text(encoding="utf-8", errors="replace").strip()
+        return (text, "text_file_imported" if text else "text_file_empty")
+    if suffix in {".html", ".htm"}:
+        text = html_to_text(path.read_text(encoding="utf-8", errors="replace"))
+        return (text, "html_text_extracted" if text else "html_empty")
+    if suffix in {".srt", ".vtt"}:
+        text = read_caption_file(path)
+        return (text, "captions_imported" if text else "captions_empty")
+    if suffix in SUPPORTED_SLIDE_EXTENSIONS:
+        text = extract_pptx_text(path)
+        return (text, "slides_text_extracted" if text else "slides_empty")
+    if suffix in SUPPORTED_DOCUMENT_EXTENSIONS:
+        return extract_pdf_text(path)
+    if suffix in SUPPORTED_MEDIA_EXTENSIONS:
+        return transcribe_media(path)
+    return ("", "artifact_saved_unsupported")
+
+
+def note_path_for_item(source: SourceConfig, item: LectureItem, existing_path: str | None) -> Path:
+    if existing_path:
+        candidate = resolve_path(existing_path)
+        if candidate is not None:
+            return candidate
+    date_value = item.lecture_date or utc_now()[:10]
+    target_dir = source.raw_note_folder
+    if source.notes_subdir_by_month:
+        year, month, *_ = date_value.split("-")
+        target_dir = target_dir / year / month
+    ensure_dir(target_dir)
+    return target_dir / f"{date_value} - lecture raw - {slugify(item.title)}.md"
+
+
+def yaml_scalar(value: Any) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if value is None:
+        return '""'
+    text = str(value).replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{text}"'
+
+
+def dump_frontmatter(payload: dict[str, Any]) -> str:
+    order = [
+        "title",
+        "kind",
+        "domain",
+        "status",
+        "processed",
+        "capture_source",
+        "capture_type",
+        "capture_stage",
+        "platform",
+        "course",
+        "lecture_date",
+        "domain_candidate",
+        "source_item_id",
+        "source_url",
+        "artifact_path",
+        "transcript_status",
+        "integration_targets",
+        "tags",
+    ]
+    lines = ["---"]
+    for key in order:
+        if key not in payload:
+            continue
+        value = payload[key]
+        if isinstance(value, list):
+            lines.append(f"{key}:")
+            for item in value:
+                lines.append(f"  - {yaml_scalar(item)}")
+        else:
+            lines.append(f"{key}: {yaml_scalar(value)}")
+    lines.append("---")
+    return "\n".join(lines)
+
+
+def render_note(source: SourceConfig, item: LectureItem, artifact_path: Path | None, extracted_text: str, transcript_status: str) -> str:
+    lecture_date = item.lecture_date or ""
+    note_title = f"Лекция - {source.course} - {lecture_date or item.title} - raw transcript"
+    frontmatter = dump_frontmatter(
+        {
+            "title": note_title,
+            "kind": "capture",
+            "domain": "cross-domain",
+            "status": "raw",
+            "processed": False,
+            "capture_source": "lecture-sync",
+            "capture_type": "lecture",
+            "capture_stage": "raw",
+            "platform": source.platform,
+            "course": source.course,
+            "lecture_date": lecture_date,
+            "domain_candidate": source.domain_candidate,
+            "source_item_id": item.item_id,
+            "source_url": item.source_url or item.ref if item.ref_kind == "url" else "",
+            "artifact_path": to_vault_relative(artifact_path) or str(artifact_path or ""),
+            "transcript_status": transcript_status,
+            "integration_targets": source.integration_targets,
+            "tags": [
+                "technical-product-management",
+                "lecture-capture",
+                source.platform,
+                *source.tags,
+            ],
+        }
+    )
+    context_lines = [
+        "# Контекст",
+        f"- курс: {source.course}",
+        f"- платформа: {source.platform}",
+        f"- domain candidate: {source.domain_candidate}",
+        f"- source item: `{item.item_id}`",
+        f"- source ref: {item.ref}",
+        f"- lecture date: {lecture_date or '-'}",
+        f"- artifact path: {to_vault_relative(artifact_path) or artifact_path or '-'}",
+        "",
+        "# Интеграция в vault",
+    ]
+    if source.integration_targets:
+        context_lines.extend(f"- {target}" for target in source.integration_targets)
+    else:
+        context_lines.append("- цели интеграции будут определены при enrichment")
+
+    context_lines.extend(
+        [
+            "",
+            "# Raw Text",
+        ]
+    )
+    if extracted_text.strip():
+        context_lines.append(extracted_text.strip())
+    else:
+        context_lines.extend(
+            [
+                "> [!warning]",
+                "> Автоматический sync создал только карточку источника. Для полного raw text нужен доступный артефакт: captions, text/html, pptx/pdf или media для транскриба.",
+            ]
+        )
+
+    context_lines.extend(
+        [
+            "",
+            "# Что интегрировать в vault",
+            "- темы:",
+            "- термины:",
+            "- задачи и кейсы:",
+            "- формулы и ограничения:",
+            "- ссылки на target notes:",
+        ]
+    )
+    return frontmatter + "\n\n" + "\n".join(context_lines).rstrip() + "\n"
+
+
+def materialize_item(
+    source: SourceConfig,
+    item: LectureItem,
+    source_state: dict[str, Any],
+    dry_run: bool,
+) -> MaterializeResult:
+    existing = source_state.get(item.item_id, {})
+    candidate_artifact = find_candidate_artifact(source, item)
+    staged_artifact = stage_artifact(source, item, candidate_artifact) if not dry_run else candidate_artifact
+    extracted_text, transcript_status = extract_text_from_artifact(staged_artifact)
+    note_path = note_path_for_item(source, item, existing.get("note_path"))
+    payload = render_note(source, item, staged_artifact, extracted_text, transcript_status)
+
+    note_created = False
+    note_updated = False
+    if note_path.exists():
+        current = note_path.read_text(encoding="utf-8")
+        if current != payload:
+            note_updated = True
+            if not dry_run:
+                note_path.write_text(payload, encoding="utf-8")
+    else:
+        note_created = True
+        if not dry_run:
+            ensure_dir(note_path.parent)
+            note_path.write_text(payload, encoding="utf-8")
+
+    return MaterializeResult(
+        note_path=note_path,
+        note_created=note_created,
+        note_updated=note_updated,
+        transcript_status=transcript_status,
+        has_extracted_text=bool(extracted_text.strip()),
+        artifact_path=staged_artifact,
+    )
+
+
+def queue_task_exists(task_id: str) -> bool:
+    safe_id = safe_task_id(task_id)
+    for folder in ("inbox", "processing", "done", "failed", "state", "results"):
+        target = QUEUE_ROOT / folder / f"task-{safe_id}.json"
+        if target.exists():
+            return True
+    return False
+
+
+def create_codex_task(source: SourceConfig, item: LectureItem, materialized: MaterializeResult, dry_run: bool) -> str | None:
+    if not materialized.has_extracted_text and not source.queue_without_text:
+        return None
+
+    note_rel = to_vault_relative(materialized.note_path)
+    task_id = safe_task_id(f"lecture_sync_{item.item_id}")
+    if queue_task_exists(task_id):
+        return task_id
+
+    prompt = "\n".join(
+        [
+            "Обработай raw lecture note внутри Obsidian vault.",
+            f"Путь: {note_rel}",
+            f"Платформа: {source.platform}",
+            f"Курс: {source.course}",
+            f"Домен: {source.domain_candidate}",
+            "",
+            "Что нужно сделать:",
+            "1. Не удаляя raw text, нормализовать note: выделить темы, термины, формулы, задачи, кейсы и Q&A.",
+            "2. Если материала достаточно, создать или обновить domain draft в соответствующем домене рядом с canonical notes.",
+            "3. Сохранить ссылки на target notes и явно указать, что ещё осталось недоразобранным.",
+            "4. При необходимости обновить coverage/source map соответствующего домена, но не трогать unrelated notes.",
+        ]
+    )
+
+    payload = {
+        "task_id": task_id,
+        "created_at": utc_now(),
+        "source": "lecture-sync",
+        "type": "codex_job",
+        "payload": {
+            "prompt": prompt,
+        },
+    }
+
+    if dry_run:
+        return task_id
+
+    inbox_dir = QUEUE_ROOT / "inbox"
+    ensure_dir(inbox_dir)
+    tmp_path = inbox_dir / f"task-{task_id}.tmp"
+    final_path = inbox_dir / f"task-{task_id}.json"
+    tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp_path.replace(final_path)
+    return task_id
+
+
+def process_source(source: SourceConfig, state: dict[str, Any], dry_run: bool) -> dict[str, int]:
+    ensure_dir(source.raw_note_folder)
+    ensure_dir(source.source_folder)
+
+    source_bucket = state.setdefault("sources", {}).setdefault(source.source_id, {"items": {}, "last_run_at": None})
+    items = discover_items(source)
+
+    summary = {
+        "discovered": 0,
+        "notes_created": 0,
+        "notes_updated": 0,
+        "tasks_queued": 0,
+    }
+    seen_ids: set[str] = set()
+    for item in items:
+        seen_ids.add(item.item_id)
+        existing = source_bucket["items"].get(item.item_id)
+        if existing is None:
+            summary["discovered"] += 1
+            source_bucket["items"][item.item_id] = {}
+        materialized = materialize_item(source, item, source_bucket["items"], dry_run)
+        task_id = create_codex_task(source, item, materialized, dry_run)
+
+        record = source_bucket["items"][item.item_id]
+        record.update(
+            {
+                "title": item.title,
+                "ref": item.ref,
+                "ref_kind": item.ref_kind,
+                "lecture_date": item.lecture_date,
+                "discovered_at": existing.get("discovered_at", item.discovered_at) if existing else item.discovered_at,
+                "last_seen_at": utc_now(),
+                "source_url": item.source_url,
+                "note_path": to_vault_relative(materialized.note_path),
+                "artifact_path": to_vault_relative(materialized.artifact_path) or str(materialized.artifact_path or ""),
+                "transcript_status": materialized.transcript_status,
+                "has_extracted_text": materialized.has_extracted_text,
+                "queued_task_id": task_id or record.get("queued_task_id", ""),
+            }
+        )
+        if materialized.note_created:
+            summary["notes_created"] += 1
+        if materialized.note_updated:
+            summary["notes_updated"] += 1
+        previous_task_id = existing.get("queued_task_id") if existing else ""
+        if task_id and task_id != previous_task_id:
+            summary["tasks_queued"] += 1
+
+    source_bucket["last_run_at"] = utc_now()
+    source_bucket["known_item_ids"] = sorted(seen_ids)
+    return summary
+
+
+def print_status(state: dict[str, Any]) -> int:
+    sources = state.get("sources", {})
+    if not sources:
+        print("No lecture sync state yet.")
+        return 0
+    for source_id, payload in sorted(sources.items()):
+        items = payload.get("items", {})
+        with_text = sum(1 for item in items.values() if item.get("has_extracted_text"))
+        queued = sum(1 for item in items.values() if item.get("queued_task_id"))
+        print(f"{source_id}: items={len(items)} with_text={with_text} queued={queued} last_run_at={payload.get('last_run_at', '-')}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Sync lectures into Obsidian raw notes and automation queue.")
+    parser.add_argument("command", choices=["run", "status"], nargs="?", default="run")
+    parser.add_argument("--registry", default=str(DEFAULT_REGISTRY))
+    parser.add_argument("--state", default=str(DEFAULT_STATE))
+    parser.add_argument("--source", action="append", dest="sources")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv)
+
+    state_path = Path(args.state).expanduser().resolve()
+    state = load_state(state_path)
+    if args.command == "status":
+        return print_status(state)
+
+    configs = [config for config in load_registry(Path(args.registry).expanduser().resolve()) if config.enabled]
+    if args.sources:
+        allowed = set(args.sources)
+        configs = [config for config in configs if config.source_id in allowed]
+    if not configs:
+        print("No enabled lecture sources found.")
+        return 0
+
+    totals = {
+        "discovered": 0,
+        "notes_created": 0,
+        "notes_updated": 0,
+        "tasks_queued": 0,
+    }
+    for config in configs:
+        summary = process_source(config, state, args.dry_run)
+        for key, value in summary.items():
+            totals[key] += value
+        print(
+            f"{config.source_id}: discovered={summary['discovered']} "
+            f"notes_created={summary['notes_created']} notes_updated={summary['notes_updated']} "
+            f"tasks_queued={summary['tasks_queued']}"
+        )
+
+    if not args.dry_run:
+        save_state(state_path, state)
+    print(
+        "TOTAL: "
+        f"discovered={totals['discovered']} "
+        f"notes_created={totals['notes_created']} "
+        f"notes_updated={totals['notes_updated']} "
+        f"tasks_queued={totals['tasks_queued']}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

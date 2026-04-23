@@ -80,3 +80,32 @@ Payload:
 
 - default: long-running watcher + periodic reconcile
 - `--once`: startup reconcile + inbox scan, then exit
+
+## Lecture Sync
+
+For `MTS Link` / `Moodle` / local lecture drops there is a separate producer layer:
+
+- registry: `Scripts/automation/lecture_sources.toml`
+- sync script: `Scripts/automation/lecture_sync.py`
+- wrapper: `Scripts/automation/run_lecture_sync.sh`
+
+What it does:
+
+- polls source inventories or local watch folders
+- stages lecture artifacts into the target domain `_source`
+- creates raw lecture notes in `Capture Drafts`
+- queues Codex enrichment jobs into `automation/inbox`
+
+Typical commands:
+
+```bash
+Scripts/automation/run_lecture_sync.sh status
+Scripts/automation/run_lecture_sync.sh run
+```
+
+Auth model for closed platforms:
+
+- inventory pages can be fetched with cookies from env, e.g. `BMSTU_LMS_COOKIE` or `HSE_MOODLE_COOKIE`
+- for Chrome-backed sessions, `browser_profile_dir = "Profile 9"` lets the sync read cookies directly from the local browser profile when the wrapper runs under `Scripts/automation/.venv`
+- if direct fetch is brittle, use `inventory_mode = "local_html"` with a saved HTML export
+- if video/files are only accessible from your browser session, point `watch_folders` to a local downloads folder and let the sync pick up new artifacts automatically

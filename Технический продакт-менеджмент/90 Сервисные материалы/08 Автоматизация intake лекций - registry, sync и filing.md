@@ -1,0 +1,105 @@
+---
+title: "08 Автоматизация intake лекций - registry, sync и filing"
+kind: "service"
+domain: "vault"
+status: "evergreen"
+tags:
+  - automation
+  - lecture-capture
+  - mts-link
+  - moodle
+  - codex
+related:
+  - "[[Технический продакт-менеджмент/90 Сервисные материалы/06 Архитектура Automation Queue для n8n и Codex|06 Архитектура Automation Queue для n8n и Codex]]"
+  - "[[Технический продакт-менеджмент/90 Сервисные материалы/07 Конвейер извлечения лекций в текст - MTS Link, Moodle HSE и Бауманка|07 Конвейер извлечения лекций в текст - MTS Link, Moodle HSE и Бауманка]]"
+  - "[[Технический продакт-менеджмент/90 Сервисные материалы/09 Kanban - lecture intake|09 Kanban - lecture intake]]"
+---
+
+# 08 Автоматизация intake лекций - registry, sync и filing
+
+> [!summary]
+> Канонический путь теперь такой: `registry -> lecture_sync.py -> _source + Capture Drafts -> automation/inbox -> Codex enrichment`. Это позволяет не ждать ручного разбора после каждого нового вебинара или лекции.
+
+## Что уже автоматизировано
+- discovery новых lecture items из inventory-страницы или локального watch-folder;
+- staging артефактов в доменный `_source`;
+- создание raw lecture note в `07/09/06 Capture Drafts`;
+- постановка `Codex`-задачи в `automation/inbox` для controlled decomposition.
+
+## Ключевые артефакты
+- registry: `Scripts/automation/lecture_sources.toml`
+- sync: `Scripts/automation/lecture_sync.py`
+- queue worker: `Scripts/automation/codex_queue_worker.py`
+- state: `automation/state/lecture_sync_state.json`
+
+## Режимы источника
+### `html_url`
+- для страниц курса или списка записей, которые можно опрашивать напрямую;
+- доступ можно дать через `cookie_env`, `headers_env` или через локальный Chrome profile (`browser_profile_dir`).
+
+### `local_html`
+- для случаев, когда страница закрыта и проще периодически сохранять HTML из авторизованной сессии;
+- sync обрабатывает сохранённый export как inventory source.
+
+### `directory_scan`
+- самый практичный режим для `MTS Link`, если запись/слайды скачиваются локально;
+- достаточно указать `watch_folders`, и новые `txt/html/pptx/pdf/mp4` будут подхватываться автоматически.
+
+## Что умеет извлекаться в raw text
+- `txt`, `md`, `html`, `srt`, `vtt` — сразу;
+- `pptx` — через встроенный text extraction по слайдам;
+- `pdf` — если в системе есть `pdftotext`;
+- `mp4/mp3/wav/...` — если есть локальный runtime для `faster-whisper` и при необходимости `ffmpeg`.
+
+Если нужного runtime нет, sync всё равно создаёт note-скелет и сохраняет артефакт в vault, чтобы материал не терялся.
+
+## Операционная схема
+```mermaid
+flowchart TD
+    A["MTS Link / Moodle / BMSTU LMS"] --> B["lecture_sources.toml"]
+    B --> C["lecture_sync.py run"]
+    C --> D["_source/<lectures>"]
+    C --> E["Capture Drafts raw notes"]
+    E --> F["automation/inbox/task-*.json"]
+    F --> G["Codex queue worker"]
+    G --> H["domain drafts / canonical notes / source maps"]
+```
+
+## Как включать новый источник
+1. Добавить новый `[[source]]` в `Scripts/automation/lecture_sources.toml`.
+2. Указать `raw_note_folder` и `source_folder` внутри нужного домена.
+3. Выбрать один из режимов: `html_url`, `local_html` или `directory_scan`.
+4. Для закрытых платформ привязать `cookie_env` или завести `watch_folders`.
+5. Включить `enabled = true`.
+6. Прогнать `Scripts/automation/run_lecture_sync.sh run`.
+
+## Минимальный рабочий набор для закрытых платформ
+### HSE Moodle
+- inventory page по cookie или прямо через ваш `Chrome Profile`;
+- локальная папка, куда попадают `pptx/pdf/video`;
+- target folder в соответствующем домене.
+
+### MTS Link
+- чаще всего практичнее `directory_scan`;
+- sync подхватывает локально сохранённые `mp4`, `html`, captions или chat exports;
+- после этого `Codex` уже разбирает raw note и раскладывает материал по домену.
+
+### Бауманка LMS
+- если список вебинаров доступен по HTML, используйте `html_url`;
+- если нет, сохраняйте inventory page локально и переключайте источник в `local_html`.
+
+## Команды
+```bash
+Scripts/automation/run_lecture_sync.sh status
+Scripts/automation/run_lecture_sync.sh run
+```
+
+## Что ещё остаётся ручным
+- первичное подключение cookies или headers для закрытых страниц;
+- OCR для сложных PDF без `pdftotext`;
+- локальный STT runtime, если нужно поднимать полные видео в таймкодированный текст.
+
+## Связанные заметки
+- [[Технический продакт-менеджмент/90 Сервисные материалы/06 Архитектура Automation Queue для n8n и Codex]]
+- [[Технический продакт-менеджмент/90 Сервисные материалы/07 Конвейер извлечения лекций в текст - MTS Link, Moodle HSE и Бауманка]]
+- [[Технический продакт-менеджмент/90 Сервисные материалы/09 Kanban - lecture intake]]

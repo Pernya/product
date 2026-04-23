@@ -1,0 +1,106 @@
+version = 1
+
+# Lecture sync registry
+#
+# Enable a source when you have at least one of the following:
+# - an inventory page that can be polled with Cookie / headers from env
+# - a saved local HTML export of the course page
+# - a local folder where new lecture artifacts appear
+#
+# The sync script will:
+# - discover new lecture items
+# - stage artifacts into the domain `_source` folder
+# - create raw lecture notes in the domain `Capture Drafts`
+# - queue Codex enrichment jobs into `automation/inbox`
+
+[[source]]
+id = "bmstu-data-arch-webinars"
+enabled = false
+platform = "bmstu-lms"
+course = "Архитектор данных (Data Architect Pro)"
+domain_candidate = "Машинное обучение и Data Science"
+raw_note_folder = "Технический продакт-менеджмент/Машинное обучение и Data Science/07 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Машинное обучение и Data Science/_source/lectures/bmstu-data-arch"
+inventory_mode = "html_url"
+inventory_url = "https://example.com/bmstu/webinars"
+watch_folders = ["/Users/sanalpernyaev/Downloads/BMSTU/Webinars"]
+include_text_patterns = ["Вебинар", "Лекция", "Lecture", "Webinar", "Запись"]
+include_url_patterns = ["webinar", "lecture", "record", "view"]
+exclude_url_patterns = ["logout", "profile", "grade", "forum", "calendar"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/00 Карта темы|домен ML]]",
+  "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/02 Бауманка - Архитектор данных (Data Architect Pro): карта курса|карта курса]]",
+]
+tags = ["bmstu", "ml", "data-architecture"]
+cookie_env = "BMSTU_LMS_COOKIE"
+download_remote = true
+queue_without_text = false
+
+[[source]]
+id = "hse-product-analytics-moodle"
+enabled = false
+platform = "moodle-hse"
+course = "Продуктовая аналитика"
+domain_candidate = "Продуктовая аналитика и бизнес-анализ"
+raw_note_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-analytics"
+inventory_mode = "html_url"
+inventory_url = "https://hse.ispringlearn.ru/courses"
+inventory_snapshot_path = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-analytics/_inventory/courses.html"
+browser_profile_dir = "Profile 9"
+browser_channel = "chrome"
+watch_folders = ["/Users/sanalpernyaev/Downloads/HSE/Product Analytics"]
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Запись"]
+include_url_patterns = ["lecture", "record", "seminar", "module"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00 Навигация/00 Карта темы|домен product analytics]]",
+  "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
+]
+tags = ["hse", "product-analytics", "moodle"]
+cookie_env = "HSE_MOODLE_COOKIE"
+download_remote = false
+queue_without_text = false
+
+[[source]]
+id = "hse-software-engineering"
+enabled = false
+platform = "moodle-hse"
+course = "Основы разработки ПО"
+domain_candidate = "Инженерная база и основы разработки ПО"
+raw_note_folder = "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering"
+inventory_mode = "html_url"
+inventory_url = "https://hse.ispringlearn.ru/courses"
+inventory_snapshot_path = "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/_inventory/courses.html"
+browser_profile_dir = "Profile 9"
+browser_channel = "chrome"
+watch_folders = ["/Users/sanalpernyaev/Downloads/HSE/Software Engineering"]
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Практика", "Запись"]
+include_url_patterns = ["lecture", "record", "seminar", "practice", "module"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/00 Навигация/00 Карта темы|домен engineering]]",
+  "[[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/00 Навигация/03 ВШЭ - Основы разработки ПО: карта курса и связи|карта курса]]",
+]
+tags = ["hse", "software-engineering", "moodle"]
+cookie_env = "HSE_MOODLE_COOKIE"
+download_remote = false
+queue_without_text = false
+
+[[source]]
+id = "mts-link-manual-drop"
+enabled = false
+platform = "mts-link"
+course = "MTS Link manual drop"
+domain_candidate = "Машинное обучение и Data Science"
+raw_note_folder = "Технический продакт-менеджмент/Машинное обучение и Data Science/07 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Машинное обучение и Data Science/_source/lectures/mts-link-manual"
+inventory_mode = "directory_scan"
+watch_folders = ["/Users/sanalpernyaev/Downloads/MTS-Link"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/00 Карта темы|домен ML]]",
+]
+tags = ["mts-link", "manual-drop", "ml"]
+download_remote = false
+queue_without_text = false
