@@ -27,6 +27,33 @@ tags:
 > [!summary]
 > Лучший порядок прохождения для техпродакта: сначала понять процесс и термины, затем научиться читать код и команды, после этого перейти к данным, контейнерам, эксплуатации и безопасности.
 
+## PlantUML схема roadmap
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Phase 1\nProcess + Terminology" as P1
+rectangle "Phase 2\nLanguages + Tools" as P2
+rectangle "Phase 3\nData Stores" as P3
+rectangle "Phase 4\nDelivery + Production" as P4
+rectangle "Phase 5\nOperational Depth" as P5
+rectangle "Phase 6\nReliability + Security" as P6
+rectangle "Phase 7\nFast Recall" as P7
+
+P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7
+@enduml
+```
+
 ## Фаза 1. Процесс и терминология
 1. [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/01 Основы разработки ПО/01 SDLC - жизненный цикл разработки ПО|SDLC]]
 2. [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/01 Основы разработки ПО/02 Методологии разработки - Agile, Scrum, Kanban, Waterfall|Методологии разработки]]

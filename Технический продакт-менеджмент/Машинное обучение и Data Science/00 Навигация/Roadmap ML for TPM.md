@@ -23,6 +23,37 @@ tags:
 > [!summary]
 > Дорожная карта не делает из техпродакта research scientist. Она показывает, какой уровень глубины нужен, чтобы уверенно разговаривать с data-командой, принимать продуктовые решения и не путать ML с магией.
 
+## PlantUML схема roadmap
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Phase 1\nFoundations" as P1
+rectangle "Phase 2\nMath + Statistics" as P2
+rectangle "Phase 3\nData Layer" as P3
+rectangle "Phase 4\nClassical ML" as P4
+rectangle "Phase 5\nDeep Learning" as P5
+rectangle "Phase 6\nMLOps + Lifecycle" as P6
+rectangle "Phase 7\nPractice / Exam" as P7
+rectangle "Product Analytics bridge" as PA
+
+P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7
+P2 ..> PA
+P4 ..> PA
+P6 ..> PA
+@enduml
+```
+
 ## Phase 1. Foundations
 - Цель: понять язык домена и роли.
 - Читать: [[02 AI, Big Data и роли в Data Science]], [[03 Языки, среды выполнения и ML-стек]]
