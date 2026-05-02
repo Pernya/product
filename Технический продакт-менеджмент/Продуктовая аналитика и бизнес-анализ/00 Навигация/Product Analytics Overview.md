@@ -59,6 +59,43 @@ tags:
 | Decision dashboards | communication | [[15 Визуализация данных и data storytelling]] | analyst / product |
 
 ## Рабочий поток
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Value /\nBusiness model" as V
+rectangle "Lifecycle /\nMetrics" as M
+rectangle "Decision architecture" as D
+rectangle "Tracking /\nSemantic layer" as T
+rectangle "Hypotheses /\nExperiment" as E
+rectangle "Trust /\nInference" as I
+rectangle "Causal /\nProduct ML" as C
+rectangle "Learning /\nDecision" as L
+rectangle "Rollout /\nDelivery" as R
+rectangle "Launch /\nTraction" as G
+
+V --> M
+M --> D
+D --> T
+T --> E
+E --> I
+I --> C
+C --> L
+L --> R
+G --> L
+@enduml
+```
+
+### Опорные узлы потока
 - `Value model` -> [[02 Как продукт создает ценность]]
 - `Business model / platform logic` -> [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|70 Цифровые бизнес-модели]]
 - `Lifecycle framing` -> [[03 Discovery, Delivery и Learning Loop]]

@@ -27,6 +27,41 @@ tags:
 > [!summary]
 > Бауманский курс `Архитектор данных (Data Architect Pro)` важен тем, что он связывает ML, data engineering, платформенный стек и data architecture в одном контуре. Это не чистый ML-курс и не чистый инженерный курс: он показывает, как ИИ, Big Data, storage, DevOps, BI и архитектура данных образуют единую систему.
 
+## PlantUML схема курса
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "AI / Big Data" as AI
+rectangle "Tools /\nRuntime" as TOOLS
+rectangle "ML methods" as ML
+rectangle "Storage /\nData Architecture" as DATA
+rectangle "MLOps /\nDevOps" as OPS
+rectangle "BI /\nVisualization" as BI
+rectangle "Vault bridges" as V
+
+AI --> ML
+TOOLS --> ML
+TOOLS --> OPS
+DATA --> BI
+DATA --> OPS
+ML --> OPS
+BI --> V
+OPS --> V
+DATA --> V
+@enduml
+```
+
 ## Структура курса
 ### Вводный блок
 - приветственное слово;

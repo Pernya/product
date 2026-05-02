@@ -352,6 +352,10 @@ def persist_inventory_snapshot(source: SourceConfig, payload: str) -> None:
     if source.inventory_snapshot_path is None:
         return
     ensure_dir(source.inventory_snapshot_path.parent)
+    if source.inventory_snapshot_path.exists():
+        current = source.inventory_snapshot_path.read_text(encoding="utf-8", errors="replace")
+        if current == payload:
+            return
     source.inventory_snapshot_path.write_text(payload, encoding="utf-8")
 
 

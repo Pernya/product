@@ -28,6 +28,39 @@ tags:
 > [!summary]
 > Курс HSE по продуктовой аналитике уже почти полностью совпадает по тематике с существующим доменом vault. Поэтому задача этого note — не дублировать весь content, а показать точное соответствие `лекция/семинар/ДЗ -> canonical note`, чтобы твои учебные материалы и уже построенный mini-book не жили отдельно.
 
+## PlantUML схема курса
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Digital product analysis" as L1
+rectangle "Metrics /\nAARRR / HEART" as L2
+rectangle "Hypotheses /\nGrowth" as L3
+rectangle "Seminars /\nAssignments" as S
+rectangle "Canonical analytics core" as C
+rectangle "Advanced experiment layer" as A
+
+L1 --> L2
+L2 --> L3
+L3 --> S
+L1 --> C
+L2 --> C
+L3 --> C
+S --> C
+C --> A
+@enduml
+```
+
 ## Что было в курсе HSE
 ### Записи лекций
 - лекции 1–2;

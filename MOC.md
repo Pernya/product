@@ -14,6 +14,52 @@ tags:
 > [!summary]
 > Глобальная карта всего vault: архитектура, ML, продуктовая аналитика и инженерная база. Смысл MOC - быстро переходить между доменами и видеть, где именно знания сцепляются.
 
+## PlantUML карта доменов
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+skinparam database {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+skinparam cloud {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+}
+
+rectangle "Enterprise Architecture" as EA
+rectangle "Software Engineering" as SE
+rectangle "ML / Data Science" as ML
+rectangle "Product Analytics" as PA
+database "Service layer\nmaps, taxonomy, roadmap" as SRV
+cloud "HSE / BMSTU\ncourse layer" as EDU
+
+EA --> SE : concepts -> runtime
+SE --> ML : execution layer
+SE --> PA : events and delivery
+ML --> PA : statistics and policy
+PA --> EA : constraints and target state
+SRV --> EA
+SRV --> SE
+SRV --> ML
+SRV --> PA
+EDU --> EA
+EDU --> SE
+EDU --> ML
+EDU --> PA
+@enduml
+```
+
 
 
 ## Главные мосты

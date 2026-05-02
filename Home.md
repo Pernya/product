@@ -55,11 +55,31 @@ tags:
 
 ## 🗺 Мосты между доменами
 
-```
-EA (данные, домены) ──→ ML (data layer, MLOps, pipelines)
-ML (статистика, A/B) ──→ Analytics (product decisions)
-Analytics (roadmap) ──→ EA (требования к архитектуре)
-Engineering (runtime, delivery) ──→ EA / ML / Analytics
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "EA\nданные и домены" as EA
+rectangle "ML / DS\ndata layer и MLOps" as ML
+rectangle "Analytics\ndecision systems" as AN
+rectangle "Engineering\nruntime и delivery" as SE
+
+EA --> ML : data bridge
+ML --> AN : statistics and experiments
+AN --> EA : roadmap and constraints
+SE --> EA : application/data runtime
+SE --> ML : tooling and MLOps
+SE --> AN : events, SQL, rollout
+@enduml
 ```
 
 **Ключевые мостовые заметки:**
