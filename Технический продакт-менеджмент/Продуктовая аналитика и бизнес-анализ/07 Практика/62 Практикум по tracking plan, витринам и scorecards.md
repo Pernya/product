@@ -1,31 +1,40 @@
 ---
-title: "62 Практикум по tracking plan, витринам и scorecards"
-kind: "practice"
-module: "Практика"
-domain: "analytics"
-learning_stage: "advanced"
-pm_value: "high"
-status: "evergreen"
-source_origin: "Central University"
-source_unit: "Public Notion pages + product analytics roadmap"
-source_pages: "CU public pages; roadmap synthesis"
+title: 62 Практикум по tracking plan, витринам и scorecards
+kind: practice
+module: Практика
+domain: analytics
+learning_stage: advanced
+pm_value: high
+status: evergreen
+source_origin: Central University
+source_unit: Public Notion pages + product analytics roadmap
+source_pages: CU public pages; roadmap synthesis
 source_docs:
-  - "02 Notion - Главное. Метрики.md"
-  - "CU roadmap synthesis (product analytics)"
+- 02 Notion - Главное. Метрики.md
+- CU roadmap synthesis (product analytics)
 depends_on:
-  - "12 Decision architecture - metric charter, OEC и guardrails"
-  - "14.1 Tracking plan, event contracts и analytics QA"
-  - "14.2 Semantic layer, marts и metric governance"
+- 12 Decision architecture - metric charter, OEC и guardrails
+- 14.1 Tracking plan, event contracts и analytics QA
+- 14.2 Semantic layer, marts и metric governance
 related:
-  - "15.1 Decision dashboards, experiment scorecards и monitor dashboards"
-  - "60 Практикум по A-B тестам и причинности"
-  - "90 Глоссарий"
+- 15.1 Decision dashboards, experiment scorecards и monitor dashboards
+- 60 Практикум по A-B тестам и причинности
+- 90 Глоссарий
 tags:
-  - "technical-product-management"
-  - "practice"
-  - "tracking"
-  - "scorecards"
-  - "sql"
+- technical-product-management
+- practice
+- tracking
+- scorecards
+- sql
+- analytics
+- review
+- review/analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 62 Практикум по tracking plan, витринам и scorecards

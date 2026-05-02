@@ -1,28 +1,36 @@
 ---
-title: "24 SQL, миграции и эксплуатационная диагностика БД"
-kind: "method"
-module: "Данные и хранилища"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 24 SQL, миграции и эксплуатационная диагностика БД
+kind: method
+module: Данные и хранилища
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "mstu migration_guard.py"
-  - "mstu bash_command_catalog.rst"
-  - "Bash homework"
+- mstu migration_guard.py
+- mstu bash_command_catalog.rst
+- Bash homework
 depends_on:
-  - "20 PostgreSQL и SQL для техпродакта"
+- 20 PostgreSQL и SQL для техпродакта
 related:
-  - "42 Release, smoke tests, load tests и incident response"
-  - "61 Практикум по Postgres и NoSQL - задачи и решения"
-status: "evergreen"
-mastery: "understood"
+- 42 Release, smoke tests, load tests и incident response
+- 61 Практикум по Postgres и NoSQL - задачи и решения
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - sql
-  - postgres
+- technical-product-management
+- software-engineering
+- sql
+- postgres
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Данные и хранилища
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 24 SQL, миграции и эксплуатационная диагностика БД

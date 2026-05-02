@@ -1,33 +1,41 @@
 ---
-title: "05 Чистая архитектура, слои, use cases и границы системы"
-kind: "architecture"
-module: "Основы разработки ПО"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 05 Чистая архитектура, слои, use cases и границы системы
+kind: architecture
+module: Основы разработки ПО
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Домашнее задание №4 от 2026.03.21 - Чистая архитектура"
-  - "ДЗ__АВИТО__Хайретдинов.ipynb"
-source_origin: "Central University"
-source_unit: "HW04"
+- Домашнее задание №4 от 2026.03.21 - Чистая архитектура
+- ДЗ__АВИТО__Хайретдинов.ipynb
+source_origin: Central University
+source_unit: HW04
 depends_on:
-  - "01 SDLC - жизненный цикл разработки ПО"
-  - "03 Архитектура систем - Монолит, Микросервисы, SOA"
-  - "04 Архитектура API и интеграций - REST, GraphQL, gRPC"
+- 01 SDLC - жизненный цикл разработки ПО
+- 03 Архитектура систем - Монолит, Микросервисы, SOA
+- 04 Архитектура API и интеграций - REST, GraphQL, gRPC
 related:
-  - "Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/09.1 Solution architecture, clean architecture и bounded contexts"
-  - "41 Моделирование угроз для веб-сервиса"
-  - "66 Практикум по clean architecture, threat modeling и identity"
-status: "evergreen"
-mastery: "understood"
+- Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/09.1 Solution architecture, clean architecture и bounded contexts
+- 41 Моделирование угроз для веб-сервиса
+- 66 Практикум по clean architecture, threat modeling и identity
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - clean-architecture
-  - ddd
-  - boundaries
+- technical-product-management
+- software-engineering
+- clean-architecture
+- ddd
+- boundaries
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Основы разработки ПО
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 05 Чистая архитектура, слои, use cases и границы системы

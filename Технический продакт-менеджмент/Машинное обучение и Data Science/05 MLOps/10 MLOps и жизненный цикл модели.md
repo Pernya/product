@@ -1,24 +1,33 @@
 ---
-title: "10 MLOps и жизненный цикл модели"
-kind: "process"
-module: "MLOps"
-domain: "ops"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "6, 8, 10-11, 13-15, 17"
+title: 10 MLOps и жизненный цикл модели
+kind: process
+module: MLOps
+domain: ops
+learning_stage: core
+pm_value: high
+source_pages: 6, 8, 10-11, 13-15, 17
 source_docs:
-  - "08 MLOps.pdf"
-  - "12 Самоподготовка к экзамену 2026.pdf"
+- 08 MLOps.pdf
+- 12 Самоподготовка к экзамену 2026.pdf
 depends_on:
-  - "08 Scikit-learn и базовый pipeline"
-  - "09 Нейронные сети и deep learning"
-  - "09.3 Инструменты разработки deep learning"
+- 08 Scikit-learn и базовый pipeline
+- 09 Нейронные сети и deep learning
+- 09.3 Инструменты разработки deep learning
 tags:
-  - "technical-product-management"
-  - "machine-learning"
-  - "mlops"
-  - "lifecycle"
-  - "production"
+- technical-product-management
+- machine-learning
+- mlops
+- lifecycle
+- production
+- ops
+- review
+- review/ops
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: MLOps
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 10 MLOps и жизненный цикл модели

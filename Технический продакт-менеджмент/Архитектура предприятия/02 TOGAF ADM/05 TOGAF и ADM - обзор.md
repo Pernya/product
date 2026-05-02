@@ -1,18 +1,26 @@
 ---
-title: "05 TOGAF и ADM - обзор"
-kind: "framework"
-module: "TOGAF ADM"
-domain: "cross-domain"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "9-10, 14-15"
+title: 05 TOGAF и ADM - обзор
+kind: framework
+module: TOGAF ADM
+domain: enterprise-architecture
+learning_stage: core
+pm_value: high
+source_pages: 9-10, 14-15
 depends_on:
-  - "04 Домены, слои и уровни архитектуры"
+- 04 Домены, слои и уровни архитектуры
 tags:
-  - "technical-product-management"
-  - "enterprise-architecture"
-  - "togaf"
-  - "adm"
+- technical-product-management
+- enterprise-architecture
+- togaf
+- adm
+- review
+- review/enterprise-architecture
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: TOGAF ADM
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 05 TOGAF и ADM - обзор

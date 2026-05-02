@@ -1,32 +1,41 @@
 ---
-title: "47 Комплаенс и требования - GDPR, HIPAA, SOC 2"
-kind: "governance"
-module: "Эксплуатация и сервис-менеджмент"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 47 Комплаенс и требования - GDPR, HIPAA, SOC 2
+kind: governance
+module: Эксплуатация и сервис-менеджмент
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "roadmap: Enterprise Architecture и безопасность"
-  - "Домашнее задание №8 18.04.2026 - модель угроз"
-source_origin: "Central University"
-source_unit: "HW08 / target-architecture"
+- 'roadmap: Enterprise Architecture и безопасность'
+- Домашнее задание №8 18.04.2026 - модель угроз
+source_origin: Central University
+source_unit: HW08 / target-architecture
 depends_on:
-  - "41 Моделирование угроз для веб-сервиса"
-  - "46 Аутентификация, авторизация, OAuth 2.0, OIDC, JWT, SAML, SSO"
+- 41 Моделирование угроз для веб-сервиса
+- 46 Аутентификация, авторизация, OAuth 2.0, OIDC, JWT, SAML, SSO
 related:
-  - "40 ITSM и ITIL - сервисное управление и процессы"
-  - "44 SDLC, DevOps, ITSM и ITIL - единая операционная модель"
-status: "evergreen"
-mastery: "understood"
+- 40 ITSM и ITIL - сервисное управление и процессы
+- 44 SDLC, DevOps, ITSM и ITIL - единая операционная модель
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - compliance
-  - gdpr
-  - hipaa
-  - soc2
-  - governance
+- technical-product-management
+- compliance
+- gdpr
+- hipaa
+- soc2
+- governance
+- software-engineering
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Эксплуатация и сервис-менеджмент
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 47 Комплаенс и требования - GDPR, HIPAA, SOC 2

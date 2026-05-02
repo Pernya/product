@@ -1,26 +1,34 @@
 ---
-title: "31 Kubernetes - манифесты, kubectl и эксплуатация"
-kind: "concept"
-module: "Контейнеры и платформы"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 31 Kubernetes - манифесты, kubectl и эксплуатация
+kind: concept
+module: Контейнеры и платформы
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "mstu/k8s"
-  - "mstu/BASH_COMMANDS.md"
+- mstu/k8s
+- mstu/BASH_COMMANDS.md
 depends_on:
-  - "30 Docker - образы, контейнеры, Compose и Dockerfile"
+- 30 Docker - образы, контейнеры, Compose и Dockerfile
 related:
-  - "32 DevOps, CI-CD и операционная готовность"
-  - "41 Моделирование угроз для веб-сервиса"
-status: "evergreen"
-mastery: "understood"
+- 32 DevOps, CI-CD и операционная готовность
+- 41 Моделирование угроз для веб-сервиса
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - kubernetes
+- technical-product-management
+- software-engineering
+- kubernetes
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Контейнеры и платформы
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 31 Kubernetes - манифесты, kubectl и эксплуатация

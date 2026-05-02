@@ -1,21 +1,30 @@
 ---
-title: "22 Как комбинировать фреймворки и вести backlog"
-kind: "method"
-module: "Приоритизация и roadmap"
-domain: "product"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: "Notion: Приоритизация"
+title: 22 Как комбинировать фреймворки и вести backlog
+kind: method
+module: Приоритизация и roadmap
+domain: product
+learning_stage: advanced
+pm_value: high
+source_pages: 'Notion: Приоритизация'
 source_docs:
-  - "01 Notion - Приоритизация.md"
-  - "vc.ru prioritization article"
+- 01 Notion - Приоритизация.md
+- vc.ru prioritization article
 depends_on:
-  - "21 Фреймворки приоритизации - обзор и формулы"
+- 21 Фреймворки приоритизации - обзор и формулы
 tags:
-  - "technical-product-management"
-  - "prioritization"
-  - "backlog"
-  - "kano"
+- technical-product-management
+- prioritization
+- backlog
+- kano
+- product
+- review
+- review/product
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Приоритизация и roadmap
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 22 Как комбинировать фреймворки и вести backlog

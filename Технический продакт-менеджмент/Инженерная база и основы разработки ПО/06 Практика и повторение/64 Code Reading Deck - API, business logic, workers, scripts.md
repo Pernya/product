@@ -1,26 +1,34 @@
 ---
-title: "64 Code Reading Deck - API, business logic, workers, scripts"
-kind: "practice"
-module: "Практика и повторение"
-domain: "software-engineering"
-learning_stage: "review"
-pm_value: "high"
-source_pages: ""
+title: 64 Code Reading Deck - API, business logic, workers, scripts
+kind: practice
+module: Практика и повторение
+domain: software-engineering
+learning_stage: review
+pm_value: high
+source_pages: ''
 source_docs:
-  - "FUNCTION_REFERENCE.md"
-  - "FILE_REFERENCE.md"
-  - "overview.rst"
+- FUNCTION_REFERENCE.md
+- FILE_REFERENCE.md
+- overview.rst
 depends_on:
-  - "13 Как читать backend-сервис на FastAPI"
+- 13 Как читать backend-сервис на FastAPI
 related:
-  - "99 Вопросы для повторения"
-status: "review"
-mastery: "practiced"
+- 99 Вопросы для повторения
+status: review
+mastery: practiced
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - practice
+- technical-product-management
+- software-engineering
+- practice
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика и повторение
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 64 Code Reading Deck - API, business logic, workers, scripts

@@ -1,28 +1,36 @@
 ---
-title: "42 Release, smoke tests, load tests и incident response"
-kind: "method"
-module: "Эксплуатация и сервис-менеджмент"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 42 Release, smoke tests, load tests и incident response
+kind: method
+module: Эксплуатация и сервис-менеджмент
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "release_and_incident_runbook.rst"
-  - "smoke.sh"
-  - "loadtest.sh"
+- release_and_incident_runbook.rst
+- smoke.sh
+- loadtest.sh
 depends_on:
-  - "32 DevOps, CI-CD и операционная готовность"
+- 32 DevOps, CI-CD и операционная готовность
 related:
-  - "40 ITSM и ITIL - сервисное управление и процессы"
-  - "43 Наблюдаемость, health checks и operational signals"
-status: "evergreen"
-mastery: "understood"
+- 40 ITSM и ITIL - сервисное управление и процессы
+- 43 Наблюдаемость, health checks и operational signals
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - release
-  - incident
+- technical-product-management
+- software-engineering
+- release
+- incident
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Эксплуатация и сервис-менеджмент
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 42 Release, smoke tests, load tests и incident response

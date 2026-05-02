@@ -1,28 +1,36 @@
 ---
-title: "63 Command Deck - Bash, Docker, kubectl, SQL"
-kind: "practice"
-module: "Практика и повторение"
-domain: "software-engineering"
-learning_stage: "review"
-pm_value: "high"
-source_pages: ""
+title: 63 Command Deck - Bash, Docker, kubectl, SQL
+kind: practice
+module: Практика и повторение
+domain: software-engineering
+learning_stage: review
+pm_value: high
+source_pages: ''
 source_docs:
-  - "bash_command_catalog.rst"
-  - "docker_compose_runbook.rst"
-  - "kubernetes_runbook.rst"
+- bash_command_catalog.rst
+- docker_compose_runbook.rst
+- kubernetes_runbook.rst
 depends_on:
-  - "14 Каталог команд shell, git, curl и окружения"
-  - "33 Docker Compose - runbook и диагностика"
-  - "34 Kubernetes - runbook диагностики и rollout"
+- 14 Каталог команд shell, git, curl и окружения
+- 33 Docker Compose - runbook и диагностика
+- 34 Kubernetes - runbook диагностики и rollout
 related:
-  - "99 Вопросы для повторения"
-status: "review"
-mastery: "practiced"
+- 99 Вопросы для повторения
+status: review
+mastery: practiced
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - practice
+- technical-product-management
+- software-engineering
+- practice
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика и повторение
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 63 Command Deck - Bash, Docker, kubectl, SQL

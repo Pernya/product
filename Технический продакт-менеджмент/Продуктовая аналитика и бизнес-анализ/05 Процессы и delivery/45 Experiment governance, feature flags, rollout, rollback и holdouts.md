@@ -1,31 +1,40 @@
 ---
-title: "45 Experiment governance, feature flags, rollout, rollback и holdouts"
-kind: "process"
-module: "Процессы и delivery"
-domain: "analytics"
-learning_stage: "advanced"
-pm_value: "high"
-status: "evergreen"
-source_origin: "Central University"
-source_unit: "Product analytics roadmap"
-source_pages: "roadmap synthesis"
+title: 45 Experiment governance, feature flags, rollout, rollback и holdouts
+kind: process
+module: Процессы и delivery
+domain: analytics
+learning_stage: advanced
+pm_value: high
+status: evergreen
+source_origin: Central University
+source_unit: Product analytics roadmap
+source_pages: roadmap synthesis
 source_docs:
-  - "CU roadmap synthesis (product analytics)"
+- CU roadmap synthesis (product analytics)
 depends_on:
-  - "30 A-B тесты для продукта"
-  - "03.1 Learning - как превращать запуск в знание, решение и следующий шаг"
+- 30 A-B тесты для продукта
+- 03.1 Learning - как превращать запуск в знание, решение и следующий шаг
 related:
-  - "31.2 Product ML, uplift и policy layer"
-  - "63 Практикум по rollout, decision memo и causal readout"
-  - "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/05 Эксплуатация и сервис-менеджмент/42 Release, smoke tests, load tests и incident response"
-  - "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/05 Эксплуатация и сервис-менеджмент/43 Наблюдаемость, health checks и operational signals"
+- 31.2 Product ML, uplift и policy layer
+- 63 Практикум по rollout, decision memo и causal readout
+- Технический продакт-менеджмент/Инженерная база и основы разработки ПО/05 Эксплуатация и сервис-менеджмент/42 Release, smoke tests, load tests и incident response
+- Технический продакт-менеджмент/Инженерная база и основы разработки ПО/05 Эксплуатация и сервис-менеджмент/43 Наблюдаемость, health checks и operational signals
 tags:
-  - "technical-product-management"
-  - "product-analytics"
-  - "governance"
-  - "rollout"
-  - "feature-flags"
-  - "holdout"
+- technical-product-management
+- product-analytics
+- governance
+- rollout
+- feature-flags
+- holdout
+- analytics
+- review
+- review/analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Процессы и delivery
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 45 Experiment governance, feature flags, rollout, rollback и holdouts

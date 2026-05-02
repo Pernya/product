@@ -1,32 +1,40 @@
 ---
-title: "36 Docker и Kubernetes - типовые ошибки, анти-паттерны и разбор инцидентов"
-kind: "practice"
-module: "Контейнеры и платформы"
-domain: "software-engineering"
-learning_stage: "review"
-pm_value: "high"
-source_pages: ""
+title: 36 Docker и Kubernetes - типовые ошибки, анти-паттерны и разбор инцидентов
+kind: practice
+module: Контейнеры и платформы
+domain: software-engineering
+learning_stage: review
+pm_value: high
+source_pages: ''
 source_docs:
-  - "mstu Dockerfile"
-  - "mstu docker-compose"
-  - "mstu/k8s"
-  - "release_and_incident_runbook.rst"
+- mstu Dockerfile
+- mstu docker-compose
+- mstu/k8s
+- release_and_incident_runbook.rst
 depends_on:
-  - "30 Docker - образы, контейнеры, Compose и Dockerfile"
-  - "31 Kubernetes - манифесты, kubectl и эксплуатация"
-  - "42 Release, smoke tests, load tests и incident response"
+- 30 Docker - образы, контейнеры, Compose и Dockerfile
+- 31 Kubernetes - манифесты, kubectl и эксплуатация
+- 42 Release, smoke tests, load tests и incident response
 related:
-  - "33 Docker Compose - runbook и диагностика"
-  - "34 Kubernetes - runbook диагностики и rollout"
-status: "review"
-mastery: "practiced"
+- 33 Docker Compose - runbook и диагностика
+- 34 Kubernetes - runbook диагностики и rollout
+status: review
+mastery: practiced
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - docker
-  - kubernetes
-  - practice
+- technical-product-management
+- software-engineering
+- docker
+- kubernetes
+- practice
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Контейнеры и платформы
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 36 Docker и Kubernetes - типовые ошибки, анти-паттерны и разбор инцидентов

@@ -1,32 +1,40 @@
 ---
-title: "44 SDLC, DevOps, ITSM и ITIL - единая операционная модель"
-kind: "framework"
-module: "Эксплуатация и сервис-менеджмент"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 44 SDLC, DevOps, ITSM и ITIL - единая операционная модель
+kind: framework
+module: Эксплуатация и сервис-менеджмент
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Терминология - Основы разработки ПО.xlsx"
-  - "mstu runbooks"
+- Терминология - Основы разработки ПО.xlsx
+- mstu runbooks
 depends_on:
-  - "01 SDLC - жизненный цикл разработки ПО"
-  - "32 DevOps, CI-CD и операционная готовность"
-  - "40 ITSM и ITIL - сервисное управление и процессы"
+- 01 SDLC - жизненный цикл разработки ПО
+- 32 DevOps, CI-CD и операционная готовность
+- 40 ITSM и ITIL - сервисное управление и процессы
 related:
-  - "42 Release, smoke tests, load tests и incident response"
-  - "43 Наблюдаемость, health checks и operational signals"
-status: "evergreen"
-mastery: "understood"
+- 42 Release, smoke tests, load tests и incident response
+- 43 Наблюдаемость, health checks и operational signals
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - sdlc
-  - devops
-  - itsm
-  - itil
-  - framework
+- technical-product-management
+- software-engineering
+- sdlc
+- devops
+- itsm
+- itil
+- framework
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Эксплуатация и сервис-менеджмент
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 44 SDLC, DevOps, ITSM и ITIL - единая операционная модель

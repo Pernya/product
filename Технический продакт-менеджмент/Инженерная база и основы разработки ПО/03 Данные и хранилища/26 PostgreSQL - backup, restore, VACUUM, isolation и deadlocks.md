@@ -1,27 +1,35 @@
 ---
-title: "26 PostgreSQL - backup, restore, VACUUM, isolation и deadlocks"
-kind: "method"
-module: "Данные и хранилища"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 26 PostgreSQL - backup, restore, VACUUM, isolation и deadlocks
+kind: method
+module: Данные и хранилища
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "mstu"
-  - "Bash homework"
+- mstu
+- Bash homework
 depends_on:
-  - "25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы"
+- 25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы
 related:
-  - "24 SQL, миграции и эксплуатационная диагностика БД"
-  - "42 Release, smoke tests, load tests и incident response"
-status: "evergreen"
-mastery: "understood"
+- 24 SQL, миграции и эксплуатационная диагностика БД
+- 42 Release, smoke tests, load tests и incident response
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - postgres
-  - method
+- technical-product-management
+- software-engineering
+- postgres
+- method
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Данные и хранилища
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 26 PostgreSQL - backup, restore, VACUUM, isolation и deadlocks

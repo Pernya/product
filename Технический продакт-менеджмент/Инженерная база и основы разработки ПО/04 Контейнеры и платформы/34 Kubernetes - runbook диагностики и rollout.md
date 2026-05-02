@@ -1,26 +1,34 @@
 ---
-title: "34 Kubernetes - runbook диагностики и rollout"
-kind: "method"
-module: "Контейнеры и платформы"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 34 Kubernetes - runbook диагностики и rollout
+kind: method
+module: Контейнеры и платформы
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "kubernetes_runbook.rst"
-  - "mstu k8s README.md"
+- kubernetes_runbook.rst
+- mstu k8s README.md
 depends_on:
-  - "31 Kubernetes - манифесты, kubectl и эксплуатация"
+- 31 Kubernetes - манифесты, kubectl и эксплуатация
 related:
-  - "42 Release, smoke tests, load tests и incident response"
-status: "evergreen"
-mastery: "understood"
+- 42 Release, smoke tests, load tests и incident response
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - kubernetes
-  - runbook
+- technical-product-management
+- software-engineering
+- kubernetes
+- runbook
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Контейнеры и платформы
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 34 Kubernetes - runbook диагностики и rollout

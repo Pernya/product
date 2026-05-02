@@ -1,22 +1,30 @@
 ---
-title: "40 Процессы продуктовой разработки и flow management"
-kind: "concept"
-module: "Процессы и delivery"
-domain: "process"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "sense23 podcast"
+title: 40 Процессы продуктовой разработки и flow management
+kind: concept
+module: Процессы и delivery
+domain: process
+learning_stage: core
+pm_value: high
+source_pages: sense23 podcast
 source_docs:
-  - "make sense #2"
-  - "Deadline"
+- 'make sense #2'
+- Deadline
 depends_on:
-  - "03 Discovery, Delivery и Learning Loop"
-  - "20 Приоритизация как система управления ресурсом"
+- 03 Discovery, Delivery и Learning Loop
+- 20 Приоритизация как система управления ресурсом
 tags:
-  - "technical-product-management"
-  - "flow"
-  - "delivery"
-  - "process"
+- technical-product-management
+- flow
+- delivery
+- process
+- review
+- review/process
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Процессы и delivery
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 40 Процессы продуктовой разработки и flow management

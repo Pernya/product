@@ -9,10 +9,14 @@ learning_stage: "<% await tp.system.suggester(["foundation", "core", "advanced",
 pm_value: "<% await tp.system.suggester(["high", "medium", "low"], ["high", "medium", "low"], false, "Ценность для PM:") %>"
 status: "backlog"
 source: "<% tp.file.cursor(2) %>"
+study_read: false
+study_practiced: false
+review_interval_days: 0
+completion_state_auto: "not-started"
 tags:
   - technical-product-management
   - theory
-review_interval: 1
+  - review
 ---
 # <% tp.file.title %>
 
@@ -38,7 +42,13 @@ review_interval: 1
 > 
 
 ## Вопросы для проверки
-- [ ] #review <% tp.file.cursor(4) %>
+- <% tp.file.cursor(4) %>
+- Как ты объяснишь это инженеру, аналитику и стейкхолдеру разными словами?
+- Какой failure mode или anti-pattern связан с этой темой?
+
+## Практический след
+- Где ты это применил?
+- Какой кейс или упражнение это закрепляет?
 
 ## Связанные заметки
 - 

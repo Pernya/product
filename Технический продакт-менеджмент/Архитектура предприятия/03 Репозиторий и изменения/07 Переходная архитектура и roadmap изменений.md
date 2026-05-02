@@ -1,20 +1,28 @@
 ---
-title: "07 Переходная архитектура и roadmap изменений"
-kind: "process"
-module: "Репозиторий и изменения"
-domain: "cross-domain"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "28"
+title: 07 Переходная архитектура и roadmap изменений
+kind: process
+module: Репозиторий и изменения
+domain: enterprise-architecture
+learning_stage: core
+pm_value: high
+source_pages: '28'
 depends_on:
-  - "05.6 Phase E - Opportunities and Solutions"
-  - "05.7 Phase F - Migration Planning"
-  - "06 Architecture Repository и Enterprise Continuum"
+- 05.6 Phase E - Opportunities and Solutions
+- 05.7 Phase F - Migration Planning
+- 06 Architecture Repository и Enterprise Continuum
 tags:
-  - "technical-product-management"
-  - "enterprise-architecture"
-  - "transition-architecture"
-  - "roadmap"
+- technical-product-management
+- enterprise-architecture
+- transition-architecture
+- roadmap
+- review
+- review/enterprise-architecture
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Репозиторий и изменения
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 07 Переходная архитектура и roadmap изменений

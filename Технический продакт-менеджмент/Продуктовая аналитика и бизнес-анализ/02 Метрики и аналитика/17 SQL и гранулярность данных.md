@@ -1,18 +1,26 @@
 ---
-title: "17 SQL и гранулярность данных"
-kind: "theory"
-module: "Метрики и аналитика"
-domain: "product-analytics"
-learning_stage: "advanced"
-pm_value: "high"
-status: "active"
-mastery: "understood"
+title: 17 SQL и гранулярность данных
+kind: theory
+module: Метрики и аналитика
+domain: product-analytics
+learning_stage: advanced
+pm_value: high
+status: active
+mastery: understood
 tags:
-  - technical-product-management
-  - product-analytics
-  - sql
-  - data-architecture
-  - granularity
+- technical-product-management
+- product-analytics
+- sql
+- data-architecture
+- granularity
+- review
+- review/product-analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Метрики и аналитика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 🗄 17 SQL и гранулярность данных

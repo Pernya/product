@@ -1,22 +1,31 @@
 ---
-title: "41 Scrum, прогнозирование сроков и delivery"
-kind: "framework"
-module: "Процессы и delivery"
-domain: "process"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: "synthesis"
+title: 41 Scrum, прогнозирование сроков и delivery
+kind: framework
+module: Процессы и delivery
+domain: process
+learning_stage: advanced
+pm_value: high
+source_pages: synthesis
 source_docs:
-  - "Scrum"
-  - "Deadline"
-  - "make sense #2"
+- Scrum
+- Deadline
+- 'make sense #2'
 depends_on:
-  - "40 Процессы продуктовой разработки и flow management"
+- 40 Процессы продуктовой разработки и flow management
 tags:
-  - "technical-product-management"
-  - "scrum"
-  - "delivery"
-  - "forecasting"
+- technical-product-management
+- scrum
+- delivery
+- forecasting
+- process
+- review
+- review/process
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Процессы и delivery
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 41 Scrum, прогнозирование сроков и delivery

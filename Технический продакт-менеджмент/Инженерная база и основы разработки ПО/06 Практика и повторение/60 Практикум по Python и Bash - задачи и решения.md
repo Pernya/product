@@ -1,26 +1,34 @@
 ---
-title: "60 Практикум по Python и Bash - задачи и решения"
-kind: "practice"
-module: "Практика и повторение"
-domain: "software-engineering"
-learning_stage: "practice"
-pm_value: "high"
-source_pages: ""
+title: 60 Практикум по Python и Bash - задачи и решения
+kind: practice
+module: Практика и повторение
+domain: software-engineering
+learning_stage: practice
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Python homework"
-  - "Bash homework"
+- Python homework
+- Bash homework
 depends_on:
-  - "10 Python - синтаксис, функции, классы, тесты"
-  - "12 Bash и Unix-инструменты для техпродакта"
+- 10 Python - синтаксис, функции, классы, тесты
+- 12 Bash и Unix-инструменты для техпродакта
 related:
-  - "99 Вопросы для повторения"
-status: "review"
-mastery: "practiced"
+- 99 Вопросы для повторения
+status: review
+mastery: practiced
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - practice
+- technical-product-management
+- software-engineering
+- practice
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика и повторение
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 60 Практикум по Python и Bash - задачи и решения

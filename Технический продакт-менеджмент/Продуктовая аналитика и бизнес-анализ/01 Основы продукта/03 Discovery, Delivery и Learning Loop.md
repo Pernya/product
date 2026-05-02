@@ -1,22 +1,31 @@
 ---
-title: "03 Discovery, Delivery и Learning Loop"
-kind: "method"
-module: "Основы продукта"
-domain: "cross-domain"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "Notion: Приоритизация; Notion: Главное. Метрики"
+title: 03 Discovery, Delivery и Learning Loop
+kind: method
+module: Основы продукта
+domain: product-analytics
+learning_stage: core
+pm_value: high
+source_pages: 'Notion: Приоритизация; Notion: Главное. Метрики'
 source_docs:
-  - "01 Notion - Приоритизация.md"
-  - "02 Notion - Главное. Метрики.md"
+- 01 Notion - Приоритизация.md
+- 02 Notion - Главное. Метрики.md
 depends_on:
-  - "01 Этапы создания продукта"
-  - "02 Как продукт создает ценность"
+- 01 Этапы создания продукта
+- 02 Как продукт создает ценность
 tags:
-  - "technical-product-management"
-  - "discovery"
-  - "delivery"
-  - "hadi"
+- technical-product-management
+- discovery
+- delivery
+- hadi
+- product-analytics
+- review
+- review/product-analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Основы продукта
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 03 Discovery, Delivery и Learning Loop

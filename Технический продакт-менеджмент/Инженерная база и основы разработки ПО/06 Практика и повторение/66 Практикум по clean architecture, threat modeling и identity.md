@@ -1,31 +1,40 @@
 ---
-title: "66 Практикум по clean architecture, threat modeling и identity"
-kind: "practice"
-module: "Практика и повторение"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 66 Практикум по clean architecture, threat modeling и identity
+kind: practice
+module: Практика и повторение
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Домашнее задание №4 от 2026.03.21 - Чистая архитектура"
-  - "Домашнее задание №8 18.04.2026 - модель угроз"
-source_origin: "Central University"
-source_unit: "HW04 / HW08"
+- Домашнее задание №4 от 2026.03.21 - Чистая архитектура
+- Домашнее задание №8 18.04.2026 - модель угроз
+source_origin: Central University
+source_unit: HW04 / HW08
 depends_on:
-  - "05 Чистая архитектура, слои, use cases и границы системы"
-  - "41 Моделирование угроз для веб-сервиса"
-  - "46 Аутентификация, авторизация, OAuth 2.0, OIDC, JWT, SAML, SSO"
+- 05 Чистая архитектура, слои, use cases и границы системы
+- 41 Моделирование угроз для веб-сервиса
+- 46 Аутентификация, авторизация, OAuth 2.0, OIDC, JWT, SAML, SSO
 related:
-  - "65 Tech Recall Deck - Python, Postgres, Docker, Kubernetes"
-status: "evergreen"
-mastery: "learning"
+- 65 Tech Recall Deck - Python, Postgres, Docker, Kubernetes
+status: evergreen
+mastery: learning
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - practice
-  - clean-architecture
-  - threat-modeling
-  - identity
+- technical-product-management
+- practice
+- clean-architecture
+- threat-modeling
+- identity
+- software-engineering
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика и повторение
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 66 Практикум по clean architecture, threat modeling и identity

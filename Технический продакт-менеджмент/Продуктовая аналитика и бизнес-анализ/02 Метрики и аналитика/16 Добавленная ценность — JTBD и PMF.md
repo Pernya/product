@@ -1,18 +1,26 @@
 ---
-title: "16 Добавленная ценность — JTBD и PMF"
-kind: "theory"
-module: "Метрики и аналитика"
-domain: "product-analytics"
-learning_stage: "core"
-pm_value: "high"
-status: "active"
-mastery: "understood"
+title: 16 Добавленная ценность — JTBD и PMF
+kind: theory
+module: Метрики и аналитика
+domain: product-analytics
+learning_stage: core
+pm_value: high
+status: active
+mastery: understood
 tags:
-  - technical-product-management
-  - product-analytics
-  - added-value
-  - jtbd
-  - pmf
+- technical-product-management
+- product-analytics
+- added-value
+- jtbd
+- pmf
+- review
+- review/product-analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Метрики и аналитика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 🎯 16 Добавленная ценность — JTBD и PMF

@@ -1,25 +1,33 @@
 ---
-title: "40 ITSM и ITIL - сервисное управление и процессы"
-kind: "framework"
-module: "Эксплуатация и сервис-менеджмент"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 40 ITSM и ITIL - сервисное управление и процессы
+kind: framework
+module: Эксплуатация и сервис-менеджмент
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Терминология - Основы разработки ПО.xlsx"
+- Терминология - Основы разработки ПО.xlsx
 depends_on:
-  - "01 SDLC - жизненный цикл разработки ПО"
+- 01 SDLC - жизненный цикл разработки ПО
 related:
-  - "32 DevOps, CI-CD и операционная готовность"
-status: "evergreen"
-mastery: "understood"
+- 32 DevOps, CI-CD и операционная готовность
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - itsm
-  - itil
+- technical-product-management
+- software-engineering
+- itsm
+- itil
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Эксплуатация и сервис-менеджмент
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 40 ITSM и ITIL - сервисное управление и процессы

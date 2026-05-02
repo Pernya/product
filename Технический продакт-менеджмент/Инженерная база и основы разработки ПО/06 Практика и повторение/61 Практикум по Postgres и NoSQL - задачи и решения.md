@@ -1,27 +1,35 @@
 ---
-title: "61 Практикум по Postgres и NoSQL - задачи и решения"
-kind: "practice"
-module: "Практика и повторение"
-domain: "software-engineering"
-learning_stage: "practice"
-pm_value: "high"
-source_pages: ""
+title: 61 Практикум по Postgres и NoSQL - задачи и решения
+kind: practice
+module: Практика и повторение
+domain: software-engineering
+learning_stage: practice
+pm_value: high
+source_pages: ''
 source_docs:
-  - "DB assignments"
+- DB assignments
 depends_on:
-  - "20 PostgreSQL и SQL для техпродакта"
-  - "21 Redis - структуры данных, кеш и Sentinel"
-  - "22 Neo4j и Cypher - графовые запросы"
-  - "23 MongoDB - коллекции, фильтры и агрегации"
+- 20 PostgreSQL и SQL для техпродакта
+- 21 Redis - структуры данных, кеш и Sentinel
+- 22 Neo4j и Cypher - графовые запросы
+- 23 MongoDB - коллекции, фильтры и агрегации
 related:
-  - "99 Вопросы для повторения"
-status: "review"
-mastery: "practiced"
+- 99 Вопросы для повторения
+status: review
+mastery: practiced
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - practice
+- technical-product-management
+- software-engineering
+- practice
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика и повторение
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 61 Практикум по Postgres и NoSQL - задачи и решения

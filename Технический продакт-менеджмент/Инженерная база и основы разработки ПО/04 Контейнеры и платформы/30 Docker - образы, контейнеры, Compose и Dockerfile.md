@@ -1,28 +1,36 @@
 ---
-title: "30 Docker - образы, контейнеры, Compose и Dockerfile"
-kind: "concept"
-module: "Контейнеры и платформы"
-domain: "software-engineering"
-learning_stage: "core"
-pm_value: "high"
-source_pages: ""
+title: 30 Docker - образы, контейнеры, Compose и Dockerfile
+kind: concept
+module: Контейнеры и платформы
+domain: software-engineering
+learning_stage: core
+pm_value: high
+source_pages: ''
 source_docs:
-  - "mstu Dockerfile"
-  - "mstu docker-compose"
-  - "Downloads docker-compose files"
-  - "answers-main Dockerfile"
+- mstu Dockerfile
+- mstu docker-compose
+- Downloads docker-compose files
+- answers-main Dockerfile
 depends_on:
-  - "11 Python-библиотеки и runtime-стек"
+- 11 Python-библиотеки и runtime-стек
 related:
-  - "31 Kubernetes - манифесты, kubectl и эксплуатация"
-  - "32 DevOps, CI-CD и операционная готовность"
-status: "evergreen"
-mastery: "understood"
+- 31 Kubernetes - манифесты, kubectl и эксплуатация
+- 32 DevOps, CI-CD и операционная готовность
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - docker
+- technical-product-management
+- software-engineering
+- docker
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Контейнеры и платформы
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 30 Docker - образы, контейнеры, Compose и Dockerfile

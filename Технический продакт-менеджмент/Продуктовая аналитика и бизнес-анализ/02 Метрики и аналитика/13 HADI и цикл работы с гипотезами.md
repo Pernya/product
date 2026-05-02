@@ -1,21 +1,30 @@
 ---
-title: "13 HADI и цикл работы с гипотезами"
-kind: "method"
-module: "Метрики и аналитика"
-domain: "analytics"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "Notion: Главное. Метрики"
+title: 13 HADI и цикл работы с гипотезами
+kind: method
+module: Метрики и аналитика
+domain: analytics
+learning_stage: core
+pm_value: high
+source_pages: 'Notion: Главное. Метрики'
 source_docs:
-  - "02 Notion - Главное. Метрики.md"
+- 02 Notion - Главное. Метрики.md
 depends_on:
-  - "10 Продуктовая аналитика - что это и как она помогает продукту"
-  - "11 Метрики продукта и иерархия метрик"
+- 10 Продуктовая аналитика - что это и как она помогает продукту
+- 11 Метрики продукта и иерархия метрик
 tags:
-  - "technical-product-management"
-  - "hadi"
-  - "hypothesis"
-  - "experiments"
+- technical-product-management
+- hadi
+- hypothesis
+- experiments
+- analytics
+- review
+- review/analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Метрики и аналитика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 13 HADI и цикл работы с гипотезами

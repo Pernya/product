@@ -1,15 +1,24 @@
 ---
-title: "18 Психология визуализации и Data Storytelling"
-kind: "theory"
-module: "Метрики и аналитика"
-domain: "product-analytics"
-learning_stage: "advanced"
-pm_value: "high"
+title: 18 Психология визуализации и Data Storytelling
+kind: theory
+module: Метрики и аналитика
+domain: product-analytics
+learning_stage: advanced
+pm_value: high
 tags:
-  - technical-product-management
-  - data-visualization
-  - storytelling
-  - gestalt
+- technical-product-management
+- data-visualization
+- storytelling
+- gestalt
+- product-analytics
+- review
+- review/product-analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Метрики и аналитика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 18 Психология визуализации и Data Storytelling

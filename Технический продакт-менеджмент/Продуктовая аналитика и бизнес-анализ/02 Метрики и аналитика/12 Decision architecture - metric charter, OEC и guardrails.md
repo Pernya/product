@@ -1,33 +1,42 @@
 ---
-title: "12 Decision architecture - metric charter, OEC и guardrails"
-kind: "framework"
-module: "Метрики и аналитика"
-domain: "analytics"
-learning_stage: "advanced"
-pm_value: "high"
-status: "evergreen"
-source_origin: "Central University"
-source_unit: "Public Notion pages + product analytics roadmap"
-source_pages: "CU public pages; roadmap synthesis"
+title: 12 Decision architecture - metric charter, OEC и guardrails
+kind: framework
+module: Метрики и аналитика
+domain: analytics
+learning_stage: advanced
+pm_value: high
+status: evergreen
+source_origin: Central University
+source_unit: Public Notion pages + product analytics roadmap
+source_pages: CU public pages; roadmap synthesis
 source_docs:
-  - "02 Notion - Главное. Метрики.md"
-  - "CU roadmap synthesis (product analytics)"
+- 02 Notion - Главное. Метрики.md
+- CU roadmap synthesis (product analytics)
 depends_on:
-  - "02 Как продукт создает ценность"
-  - "10 Продуктовая аналитика - что это и как она помогает продукту"
-  - "11 Метрики продукта — полная система"
+- 02 Как продукт создает ценность
+- 10 Продуктовая аналитика - что это и как она помогает продукту
+- 11 Метрики продукта — полная система
 related:
-  - "13 HADI и цикл работы с гипотезами"
-  - "30 A-B тесты для продукта"
-  - "62 Практикум по tracking plan, витринам и scorecards"
-  - "90 Глоссарий"
+- 13 HADI и цикл работы с гипотезами
+- 30 A-B тесты для продукта
+- 62 Практикум по tracking plan, витринам и scorecards
+- 90 Глоссарий
 tags:
-  - "technical-product-management"
-  - "product-analytics"
-  - "decision-architecture"
-  - "metrics"
-  - "oec"
-  - "guardrails"
+- technical-product-management
+- product-analytics
+- decision-architecture
+- metrics
+- oec
+- guardrails
+- analytics
+- review
+- review/analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Метрики и аналитика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 12 Decision architecture - metric charter, OEC и guardrails

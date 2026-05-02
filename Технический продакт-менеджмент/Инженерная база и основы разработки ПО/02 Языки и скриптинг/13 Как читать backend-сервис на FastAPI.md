@@ -1,29 +1,37 @@
 ---
-title: "13 Как читать backend-сервис на FastAPI"
-kind: "concept"
-module: "Языки и скриптинг"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 13 Как читать backend-сервис на FastAPI
+kind: concept
+module: Языки и скриптинг
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "mstu app/api"
-  - "mstu overview.rst"
-  - "mstu FUNCTION_REFERENCE.md"
+- mstu app/api
+- mstu overview.rst
+- mstu FUNCTION_REFERENCE.md
 depends_on:
-  - "10 Python - синтаксис, функции, классы, тесты"
-  - "11 Python-библиотеки и runtime-стек"
+- 10 Python - синтаксис, функции, классы, тесты
+- 11 Python-библиотеки и runtime-стек
 related:
-  - "35 Карта сервисов, портов и зависимостей в mstu"
-  - "64 Code Reading Deck - API, business logic, workers, scripts"
-status: "evergreen"
-mastery: "understood"
+- 35 Карта сервисов, портов и зависимостей в mstu
+- 64 Code Reading Deck - API, business logic, workers, scripts
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - python
-  - fastapi
+- technical-product-management
+- software-engineering
+- python
+- fastapi
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Языки и скриптинг
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 13 Как читать backend-сервис на FastAPI

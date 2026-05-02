@@ -1,15 +1,24 @@
 ---
-title: "43 Системное мышление и управление потоком (ToC)"
-kind: "theory"
-module: "Процессы и delivery"
-domain: "product-analytics"
-learning_stage: "advanced"
-pm_value: "high"
+title: 43 Системное мышление и управление потоком (ToC)
+kind: theory
+module: Процессы и delivery
+domain: product-analytics
+learning_stage: advanced
+pm_value: high
 tags:
-  - technical-product-management
-  - flow-management
-  - theory-of-constraints
-  - scrum
+- technical-product-management
+- flow-management
+- theory-of-constraints
+- scrum
+- product-analytics
+- review
+- review/product-analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Процессы и delivery
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 43 Системное мышление и управление потоком (Flow Management)

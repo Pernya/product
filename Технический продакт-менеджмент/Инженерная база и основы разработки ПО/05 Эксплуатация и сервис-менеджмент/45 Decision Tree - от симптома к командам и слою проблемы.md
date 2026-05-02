@@ -1,31 +1,38 @@
 ---
-title: "45 Decision Tree - от симптома к командам и слою проблемы"
-kind: "method"
-module: "Эксплуатация и сервис-менеджмент"
-domain: "software-engineering"
-learning_stage: "review"
-pm_value: "high"
-source_pages: ""
+title: 45 Decision Tree - от симптома к командам и слою проблемы
+kind: method
+module: Эксплуатация и сервис-менеджмент
+domain: software-engineering
+learning_stage: review
+pm_value: high
+source_pages: ''
 source_docs:
-  - "release_and_incident_runbook.rst"
-  - "bash_command_catalog.rst"
-  - "docker_compose_runbook.rst"
-  - "kubernetes_runbook.rst"
+- release_and_incident_runbook.rst
+- bash_command_catalog.rst
+- docker_compose_runbook.rst
+- kubernetes_runbook.rst
 depends_on:
-  - "33 Docker Compose - runbook и диагностика"
-  - "34 Kubernetes - runbook диагностики и rollout"
-  - "42 Release, smoke tests, load tests и incident response"
+- 33 Docker Compose - runbook и диагностика
+- 34 Kubernetes - runbook диагностики и rollout
+- 42 Release, smoke tests, load tests и incident response
 related:
-  - "36 Docker и Kubernetes - типовые ошибки, анти-паттерны и разбор инцидентов"
-  - "65 Tech Recall Deck - Python, Postgres, Docker, Kubernetes"
-status: "review"
-mastery: "practiced"
+- 36 Docker и Kubernetes - типовые ошибки, анти-паттерны и разбор инцидентов
+- 65 Tech Recall Deck - Python, Postgres, Docker, Kubernetes
+status: review
+mastery: practiced
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - method
-  - review
+- technical-product-management
+- software-engineering
+- method
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Эксплуатация и сервис-менеджмент
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 45 Decision Tree - от симптома к командам и слою проблемы

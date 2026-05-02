@@ -1,18 +1,26 @@
 ---
-title: "03 Роли архитектора и operating model"
-kind: "concept"
-module: "Основы"
-domain: "cross-domain"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "6-8"
+title: 03 Роли архитектора и operating model
+kind: concept
+module: Основы
+domain: enterprise-architecture
+learning_stage: core
+pm_value: high
+source_pages: 6-8
 depends_on:
-  - "02 Архитектура предприятия - базовые понятия"
+- 02 Архитектура предприятия - базовые понятия
 tags:
-  - "technical-product-management"
-  - "enterprise-architecture"
-  - "roles"
-  - "governance"
+- technical-product-management
+- enterprise-architecture
+- roles
+- governance
+- review
+- review/enterprise-architecture
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Основы
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 03 Роли архитектора и operating model

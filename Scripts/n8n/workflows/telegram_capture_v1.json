@@ -59,7 +59,7 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.from_id === $env.TELEGRAM_ALLOWED_USER_ID }}",
+              "leftValue": "={{ $json.from_id === '7109119832' }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -68,7 +68,7 @@
               }
             },
             {
-              "leftValue": "={{ $json.telegram_scope === 'dm' ? true : ($json.chat_id === $env.TELEGRAM_ALLOWED_GROUP_ID && $json.captureIntent) }}",
+              "leftValue": "={{ $json.telegram_scope === 'dm' ? true : ($json.chat_id === '-1003844098030' && $json.captureIntent) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",

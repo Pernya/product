@@ -1,36 +1,45 @@
 ---
-title: "46 Аутентификация, авторизация, OAuth 2.0, OIDC, JWT, SAML, SSO"
-kind: "security"
-module: "Эксплуатация и сервис-менеджмент"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 46 Аутентификация, авторизация, OAuth 2.0, OIDC, JWT, SAML, SSO
+kind: security
+module: Эксплуатация и сервис-менеджмент
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Домашнее задание №8 18.04.2026 - модель угроз"
-  - "Модель угроз - Задание.docx"
-  - "roadmap: Enterprise Architecture и безопасность"
-source_origin: "Central University"
-source_unit: "HW08"
+- Домашнее задание №8 18.04.2026 - модель угроз
+- Модель угроз - Задание.docx
+- 'roadmap: Enterprise Architecture и безопасность'
+source_origin: Central University
+source_unit: HW08
 depends_on:
-  - "04 Архитектура API и интеграций - REST, GraphQL, gRPC"
-  - "41 Моделирование угроз для веб-сервиса"
+- 04 Архитектура API и интеграций - REST, GraphQL, gRPC
+- 41 Моделирование угроз для веб-сервиса
 related:
-  - "47 Комплаенс и требования - GDPR, HIPAA, SOC 2"
-  - "42 Release, smoke tests, load tests и incident response"
-  - "09.2 Integration patterns - API Gateway, брокеры, event-driven и enterprise integrations"
-status: "evergreen"
-mastery: "understood"
+- 47 Комплаенс и требования - GDPR, HIPAA, SOC 2
+- 42 Release, smoke tests, load tests и incident response
+- 09.2 Integration patterns - API Gateway, брокеры, event-driven и enterprise integrations
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - security
-  - auth
-  - oauth
-  - oidc
-  - jwt
-  - saml
-  - sso
+- technical-product-management
+- security
+- auth
+- oauth
+- oidc
+- jwt
+- saml
+- sso
+- software-engineering
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Эксплуатация и сервис-менеджмент
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 46 Аутентификация, авторизация, OAuth 2.0, OIDC, JWT, SAML, SSO

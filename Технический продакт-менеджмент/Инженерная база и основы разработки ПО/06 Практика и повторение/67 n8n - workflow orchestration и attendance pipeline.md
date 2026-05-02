@@ -1,34 +1,42 @@
 ---
-title: "67 n8n - workflow orchestration и attendance pipeline"
-kind: "practice"
-module: "Практика и повторение"
-domain: "software-engineering"
-learning_stage: "practice"
-pm_value: "high"
-source_pages: ""
+title: 67 n8n - workflow orchestration и attendance pipeline
+kind: practice
+module: Практика и повторение
+domain: software-engineering
+learning_stage: practice
+pm_value: high
+source_pages: ''
 source_docs:
-  - "01 HSE - Семинар 1 - Первые автоматизации в n8n.pdf"
-  - "02 HSE - Семинар 2 - Сложные сценарии n8n.pdf"
-  - "03 attendance_with_roster_import.json"
-  - "04 attendance_roster_upload_form.json"
-  - "05 attendance_with_roster_tables.md"
+- 01 HSE - Семинар 1 - Первые автоматизации в n8n.pdf
+- 02 HSE - Семинар 2 - Сложные сценарии n8n.pdf
+- 03 attendance_with_roster_import.json
+- 04 attendance_roster_upload_form.json
+- 05 attendance_with_roster_tables.md
 depends_on:
-  - "12 Bash и Unix-инструменты для техпродакта"
-  - "15 Python - стандартная библиотека, функции и полезные паттерны"
-  - "24 SQL, миграции и эксплуатационная диагностика БД"
+- 12 Bash и Unix-инструменты для техпродакта
+- 15 Python - стандартная библиотека, функции и полезные паттерны
+- 24 SQL, миграции и эксплуатационная диагностика БД
 related:
-  - "03 ВШЭ - Основы разработки ПО: карта курса и связи"
-  - "63 Command Deck - Bash, Docker, kubectl, SQL"
-status: "review"
-mastery: "practiced"
+- '03 ВШЭ - Основы разработки ПО: карта курса и связи'
+- 63 Command Deck - Bash, Docker, kubectl, SQL
+status: review
+mastery: practiced
 date_created: 2026-04-30
 tags:
-  - technical-product-management
-  - software-engineering
-  - practice
-  - n8n
-  - workflow
-  - automation
+- technical-product-management
+- software-engineering
+- practice
+- n8n
+- workflow
+- automation
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика и повторение
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 67 n8n - workflow orchestration и attendance pipeline

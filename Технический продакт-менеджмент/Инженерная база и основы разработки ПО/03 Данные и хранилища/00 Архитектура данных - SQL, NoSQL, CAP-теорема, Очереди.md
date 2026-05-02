@@ -1,27 +1,36 @@
 ---
-title: "00 Архитектура данных - SQL, NoSQL, CAP-теорема, Очереди"
-kind: "concept"
-module: "Данные и хранилища"
-domain: "software-engineering"
-learning_stage: "core"
-pm_value: "high"
-source_pages: ""
+title: 00 Архитектура данных - SQL, NoSQL, CAP-теорема, Очереди
+kind: concept
+module: Данные и хранилища
+domain: software-engineering
+learning_stage: core
+pm_value: high
+source_pages: ''
 source_docs: []
 depends_on:
-  - "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/01 Основы разработки ПО/03 Архитектура систем - Монолит, Микросервисы, SOA"
+- Технический продакт-менеджмент/Инженерная база и основы разработки ПО/01 Основы разработки ПО/03 Архитектура систем - Монолит, Микросервисы, SOA
 related:
-  - "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/03 Данные и хранилища/20 PostgreSQL и SQL для техпродакта"
-  - "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/03 Данные и хранилища/23 MongoDB - коллекции, фильтры и агрегации"
-status: "evergreen"
-mastery: "learning"
+- Технический продакт-менеджмент/Инженерная база и основы разработки ПО/03 Данные и хранилища/20 PostgreSQL и SQL для техпродакта
+- Технический продакт-менеджмент/Инженерная база и основы разработки ПО/03 Данные и хранилища/23 MongoDB - коллекции, фильтры и агрегации
+status: evergreen
+mastery: learning
 date_created: 2026-04-19
 tags:
-  - database
-  - architecture
-  - sql
-  - nosql
-  - cap-theorem
-  - kafka
+- database
+- architecture
+- sql
+- nosql
+- cap-theorem
+- kafka
+- software-engineering
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Данные и хранилища
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 00 Архитектура данных - SQL, NoSQL, CAP-теорема, Очереди

@@ -1,20 +1,29 @@
 ---
-title: "15 Визуализация данных и data storytelling"
-kind: "method"
-module: "Метрики и аналитика"
-domain: "analytics"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "synthesis"
+title: 15 Визуализация данных и data storytelling
+kind: method
+module: Метрики и аналитика
+domain: analytics
+learning_stage: core
+pm_value: high
+source_pages: synthesis
 source_docs:
-  - "Данные: визуализируй, расскажи, используй"
+- 'Данные: визуализируй, расскажи, используй'
 depends_on:
-  - "11 Метрики продукта и иерархия метрик"
+- 11 Метрики продукта и иерархия метрик
 tags:
-  - "technical-product-management"
-  - "visualization"
-  - "storytelling"
-  - "dashboards"
+- technical-product-management
+- visualization
+- storytelling
+- dashboards
+- analytics
+- review
+- review/analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Метрики и аналитика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 15 Визуализация данных и data storytelling

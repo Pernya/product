@@ -1,26 +1,34 @@
 ---
-title: "01 SDLC - жизненный цикл разработки ПО"
-kind: "framework"
-module: "Основы разработки ПО"
-domain: "software-engineering"
-learning_stage: "core"
-pm_value: "high"
-source_pages: ""
+title: 01 SDLC - жизненный цикл разработки ПО
+kind: framework
+module: Основы разработки ПО
+domain: software-engineering
+learning_stage: core
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Терминология - Основы разработки ПО.xlsx"
-  - "Drive assignments"
+- Терминология - Основы разработки ПО.xlsx
+- Drive assignments
 depends_on: []
 related:
-  - "02 Методологии разработки - Agile, Scrum, Kanban, Waterfall"
-  - "40 ITSM и ITIL - сервисное управление и процессы"
-status: "evergreen"
-mastery: "understood"
+- 02 Методологии разработки - Agile, Scrum, Kanban, Waterfall
+- 40 ITSM и ITIL - сервисное управление и процессы
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - framework
-  - sdlc
+- technical-product-management
+- software-engineering
+- framework
+- sdlc
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Основы разработки ПО
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 01 SDLC - жизненный цикл разработки ПО

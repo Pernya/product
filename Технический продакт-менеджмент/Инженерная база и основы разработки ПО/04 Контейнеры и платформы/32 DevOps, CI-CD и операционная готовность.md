@@ -1,29 +1,37 @@
 ---
-title: "32 DevOps, CI-CD и операционная готовность"
-kind: "framework"
-module: "Контейнеры и платформы"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 32 DevOps, CI-CD и операционная готовность
+kind: framework
+module: Контейнеры и платформы
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Терминология - Основы разработки ПО.xlsx"
-  - "mstu README.Docker.md"
-  - "mstu/BASH_COMMANDS.md"
+- Терминология - Основы разработки ПО.xlsx
+- mstu README.Docker.md
+- mstu/BASH_COMMANDS.md
 depends_on:
-  - "30 Docker - образы, контейнеры, Compose и Dockerfile"
-  - "31 Kubernetes - манифесты, kubectl и эксплуатация"
+- 30 Docker - образы, контейнеры, Compose и Dockerfile
+- 31 Kubernetes - манифесты, kubectl и эксплуатация
 related:
-  - "40 ITSM и ITIL - сервисное управление и процессы"
-  - "41 Моделирование угроз для веб-сервиса"
-status: "evergreen"
-mastery: "understood"
+- 40 ITSM и ITIL - сервисное управление и процессы
+- 41 Моделирование угроз для веб-сервиса
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - devops
-  - ci-cd
+- technical-product-management
+- software-engineering
+- devops
+- ci-cd
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Контейнеры и платформы
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 32 DevOps, CI-CD и операционная готовность

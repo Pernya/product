@@ -1,27 +1,35 @@
 ---
-title: "62 Практикум по Docker, Kubernetes и DevOps - задачи и решения"
-kind: "practice"
-module: "Практика и повторение"
-domain: "software-engineering"
-learning_stage: "practice"
-pm_value: "high"
-source_pages: ""
+title: 62 Практикум по Docker, Kubernetes и DevOps - задачи и решения
+kind: practice
+module: Практика и повторение
+domain: software-engineering
+learning_stage: practice
+pm_value: high
+source_pages: ''
 source_docs:
-  - "mstu"
-  - "local docker-compose files"
+- mstu
+- local docker-compose files
 depends_on:
-  - "30 Docker - образы, контейнеры, Compose и Dockerfile"
-  - "31 Kubernetes - манифесты, kubectl и эксплуатация"
-  - "32 DevOps, CI-CD и операционная готовность"
+- 30 Docker - образы, контейнеры, Compose и Dockerfile
+- 31 Kubernetes - манифесты, kubectl и эксплуатация
+- 32 DevOps, CI-CD и операционная готовность
 related:
-  - "99 Вопросы для повторения"
-status: "review"
-mastery: "practiced"
+- 99 Вопросы для повторения
+status: review
+mastery: practiced
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - practice
+- technical-product-management
+- software-engineering
+- practice
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика и повторение
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 62 Практикум по Docker, Kubernetes и DevOps - задачи и решения

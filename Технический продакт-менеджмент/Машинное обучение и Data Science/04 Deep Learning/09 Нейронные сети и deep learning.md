@@ -1,24 +1,33 @@
 ---
-title: "09 Нейронные сети и deep learning"
-kind: "concept"
-module: "Deep Learning"
-domain: "ml"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "5-6, 14-15"
+title: 09 Нейронные сети и deep learning
+kind: concept
+module: Deep Learning
+domain: ml
+learning_stage: core
+pm_value: high
+source_pages: 5-6, 14-15
 source_docs:
-  - "01 Введение в искусственный интеллект и Big Data.pdf"
-  - "07 Нейронные сети.pdf"
+- 01 Введение в искусственный интеллект и Big Data.pdf
+- 07 Нейронные сети.pdf
 depends_on:
-  - "07 Классический ML - карта методов"
-  - "06 Подготовка выборки и качество данных"
-  - "03.3 Математический анализ, производные и оптимизация"
-  - "03.4 Тензоры, ковекторы и геометрический взгляд"
+- 07 Классический ML - карта методов
+- 06 Подготовка выборки и качество данных
+- 03.3 Математический анализ, производные и оптимизация
+- 03.4 Тензоры, ковекторы и геометрический взгляд
 tags:
-  - "technical-product-management"
-  - "machine-learning"
-  - "deep-learning"
-  - "neural-networks"
+- technical-product-management
+- machine-learning
+- deep-learning
+- neural-networks
+- ml
+- review
+- review/ml
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Deep Learning
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 09 Нейронные сети и deep learning

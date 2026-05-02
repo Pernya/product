@@ -1,23 +1,27 @@
 ---
-title: "94 Статистика - Recall Deck"
-kind: "review"
-module: "Сервисные материалы"
-domain: "cross-domain"
-learning_stage: "practice"
-pm_value: "high"
-source_pages: "synthesis from statistics practice pack"
+title: 94 Статистика - Recall Deck
+kind: review
+module: Сервисные материалы
+domain: machine-learning
+learning_stage: practice
+pm_value: high
+source_pages: synthesis from statistics practice pack
 source_docs:
-  - "10 Семинары ipynb по статистике.pdf"
-  - "11 Лекции ipynb по статистике.pdf"
-  - "12 Самоподготовка к экзамену 2026.pdf"
+- 10 Семинары ipynb по статистике.pdf
+- 11 Лекции ipynb по статистике.pdf
+- 12 Самоподготовка к экзамену 2026.pdf
 depends_on:
-  - "11 Статистика и EDA - практический контур"
+- 11 Статистика и EDA - практический контур
+review_type: note-review
+review_group: Статистика и эксперименты
 tags:
-  - "technical-product-management"
-  - "machine-learning"
-  - "statistics"
-  - "review"
-  - "flashcards"
+- technical-product-management
+- machine-learning
+- statistics
+- review
+- review/machine-learning
+- review/concepts
+review_interval_days: 0
 ---
 
 # 94 Статистика - Recall Deck

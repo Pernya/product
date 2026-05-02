@@ -1,28 +1,36 @@
 ---
-title: "16 Bash patterns - pipes, grep, sed, awk, find, xargs и диагностика"
-kind: "method"
-module: "Языки и скриптинг"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 16 Bash patterns - pipes, grep, sed, awk, find, xargs и диагностика
+kind: method
+module: Языки и скриптинг
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Bash homework"
-  - "mstu bash_command_catalog.rst"
+- Bash homework
+- mstu bash_command_catalog.rst
 depends_on:
-  - "12 Bash и Unix-инструменты для техпродакта"
-  - "14 Каталог команд shell, git, curl и окружения"
+- 12 Bash и Unix-инструменты для техпродакта
+- 14 Каталог команд shell, git, curl и окружения
 related:
-  - "63 Command Deck - Bash, Docker, kubectl, SQL"
-  - "60 Практикум по Python и Bash - задачи и решения"
-status: "evergreen"
-mastery: "understood"
+- 63 Command Deck - Bash, Docker, kubectl, SQL
+- 60 Практикум по Python и Bash - задачи и решения
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - bash
-  - method
+- technical-product-management
+- software-engineering
+- bash
+- method
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Языки и скриптинг
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 16 Bash patterns - pipes, grep, sed, awk, find, xargs и диагностика

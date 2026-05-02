@@ -1,21 +1,29 @@
 ---
-title: "02 AI, Big Data и роли в Data Science"
-kind: "concept"
-module: "Foundations"
-domain: "cross-domain"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "11-12, 14-15, 21-22, 29"
+title: 02 AI, Big Data и роли в Data Science
+kind: concept
+module: Foundations
+domain: machine-learning
+learning_stage: core
+pm_value: high
+source_pages: 11-12, 14-15, 21-22, 29
 source_docs:
-  - "01 Введение в искусственный интеллект и Big Data.pdf"
+- 01 Введение в искусственный интеллект и Big Data.pdf
 depends_on:
-  - "01 Источники и контекст"
+- 01 Источники и контекст
 tags:
-  - "technical-product-management"
-  - "machine-learning"
-  - "foundations"
-  - "ai"
-  - "big-data"
+- technical-product-management
+- machine-learning
+- foundations
+- ai
+- big-data
+- review
+- review/machine-learning
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Foundations
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 02 AI, Big Data и роли в Data Science

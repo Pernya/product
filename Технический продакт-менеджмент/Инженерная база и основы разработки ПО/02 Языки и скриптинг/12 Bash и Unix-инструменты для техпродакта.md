@@ -1,27 +1,35 @@
 ---
-title: "12 Bash и Unix-инструменты для техпродакта"
-kind: "concept"
-module: "Языки и скриптинг"
-domain: "software-engineering"
-learning_stage: "core"
-pm_value: "high"
-source_pages: ""
+title: 12 Bash и Unix-инструменты для техпродакта
+kind: concept
+module: Языки и скриптинг
+domain: software-engineering
+learning_stage: core
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Перняев__Bash_ДЗ_ipynb_.ipynb"
-  - "mstu/BASH_COMMANDS.md"
+- Перняев__Bash_ДЗ_ipynb_.ipynb
+- mstu/BASH_COMMANDS.md
 depends_on:
-  - "01 SDLC - жизненный цикл разработки ПО"
+- 01 SDLC - жизненный цикл разработки ПО
 related:
-  - "20 PostgreSQL и SQL для техпродакта"
-  - "60 Практикум по Python и Bash - задачи и решения"
-status: "evergreen"
-mastery: "understood"
+- 20 PostgreSQL и SQL для техпродакта
+- 60 Практикум по Python и Bash - задачи и решения
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - bash
-  - concept
+- technical-product-management
+- software-engineering
+- bash
+- concept
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Языки и скриптинг
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 12 Bash и Unix-инструменты для техпродакта

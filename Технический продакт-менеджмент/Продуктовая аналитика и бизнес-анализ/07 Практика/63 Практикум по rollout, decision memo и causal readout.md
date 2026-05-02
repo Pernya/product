@@ -1,30 +1,39 @@
 ---
-title: "63 Практикум по rollout, decision memo и causal readout"
-kind: "practice"
-module: "Практика"
-domain: "analytics"
-learning_stage: "advanced"
-pm_value: "high"
-status: "evergreen"
-source_origin: "Central University"
-source_unit: "Product analytics roadmap"
-source_pages: "roadmap synthesis"
+title: 63 Практикум по rollout, decision memo и causal readout
+kind: practice
+module: Практика
+domain: analytics
+learning_stage: advanced
+pm_value: high
+status: evergreen
+source_origin: Central University
+source_unit: Product analytics roadmap
+source_pages: roadmap synthesis
 source_docs:
-  - "CU roadmap synthesis (product analytics)"
+- CU roadmap synthesis (product analytics)
 depends_on:
-  - "30.1 Trustworthiness экспериментов - A-A, SRM, balance, bot-fraud"
-  - "30.2 Confidence intervals, p-value, power и MDE"
-  - "45 Experiment governance, feature flags, rollout, rollback и holdouts"
+- 30.1 Trustworthiness экспериментов - A-A, SRM, balance, bot-fraud
+- 30.2 Confidence intervals, p-value, power и MDE
+- 45 Experiment governance, feature flags, rollout, rollback и holdouts
 related:
-  - "31.1 Quasi-experiments - DiD, RD, IV, Synthetic Control, PSM"
-  - "31.2 Product ML, uplift и policy layer"
-  - "99 Вопросы для повторения"
+- 31.1 Quasi-experiments - DiD, RD, IV, Synthetic Control, PSM
+- 31.2 Product ML, uplift и policy layer
+- 99 Вопросы для повторения
 tags:
-  - "technical-product-management"
-  - "practice"
-  - "rollout"
-  - "decision-memo"
-  - "causal-readout"
+- technical-product-management
+- practice
+- rollout
+- decision-memo
+- causal-readout
+- analytics
+- review
+- review/analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Практика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 63 Практикум по rollout, decision memo и causal readout

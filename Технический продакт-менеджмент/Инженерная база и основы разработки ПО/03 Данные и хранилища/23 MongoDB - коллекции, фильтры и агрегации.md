@@ -1,24 +1,32 @@
 ---
-title: "23 MongoDB - коллекции, фильтры и агрегации"
-kind: "concept"
-module: "Данные и хранилища"
-domain: "software-engineering"
-learning_stage: "core"
-pm_value: "medium"
-source_pages: ""
+title: 23 MongoDB - коллекции, фильтры и агрегации
+kind: concept
+module: Данные и хранилища
+domain: software-engineering
+learning_stage: core
+pm_value: medium
+source_pages: ''
 source_docs:
-  - "Требуется консультация"
+- Требуется консультация
 depends_on:
-  - "20 PostgreSQL и SQL для техпродакта"
+- 20 PostgreSQL и SQL для техпродакта
 related:
-  - "61 Практикум по Postgres и NoSQL - задачи и решения"
-status: "evergreen"
-mastery: "understood"
+- 61 Практикум по Postgres и NoSQL - задачи и решения
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - mongodb
+- technical-product-management
+- software-engineering
+- mongodb
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Данные и хранилища
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 23 MongoDB - коллекции, фильтры и агрегации

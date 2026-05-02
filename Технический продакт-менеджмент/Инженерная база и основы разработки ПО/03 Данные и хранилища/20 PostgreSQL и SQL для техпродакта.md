@@ -1,28 +1,36 @@
 ---
-title: "20 PostgreSQL и SQL для техпродакта"
-kind: "concept"
-module: "Данные и хранилища"
-domain: "software-engineering"
-learning_stage: "core"
-pm_value: "high"
-source_pages: ""
+title: 20 PostgreSQL и SQL для техпродакта
+kind: concept
+module: Данные и хранилища
+domain: software-engineering
+learning_stage: core
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Bash homework"
-  - "mstu docker-compose"
-  - "Модель угроз - Задание.docx"
+- Bash homework
+- mstu docker-compose
+- Модель угроз - Задание.docx
 depends_on:
-  - "12 Bash и Unix-инструменты для техпродакта"
+- 12 Bash и Unix-инструменты для техпродакта
 related:
-  - "21 Redis - структуры данных, кеш и Sentinel"
-  - "30 Docker - образы, контейнеры, Compose и Dockerfile"
-status: "evergreen"
-mastery: "understood"
+- 21 Redis - структуры данных, кеш и Sentinel
+- 30 Docker - образы, контейнеры, Compose и Dockerfile
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - postgres
-  - sql
+- technical-product-management
+- software-engineering
+- postgres
+- sql
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Данные и хранилища
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 20 PostgreSQL и SQL для техпродакта

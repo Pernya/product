@@ -1,26 +1,34 @@
 ---
-title: "43 Наблюдаемость, health checks и operational signals"
-kind: "concept"
-module: "Эксплуатация и сервис-менеджмент"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 43 Наблюдаемость, health checks и operational signals
+kind: concept
+module: Эксплуатация и сервис-менеджмент
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "smoke.sh"
-  - "README.Docker.md"
-  - "k8s api.yaml"
+- smoke.sh
+- README.Docker.md
+- k8s api.yaml
 depends_on:
-  - "32 DevOps, CI-CD и операционная готовность"
+- 32 DevOps, CI-CD и операционная готовность
 related:
-  - "42 Release, smoke tests, load tests и incident response"
-status: "evergreen"
-mastery: "understood"
+- 42 Release, smoke tests, load tests и incident response
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - observability
+- technical-product-management
+- software-engineering
+- observability
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Эксплуатация и сервис-менеджмент
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 43 Наблюдаемость, health checks и operational signals

@@ -1,21 +1,30 @@
 ---
-title: "14 SQL, события и корректность данных"
-kind: "method"
-module: "Метрики и аналитика"
-domain: "data"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "synthesis"
+title: 14 SQL, события и корректность данных
+kind: method
+module: Метрики и аналитика
+domain: data
+learning_stage: core
+pm_value: high
+source_pages: synthesis
 source_docs:
-  - "SQL-EX"
-  - "GoPractice"
+- SQL-EX
+- GoPractice
 depends_on:
-  - "10 Продуктовая аналитика - что это и как она помогает продукту"
+- 10 Продуктовая аналитика - что это и как она помогает продукту
 tags:
-  - "technical-product-management"
-  - "sql"
-  - "events"
-  - "data-quality"
+- technical-product-management
+- sql
+- events
+- data-quality
+- data
+- review
+- review/data
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Метрики и аналитика
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 14 SQL, события и корректность данных

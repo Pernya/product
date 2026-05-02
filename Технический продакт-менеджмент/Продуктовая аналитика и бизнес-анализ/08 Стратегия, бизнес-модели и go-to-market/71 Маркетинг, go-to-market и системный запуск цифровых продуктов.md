@@ -1,29 +1,37 @@
 ---
-title: "71 Маркетинг, go-to-market и системный запуск цифровых продуктов"
-kind: "concept"
-module: "Стратегия, бизнес-модели и go-to-market"
-domain: "product-analytics"
-learning_stage: "advanced"
-pm_value: "high"
-status: "evergreen"
-source_origin: "HSE iSpring"
-source_unit: "Маркетинг и запуск цифровых продуктов"
+title: 71 Маркетинг, go-to-market и системный запуск цифровых продуктов
+kind: concept
+module: Стратегия, бизнес-модели и go-to-market
+domain: product-analytics
+learning_stage: advanced
+pm_value: high
+status: evergreen
+source_origin: HSE iSpring
+source_unit: Маркетинг и запуск цифровых продуктов
 source_docs:
-  - "HSE iSpring: Маркетинг и запуск цифровых продуктов"
-  - "ПУД_Маркетинг и запуск цифровых продуктов.pdf"
-  - "03 Продуктовый менеджмент - Ресурсы и маршрут.docx"
+- 'HSE iSpring: Маркетинг и запуск цифровых продуктов'
+- ПУД_Маркетинг и запуск цифровых продуктов.pdf
+- 03 Продуктовый менеджмент - Ресурсы и маршрут.docx
 depends_on:
-  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/01 Основы продукта/03.1 Learning - как превращать запуск в знание, решение и следующий шаг"
+- Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/01 Основы продукта/03.1 Learning - как превращать запуск в знание, решение и следующий шаг
 related:
-  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/05 Процессы и delivery/45 Experiment governance, feature flags, rollout, rollback и holdouts"
-  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/02 Метрики и аналитика/15.1 Decision dashboards, experiment scorecards и monitor dashboards"
-  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия"
+- Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/05 Процессы и delivery/45 Experiment governance, feature flags, rollout, rollback и holdouts
+- Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/02 Метрики и аналитика/15.1 Decision dashboards, experiment scorecards и monitor dashboards
+- Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия
 tags:
-  - technical-product-management
-  - product-analytics
-  - launch
-  - gtm
-  - marketing
+- technical-product-management
+- product-analytics
+- launch
+- gtm
+- marketing
+- review
+- review/product-analytics
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Стратегия, бизнес-модели и go-to-market
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 71 Маркетинг, go-to-market и системный запуск цифровых продуктов

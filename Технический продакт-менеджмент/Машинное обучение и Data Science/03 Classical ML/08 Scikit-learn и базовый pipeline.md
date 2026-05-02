@@ -1,22 +1,31 @@
 ---
-title: "08 Scikit-learn и базовый pipeline"
-kind: "tooling"
-module: "Classical ML"
-domain: "ml"
-learning_stage: "core"
-pm_value: "high"
-source_pages: "4-5, 8-13"
+title: 08 Scikit-learn и базовый pipeline
+kind: tooling
+module: Classical ML
+domain: ml
+learning_stage: core
+pm_value: high
+source_pages: 4-5, 8-13
 source_docs:
-  - "06 Scikit-learn.pdf"
+- 06 Scikit-learn.pdf
 depends_on:
-  - "07 Классический ML - карта методов"
-  - "04 Python-библиотеки для анализа данных и ML"
-  - "06 Подготовка выборки и качество данных"
+- 07 Классический ML - карта методов
+- 04 Python-библиотеки для анализа данных и ML
+- 06 Подготовка выборки и качество данных
 tags:
-  - "technical-product-management"
-  - "machine-learning"
-  - "sklearn"
-  - "pipeline"
+- technical-product-management
+- machine-learning
+- sklearn
+- pipeline
+- ml
+- review
+- review/ml
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Classical ML
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 08 Scikit-learn и базовый pipeline

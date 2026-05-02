@@ -1,25 +1,33 @@
 ---
-title: "02 Методологии разработки - Agile, Scrum, Kanban, Waterfall"
-kind: "framework"
-module: "Основы разработки ПО"
-domain: "software-engineering"
-learning_stage: "core"
-pm_value: "high"
-source_pages: ""
+title: 02 Методологии разработки - Agile, Scrum, Kanban, Waterfall
+kind: framework
+module: Основы разработки ПО
+domain: software-engineering
+learning_stage: core
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Терминология - Основы разработки ПО.xlsx"
+- Терминология - Основы разработки ПО.xlsx
 depends_on:
-  - "01 SDLC - жизненный цикл разработки ПО"
+- 01 SDLC - жизненный цикл разработки ПО
 related:
-  - "40 ITSM и ITIL - сервисное управление и процессы"
-status: "evergreen"
-mastery: "understood"
+- 40 ITSM и ITIL - сервисное управление и процессы
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - framework
-  - agile
+- technical-product-management
+- software-engineering
+- framework
+- agile
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Основы разработки ПО
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 02 Методологии разработки - Agile, Scrum, Kanban, Waterfall

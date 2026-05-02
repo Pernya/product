@@ -1,0 +1,102 @@
+filters:
+  and:
+    - 'file.inFolder("Технический продакт-менеджмент")'
+    - 'file.ext == "md"'
+    - or:
+        - 'file.hasTag("review")'
+        - 'file.hasTag("flashcards")'
+
+formulas:
+  mastery_label: 'if(completion_state_auto, completion_state_auto, if(review_type, review_type, "queue"))'
+  manual_gate: 'if(study_read && study_practiced, "read+practice", if(study_read, "read-only", ""))'
+
+properties:
+  title:
+    displayName: "Заметка"
+  domain:
+    displayName: "Домен"
+  module:
+    displayName: "Модуль"
+  review_group:
+    displayName: "Группа"
+  review_type:
+    displayName: "Режим"
+  cards_total:
+    displayName: "Карточек"
+  study_read:
+    displayName: "Прочитал"
+  study_practiced:
+    displayName: "Практика"
+  review_interval_days:
+    displayName: "Интервал"
+  completion_state_auto:
+    displayName: "Mastery"
+  formula.manual_gate:
+    displayName: "Ручной gate"
+  formula.mastery_label:
+    displayName: "Статус"
+
+views:
+  - type: table
+    name: "Концепты"
+    filters:
+      and:
+        - 'file.hasTag("review")'
+        - '!file.hasTag("flashcards")'
+        - 'kind != "review"'
+    groupBy:
+      property: domain
+      direction: ASC
+    order:
+      - title
+      - module
+      - review_group
+      - study_read
+      - study_practiced
+      - review_interval_days
+      - completion_state_auto
+
+  - type: table
+    name: "Колоды и review notes"
+    filters:
+      or:
+        - 'file.hasTag("flashcards")'
+        - 'kind == "review"'
+    groupBy:
+      property: domain
+      direction: ASC
+    order:
+      - title
+      - review_type
+      - review_group
+      - cards_total
+      - review_interval_days
+
+  - type: table
+    name: "Mastered"
+    filters:
+      and:
+        - 'completion_state_auto == "mastered"'
+    groupBy:
+      property: domain
+      direction: ASC
+    order:
+      - title
+      - module
+      - review_group
+      - review_interval_days
+      - formula.mastery_label
+
+  - type: cards
+    name: "В работе"
+    filters:
+      and:
+        - '!file.hasTag("flashcards")'
+        - 'completion_state_auto != "mastered"'
+        - 'file.hasTag("review")'
+    order:
+      - title
+      - domain
+      - module
+      - formula.manual_gate
+      - completion_state_auto

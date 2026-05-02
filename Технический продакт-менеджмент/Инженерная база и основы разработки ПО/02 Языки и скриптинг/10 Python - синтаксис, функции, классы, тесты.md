@@ -1,26 +1,34 @@
 ---
-title: "10 Python - синтаксис, функции, классы, тесты"
-kind: "concept"
-module: "Языки и скриптинг"
-domain: "software-engineering"
-learning_stage: "core"
-pm_value: "high"
-source_pages: ""
+title: 10 Python - синтаксис, функции, классы, тесты
+kind: concept
+module: Языки и скриптинг
+domain: software-engineering
+learning_stage: core
+pm_value: high
+source_pages: ''
 source_docs:
-  - "Перняев__Python_ДЗ_ipynb_.ipynb"
+- Перняев__Python_ДЗ_ipynb_.ipynb
 depends_on:
-  - "01 SDLC - жизненный цикл разработки ПО"
+- 01 SDLC - жизненный цикл разработки ПО
 related:
-  - "11 Python-библиотеки и runtime-стек"
-  - "60 Практикум по Python и Bash - задачи и решения"
-status: "evergreen"
-mastery: "understood"
+- 11 Python-библиотеки и runtime-стек
+- 60 Практикум по Python и Bash - задачи и решения
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - python
-  - concept
+- technical-product-management
+- software-engineering
+- python
+- concept
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Языки и скриптинг
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 10 Python - синтаксис, функции, классы, тесты

@@ -1,27 +1,35 @@
 ---
-title: "33 Docker Compose - runbook и диагностика"
-kind: "method"
-module: "Контейнеры и платформы"
-domain: "software-engineering"
-learning_stage: "advanced"
-pm_value: "high"
-source_pages: ""
+title: 33 Docker Compose - runbook и диагностика
+kind: method
+module: Контейнеры и платформы
+domain: software-engineering
+learning_stage: advanced
+pm_value: high
+source_pages: ''
 source_docs:
-  - "docker_compose_runbook.rst"
-  - "bash_command_catalog.rst"
+- docker_compose_runbook.rst
+- bash_command_catalog.rst
 depends_on:
-  - "30 Docker - образы, контейнеры, Compose и Dockerfile"
+- 30 Docker - образы, контейнеры, Compose и Dockerfile
 related:
-  - "35 Карта сервисов, портов и зависимостей в mstu"
-  - "42 Release, smoke tests, load tests и incident response"
-status: "evergreen"
-mastery: "understood"
+- 35 Карта сервисов, портов и зависимостей в mstu
+- 42 Release, smoke tests, load tests и incident response
+status: evergreen
+mastery: understood
 date_created: 2026-04-19
 tags:
-  - technical-product-management
-  - software-engineering
-  - docker
-  - runbook
+- technical-product-management
+- software-engineering
+- docker
+- runbook
+- review
+- review/software-engineering
+- review/concepts
+study_read: false
+study_practiced: false
+review_group: Контейнеры и платформы
+review_interval_days: 0
+completion_state_auto: not-started
 ---
 
 # 33 Docker Compose - runbook и диагностика
