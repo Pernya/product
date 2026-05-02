@@ -29,13 +29,6 @@ tags:
 - flashcards
 - flashcards/software-engineering
 - flashcards/drills
-- review
-- review/software-engineering
-- review/concepts
-study_read: false
-study_practiced: false
-review_interval_days: 0
-completion_state_auto: not-started
 ---
 
 # 65 Tech Recall Deck - Python, Postgres, Docker, Kubernetes

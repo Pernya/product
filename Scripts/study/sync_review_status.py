@@ -112,6 +112,7 @@ def sync_file(path: Path) -> bool:
     domain = infer_domain(path, frontmatter)
     interval = parse_interval(body)
     tags = normalize_tags(frontmatter.get("tags"))
+    is_flashcard_note = "flashcards" in tags or frontmatter.get("review_type") == "flashcards"
     changed = False
 
     def ensure_tag(tag: str) -> None:
@@ -120,7 +121,18 @@ def sync_file(path: Path) -> bool:
             tags.append(tag)
             changed = True
 
-    if kind in CONTENT_KINDS:
+    if is_flashcard_note:
+        filtered_tags = [tag for tag in tags if tag != "review" and not tag.startswith("review/")]
+        if filtered_tags != tags:
+            tags = filtered_tags
+            changed = True
+        for field in ("study_read", "study_practiced", "review_interval_days", "completion_state_auto"):
+            if field in frontmatter:
+                del frontmatter[field]
+                changed = True
+        ensure_tag(domain)
+
+    elif kind in CONTENT_KINDS:
         ensure_tag(domain)
         ensure_tag("review")
         ensure_tag(f"review/{domain}")

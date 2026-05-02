@@ -160,7 +160,6 @@ def build_note(frontmatter: dict, section_title: str, cards: list[dict[str, str]
         "tags": [
             "technical-product-management",
             config.domain_tag,
-            "review",
             "flashcards",
             f"flashcards/{config.domain_tag}",
             "flashcards/terms",

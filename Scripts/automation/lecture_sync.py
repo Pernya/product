@@ -11,7 +11,6 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -48,7 +47,11 @@ PPTX_NAMESPACE = {
     "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
 }
 TOKEN_RE = re.compile(r"[\wА-Яа-яЁё-]{3,}", re.UNICODE)
-MAX_NOTE_EXCERPT = 1200
+DEFAULT_HTTP_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+}
+QUEUE_SCAN_FOLDERS = ("inbox", "processing", "done", "failed", "state", "results")
 
 
 @dataclass
@@ -76,7 +79,6 @@ class SourceConfig:
     cookie_env: str | None
     headers_env: str | None
     browser_profile_dir: str | None
-    browser_channel: str | None
     chrome_root: Path | None
     notes_subdir_by_month: bool
 
@@ -101,6 +103,23 @@ class MaterializeResult:
     transcript_status: str
     has_extracted_text: bool
     artifact_path: Path | None
+
+
+@dataclass(frozen=True)
+class ArtifactCandidate:
+    path: Path
+    tokens: frozenset[str]
+
+
+@dataclass
+class ArtifactIndex:
+    candidates: list[ArtifactCandidate]
+    by_token: dict[str, list[int]]
+
+
+_BROWSER_COOKIE_HEADER_CACHE: dict[tuple[str, str, str], str | None] = {}
+_ARTIFACT_INDEX_CACHE: dict[str, ArtifactIndex] = {}
+_QUEUE_TASK_IDS_CACHE: set[str] | None = None
 
 
 class AnchorCollector(HTMLParser):
@@ -248,7 +267,6 @@ def load_registry(path: Path) -> list[SourceConfig]:
                 cookie_env=str(raw.get("cookie_env", "")).strip() or None,
                 headers_env=str(raw.get("headers_env", "")).strip() or None,
                 browser_profile_dir=str(raw.get("browser_profile_dir", "")).strip() or None,
-                browser_channel=str(raw.get("browser_channel", "")).strip() or "chrome",
                 chrome_root=resolve_path(str(raw.get("chrome_root", "")).strip()),
                 notes_subdir_by_month=bool(raw.get("notes_subdir_by_month", True)),
             )
@@ -330,11 +348,30 @@ def matches_item(
     return True
 
 
-def read_remote_text(url: str, source: SourceConfig) -> str:
-    headers: dict[str, str] = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
-        "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
-    }
+def persist_inventory_snapshot(source: SourceConfig, payload: str) -> None:
+    if source.inventory_snapshot_path is None:
+        return
+    ensure_dir(source.inventory_snapshot_path.parent)
+    source.inventory_snapshot_path.write_text(payload, encoding="utf-8")
+
+
+def load_extra_headers(source: SourceConfig) -> dict[str, str]:
+    if not source.headers_env:
+        return {}
+    raw = os.getenv(source.headers_env, "").strip()
+    if not raw:
+        return {}
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"{source.headers_env} must contain valid JSON headers.") from exc
+    if not isinstance(payload, dict):
+        return {}
+    return {str(key): str(value) for key, value in payload.items()}
+
+
+def build_request_headers(source: SourceConfig, url: str) -> dict[str, str]:
+    headers = dict(DEFAULT_HTTP_HEADERS)
     browser_cookie_header = load_browser_cookie_header(url, source)
     if browser_cookie_header:
         headers["Cookie"] = browser_cookie_header
@@ -342,20 +379,17 @@ def read_remote_text(url: str, source: SourceConfig) -> str:
         cookie = os.getenv(source.cookie_env, "").strip()
         if cookie:
             headers["Cookie"] = cookie
-    if source.headers_env:
-        raw = os.getenv(source.headers_env, "").strip()
-        if raw:
-            try:
-                extra = json.loads(raw)
-            except json.JSONDecodeError as exc:
-                raise SystemExit(f"{source.headers_env} must contain valid JSON headers.") from exc
-            if isinstance(extra, dict):
-                headers.update({str(key): str(value) for key, value in extra.items()})
+    headers.update(load_extra_headers(source))
+    return headers
 
-    request = Request(url, headers=headers)
+
+def read_remote_text(url: str, source: SourceConfig) -> str:
+    request = Request(url, headers=build_request_headers(source, url))
     with urlopen(request, timeout=30) as response:
         charset = response.headers.get_content_charset() or "utf-8"
-        return response.read().decode(charset, errors="replace")
+        payload = response.read().decode(charset, errors="replace")
+    persist_inventory_snapshot(source, payload)
+    return payload
 
 
 def load_browser_cookie_header(url: str, source: SourceConfig) -> str | None:
@@ -375,9 +409,15 @@ def load_browser_cookie_header(url: str, source: SourceConfig) -> str | None:
         raise SystemExit(f"{source.source_id}: cookie file does not exist: {cookie_file}")
 
     domain = urlparse(url).hostname or ""
+    cache_key = (str(cookie_file), source.browser_profile_dir, domain)
+    if cache_key in _BROWSER_COOKIE_HEADER_CACHE:
+        return _BROWSER_COOKIE_HEADER_CACHE[cache_key]
+
     jar = browser_cookie3.chrome(cookie_file=str(cookie_file), domain_name=domain)
     parts = [f"{cookie.name}={cookie.value}" for cookie in jar if cookie.value]
-    return "; ".join(parts) if parts else None
+    value = "; ".join(parts) if parts else None
+    _BROWSER_COOKIE_HEADER_CACHE[cache_key] = value
+    return value
 
 
 def discover_from_html(source: SourceConfig, html_text: str, base_url: str | None) -> list[LectureItem]:
@@ -500,13 +540,6 @@ def discover_items(source: SourceConfig) -> list[LectureItem]:
         html_text = source.inventory_path.read_text(encoding="utf-8", errors="replace")
         base_url = source.inventory_url or None
         return discover_from_html(source, html_text, base_url)
-    if mode == "browser_session_html":
-        html_path = snapshot_browser_inventory(source)
-        if not html_path.exists():
-            return []
-        html_text = html_path.read_text(encoding="utf-8", errors="replace")
-        base_url = source.inventory_url or None
-        return discover_from_html(source, html_text, base_url)
     if mode == "json_manifest":
         if source.inventory_url:
             payload = read_remote_text(source.inventory_url, source)
@@ -518,45 +551,37 @@ def discover_items(source: SourceConfig) -> list[LectureItem]:
     raise SystemExit(f"Unsupported inventory mode: {mode}")
 
 
-def snapshot_browser_inventory(source: SourceConfig) -> Path:
-    if not source.inventory_url:
-        raise SystemExit(f"{source.source_id}: inventory_url is required for browser_session_html.")
-    if not source.browser_profile_dir:
-        raise SystemExit(f"{source.source_id}: browser_profile_dir is required for browser_session_html.")
+def build_artifact_index(source: SourceConfig) -> ArtifactIndex:
+    cached = _ARTIFACT_INDEX_CACHE.get(source.source_id)
+    if cached is not None:
+        return cached
 
-    output_html = source.inventory_snapshot_path
-    if output_html is None:
-        raise SystemExit(f"{source.source_id}: inventory_snapshot_path could not be resolved.")
-    output_json = output_html.with_suffix(".json")
-    ensure_dir(output_html.parent)
+    roots = source.watch_folders or [source.source_folder]
+    candidates: list[ArtifactCandidate] = []
+    by_token: dict[str, list[int]] = {}
+    seen: set[Path] = set()
+    for root in roots:
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or path.suffix.lower() not in SUPPORTED_FILE_EXTENSIONS:
+                continue
+            resolved = path.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            candidate = ArtifactCandidate(
+                path=resolved,
+                tokens=frozenset(tokenize(path.stem) | tokenize(path.name)),
+            )
+            index = len(candidates)
+            candidates.append(candidate)
+            for token in candidate.tokens:
+                by_token.setdefault(token, []).append(index)
 
-    cmd = [
-        "npm",
-        "exec",
-        "--yes",
-        "--package=playwright",
-        "--",
-        "node",
-        str(SCRIPT_DIR / "browser_session_snapshot.js"),
-        "--url",
-        source.inventory_url,
-        "--output-html",
-        str(output_html),
-        "--output-json",
-        str(output_json),
-        "--profile-dir",
-        source.browser_profile_dir,
-        "--channel",
-        source.browser_channel or "chrome",
-    ]
-    chrome_root = source.chrome_root or (Path.home() / "Library/Application Support/Google/Chrome")
-    cmd.extend(["--chrome-root", str(chrome_root)])
-    completed = subprocess.run(cmd, cwd=VAULT_ROOT, capture_output=True, text=True, check=False)
-    if completed.returncode != 0:
-        raise SystemExit(
-            f"{source.source_id}: browser session snapshot failed.\nSTDOUT:\n{completed.stdout}\nSTDERR:\n{completed.stderr}"
-        )
-    return output_html
+    artifact_index = ArtifactIndex(candidates=candidates, by_token=by_token)
+    _ARTIFACT_INDEX_CACHE[source.source_id] = artifact_index
+    return artifact_index
 
 
 def find_candidate_artifact(source: SourceConfig, item: LectureItem) -> Path | None:
@@ -569,24 +594,29 @@ def find_candidate_artifact(source: SourceConfig, item: LectureItem) -> Path | N
     if not source.watch_folders:
         return None
 
-    item_tokens = tokenize(item.title)
+    item_tokens = tokenize(item.title) | tokenize(item.ref)
     if item.lecture_date:
         item_tokens |= tokenize(item.lecture_date)
+    artifact_index = build_artifact_index(source)
+    if not artifact_index.candidates:
+        return None
+
+    candidate_indexes: set[int] = set()
+    for token in item_tokens:
+        candidate_indexes.update(artifact_index.by_token.get(token, []))
+    if not candidate_indexes:
+        candidate_indexes = set(range(len(artifact_index.candidates)))
+
     best_score = 0
     best_path: Path | None = None
-    for root in source.watch_folders:
-        if not root.exists():
-            continue
-        for path in root.rglob("*"):
-            if not path.is_file() or path.suffix.lower() not in SUPPORTED_FILE_EXTENSIONS:
-                continue
-            path_tokens = tokenize(path.stem)
-            score = len(item_tokens & path_tokens)
-            if item.lecture_date and item.lecture_date in path.name:
-                score += 3
-            if score > best_score:
-                best_score = score
-                best_path = path.resolve()
+    for index in candidate_indexes:
+        candidate = artifact_index.candidates[index]
+        score = len(item_tokens & candidate.tokens)
+        if item.lecture_date and item.lecture_date in candidate.path.name:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_path = candidate.path
     if best_score >= 2:
         return best_path
     return None
@@ -605,19 +635,7 @@ def download_remote_artifact(source: SourceConfig, item: LectureItem) -> Path | 
     if target.exists():
         return target
 
-    headers = {"User-Agent": "Codex Lecture Sync/1.0"}
-    if source.cookie_env:
-        cookie = os.getenv(source.cookie_env, "").strip()
-        if cookie:
-            headers["Cookie"] = cookie
-    if source.headers_env:
-        raw = os.getenv(source.headers_env, "").strip()
-        if raw:
-            extra = json.loads(raw)
-            if isinstance(extra, dict):
-                headers.update({str(key): str(value) for key, value in extra.items()})
-
-    request = Request(item.ref, headers=headers)
+    request = Request(item.ref, headers=build_request_headers(source, item.ref))
     with urlopen(request, timeout=60) as response, target.open("wb") as handle:
         shutil.copyfileobj(response, handle)
     return target
@@ -911,10 +929,10 @@ def render_note(source: SourceConfig, item: LectureItem, artifact_path: Path | N
 def materialize_item(
     source: SourceConfig,
     item: LectureItem,
-    source_state: dict[str, Any],
+    existing: dict[str, Any] | None,
     dry_run: bool,
 ) -> MaterializeResult:
-    existing = source_state.get(item.item_id, {})
+    existing = existing or {}
     candidate_artifact = find_candidate_artifact(source, item)
     staged_artifact = stage_artifact(source, item, candidate_artifact) if not dry_run else candidate_artifact
     extracted_text, transcript_status = extract_text_from_artifact(staged_artifact)
@@ -946,12 +964,23 @@ def materialize_item(
 
 
 def queue_task_exists(task_id: str) -> bool:
-    safe_id = safe_task_id(task_id)
-    for folder in ("inbox", "processing", "done", "failed", "state", "results"):
-        target = QUEUE_ROOT / folder / f"task-{safe_id}.json"
-        if target.exists():
-            return True
-    return False
+    return task_id in get_existing_queue_task_ids()
+
+
+def get_existing_queue_task_ids() -> set[str]:
+    global _QUEUE_TASK_IDS_CACHE
+    if _QUEUE_TASK_IDS_CACHE is not None:
+        return _QUEUE_TASK_IDS_CACHE
+
+    task_ids: set[str] = set()
+    for folder_name in QUEUE_SCAN_FOLDERS:
+        folder = QUEUE_ROOT / folder_name
+        if not folder.exists():
+            continue
+        for path in folder.glob("task-*.json"):
+            task_ids.add(path.stem.removeprefix("task-"))
+    _QUEUE_TASK_IDS_CACHE = task_ids
+    return task_ids
 
 
 def create_codex_task(source: SourceConfig, item: LectureItem, materialized: MaterializeResult, dry_run: bool) -> str | None:
@@ -998,6 +1027,7 @@ def create_codex_task(source: SourceConfig, item: LectureItem, materialized: Mat
     final_path = inbox_dir / f"task-{task_id}.json"
     tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp_path.replace(final_path)
+    get_existing_queue_task_ids().add(task_id)
     return task_id
 
 
@@ -1020,11 +1050,9 @@ def process_source(source: SourceConfig, state: dict[str, Any], dry_run: bool) -
         existing = source_bucket["items"].get(item.item_id)
         if existing is None:
             summary["discovered"] += 1
-            source_bucket["items"][item.item_id] = {}
-        materialized = materialize_item(source, item, source_bucket["items"], dry_run)
+        record = source_bucket["items"].setdefault(item.item_id, {})
+        materialized = materialize_item(source, item, existing, dry_run)
         task_id = create_codex_task(source, item, materialized, dry_run)
-
-        record = source_bucket["items"][item.item_id]
         record.update(
             {
                 "title": item.title,

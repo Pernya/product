@@ -12,7 +12,6 @@ cards_total: 10
 tags:
 - technical-product-management
 - enterprise-architecture
-- review
 - flashcards
 - flashcards/enterprise-architecture
 - flashcards/terms
