@@ -9,6 +9,35 @@ tags: [moc, auto, product-analytics]
 
 ---
 
+## PlantUML схема модулей
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Основы\nпродукта" as B
+rectangle "Метрики /\nаналитика" as M
+rectangle "Эксперименты /\nпричинность" as E
+rectangle "Приоритизация /\nroadmap" as P
+rectangle "Процессы /\ndelivery" as D
+rectangle "Инсайты /\nэксперименты" as I
+
+B --> M --> E --> P --> D
+E --> I
+@enduml
+```
+
+---
+
 ## 📊 По статусу (Что изучить дальше)
 
 ```dataview
