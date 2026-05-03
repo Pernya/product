@@ -603,7 +603,7 @@ def discover_from_ispring_user_portal(source: SourceConfig) -> list[LectureItem]
                 content_type=content_type,
             )
         )
-    return sorted(items.values() if isinstance(items, dict) else items, key=lambda item: item.title.lower())
+    return sorted(items, key=lambda item: item.title.lower())
 
 
 def discover_from_html(source: SourceConfig, html_text: str, base_url: str | None) -> list[LectureItem]:
@@ -1040,9 +1040,22 @@ def dump_frontmatter(payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def item_kind_label(item_kind: str) -> str:
+    return {
+        "lecture": "Лекция",
+        "course": "Курс",
+        "learning-track": "Траектория",
+    }.get(item_kind, "Материал")
+
+
 def render_note(source: SourceConfig, item: LectureItem, artifact_path: Path | None, extracted_text: str, transcript_status: str) -> str:
     lecture_date = item.lecture_date or ""
-    note_title = f"Лекция - {source.course} - {lecture_date or item.title} - raw transcript"
+    item_label = item_kind_label(item.item_kind)
+    if item.item_kind == "lecture":
+        note_title = f"{item_label} - {source.course} - {lecture_date or item.title} - raw transcript"
+    else:
+        scope = item.title if normalize_casefold(item.title) == normalize_casefold(source.course) else f"{source.course} - {item.title}"
+        note_title = f"{item_label} - {scope} - raw capture"
     frontmatter = dump_frontmatter(
         {
             "title": note_title,
@@ -1051,7 +1064,7 @@ def render_note(source: SourceConfig, item: LectureItem, artifact_path: Path | N
             "status": "raw",
             "processed": False,
             "capture_source": "lecture-sync",
-            "capture_type": "lecture",
+            "capture_type": item.item_kind,
             "capture_stage": "raw",
             "platform": source.platform,
             "course": source.course,
@@ -1075,8 +1088,10 @@ def render_note(source: SourceConfig, item: LectureItem, artifact_path: Path | N
         f"- курс: {source.course}",
         f"- платформа: {source.platform}",
         f"- domain candidate: {source.domain_candidate}",
+        f"- item kind: {item.item_kind}",
         f"- source item: `{item.item_id}`",
         f"- source ref: {item.ref}",
+        f"- content type: {item.content_type or '-'}",
         f"- lecture date: {lecture_date or '-'}",
         f"- artifact path: {to_vault_relative(artifact_path) or artifact_path or '-'}",
         "",

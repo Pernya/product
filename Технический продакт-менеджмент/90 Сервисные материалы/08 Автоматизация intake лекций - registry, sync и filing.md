@@ -37,6 +37,7 @@ related:
 - для страниц курса или списка записей, которые можно опрашивать напрямую;
 - доступ можно дать через `cookie_env`, `headers_env` или через локальный Chrome profile (`browser_profile_dir`).
 - если нужно сохранить сырой HTML для разбора и отладки, используйте `inventory_snapshot_path`.
+- для `hse.ispringlearn.ru` простой HTML-разбор недостаточен: `lecture_sync.py` открывает `/app/user-portal/courses`, достаёт `csrf-token` и затем забирает список курсов из `/api/user_portal/courses` и `/api/user_portal/courses/completed`.
 
 ### `local_html`
 - для случаев, когда страница закрыта и проще периодически сохранять HTML из авторизованной сессии;
@@ -98,6 +99,7 @@ G --> H
 ## Минимальный рабочий набор для закрытых платформ
 ### HSE Moodle
 - inventory page по cookie или прямо через ваш `Chrome Profile`;
+- если это `iSpring`-портал `hse.ispringlearn.ru`, canonical inventory URL лучше держать на `/app/user-portal/courses`, а не на старом `/courses`;
 - локальная папка, куда попадают `pptx/pdf/video`;
 - target folder в соответствующем домене.
 

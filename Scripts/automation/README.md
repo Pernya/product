@@ -108,5 +108,6 @@ Auth model for closed platforms:
 - inventory pages can be fetched with cookies from env, e.g. `BMSTU_LMS_COOKIE` or `HSE_MOODLE_COOKIE`
 - for Chrome-backed sessions, `browser_profile_dir = "Profile 9"` lets the sync read cookies directly from the local browser profile when the wrapper runs under `Scripts/automation/.venv`
 - `inventory_snapshot_path` can keep the fetched HTML in `_source/.../_inventory/` for debugging and repeatable parsing
+- `hse.ispringlearn.ru` is handled as a special case: the sync opens `/app/user-portal/courses`, extracts the CSRF token, then reads `/api/user_portal/courses` and `/api/user_portal/courses/completed` for course discovery instead of parsing empty SPA anchors
 - if direct fetch is brittle, use `inventory_mode = "local_html"` with a saved HTML export
 - if video/files are only accessible from your browser session, point `watch_folders` to a local downloads folder and let the sync pick up new artifacts automatically

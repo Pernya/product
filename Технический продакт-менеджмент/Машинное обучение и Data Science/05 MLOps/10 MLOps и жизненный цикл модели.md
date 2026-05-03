@@ -35,6 +35,39 @@ completion_state_auto: not-started
 > [!summary]
 > MLOps переводит модель из эксперимента в управляемый production lifecycle: разработка, развертывание, мониторинг, переобучение и контроль качества.
 
+## Схема жизненного цикла модели
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Задача /\nданные" as Data
+rectangle "Обучение" as Train
+rectangle "Оценка" as Eval
+rectangle "Registry /\nversioning" as Registry
+rectangle "Deploy /\ninference" as Deploy
+rectangle "Мониторинг /\ndrift" as Monitor
+rectangle "Переобучение" as Retrain
+
+Data --> Train
+Train --> Eval
+Eval --> Registry
+Registry --> Deploy
+Deploy --> Monitor
+Monitor --> Retrain
+Retrain --> Train
+@enduml
+```
+
 ## Зачем это техпродакту
 - Без MLOps ML-продукт быстро деградирует: модели устаревают, pipeline ломаются, качество drift'ит, а команда теряет воспроизводимость.
 - Это operational backbone для любой модели, которая влияет на пользователей или бизнес-процессы.

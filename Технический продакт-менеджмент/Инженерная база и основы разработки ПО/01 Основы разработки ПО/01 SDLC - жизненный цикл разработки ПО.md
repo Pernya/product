@@ -36,6 +36,39 @@ completion_state_auto: not-started
 > [!summary]
 > `SDLC` описывает полный путь программного продукта: требования -> дизайн -> разработка -> тестирование -> деплой -> поддержка -> вывод из эксплуатации. Для техпродакта это главный скелет всей инженерной работы.
 
+## Схема жизненного цикла
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Discovery /\nтребования" as Discovery
+rectangle "Дизайн /\nархитектура" as Design
+rectangle "Разработка" as Build
+rectangle "Тестирование" as Test
+rectangle "Release /\ndeployment" as Release
+rectangle "Эксплуатация /\nподдержка" as Operate
+rectangle "Изменения /\nretirement" as Change
+
+Discovery --> Design
+Design --> Build
+Build --> Test
+Test --> Release
+Release --> Operate
+Operate --> Change
+Change --> Discovery
+@enduml
+```
+
 ## Что такое SDLC
 В терминологии курса `SDLC` определяется как жизненный цикл разработки ПО. Важно, что это не только кодинг. SDLC включает:
 - постановку требований;
