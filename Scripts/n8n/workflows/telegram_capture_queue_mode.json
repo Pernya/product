@@ -146,12 +146,28 @@
       }
     },
     {
+      "id": "merge-task-context",
+      "name": "Merge Task Context",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        840,
+        120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 2,
+        "options": {}
+      }
+    },
+    {
       "id": "write-task-tmp",
       "name": "Write Task Tmp",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "position": [
-        840,
+        1120,
         120
       ],
       "parameters": {
@@ -167,7 +183,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1120,
+        1400,
         120
       ],
       "parameters": {
@@ -180,7 +196,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1,
       "position": [
-        1400,
+        1680,
         120
       ],
       "parameters": {
@@ -242,11 +258,27 @@
             "node": "Convert Task JSON To File",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Merge Task Context",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
     },
     "Convert Task JSON To File": {
+      "main": [
+        [
+          {
+            "node": "Merge Task Context",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Task Context": {
       "main": [
         [
           {

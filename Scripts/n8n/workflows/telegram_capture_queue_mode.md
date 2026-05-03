@@ -49,9 +49,10 @@ Payload:
 4. `IF — Capture Intent`
 5. `Code — Build Task Payload`
 6. `Convert to File — JSON To Binary`
-7. `Read/Write Files From Disk — Write Task Tmp`
-8. `Execute Command — Atomic Rename Tmp To Json`
-9. `Telegram — Ack`
+7. `Merge — Restore Task Context`
+8. `Read/Write Files From Disk — Write Task Tmp`
+9. `Execute Command — Atomic Rename Tmp To Json`
+10. `Telegram — Ack`
 
 ## 1. Telegram Trigger
 
@@ -175,7 +176,27 @@ return {
 
 - Output Binary Field: `data`
 
-## 7. Read/Write Files From Disk — Write Task Tmp
+Why this is needed:
+
+- `Convert to File` keeps the binary payload but drops the original `json`
+- the next write step still needs `task_path_tmp`
+- so we merge the original task context back by item position before writing
+
+## 7. Merge — Restore Task Context
+
+- Mode: `Combine`
+- Combine By: `Position`
+- Number of Inputs: `2`
+
+Input 1:
+
+- direct branch from `Build Task Payload`
+
+Input 2:
+
+- branch from `Convert Task JSON To File`
+
+## 8. Read/Write Files From Disk — Write Task Tmp
 
 - Operation: `Write File`
 - Binary Property: `data`
@@ -185,7 +206,7 @@ return {
 ={{$json.task_path_tmp}}
 ```
 
-## 8. Execute Command — Atomic Rename Tmp To Json
+## 9. Execute Command — Atomic Rename Tmp To Json
 
 This command runs inside the `n8n` container and only renames a file inside the mounted queue.
 
@@ -193,7 +214,7 @@ This command runs inside the `n8n` container and only renames a file inside the 
 /bin/sh -lc 'mv "{{$json.task_path_tmp}}" "{{$json.task_path_json}}"'
 ```
 
-## 9. Telegram — Ack
+## 10. Telegram — Ack
 
 - Operation: `Send Message`
 - Chat ID:
