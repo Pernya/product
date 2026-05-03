@@ -83,8 +83,8 @@ return {
 
 ```javascript
 ={{ 
-  $json.telegram_user_id === $env.TELEGRAM_ALLOWED_USER_ID &&
-  ($json.telegram_scope === 'dm' || $json.telegram_chat_id === $env.TELEGRAM_ALLOWED_GROUP_ID)
+  $json.telegram_user_id === '7109119832' &&
+  ($json.telegram_scope === 'dm' || $json.telegram_chat_id === '-1003844098030')
 }}
 ```
 
@@ -127,7 +127,7 @@ const compact = iso.replace(/:/g, '-');
 const chatId = safeId($json.telegram_chat_id);
 const messageId = safeId($json.telegram_message_id);
 const taskId = `${compact}_${chatId}_${messageId}_${slugify(cleaned)}`;
-const queueRoot = $env.AUTOMATION_QUEUE_ROOT || '/automation';
+const queueRoot = '/automation';
 
 const prompt = [
   'Обработай входящее сообщение из Telegram внутри Obsidian vault.',

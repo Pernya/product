@@ -150,15 +150,36 @@ Decision architecture нужна, чтобы этот спор происход�
 
 Пример:
 
-```mermaid
-graph TD
-    A["Ценность продукта"] --> B["Activation to first value"]
-    B --> C["Signup completion"]
-    B --> D["Time to first value"]
-    A --> E["Retention"]
-    A --> F["Revenue"]
-    B --> G["Error rate guardrail"]
-    B --> H["Support load guardrail"]
+```plantuml
+@startuml
+top to bottom direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Ценность продукта" as A
+rectangle "Activation to first value" as B
+rectangle "Signup completion" as C
+rectangle "Time to first value" as D
+rectangle "Retention" as E
+rectangle "Revenue" as F
+rectangle "Error rate guardrail" as G
+rectangle "Support load guardrail" as H
+
+A --> B
+B --> C
+B --> D
+A --> E
+A --> F
+B --> G
+B --> H
+@enduml
 ```
 
 Смысл metric tree:

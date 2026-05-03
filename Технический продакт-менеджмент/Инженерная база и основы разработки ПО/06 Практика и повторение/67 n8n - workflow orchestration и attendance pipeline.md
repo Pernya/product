@@ -57,19 +57,44 @@ completion_state_auto: not-started
 
 ## Архитектура потока
 
-```mermaid
-graph TD
-    A["Form Trigger / roster XLSX"] --> B["Normalize valid rows"]
-    A --> C["Normalize bad rows"]
-    B --> D["students_master"]
-    C --> E["students_quarantine"]
-    F["Yandex Disk attendance XLSX"] --> G["Extract sheet 'Участники'"]
-    G --> H["Normalize attendance"]
-    H --> I["attendance_raw"]
-    I --> J["attendance_summary_partial"]
-    D --> K["Merge roster + attendance"]
-    J --> K
-    K --> L["attendance_final"]
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Form Trigger /\nroster XLSX" as A
+rectangle "Normalize valid rows" as B
+rectangle "Normalize bad rows" as C
+rectangle "students_master" as D
+rectangle "students_quarantine" as E
+rectangle "Yandex Disk\nattendance XLSX" as F
+rectangle "Extract sheet\n'Участники'" as G
+rectangle "Normalize attendance" as H
+rectangle "attendance_raw" as I
+rectangle "attendance_summary_partial" as J
+rectangle "Merge roster +\nattendance" as K
+rectangle "attendance_final" as L
+
+A --> B
+A --> C
+B --> D
+C --> E
+F --> G
+G --> H
+H --> I
+I --> J
+D --> K
+J --> K
+K --> L
+@enduml
 ```
 
 ## Почему этот кейс хороший

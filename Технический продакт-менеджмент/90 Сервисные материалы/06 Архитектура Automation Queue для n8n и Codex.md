@@ -27,14 +27,34 @@ related:
 
 ## Поток
 
-```mermaid
-flowchart TD
-    A["Telegram / Webhook / внешний источник"] --> B["n8n (Docker)"]
-    B --> C["automation/inbox/task-*.json"]
-    C --> D["worker (macOS, launchd + file events)"]
-    D --> E["Codex.app"]
-    E --> F["automation/results + automation/state"]
-    D --> G["automation/done or automation/failed"]
+```plantuml
+@startuml
+top to bottom direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Telegram / Webhook /\nвнешний источник" as A
+rectangle "n8n (Docker)" as B
+rectangle "automation/inbox\ntask-*.json" as C
+rectangle "worker (macOS,\nlaunchd + file events)" as D
+rectangle "Codex.app" as E
+rectangle "automation/results +\nautomation/state" as F
+rectangle "automation/done\nor automation/failed" as G
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+D --> G
+@enduml
 ```
 
 ## Структура очереди

@@ -51,25 +51,56 @@ completion_state_auto: not-started
 - во внешней зависимости.
 
 ## Decision tree
-```mermaid
-flowchart TD
-    A["Симптом"] --> B{"Сервис вообще доступен?"}
-    B -- "Нет" --> C["Проверь runtime status"]
-    C --> C1["docker compose ps"]
-    C --> C2["kubectl get pods -n mstu"]
-    B -- "Да, но ответы ошибочны" --> D["Проверь health/readiness и логи"]
-    D --> D1["curl /health и /readiness"]
-    D --> D2["logs / describe"]
-    D --> E{"Проблема в startup или dependency?"}
-    E -- "Startup / config" --> F["env, secrets, config, probes"]
-    E -- "Dependency" --> G["Postgres / Redis / Kafka / external API"]
-    G --> G1["psql / redis-cli / kafka-topics / timeout logs"]
-    D --> H{"Проблема в данных?"}
-    H -- "Да" --> I["миграции, schema, locks, unique, query plan"]
-    H -- "Нет" --> J["бизнес-логика, код, workers, queue flow"]
-    C --> K{"Compose или K8s?"}
-    K -- "Compose" --> L["ps -> logs -> exec env -> health"]
-    K -- "K8s" --> M["get -> describe -> logs -> rollout"]
+```plantuml
+@startuml
+top to bottom direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Симптом" as A
+diamond "Сервис вообще\nдоступен?" as B
+rectangle "Проверь runtime status" as C
+rectangle "docker compose ps" as C1
+rectangle "kubectl get pods\n-n mstu" as C2
+rectangle "Проверь health /\nreadiness и логи" as D
+rectangle "curl /health и\n/readiness" as D1
+rectangle "logs / describe" as D2
+diamond "Проблема в startup\nили dependency?" as E
+rectangle "env, secrets,\nconfig, probes" as F
+rectangle "Postgres / Redis /\nKafka / external API" as G
+rectangle "psql / redis-cli /\nkafka-topics / timeout logs" as G1
+diamond "Проблема в данных?" as H
+rectangle "миграции, schema,\nlocks, unique, query plan" as I
+rectangle "бизнес-логика, код,\nworkers, queue flow" as J
+diamond "Compose или K8s?" as K
+rectangle "ps -> logs -> exec env\n-> health" as L
+rectangle "get -> describe -> logs\n-> rollout" as M
+
+A --> B
+B --> C : Нет
+C --> C1
+C --> C2
+B --> D : Да, но ответы ошибочны
+D --> D1
+D --> D2
+D --> E
+E --> F : Startup / config
+E --> G : Dependency
+G --> G1
+D --> H
+H --> I : Да
+H --> J : Нет
+C --> K
+K --> L : Compose
+K --> M : K8s
+@enduml
 ```
 
 ## Сценарий 1. Сервис не поднимается вообще

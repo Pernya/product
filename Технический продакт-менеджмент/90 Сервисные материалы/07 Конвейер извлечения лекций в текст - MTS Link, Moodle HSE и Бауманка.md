@@ -38,16 +38,38 @@ related:
 | Coverage trace | отметка, что источник разобран и куда интегрирован | в `90 Сервисные материалы` и картах покрытия |
 
 ## Канонический пайплайн
-```mermaid
-flowchart TD
-    A["Lecture page on MTS Link / Moodle"] --> B["Download or capture source artifact"]
-    B --> C["Extract audio / save slides / export page text"]
-    C --> D["Transcribe or OCR"]
-    D --> E["Normalize transcript into markdown"]
-    E --> F["Split into topics, tasks, terms, formulas"]
-    F --> G["Create draft note in domain capture folder"]
-    G --> H["Promote into canonical domain notes"]
-    H --> I["Update coverage/source maps"]
+```plantuml
+@startuml
+top to bottom direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Lecture page on\nMTS Link / Moodle" as A
+rectangle "Download or capture\nsource artifact" as B
+rectangle "Extract audio / save slides /\nexport page text" as C
+rectangle "Transcribe or OCR" as D
+rectangle "Normalize transcript\ninto markdown" as E
+rectangle "Split into topics, tasks,\nterms, formulas" as F
+rectangle "Create draft note in\ndomain capture folder" as G
+rectangle "Promote into canonical\ndomain notes" as H
+rectangle "Update coverage /\nsource maps" as I
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+@enduml
 ```
 
 ## Источники по платформам

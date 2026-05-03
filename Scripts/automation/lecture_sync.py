@@ -47,6 +47,7 @@ PPTX_NAMESPACE = {
     "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
 }
 TOKEN_RE = re.compile(r"[\wА-Яа-яЁё-]{3,}", re.UNICODE)
+CSRF_TOKEN_RE = re.compile(r'<meta[^>]+name=["\']csrf-token["\'][^>]+content=["\']([^"\']+)', re.IGNORECASE)
 DEFAULT_HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
     "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
@@ -93,6 +94,8 @@ class LectureItem:
     source_url: str | None
     artifact_path: Path | None
     discovered_at: str
+    item_kind: str = "lecture"
+    content_type: str | None = None
 
 
 @dataclass
@@ -387,13 +390,33 @@ def build_request_headers(source: SourceConfig, url: str) -> dict[str, str]:
     return headers
 
 
-def read_remote_text(url: str, source: SourceConfig) -> str:
-    request = Request(url, headers=build_request_headers(source, url))
+def read_remote_text(
+    url: str,
+    source: SourceConfig,
+    *,
+    extra_headers: dict[str, str] | None = None,
+    persist_snapshot: bool = True,
+) -> str:
+    headers = build_request_headers(source, url)
+    if extra_headers:
+        headers.update(extra_headers)
+    request = Request(url, headers=headers)
     with urlopen(request, timeout=30) as response:
         charset = response.headers.get_content_charset() or "utf-8"
         payload = response.read().decode(charset, errors="replace")
-    persist_inventory_snapshot(source, payload)
+    if persist_snapshot:
+        persist_inventory_snapshot(source, payload)
     return payload
+
+
+def read_remote_json(
+    url: str,
+    source: SourceConfig,
+    *,
+    extra_headers: dict[str, str] | None = None,
+    persist_snapshot: bool = False,
+) -> Any:
+    return json.loads(read_remote_text(url, source, extra_headers=extra_headers, persist_snapshot=persist_snapshot))
 
 
 def load_browser_cookie_header(url: str, source: SourceConfig) -> str | None:
@@ -422,6 +445,165 @@ def load_browser_cookie_header(url: str, source: SourceConfig) -> str | None:
     value = "; ".join(parts) if parts else None
     _BROWSER_COOKIE_HEADER_CACHE[cache_key] = value
     return value
+
+
+def is_ispring_user_portal_source(source: SourceConfig) -> bool:
+    if source.inventory_mode != "html_url" or not source.inventory_url:
+        return False
+    hostname = (urlparse(source.inventory_url).hostname or "").lower()
+    return hostname.endswith("ispringlearn.ru")
+
+
+def url_origin(url: str) -> str:
+    parsed = urlparse(url)
+    if not parsed.scheme or not parsed.netloc:
+        return ""
+    return f"{parsed.scheme}://{parsed.netloc}"
+
+
+def get_ispring_portal_url(source: SourceConfig) -> str:
+    if not source.inventory_url:
+        raise SystemExit(f"{source.source_id}: inventory_url is required for iSpring discovery.")
+    origin = url_origin(source.inventory_url)
+    if not origin:
+        raise SystemExit(f"{source.source_id}: invalid iSpring inventory_url: {source.inventory_url}")
+    return urljoin(origin, "/app/user-portal/courses")
+
+
+def extract_csrf_token(html_text: str) -> str | None:
+    match = CSRF_TOKEN_RE.search(html_text)
+    return match.group(1) if match else None
+
+
+def build_ispring_api_headers(portal_url: str, csrf_token: str) -> dict[str, str]:
+    headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Referer": portal_url,
+        "X-Requested-With": "FetchApiRequest",
+        "X-Csrf-Token": csrf_token,
+    }
+    origin = url_origin(portal_url)
+    if origin:
+        headers["Origin"] = origin
+    return headers
+
+
+def normalize_casefold(value: str) -> str:
+    return clean_whitespace(value).casefold()
+
+
+def score_title_match(expected_title: str, actual_title: str) -> int:
+    expected = normalize_casefold(expected_title)
+    actual = normalize_casefold(actual_title)
+    if not expected or not actual:
+        return 0
+    if expected == actual:
+        return 1000
+
+    score = 0
+    if expected in actual or actual in expected:
+        score = 700
+
+    expected_tokens = tokenize(expected)
+    actual_tokens = tokenize(actual)
+    if expected_tokens:
+        overlap = expected_tokens & actual_tokens
+        ratio = len(overlap) / len(expected_tokens)
+        score = max(score, int(ratio * 100) + len(overlap) * 10)
+    return score
+
+
+def collect_ispring_cards(payload: Any) -> list[dict[str, Any]]:
+    if not isinstance(payload, dict):
+        return []
+
+    cards: list[dict[str, Any]] = []
+    last_viewed = payload.get("lastViewed")
+    if isinstance(last_viewed, dict):
+        cards.append(last_viewed)
+
+    for key in ("required", "optional"):
+        value = payload.get(key)
+        if not isinstance(value, list):
+            continue
+        cards.extend(item for item in value if isinstance(item, dict))
+    return cards
+
+
+def dedupe_ispring_cards(cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    unique: dict[str, dict[str, Any]] = {}
+    for card in cards:
+        raw_id = clean_whitespace(str(card.get("id", "")))
+        title = clean_whitespace(str(card.get("title", "")))
+        if not raw_id or not title:
+            continue
+        existing = unique.get(raw_id)
+        if existing is None or len(card) > len(existing):
+            unique[raw_id] = card
+    return list(unique.values())
+
+
+def select_ispring_cards_for_source(source: SourceConfig, cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    if not cards:
+        return []
+
+    scored = [(score_title_match(source.course, str(card.get("title", ""))), card) for card in cards]
+    best_score = max(score for score, _ in scored)
+    if best_score < 60:
+        return []
+    return [card for score, card in scored if score == best_score]
+
+
+def build_ispring_content_url(base_url: str, card: dict[str, Any]) -> str:
+    raw_id = clean_whitespace(str(card.get("id", "")))
+    content_type = clean_whitespace(str(card.get("contentType", "")))
+    if not raw_id:
+        return base_url
+    if content_type == "learning_track":
+        return urljoin(base_url, f"/app/user-portal/learning-track/{raw_id}")
+    return urljoin(base_url, f"/content/info/{raw_id}")
+
+
+def discover_from_ispring_user_portal(source: SourceConfig) -> list[LectureItem]:
+    portal_url = get_ispring_portal_url(source)
+    portal_html = read_remote_text(portal_url, source)
+    csrf_token = extract_csrf_token(portal_html)
+    if not csrf_token:
+        raise SystemExit(f"{source.source_id}: csrf-token not found in iSpring portal HTML.")
+
+    base_url = url_origin(portal_url)
+    api_headers = build_ispring_api_headers(portal_url, csrf_token)
+    active_payload = read_remote_json(urljoin(base_url, "/api/user_portal/courses"), source, extra_headers=api_headers)
+    completed_payload = read_remote_json(
+        urljoin(base_url, "/api/user_portal/courses/completed"),
+        source,
+        extra_headers=api_headers,
+    )
+    cards = dedupe_ispring_cards(collect_ispring_cards(active_payload) + collect_ispring_cards(completed_payload))
+    selected_cards = select_ispring_cards_for_source(source, cards)
+    discovered_at = utc_now()
+
+    items: list[LectureItem] = []
+    for card in selected_cards:
+        title = clean_whitespace(str(card.get("title", "")))
+        content_url = build_ispring_content_url(base_url, card)
+        content_type = clean_whitespace(str(card.get("contentType", ""))) or None
+        item_kind = "learning-track" if content_type == "learning_track" else "course"
+        items.append(
+            LectureItem(
+                item_id=hash_item(source.source_id, clean_whitespace(str(card.get("id", ""))) or content_url, title),
+                title=title,
+                ref=content_url,
+                ref_kind="url",
+                lecture_date=None,
+                source_url=content_url,
+                artifact_path=None,
+                discovered_at=discovered_at,
+                item_kind=item_kind,
+                content_type=content_type,
+            )
+        )
+    return sorted(items.values() if isinstance(items, dict) else items, key=lambda item: item.title.lower())
 
 
 def discover_from_html(source: SourceConfig, html_text: str, base_url: str | None) -> list[LectureItem]:
@@ -536,6 +718,8 @@ def discover_items(source: SourceConfig) -> list[LectureItem]:
     if mode == "html_url":
         if not source.inventory_url:
             return []
+        if is_ispring_user_portal_source(source):
+            return discover_from_ispring_user_portal(source)
         html_text = read_remote_text(source.inventory_url, source)
         return discover_from_html(source, html_text, source.inventory_url)
     if mode == "local_html":
@@ -799,12 +983,15 @@ def note_path_for_item(source: SourceConfig, item: LectureItem, existing_path: s
         candidate = resolve_path(existing_path)
         if candidate is not None:
             return candidate
-    date_value = item.lecture_date or utc_now()[:10]
     target_dir = source.raw_note_folder
     if source.notes_subdir_by_month:
+        date_value = item.lecture_date or utc_now()[:10]
         year, month, *_ = date_value.split("-")
         target_dir = target_dir / year / month
     ensure_dir(target_dir)
+    if item.item_kind != "lecture" and not item.lecture_date:
+        return target_dir / f"{slugify(item.item_kind)} raw - {slugify(item.title)}.md"
+    date_value = item.lecture_date or utc_now()[:10]
     return target_dir / f"{date_value} - lecture raw - {slugify(item.title)}.md"
 
 

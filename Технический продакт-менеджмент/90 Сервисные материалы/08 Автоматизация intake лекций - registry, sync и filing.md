@@ -55,15 +55,36 @@ related:
 Если нужного runtime нет, sync всё равно создаёт note-скелет и сохраняет артефакт в vault, чтобы материал не терялся.
 
 ## Операционная схема
-```mermaid
-flowchart TD
-    A["MTS Link / Moodle / BMSTU LMS"] --> B["lecture_sources.toml"]
-    B --> C["lecture_sync.py run"]
-    C --> D["_source/<lectures>"]
-    C --> E["Capture Drafts raw notes"]
-    E --> F["automation/inbox/task-*.json"]
-    F --> G["Codex queue worker"]
-    G --> H["domain drafts / canonical notes / source maps"]
+```plantuml
+@startuml
+top to bottom direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "MTS Link / Moodle /\nBMSTU LMS" as A
+rectangle "lecture_sources.toml" as B
+rectangle "lecture_sync.py run" as C
+rectangle "_source/<lectures>" as D
+rectangle "Capture Drafts\nraw notes" as E
+rectangle "automation/inbox\ntask-*.json" as F
+rectangle "Codex queue worker" as G
+rectangle "domain drafts /\ncanonical notes /\nsource maps" as H
+
+A --> B
+B --> C
+C --> D
+C --> E
+E --> F
+F --> G
+G --> H
+@enduml
 ```
 
 ## Как включать новый источник

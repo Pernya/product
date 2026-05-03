@@ -30,20 +30,45 @@ related:
 
 ## Поток данных
 
-```mermaid
-flowchart TD
-    A["Raycast Quick Capture"] --> B["daily/YYYY-MM-DD.md -> ## Inbox"]
-    C["Telegram DM / Supergroup /capture"] --> D["n8n Telegram Trigger"]
-    D --> E{"n8n runtime"}
-    E -->|"native macOS"| F["Local raw note + Execute Command -> Codex CLI"]
-    E -->|"Docker"| G["automation/inbox task-*.json"]
-    G --> H["macOS queue worker"]
-    H --> I["Codex CLI"]
-    F --> J["Enriched Inbox note"]
-    I --> J
-    I --> K["Domain draft or review queue"]
-    F --> K
-    K --> L["Canonical domain processing"]
+```plantuml
+@startuml
+top to bottom direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Raycast Quick Capture" as A
+rectangle "daily/YYYY-MM-DD.md\n-> ## Inbox" as B
+rectangle "Telegram DM /\nSupergroup /capture" as C
+rectangle "n8n Telegram Trigger" as D
+diamond "n8n runtime" as E
+rectangle "Local raw note +\nExecute Command -> Codex CLI" as F
+rectangle "automation/inbox\ntask-*.json" as G
+rectangle "macOS queue worker" as H
+rectangle "Codex CLI" as I
+rectangle "Enriched Inbox note" as J
+rectangle "Domain draft\nor review queue" as K
+rectangle "Canonical domain\nprocessing" as L
+
+A --> B
+C --> D
+D --> E
+E --> F : native macOS
+E --> G : Docker
+G --> H
+H --> I
+F --> J
+I --> J
+I --> K
+F --> K
+K --> L
+@enduml
 ```
 
 ## Контракты
