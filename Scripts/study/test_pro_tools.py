@@ -4,7 +4,7 @@ import zipfile
 import sys
 import tempfile
 
-sys.path.insert(0, '/mnt/data')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lecture_pipeline_pro import (
     PipelineConfig,

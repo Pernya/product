@@ -253,9 +253,42 @@ def url_suffix(url: str) -> str:
 
 
 def looks_downloadable(url: str) -> bool:
+    if re.search(r"https?://(?:www\.)?kinescope\.io/[A-Za-z0-9]+/?$", url, re.I):
+        return True
     if url_suffix(url) in SUPPORTED_EXTENSIONS:
         return True
     return bool(re.search(r"(download|export|attachment|file|document|video|audio|master\.m3u8|playlist\.m3u8)", url, re.I))
+
+
+def extract_csrf_token(html_text: str) -> str:
+    match = CSRF_TOKEN_RE.search(html_text or "")
+    return match.group(1) if match else ""
+
+
+def url_origin(url: str) -> str:
+    parsed = urlparse(url)
+    if not parsed.scheme or not parsed.netloc:
+        return ""
+    return f"{parsed.scheme}://{parsed.netloc}"
+
+
+def extract_kinescope_m3u8_from_log_json(path: Path) -> str:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8", errors="replace"))
+    except Exception:
+        return ""
+    playlist = None
+    for key in ("options", "rawOptions"):
+        payload = data.get(key)
+        if isinstance(payload, dict) and isinstance(payload.get("playlist"), dict):
+            playlist = payload["playlist"]
+            break
+    if not isinstance(playlist, dict):
+        return ""
+    video_id = clean_whitespace(playlist.get("id"))
+    if not video_id:
+        return ""
+    return f"https://kinescope.io/{video_id}/master.m3u8"
 
 
 def headers_for(url: str, config: PipelineConfig) -> dict[str, str]:
@@ -389,6 +422,83 @@ class LecturePipeline:
         response = self.request("GET", url, timeout=120)
         return BeautifulSoup(response.text, "html.parser"), response.text  # type: ignore[misc]
 
+    def request_json(self, url: str, *, headers: dict[str, str] | None = None) -> Any:
+        response = self.request("GET", url, headers=headers, timeout=120)
+        return response.json()
+
+    def post_form_json(self, url: str, data: dict[str, Any], *, headers: dict[str, str] | None = None) -> Any:
+        merged = dict(headers or headers_for(url, self.config))
+        merged.setdefault("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
+        response = self.request("POST", url, headers=merged, data=data, timeout=120)
+        return response.json()
+
+    def build_ispring_api_headers(self, page_url: str, csrf_token: str) -> dict[str, str]:
+        headers = headers_for(page_url, self.config)
+        headers.update(
+            {
+                "Accept": "application/json, text/plain, */*",
+                "Referer": page_url,
+                "X-Requested-With": "FetchApiRequest",
+                "X-Csrf-Token": csrf_token,
+            }
+        )
+        origin = url_origin(page_url)
+        if origin:
+            headers["Origin"] = origin
+        return headers
+
+    def collect_ispring_cards(self, payload: Any) -> list[dict[str, Any]]:
+        if not isinstance(payload, dict):
+            return []
+        cards: list[dict[str, Any]] = []
+        last_viewed = payload.get("lastViewed")
+        if isinstance(last_viewed, dict):
+            cards.append(last_viewed)
+        for key in ("required", "optional"):
+            value = payload.get(key)
+            if isinstance(value, list):
+                cards.extend(item for item in value if isinstance(item, dict))
+        return cards
+
+    def build_ispring_content_url(self, base_url: str, card: dict[str, Any]) -> str:
+        raw_id = clean_whitespace(card.get("id"))
+        content_type = clean_whitespace(card.get("contentType"))
+        if content_type == "learning_track":
+            return urljoin(base_url, f"/app/user-portal/learning-track/{raw_id}")
+        return urljoin(base_url, f"/content/info/{raw_id}")
+
+    def resolve_ispring_module_ref(
+        self,
+        *,
+        base_url: str,
+        course_url: str,
+        course_id: str,
+        content_payload: dict[str, Any],
+        api_headers: dict[str, str],
+    ) -> str:
+        module_url = urljoin(base_url, clean_whitespace(content_payload.get("view_content_url")))
+        content_key = clean_whitespace(content_payload.get("key"))
+        learning_path_id = clean_whitespace(content_payload.get("learning_path_id")) or course_id
+        if not content_key or not learning_path_id:
+            return module_url
+        payload = self.post_form_json(
+            urljoin(base_url, "/view_content_item_ajax"),
+            {"vc_cik": content_key, "vc_lpid": learning_path_id},
+            headers=api_headers,
+        )
+        redirect_url = clean_whitespace(payload.get("redirect_url"))
+        if redirect_url:
+            return redirect_url
+        view_options = payload.get("view_content_options")
+        if isinstance(view_options, dict):
+            download_url = clean_whitespace(view_options.get("download_url"))
+            if download_url:
+                return urljoin(base_url, download_url)
+            view_url = clean_whitespace(view_options.get("view_url"))
+            if view_url:
+                return urljoin(base_url, view_url)
+        return module_url
+
     def extract_urls_from_text(self, text: str, base_url: str = "") -> list[str]:
         urls = [m.group(0).rstrip(".,);]") for m in DISCOVERABLE_URL_RE.finditer(text)]
         if base_url:
@@ -418,32 +528,85 @@ class LecturePipeline:
         ranked = [u for u in ranked if self.score_url(u) > -50]
         return dedupe_keep_order(ranked, max_children or self.config.max_children)
 
-    def discover_ispring(self, url: str, max_children: int | None = None) -> list[str]:
-        headers = headers_for(url, self.config)
-        response = self.request("GET", url, headers=headers, timeout=120)
+    def discover_ispring_portal(self, url: str, max_children: int | None = None) -> list[str]:
+        response = self.request("GET", url, headers=headers_for(url, self.config), timeout=120)
         html = response.text
-        token_match = CSRF_TOKEN_RE.search(html)
-        if token_match:
-            headers["X-CSRF-TOKEN"] = token_match.group(1)
-            headers["X-Requested-With"] = "XMLHttpRequest"
-        base = f"{urlparse(url).scheme}://{urlparse(url).netloc}"
-        urls = self.extract_urls_from_text(html, url)
-        ids = set(ISPRING_ID_RE.findall(html + " " + url))
-        endpoints: list[str] = []
-        for content_id in ids:
-            endpoints.extend([
-                f"{base}/content/get_info/{content_id}",
-                f"{base}/view_content_item_ajax/{content_id}",
-                f"{base}/content/info/{content_id}",
-            ])
-        endpoints.append(f"{base}/get_learning_path_structure")
-        endpoints.append(f"{base}/courses?tab=to_do")
-        for endpoint in dedupe_keep_order(endpoints, 200):
-            with contextlib.suppress(Exception):
-                r = self.request("GET", endpoint, headers=headers, timeout=120)
-                urls.extend(self.extract_urls_from_text(r.text, endpoint))
-        ranked = sorted([u for u in urls if u != url], key=lambda u: self.score_url(u), reverse=True)
+        csrf_token = extract_csrf_token(html)
+        if not csrf_token:
+            return self.discover_generic_html(url, max_children=max_children)
+        page_url = response.url or url
+        base = url_origin(page_url)
+        api_headers = self.build_ispring_api_headers(page_url, csrf_token)
+        active = self.request_json(urljoin(base, "/api/user_portal/courses"), headers=api_headers)
+        completed = self.request_json(urljoin(base, "/api/user_portal/courses/completed"), headers=api_headers)
+        cards = self.collect_ispring_cards(active) + self.collect_ispring_cards(completed)
+        unique: dict[str, dict[str, Any]] = {}
+        for card in cards:
+            card_id = clean_whitespace(card.get("id"))
+            title = clean_whitespace(card.get("title"))
+            if not card_id or not title:
+                continue
+            existing = unique.get(card_id)
+            if existing is None or len(card) > len(existing):
+                unique[card_id] = card
+        urls = [self.build_ispring_content_url(base, card) for card in unique.values()]
+        ranked = sorted(urls, key=lambda u: self.score_url(u), reverse=True)
         return dedupe_keep_order(ranked, max_children or self.config.max_children)
+
+    def discover_ispring_course(self, url: str, max_children: int | None = None) -> list[str]:
+        response = self.request("GET", url, headers=headers_for(url, self.config), timeout=120)
+        html = response.text
+        csrf_token = extract_csrf_token(html)
+        if not csrf_token:
+            return self.discover_generic_html(url, max_children=max_children)
+        page_url = response.url or url
+        base = url_origin(page_url)
+        course_id = clean_whitespace(Path(urlparse(page_url).path).name)
+        if not course_id.isdigit():
+            match = ISPRING_ID_RE.search(page_url)
+            course_id = match.group(1) if match else ""
+        if not course_id:
+            return self.discover_generic_html(url, max_children=max_children)
+        api_headers = self.build_ispring_api_headers(page_url, csrf_token)
+        structure = self.request_json(urljoin(base, f"/content/info/{course_id}/get_learning_path_structure"), headers=api_headers)
+        sections = (((structure or {}).get("data") or {}).get("sections") or [])
+        urls: list[str] = []
+        for section in sections:
+            if not isinstance(section, dict):
+                continue
+            modules = section.get("modules")
+            if not isinstance(modules, list):
+                continue
+            for module in modules:
+                if not isinstance(module, dict) or module.get("disabled"):
+                    continue
+                module_id = clean_whitespace(module.get("id"))
+                if not module_id:
+                    continue
+                content_payload = self.post_form_json(
+                    urljoin(base, "/content/get_info"),
+                    {"item_id": module_id, "learning_path_id": course_id},
+                    headers=api_headers,
+                )
+                ref = self.resolve_ispring_module_ref(
+                    base_url=base,
+                    course_url=page_url,
+                    course_id=course_id,
+                    content_payload=content_payload if isinstance(content_payload, dict) else {},
+                    api_headers=api_headers,
+                )
+                if ref:
+                    urls.append(ref)
+        ranked = sorted(urls, key=lambda u: self.score_url(u), reverse=True)
+        return dedupe_keep_order(ranked, max_children or self.config.max_children)
+
+    def discover_ispring(self, url: str, max_children: int | None = None) -> list[str]:
+        path = urlparse(url).path or "/"
+        if path.startswith("/courses") or path.startswith("/app/user-portal/courses"):
+            return self.discover_ispring_portal(url, max_children=max_children)
+        if "/content/info/" in path:
+            return self.discover_ispring_course(url, max_children=max_children)
+        return self.discover_generic_html(url, max_children=max_children)
 
     def discover_source(self, url: str) -> list[str]:
         host = host_of(url)
@@ -458,6 +621,11 @@ class LecturePipeline:
             path = Path(source).expanduser().resolve()
             if not path.exists():
                 raise FileNotFoundError(path)
+            if path.suffix.lower() == ".json":
+                m3u8 = extract_kinescope_m3u8_from_log_json(path)
+                if m3u8:
+                    target_dir = self.config.downloads_dir / "kinescope-log-json" / stable_id(str(path))
+                    return self.download_with_ytdlp(m3u8, target_dir)
             return path
         target_dir = self.config.downloads_dir / slugify(host_of(source) or "remote") / stable_id(source)
         host = host_of(source)
