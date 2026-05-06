@@ -9,12 +9,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lecture_pipeline_pro import (
     PipelineConfig,
     LecturePipeline,
+    filter_discovered_urls,
     parse_sources,
     safe_extract_zip,
     extract_caption,
     render_report,
     stable_id,
 )
+from lecture_pipeline_batch_vault import transcript_warning
 from generate_term_flashcards_pro import split_markdown_table_row, parse_table
 from sync_review_status_pro import compute_completion_state, normalize_tags, parse_interval
 
@@ -69,3 +71,24 @@ def test_render_report_frontmatter():
     report = render_report('T', 'local.txt', 'MDE = 5%\nQuestion?', {'path': 'local.txt', 'extractor': 'plain'}, domain='x')
     assert 'engine_version' in report
     assert 'metrics_or_formula_lines' in report
+
+
+def test_mts_link_filter_drops_shell_noise():
+    urls = [
+        'https://my.mts-link.ru/forms',
+        'https://static.webinar.ru/new/js/main.js',
+        'https://my.mts-link.ru/j/bmstu/18900251840',
+        'https://disk.yandex.ru/d/yb1vQC1Ve6sXjA',
+    ]
+    filtered = filter_discovered_urls(urls, base_url='https://my.mts-link.ru/j/bmstu/18900251840')
+    assert 'https://my.mts-link.ru/forms' not in filtered
+    assert 'https://static.webinar.ru/new/js/main.js' not in filtered
+    assert 'https://my.mts-link.ru/j/bmstu/18900251840' in filtered
+    assert 'https://disk.yandex.ru/d/yb1vQC1Ve6sXjA' in filtered
+
+
+def test_transcript_warning_renders_lines():
+    block = transcript_warning('needs-stt-runtime', ['First', 'Second'])
+    assert '> [!warning]' in block
+    assert '> - First' in block
+    assert '> - Second' in block

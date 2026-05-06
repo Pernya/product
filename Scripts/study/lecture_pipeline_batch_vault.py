@@ -230,7 +230,7 @@ def transcript_warning(transcript_status: str, warnings: list[str]) -> str:
     details = "\n".join(f"> - {item}" for item in warnings if item)
     if not details:
         return ""
-    return "\n".join(["> [!warning]", *details])
+    return "\n".join(["> [!warning]", *details.splitlines()])
 
 
 def render_capture_note(
@@ -537,10 +537,13 @@ def run_bmstu(
     manifests_dir = pipeline.config.manifests_dir
     all_sources: list[str] = []
     for route in routes:
-        print(f"[bmstu] route {route.route_id}: {len(route.sources)} sources", flush=True)
         for source in route.sources:
             if source not in all_sources:
                 all_sources.append(source)
+    total_sources = len(all_sources)
+    for route in routes:
+        print(f"[bmstu] route {route.route_id}: {len(route.sources)} sources", flush=True)
+        for source in route.sources:
             note_results.append(
                 process_item(
                     pipeline=pipeline,
@@ -553,8 +556,8 @@ def run_bmstu(
                     dry_run=dry_run,
                 )
             )
-            if len(note_results) % 10 == 0 or len(note_results) == len(all_sources):
-                print(f"[bmstu] processed {len(note_results)}/{len(all_sources)}", flush=True)
+            if len(note_results) % 10 == 0 or len(note_results) == total_sources:
+                print(f"[bmstu] processed {len(note_results)}/{total_sources}", flush=True)
     summary = {
         "mode": "bmstu",
         "sources": len(all_sources),
