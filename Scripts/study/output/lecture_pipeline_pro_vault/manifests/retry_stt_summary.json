@@ -1,0 +1,21 @@
+{
+  "mode": "retry-stt",
+  "summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "notes_attempted": 1,
+  "notes_by_status": {
+    "extracted": 1
+  },
+  "skipped": [],
+  "notes": [
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/t5eNevtgaD54SXrt4XCvJY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-15 - HSE - Техноброкер - Записи лекций - Лекция 1 - 2227675f7bee.md",
+      "title": "HSE - Техноброкер - Записи лекций - Лекция 1",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/2227675f7bee/лекция-техноброкер-15-12-25-audio.m4a",
+      "discovered_children": [],
+      "warnings": []
+    }
+  ]
+}
