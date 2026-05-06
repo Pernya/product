@@ -570,10 +570,8 @@ class LecturePipeline:
             "-i",
             url,
             "-vn",
-            "-acodec",
-            "aac",
-            "-b:a",
-            "96k",
+            "-c:a",
+            "copy",
             str(target),
         ]
         try:

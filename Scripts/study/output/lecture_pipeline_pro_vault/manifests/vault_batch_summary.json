@@ -1,20 +1,30 @@
 [
   {
     "mode": "retry-stt",
-    "summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
-    "notes_attempted": 1,
+    "summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/retry_stt_short_manifest.json",
+    "notes_attempted": 2,
     "notes_by_status": {
-      "extracted": 1
+      "extracted": 2
     },
     "skipped": [],
     "notes": [
       {
         "route_id": "hse-441938-technobroker",
-        "source": "https://kinescope.io/t5eNevtgaD54SXrt4XCvJY",
-        "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-15 - HSE - Техноброкер - Записи лекций - Лекция 1 - 2227675f7bee.md",
-        "title": "HSE - Техноброкер - Записи лекций - Лекция 1",
+        "source": "https://kinescope.io/xmytwoP8U3gVEEjydpFZ73",
+        "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Записи лекций - Приглашенный эксперт Корчинская - 1ba686d3f60d.md",
+        "title": "HSE - Техноброкер - Записи лекций - Приглашенный эксперт Корчинская",
         "transcript_status": "extracted",
-        "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/2227675f7bee/лекция-техноброкер-15-12-25-audio.m4a",
+        "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/1ba686d3f60d/запись_кастдев_эксперт_корчинская-audio.m4a",
+        "discovered_children": [],
+        "warnings": []
+      },
+      {
+        "route_id": "hse-441938-technobroker",
+        "source": "https://kinescope.io/nBUWvqohbEMQpZqTobjtQH",
+        "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-26 - HSE - Техноброкер - Записи семинаров - Семинар 2 - b555a2eecc43.md",
+        "title": "HSE - Техноброкер - Записи семинаров - Семинар 2",
+        "transcript_status": "extracted",
+        "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/b555a2eecc43/техноброкер-семинар-2-audio.m4a",
         "discovered_children": [],
         "warnings": []
       }
