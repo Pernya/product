@@ -92,3 +92,11 @@ D --> G
 - `Scripts/automation/lecture_sources.toml`
 - `Scripts/n8n/workflows/telegram_capture_queue_mode.md`
 - `automation/`
+
+## Текущий operational status
+
+- ingress для Telegram живёт в `n8n` workflow `telegram_capture_queue_mode`
+- webhook публикуется через `https://n8n.pernyaev.ru`
+- host-side worker работает через `launchd` label `com.pernya.codex-automation-queue`
+- smoke-check `502/503/504/505` подтвердил полный проход `Telegram -> queue -> Codex -> done/results/state`
+- для статуса использовать `Scripts/automation/queue_status.sh`: он показывает и загрузку `launchd`, и размеры директорий очереди

@@ -191,18 +191,34 @@
       }
     },
     {
-      "id": "ack-queued",
-      "name": "Ack Queued",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
+      "id": "merge-rename-context",
+      "name": "Merge Rename Context",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
       "position": [
         1680,
         120
       ],
       "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 2,
+        "options": {}
+      }
+    },
+    {
+      "id": "ack-queued",
+      "name": "Ack Queued",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        1960,
+        120
+      ],
+      "parameters": {
         "operation": "sendMessage",
         "chatId": "={{$json.telegram_chat_id}}",
-        "text": "=Task queued for Codex:\\n{{$json.task_id}}"
+        "text": "=Task queued for Codex:\\n{{$json.task_id.replace(/_/g, '-')}}"
       }
     }
   ],
@@ -296,11 +312,27 @@
             "node": "Atomic Rename Tmp To Json",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Merge Rename Context",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
     },
     "Atomic Rename Tmp To Json": {
+      "main": [
+        [
+          {
+            "node": "Merge Rename Context",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Rename Context": {
       "main": [
         [
           {

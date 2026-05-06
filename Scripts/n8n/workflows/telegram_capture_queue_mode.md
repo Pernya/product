@@ -52,7 +52,8 @@ Payload:
 7. `Merge — Restore Task Context`
 8. `Read/Write Files From Disk — Write Task Tmp`
 9. `Execute Command — Atomic Rename Tmp To Json`
-10. `Telegram — Ack`
+10. `Merge — Restore Ack Context`
+11. `Telegram — Ack`
 
 ## 1. Telegram Trigger
 
@@ -214,7 +215,27 @@ This command runs inside the `n8n` container and only renames a file inside the 
 /bin/sh -lc 'mv "{{$json.task_path_tmp}}" "{{$json.task_path_json}}"'
 ```
 
-## 10. Telegram — Ack
+## 10. Merge — Restore Ack Context
+
+- Mode: `Combine`
+- Combine By: `Position`
+- Number of Inputs: `2`
+
+Input 1:
+
+- direct branch from `Write Task Tmp`
+
+Input 2:
+
+- branch from `Atomic Rename Tmp To Json`
+
+Why this is needed:
+
+- `Execute Command` returns command output, not the full incoming task context
+- `Ack` still needs `telegram_chat_id` and `task_id`
+- so we merge the rename result with the original write context before replying
+
+## 11. Telegram — Ack
 
 - Operation: `Send Message`
 - Chat ID:
@@ -227,7 +248,7 @@ This command runs inside the `n8n` container and only renames a file inside the 
 
 ```text
 Task queued for Codex:
-{{$json.task_id}}
+{{$json.task_id.replace(/_/g, '-')}}
 ```
 
 ## What happens next

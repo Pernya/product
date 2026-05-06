@@ -403,8 +403,24 @@ def write_result(task: TaskEnvelope, result: CodexRunResult, status: str, error:
     return target
 
 
+def find_existing_task_file(target_dir: Path, task: TaskEnvelope | str) -> Path | None:
+    canonical = target_dir / task_filename(task)
+    if canonical.exists():
+        return canonical
+
+    value = task.safe_task_id if isinstance(task, TaskEnvelope) else safe_task_id(task)
+    matches = sorted(target_dir.glob(f"task-{value}*.json"))
+    return matches[0] if matches else None
+
+
 def move_task_file(path: Path, target_dir: Path, task: TaskEnvelope) -> Path:
-    target = target_dir / task_filename(task)
+    if not path.exists():
+        existing = find_existing_task_file(target_dir, task)
+        if existing is not None:
+            return existing
+        raise FileNotFoundError(path)
+
+    target = target_dir / path.name
     if target.exists():
         target = target_dir / f"task-{task.safe_task_id}.{datetime.now().strftime('%Y%m%d-%H%M%S')}.json"
     path.replace(target)

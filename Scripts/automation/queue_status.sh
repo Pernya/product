@@ -10,7 +10,12 @@ LABEL="com.pernya.codex-automation-queue"
 echo "Queue root: $QUEUE_ROOT"
 echo
 echo "launchd:"
-launchctl list | grep -F "$LABEL" || echo "not loaded"
+if launchctl print "gui/$(id -u)/$LABEL" >/tmp/codex-launchd-status.$$ 2>/dev/null; then
+  /usr/bin/sed -n '1,12p' "/tmp/codex-launchd-status.$$"
+else
+  echo "not loaded"
+fi
+/bin/rm -f "/tmp/codex-launchd-status.$$"
 echo
 
 for dir in inbox processing done failed results state locks logs; do
