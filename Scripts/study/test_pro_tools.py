@@ -10,6 +10,7 @@ from lecture_pipeline_pro import (
     PipelineConfig,
     LecturePipeline,
     filter_discovered_urls,
+    parse_kinescope_player_options,
     parse_sources,
     safe_extract_zip,
     extract_caption,
@@ -92,3 +93,16 @@ def test_transcript_warning_renders_lines():
     assert '> [!warning]' in block
     assert '> - First' in block
     assert '> - Second' in block
+
+
+def test_parse_kinescope_player_options_extracts_audio():
+    html = """
+    <script>
+    var playerOptions = {"playlist":[{"title":"Lecture 1","meta":{"duration":"120.5"},"sources":{"hls":{"q0":"https://kinescope.io/abc/master.m3u8?audio_only=1","src":"https://kinescope.io/abc/master.m3u8"}}}]};
+    </script>
+    """
+    meta = parse_kinescope_player_options(html)
+    assert meta["title"] == "Lecture 1"
+    assert meta["duration_seconds"] == 120.5
+    assert meta["audio_only_url"].endswith("audio_only=1")
+    assert meta["stream_url"].endswith("master.m3u8")

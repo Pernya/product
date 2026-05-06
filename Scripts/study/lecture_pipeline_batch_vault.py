@@ -28,6 +28,7 @@ from lecture_pipeline_pro import (  # noqa: E402
     atomic_write_json,
     atomic_write_text,
     clean_whitespace,
+    dedupe_keep_order,
     extract_highlights,
     host_of,
     is_url,
@@ -152,14 +153,16 @@ def load_route_configs(config_path: Path, vault_root: Path) -> tuple[dict[str, A
 
 def runtime_capabilities() -> dict[str, bool]:
     return {
-        "whisper": importlib.util.find_spec("whisper") is not None,
+        "openai_whisper": importlib.util.find_spec("whisper") is not None,
+        "mlx_whisper": importlib.util.find_spec("mlx_whisper") is not None,
+        "whisper": importlib.util.find_spec("whisper") is not None or importlib.util.find_spec("mlx_whisper") is not None,
         "yt_dlp": importlib.util.find_spec("yt_dlp") is not None,
         "ffmpeg": shutil.which("ffmpeg") is not None,
     }
 
 
 def can_transcribe_media(runtime: dict[str, bool]) -> bool:
-    return runtime["whisper"] and runtime["yt_dlp"] and runtime["ffmpeg"]
+    return runtime["whisper"] and runtime["ffmpeg"]
 
 
 def course_id_from_ref(url: str) -> str:
@@ -269,13 +272,16 @@ def render_capture_note(
         "integration_targets": route.integration_targets,
         "transcript_status": transcript_status,
         "engine_version": ENGINE_VERSION,
-        "tags": [
-            "technical-product-management",
-            route.domain_slug,
-            "capture-draft",
-            "lecture-pipeline-pro",
-            *route.tags,
-        ],
+        "tags": dedupe_keep_order(
+            [
+                "technical-product-management",
+                route.domain_slug,
+                "capture-draft",
+                "lecture-pipeline-pro",
+                *route.tags,
+            ],
+            40,
+        ),
     }
     lines = [
         "---",
@@ -345,10 +351,12 @@ def process_item(
     lecture_date: str,
     runtime: dict[str, bool],
     dry_run: bool,
+    title_override: str = "",
+    note_path_override: Path | None = None,
 ) -> NoteResult:
     platform = classify_platform(source, route)
-    title = note_title_for(route, item_title, source)
-    note_path = note_path_for(route, title, lecture_date, source)
+    title = clean_whitespace(title_override) or note_title_for(route, item_title, source)
+    note_path = note_path_override or note_path_for(route, title, lecture_date, source)
     warnings: list[str] = []
     discovered_children: list[str] = []
     artifact_path = ""
@@ -371,11 +379,11 @@ def process_item(
     elif media_source and not can_transcribe_media(runtime):
         transcript_status = "needs-stt-runtime"
         if not runtime["whisper"]:
-            warnings.append("Whisper runtime не установлен, поэтому видео пока не поднято в текст.")
+            warnings.append("STT runtime не установлен: нужен `openai-whisper` или `mlx_whisper`.")
         if not runtime["ffmpeg"]:
             warnings.append("ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации.")
         if not runtime["yt_dlp"]:
-            warnings.append("yt-dlp не установлен, поэтому media-source не скачивается автоматически.")
+            warnings.append("yt-dlp не установлен. Kinescope теперь можно тянуть через ffmpeg, но YouTube и часть внешних media-source останутся без auto-download.")
     elif dry_run:
         transcript_status = "dry-run-pending"
         warnings.append("Dry-run: note path и routing проверены без скачивания артефакта.")

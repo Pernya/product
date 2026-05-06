@@ -50,6 +50,7 @@ SUPPORTED_EXTENSIONS = TEXT_EXTENSIONS | DOC_EXTENSIONS | MEDIA_EXTENSIONS | ARC
 DISCOVERABLE_URL_RE = re.compile(r"https?://[^\s\"'<>\\)]+", re.I)
 CSRF_TOKEN_RE = re.compile(r"<meta[^>]+name=[\"']csrf-token[\"'][^>]+content=[\"']([^\"']+)", re.I)
 ISPRING_ID_RE = re.compile(r"(?:content/info/|content_id[=:]\s*[\"']?|contentId[=:]\s*[\"']?)(\d+)", re.I)
+KINESCOPE_PLAYER_OPTIONS_RE = re.compile(r"var\s+playerOptions\s*=\s*(\{.*?\});", re.S)
 _WHISPER_CACHE: dict[str, Any] = {}
 STATIC_ASSET_EXTENSIONS = {
     ".js", ".css", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".map",
@@ -400,6 +401,47 @@ def extract_kinescope_m3u8_from_log_json(path: Path) -> str:
     return f"https://kinescope.io/{video_id}/master.m3u8"
 
 
+def maybe_float(value: Any) -> float:
+    with contextlib.suppress(Exception):
+        return float(value)
+    return 0.0
+
+
+def parse_kinescope_player_options(html_text: str) -> dict[str, Any]:
+    match = KINESCOPE_PLAYER_OPTIONS_RE.search(html_text or "")
+    if not match:
+        return {}
+    try:
+        payload = json.loads(match.group(1))
+    except Exception:
+        return {}
+    playlist = payload.get("playlist")
+    if isinstance(playlist, list) and playlist:
+        item = playlist[0]
+    elif isinstance(playlist, dict):
+        item = playlist
+    else:
+        return {}
+    if not isinstance(item, dict):
+        return {}
+    sources = item.get("sources") if isinstance(item.get("sources"), dict) else {}
+    hls = sources.get("hls") if isinstance(sources.get("hls"), dict) else {}
+    meta = item.get("meta") if isinstance(item.get("meta"), dict) else {}
+    subtitles: list[str] = []
+    for track in item.get("subtitles") or []:
+        if isinstance(track, dict):
+            src = clean_whitespace(track.get("src"))
+            if src:
+                subtitles.append(src)
+    return {
+        "title": clean_whitespace(item.get("title") or payload.get("title") or meta.get("title")),
+        "duration_seconds": maybe_float(meta.get("duration")),
+        "audio_only_url": clean_whitespace(hls.get("q0")),
+        "stream_url": clean_whitespace(hls.get("src")),
+        "subtitle_urls": dedupe_keep_order(subtitles, 20),
+    }
+
+
 def headers_for(url: str, config: PipelineConfig) -> dict[str, str]:
     host = host_of(url)
     headers = dict(DEFAULT_HEADERS)
@@ -509,6 +551,51 @@ class LecturePipeline:
         self.audit.emit("download_ytdlp", url=url, path=str(path), size_bytes=path.stat().st_size)
         return path
 
+    def download_hls_audio_with_ffmpeg(self, url: str, target_dir: Path, *, preferred_stem: str = "audio") -> Path:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        target = safe_target_path(target_dir, f"{slugify(preferred_stem, 120)}.m4a")
+        cmd = [
+            "ffmpeg",
+            "-hide_banner",
+            "-nostdin",
+            "-y",
+            "-reconnect",
+            "1",
+            "-reconnect_streamed",
+            "1",
+            "-reconnect_delay_max",
+            "10",
+            "-user_agent",
+            DEFAULT_HEADERS["User-Agent"],
+            "-i",
+            url,
+            "-vn",
+            "-acodec",
+            "aac",
+            "-b:a",
+            "96k",
+            str(target),
+        ]
+        try:
+            self.run_cmd(cmd)
+        except Exception:
+            with contextlib.suppress(Exception):
+                target.unlink()
+            raise
+        self.audit.emit("download_ffmpeg_hls_audio", url=url, path=str(target), size_bytes=target.stat().st_size)
+        return target
+
+    def resolve_kinescope_to_file(self, source: str, target_dir: Path) -> Path:
+        if ".m3u8" in source.lower():
+            return self.download_hls_audio_with_ffmpeg(source, target_dir, preferred_stem="kinescope-audio")
+        meta = parse_kinescope_player_options(self.fetch_html_text(source))
+        preferred_stem = meta.get("title") or stable_id(source)
+        if meta.get("audio_only_url"):
+            return self.download_hls_audio_with_ffmpeg(meta["audio_only_url"], target_dir, preferred_stem=f"{preferred_stem}-audio")
+        if meta.get("stream_url"):
+            return self.download_with_ytdlp(meta["stream_url"], target_dir)
+        return self.download_with_ytdlp(source, target_dir)
+
     def yandex_download(self, source: str, target_dir: Path) -> Path:
         meta = self.session.get("https://cloud-api.yandex.net/v1/disk/public/resources", params={"public_key": source}, timeout=120)
         meta.raise_for_status()
@@ -530,6 +617,24 @@ class LecturePipeline:
     def html_soup(self, url: str) -> tuple[Any, str]:
         response = self.request("GET", url, timeout=120)
         return BeautifulSoup(response.text, "html.parser"), response.text  # type: ignore[misc]
+
+    def fetch_html_text(self, url: str) -> str:
+        try:
+            response = self.request("GET", url, timeout=120)
+            return response.text
+        except Exception:
+            cmd = [
+                "curl",
+                "-L",
+                "--fail",
+                "--silent",
+                "--show-error",
+                "-A",
+                DEFAULT_HEADERS["User-Agent"],
+                url,
+            ]
+            cp = self.run_cmd(cmd)
+            return cp.stdout
 
     def request_json(self, url: str, *, headers: dict[str, str] | None = None) -> Any:
         response = self.request("GET", url, headers=headers, timeout=120)
@@ -768,14 +873,16 @@ class LecturePipeline:
                 m3u8 = extract_kinescope_m3u8_from_log_json(path)
                 if m3u8:
                     target_dir = self.config.downloads_dir / "kinescope-log-json" / stable_id(str(path))
-                    return self.download_with_ytdlp(m3u8, target_dir)
+                    return self.download_hls_audio_with_ffmpeg(m3u8, target_dir, preferred_stem=path.stem)
             return path
         target_dir = self.config.downloads_dir / slugify(host_of(source) or "remote") / stable_id(source)
         host = host_of(source)
         low = source.lower()
         if "disk.yandex" in host or "yadi.sk" in host:
             return self.yandex_download(source, target_dir)
-        if any(x in low for x in ("kinescope.io", ".m3u8")) or ("youtube.com" in host or "youtu.be" in host):
+        if "kinescope.io" in host or ".m3u8" in low:
+            return self.resolve_kinescope_to_file(source, target_dir)
+        if "youtube.com" in host or "youtu.be" in host:
             return self.download_with_ytdlp(source, target_dir)
         return self.download_http(source, target_dir)
 
@@ -954,7 +1061,7 @@ def get_whisper_model(name: str):
     return _WHISPER_CACHE[name]
 
 
-def transcribe_media(path: Path, *, model_name: str = "small", language: str | None = "ru") -> tuple[str, dict]:
+def transcribe_media_openai_whisper(path: Path, *, model_name: str = "small", language: str | None = "ru") -> tuple[str, dict]:
     model = get_whisper_model(model_name)
     result = model.transcribe(str(path), fp16=False, language=language, verbose=False)
     lines: list[str] = []
@@ -962,7 +1069,50 @@ def transcribe_media(path: Path, *, model_name: str = "small", language: str | N
         text = clean_whitespace(segment.get("text"))
         if text:
             lines.append(f"[{pretty_clock(segment.get('start', 0))}] {text}")
+    result["_backend"] = "openai-whisper"
+    result["_model_name"] = model_name
     return "\n".join(lines).strip(), result
+
+
+def mlx_whisper_repo(model_name: str) -> str:
+    if "/" in model_name:
+        return model_name
+    normalized = clean_whitespace(model_name).lower().replace(".en", "")
+    alias = {
+        "tiny": "tiny",
+        "base": "base",
+        "small": "small",
+        "medium": "medium",
+        "large": "large-v3",
+        "large-v2": "large-v2",
+        "large-v3": "large-v3",
+        "turbo": "large-v3-turbo",
+    }.get(normalized, normalized or "small")
+    return f"mlx-community/whisper-{alias}-mlx"
+
+
+def transcribe_media_mlx_whisper(path: Path, *, model_name: str = "small", language: str | None = "ru") -> tuple[str, dict]:
+    try:
+        import mlx_whisper
+    except Exception as exc:  # pragma: no cover
+        raise RuntimeError("mlx_whisper is not installed/importable") from exc
+    repo = mlx_whisper_repo(model_name)
+    result = mlx_whisper.transcribe(str(path), path_or_hf_repo=repo, language=language)
+    lines: list[str] = []
+    for segment in result.get("segments", []):
+        text = clean_whitespace(segment.get("text"))
+        if text:
+            lines.append(f"[{pretty_clock(segment.get('start', 0))}] {text}")
+    result["_backend"] = "mlx-whisper"
+    result["_model_name"] = repo
+    return "\n".join(lines).strip(), result
+
+
+def transcribe_media(path: Path, *, model_name: str = "small", language: str | None = "ru") -> tuple[str, dict]:
+    try:
+        return transcribe_media_openai_whisper(path, model_name=model_name, language=language)
+    except RuntimeError:
+        return transcribe_media_mlx_whisper(path, model_name=model_name, language=language)
 
 
 def extract_file_text(path: Path, *, whisper_model: str = "small", language: str | None = "ru") -> tuple[str, dict]:
@@ -979,6 +1129,8 @@ def extract_file_text(path: Path, *, whisper_model: str = "small", language: str
         meta["extractor"] = "whisper"
         text, raw = transcribe_media(path, model_name=whisper_model, language=language)
         meta["transcription_language"] = raw.get("language", "")
+        meta["transcription_backend"] = raw.get("_backend", "")
+        meta["transcription_model"] = raw.get("_model_name", "")
         return text, meta
     meta["extractor"] = "unsupported"
     return "", meta
