@@ -7,23 +7,23 @@ learning_stage: core
 pm_value: high
 source_pages: 4, 10-11, 14, 22, 31
 source_docs:
-- 02 Языки программирования и среды выполнения.pdf
-- 03 Библиотеки Python для ИИ и Big Data.pdf
+  - 02 Языки программирования и среды выполнения.pdf
+  - 03 Библиотеки Python для ИИ и Big Data.pdf
 depends_on:
-- 03 Языки, среды выполнения и ML-стек
+  - 03 Языки, среды выполнения и ML-стек
 tags:
-- technical-product-management
-- machine-learning
-- python
-- libraries
-- pandas
-- numpy
-- matplotlib
-- tooling
-- review
-- review/tooling
-- review/concepts
-study_read: false
+  - technical-product-management
+  - machine-learning
+  - python
+  - libraries
+  - pandas
+  - numpy
+  - matplotlib
+  - tooling
+  - review
+  - review/tooling
+  - review/concepts
+study_read: true
 study_practiced: false
 review_group: Foundations
 review_interval_days: 0
