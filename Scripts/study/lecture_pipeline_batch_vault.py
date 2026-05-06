@@ -449,6 +449,7 @@ def run_hse(
     route_by_course = {route.course_id: route for route in routes}
     portal_url = config_payload.get("hse", {}).get("portal_url", "")
     portal_items = pipeline.discover_ispring_portal_items(portal_url, max_children=32)
+    print(f"[hse] portal items: {len(portal_items)}", flush=True)
     reports_dir = pipeline.config.reports_dir
     manifests_dir = pipeline.config.manifests_dir
     write_inventory_report(reports_dir / "hse_portal_inventory.md", "HSE portal inventory", portal_items, dry_run=dry_run)
@@ -467,14 +468,17 @@ def run_hse(
             continue
         courses_seen.append(course_id)
         if route.skip_filing:
+            print(f"[hse] skip filing for {course_id}: {route.course_title}", flush=True)
             skipped.append({"reason": "skip_filing", **portal_item})
             continue
+        print(f"[hse] course {course_id}: {route.course_title}", flush=True)
         child_items = pipeline.discover_ispring_course_items(ref, max_children=120)
+        print(f"[hse] course {course_id} items: {len(child_items)}", flush=True)
         course_inventory_path = reports_dir / f"hse_course_{course_id}_inventory.md"
         write_inventory_report(course_inventory_path, f"HSE inventory - {route.course_title}", child_items, dry_run=dry_run)
         if not dry_run:
             atomic_write_json(manifests_dir / f"hse_course_{course_id}_inventory.json", child_items)
-        for child in child_items:
+        for index, child in enumerate(child_items, start=1):
             child_ref = clean_whitespace(child.get("ref"))
             if not child_ref:
                 continue
@@ -490,6 +494,8 @@ def run_hse(
                     dry_run=dry_run,
                 )
             )
+            if index % 10 == 0 or index == len(child_items):
+                print(f"[hse] processed {course_id}: {index}/{len(child_items)}", flush=True)
     summary = {
         "mode": "hse",
         "portal_items": len(portal_items),
@@ -531,6 +537,7 @@ def run_bmstu(
     manifests_dir = pipeline.config.manifests_dir
     all_sources: list[str] = []
     for route in routes:
+        print(f"[bmstu] route {route.route_id}: {len(route.sources)} sources", flush=True)
         for source in route.sources:
             if source not in all_sources:
                 all_sources.append(source)
@@ -546,6 +553,8 @@ def run_bmstu(
                     dry_run=dry_run,
                 )
             )
+            if len(note_results) % 10 == 0 or len(note_results) == len(all_sources):
+                print(f"[bmstu] processed {len(note_results)}/{len(all_sources)}", flush=True)
     summary = {
         "mode": "bmstu",
         "sources": len(all_sources),
