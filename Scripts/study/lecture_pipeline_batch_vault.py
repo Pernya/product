@@ -93,10 +93,13 @@ def safe_note_fragment(value: str, limit: int = 120) -> str:
     return (text or "Lecture")[:limit]
 
 
-def build_cookie_header(domain_name: str) -> str:
+def build_cookie_header(domain_name: str, *, cookie_file: Path | None = None) -> str:
     import browser_cookie3
 
-    jar = browser_cookie3.chrome(domain_name=domain_name)
+    kwargs: dict[str, Any] = {"domain_name": domain_name}
+    if cookie_file:
+        kwargs["cookie_file"] = cookie_file
+    jar = browser_cookie3.chrome(**kwargs)
     pairs: dict[str, str] = {}
     for cookie in jar:
         if domain_name in clean_whitespace(cookie.domain):
@@ -576,8 +579,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     config_payload, hse_routes, bmstu_routes = load_route_configs(args.config, args.vault_root.resolve())
     cookie_header_by_host: dict[str, str] = {}
     hse_cookie_domain = clean_whitespace(config_payload.get("hse", {}).get("cookie_domain"))
+    hse_cookie_file = Path(config_payload.get("hse", {}).get("chrome_cookie_file", "")).expanduser() if config_payload.get("hse", {}).get("chrome_cookie_file") else None
     if args.mode in {"all", "hse"} and hse_cookie_domain:
-        cookie_header_by_host[hse_cookie_domain] = build_cookie_header(hse_cookie_domain)
+        cookie_header_by_host[hse_cookie_domain] = build_cookie_header(hse_cookie_domain, cookie_file=hse_cookie_file)
     config = PipelineConfig(
         output_root=args.output_root.resolve(),
         max_depth=args.max_depth,

@@ -3,6 +3,7 @@
   "hse": {
     "portal_url": "https://hse.ispringlearn.ru/courses?tab=to_do",
     "cookie_domain": "hse.ispringlearn.ru",
+    "chrome_cookie_file": "/Users/sanalpernyaev/Library/Application Support/Google/Chrome/Profile 9/Cookies",
     "routes": [
       {
         "route_id": "hse-442298-engineering",
