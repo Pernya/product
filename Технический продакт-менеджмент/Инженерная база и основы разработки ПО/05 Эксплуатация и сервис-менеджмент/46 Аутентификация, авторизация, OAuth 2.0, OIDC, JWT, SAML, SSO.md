@@ -47,6 +47,38 @@ completion_state_auto: not-started
 > [!summary]
 > Identity-слой почти всегда оказывается в центре продуктовых и архитектурных рисков. Техпродакту нужно уметь различать аутентификацию и авторизацию, понимать, когда нужен OAuth 2.0 или OIDC, чем SAML отличается от OIDC, где JWT полезен, а где опасен, и как эти решения влияют на B2B-интеграции, админские сценарии и модель угроз.
 
+## Схема identity flow
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "User /\nservice" as Subject
+rectangle "Authentication:\npassword / passkey /\nSSO / IdP" as AuthN
+rectangle "Identity token /\nclaims" as Token
+rectangle "Authorization:\nroles / scopes /\npolicies" as AuthZ
+rectangle "API /\nresource" as Resource
+rectangle "Protocols:\nOAuth2 / OIDC /\nSAML / JWT" as Protocols
+
+Subject --> AuthN
+AuthN --> Token
+Token --> AuthZ
+AuthZ --> Resource
+Protocols --> AuthN
+Protocols --> Token
+Protocols --> AuthZ
+@enduml
+```
+
 ## Базовые понятия
 ### Аутентификация
 Ответ на вопрос: `кто ты?`

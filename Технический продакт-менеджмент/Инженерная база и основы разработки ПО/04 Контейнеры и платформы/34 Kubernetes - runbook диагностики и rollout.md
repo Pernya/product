@@ -36,6 +36,40 @@ completion_state_auto: not-started
 > [!summary]
 > Эта заметка превращает `kubectl`-команды в управляемую последовательность действий: bootstrap -> apply -> status -> logs -> networking -> rollout -> rollback.
 
+## Схема диагностического runbook
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Bootstrap /\nnamespace / context" as Bootstrap
+rectangle "Apply manifests" as Apply
+rectangle "Status checks" as Status
+rectangle "Describe /\nlogs" as Logs
+rectangle "Networking /\nhealth" as Network
+rectangle "Rollout decision" as Decision
+rectangle "Continue rollout" as Continue
+rectangle "Rollback" as Rollback
+
+Bootstrap --> Apply
+Apply --> Status
+Status --> Logs
+Logs --> Network
+Network --> Decision
+Decision --> Continue
+Decision --> Rollback
+@enduml
+```
+
 ## Bootstrap
 ```bash
 kubectl create namespace mstu --dry-run=client -o yaml | kubectl apply -f -

@@ -58,7 +58,7 @@ integration_targets = [
 ]
 tags = ["hse", "product-analytics", "moodle"]
 cookie_env = "HSE_MOODLE_COOKIE"
-download_remote = false
+download_remote = true
 queue_without_text = false
 
 [[source]]
@@ -83,7 +83,7 @@ integration_targets = [
 ]
 tags = ["hse", "software-engineering", "moodle"]
 cookie_env = "HSE_MOODLE_COOKIE"
-download_remote = false
+download_remote = true
 queue_without_text = false
 
 [[source]]

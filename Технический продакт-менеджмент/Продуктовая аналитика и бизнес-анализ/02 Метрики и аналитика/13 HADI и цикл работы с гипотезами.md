@@ -32,6 +32,33 @@ completion_state_auto: not-started
 > [!summary]
 > HADI нужен, чтобы продуктовая команда не перескакивала от идеи сразу к выводу. Он дисциплинирует цикл `предположили -> изменили -> измерили -> поняли`, а главное — не даёт команде путать сам факт релиза с появлением знания.
 
+## Схема HADI-цикла
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Hypothesis" as H
+rectangle "Action" as A
+rectangle "Data" as D
+rectangle "Insight /\ndecision" as I
+
+H --> A
+A --> D
+D --> I
+I --> H
+@enduml
+```
+
 ## Почему HADI нужен даже сильной команде
 Без HADI продуктовая работа часто ломается в одном из трёх мест:
 - гипотеза сформулирована расплывчато;

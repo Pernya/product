@@ -26,6 +26,39 @@ completion_state_auto: not-started
 > [!summary]
 > Традиционная парадигма “зафиксируем объём, сроки и бюджет одновременно” почти всегда приводит к самообману. Управление потоком начинается там, где команда перестаёт оптимизировать загрузку ресурсов и начинает оптимизировать прохождение ценности через систему.
 
+## Схема потока и ограничения
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Входящий\nпоток работы" as Intake
+rectangle "Очередь /\nWIP" as Queue
+rectangle "Bottleneck /\nограничение" as Constraint
+rectangle "Release /\nценность" as Release
+rectangle "Feedback /\nулучшение правил" as Feedback
+rectangle "Policies /\nWIP limits /\nexpedite rules" as Policies
+
+Intake --> Queue
+Queue --> Constraint
+Constraint --> Release
+Release --> Feedback
+Feedback --> Policies
+Policies --> Intake
+Policies --> Queue
+Policies --> Constraint
+@enduml
+```
+
 ## Что такое системное мышление в продукте
 Системное мышление требует смотреть не на отдельную задачу и не на отдельного человека, а на цепочку:
 - как работа попадает в систему;

@@ -41,6 +41,34 @@ completion_state_auto: not-started
 > [!summary]
 > Этот практикум тренирует самую дорогую часть продуктовой аналитики: превращение измерения в решение. Здесь важен не только счёт, но и формулировка действия: `ship`, `iterate`, `rollback`, `hold`, `segment-only rollout`.
 
+## Схема decision memo flow
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Trust layer" as Trust
+rectangle "Primary metric\n+ uncertainty" as Primary
+rectangle "Guardrails /\nsegment harm" as Guardrails
+rectangle "Action:\nship / hold /\niterate / rollback" as Action
+rectangle "Monitor /\nholdout /\nnext memo" as Monitor
+
+Trust --> Primary
+Primary --> Guardrails
+Guardrails --> Action
+Action --> Monitor
+@enduml
+```
+
 ## Как проходить кейсы
 Для каждого кейса ответь:
 1. Доверяешь ли ты измерению?

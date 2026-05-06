@@ -43,6 +43,32 @@ completion_state_auto: not-started
 > [!summary]
 > Чистая архитектура нужна не для академической красоты, а чтобы держать систему управляемой по мере роста продукта. Для техпродакта это язык разговора о границах ответственности: где живёт бизнес-правило, где адаптер, где внешняя зависимость, где use case, а где технический шум, который не должен ломать логику продукта.
 
+## Схема слоёв clean architecture
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Entities /\ncore domain" as Entities
+rectangle "Use cases /\napplication rules" as UseCases
+rectangle "Interface adapters:\ncontrollers / presenters /\nrepositories" as Adapters
+rectangle "Frameworks & drivers:\nweb / DB / queue /\nfilesystem / HTTP" as Frameworks
+
+Frameworks --> Adapters
+Adapters --> UseCases
+UseCases --> Entities
+@enduml
+```
+
 ## Откуда взят материал
 Домашнее задание `HW04` по Central University было построено вокруг сервиса объявлений, где структура проекта явно разложена на:
 - `domain/entities`;

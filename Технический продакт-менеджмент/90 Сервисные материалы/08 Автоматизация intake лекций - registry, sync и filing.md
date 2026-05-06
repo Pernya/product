@@ -37,7 +37,7 @@ related:
 - для страниц курса или списка записей, которые можно опрашивать напрямую;
 - доступ можно дать через `cookie_env`, `headers_env` или через локальный Chrome profile (`browser_profile_dir`).
 - если нужно сохранить сырой HTML для разбора и отладки, используйте `inventory_snapshot_path`.
-- для `hse.ispringlearn.ru` простой HTML-разбор недостаточен: `lecture_sync.py` открывает `/app/user-portal/courses`, достаёт `csrf-token` и затем забирает список курсов из `/api/user_portal/courses` и `/api/user_portal/courses/completed`.
+- для `hse.ispringlearn.ru` простой HTML-разбор недостаточен: `lecture_sync.py` открывает `/app/user-portal/courses`, достаёт `csrf-token`, забирает список курсов из `/api/user_portal/courses` и `/api/user_portal/courses/completed`, а затем для learning-path курсов опускается в `/content/info/<course_id>/get_learning_path_structure` и `/content/get_info`; после этого через `view_content_item_ajax` выбирается лучший конечный ref: `redirect_url` для внешних лекций, `download_url` для файлов и `view_url` для HTML5-презентаций.
 
 ### `local_html`
 - для случаев, когда страница закрыта и проще периодически сохранять HTML из авторизованной сессии;

@@ -21,6 +21,37 @@ tags:
 > [!summary]
 > Architecture Repository и Enterprise Continuum делают архитектуру управляемой: один отвечает за хранение и контроль артефактов, второй - за движение от общих building blocks к конкретным решениям. Без этого каждая инициатива снова и снова придумывает уже существующие паттерны и повторяет старые ошибки.
 
+## Схема repository и continuum
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Standards /\nreference library" as Standards
+rectangle "Architecture\nRepository" as Repository
+rectangle "Architecture\nContinuum /\nABB" as ABB
+rectangle "Solutions\nContinuum /\nSBB" as SBB
+rectangle "Landscape /\nreview /\nexceptions" as Governance
+rectangle "Initiative /\nsolution choice" as Initiative
+
+Standards --> Repository
+ABB --> Repository
+SBB --> Repository
+Governance --> Repository
+Repository --> Initiative
+ABB --> SBB
+@enduml
+```
+
 ## Зачем это техпродакту
 - Без repository знания живут в презентациях и чатах, а не в контуре принятия решений.
 - Continuum помогает быстро видеть, что можно reuse, а что действительно нужно строить заново.

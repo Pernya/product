@@ -35,6 +35,37 @@ completion_state_auto: not-started
 > [!summary]
 > `ITSM` описывает, как организация управляет ИТ-услугами как системой процессов. `ITIL` — это библиотека практик, которая подсказывает, как выстраивать эти процессы. Для техпродакта это язык поддержки, эксплуатации и зрелости сервиса.
 
+## Схема service management
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Service desk /\nrequest intake" as Desk
+rectangle "Incident\nmanagement" as Incident
+rectangle "Problem\nmanagement" as Problem
+rectangle "Change\nmanagement" as Change
+rectangle "Release\nmanagement" as Release
+rectangle "Service\nstability" as Service
+
+Desk --> Incident
+Desk --> Change
+Incident --> Problem
+Change --> Release
+Release --> Service
+Problem --> Change
+@enduml
+```
+
 ## Разница между ITSM и ITIL
 ### ITSM
 В твоей терминологии: процессная модель управления ИТ-услугами. Это ответ на вопрос `как вообще организовано service management`.

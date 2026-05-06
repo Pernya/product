@@ -43,6 +43,36 @@ completion_state_auto: not-started
 > [!summary]
 > Комплаенс для техпродакта - это не юрблок в конце проекта, а набор ограничений на продуктовые решения, схемы хранения данных, доступы, аудит, процессы change management и пост-релизный контроль. Если эти требования всплывают слишком поздно, продукт платит за это дорогой переделкой архитектуры.
 
+## Схема compliance impact
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Regulatory /\ntrust framework:\nGDPR / HIPAA / SOC 2" as Framework
+rectangle "Product design:\nfields / consent /\nuser rights" as Product
+rectangle "Architecture:\nstorage / access /\naudit / encryption" as Architecture
+rectangle "Processes:\nchange / incident /\naccess review / evidence" as Process
+rectangle "Enterprise\ntrust / sales /\nrisk posture" as Trust
+
+Framework --> Product
+Framework --> Architecture
+Framework --> Process
+Product --> Trust
+Architecture --> Trust
+Process --> Trust
+@enduml
+```
+
 ## Зачем PM это знать
 - требования к данным меняют дизайн фич;
 - требования к логированию и аудиту меняют архитектуру;

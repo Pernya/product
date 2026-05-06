@@ -38,6 +38,40 @@ completion_state_auto: not-started
 > [!summary]
 > Здесь собран реальный operational ритм после разработки: что проверить перед релизом, что запустить сразу после выкладки и как действовать в первые 15 минут инцидента.
 
+## Схема release и incident loop
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Release\nchecklist" as Checklist
+rectangle "Deploy /\ntag / publish" as Deploy
+rectangle "Smoke tests" as Smoke
+rectangle "Load /\ncapacity check" as Load
+rectangle "Operational\nsignals" as Signals
+rectangle "Incident triage" as Triage
+rectangle "Rollback /\nmitigation" as Mitigation
+rectangle "Postmortem /\ncorrective actions" as Postmortem
+
+Checklist --> Deploy
+Deploy --> Smoke
+Smoke --> Load
+Load --> Signals
+Signals --> Triage
+Triage --> Mitigation
+Mitigation --> Postmortem
+@enduml
+```
+
 ## Release checklist
 Из `release_and_incident_runbook.rst`:
 1. ветка чистая, CI зелёный;

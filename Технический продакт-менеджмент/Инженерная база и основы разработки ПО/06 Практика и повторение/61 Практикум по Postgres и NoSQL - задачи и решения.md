@@ -37,6 +37,34 @@ completion_state_auto: not-started
 > [!summary]
 > Этот практикум связывает реляционное и нереляционное мышление. Главное не выучить синтаксис ради синтаксиса, а понимать, какой storage решает какую задачу.
 
+## Схема выбора storage в практикуме
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Задача /\nтип данных" as Problem
+rectangle "PostgreSQL:\nconstraints /\ntransactions" as Postgres
+rectangle "Redis:\nfast mutable list /\ncache" as Redis
+rectangle "Neo4j:\nrelations /\ntraversal" as Neo4j
+rectangle "MongoDB:\ndocument /\naggregation" as Mongo
+
+Problem --> Postgres
+Problem --> Redis
+Problem --> Neo4j
+Problem --> Mongo
+@enduml
+```
+
 ## PostgreSQL
 ### Задача
 Определи по логам, что произошло:

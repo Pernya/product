@@ -36,6 +36,36 @@ completion_state_auto: not-started
 > [!summary]
 > Наблюдаемость нужна, чтобы продукт не просто работал, а был управляемым. Эта заметка про сигналы, которые дают команде право говорить, что сервис действительно жив, готов и стабилен.
 
+## Схема operational signals
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Liveness /\nhealth" as Health
+rectangle "Readiness /\ntraffic gate" as Readiness
+rectangle "Logs /\nstartup markers" as Logs
+rectangle "Metrics /\nload / latency /\nerrors" as Metrics
+rectangle "Smoke / load\ntests" as Tests
+rectangle "Release /\nincident decision" as Decision
+
+Health --> Decision
+Readiness --> Decision
+Logs --> Decision
+Metrics --> Decision
+Tests --> Decision
+@enduml
+```
+
 ## Минимальный набор сигналов
 - `health`
 - `readiness`

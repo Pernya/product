@@ -30,6 +30,38 @@ completion_state_auto: not-started
 > [!summary]
 > Переходная архитектура связывает текущее состояние и target state через реалистичную последовательность промежуточных шагов, которые не ломают бизнес. Это не компромисс “потому что так удобнее”, а управляемое временное состояние с понятным долгом, риском и критериями выхода.
 
+## Схема transition roadmap
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "As-is" as AsIs
+rectangle "Transition\nstate 1" as T1
+rectangle "Transition\nstate 2" as T2
+rectangle "Target state" as Target
+rectangle "Legacy /\nadapters /\ndual write" as Debt
+rectangle "Exit criteria /\nowners /\nrisks" as Exit
+
+AsIs --> T1
+T1 --> T2
+T2 --> Target
+Debt --> T1
+Debt --> T2
+Exit --> T1
+Exit --> T2
+@enduml
+```
+
 ## Зачем это техпродакту
 - Это архитектурный эквивалент продуктового roadmap, но с учётом legacy, данных, процессов и межкомандных зависимостей.
 - Помогает не обещать целевое состояние одним скачком там, где нужна поэтапная миграция.

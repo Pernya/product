@@ -33,6 +33,33 @@ completion_state_auto: not-started
 > [!summary]
 > Продуктовая работа распадается на три разных контура: `искать правильную проблему`, `надежно доставлять решение` и `учиться на данных`. Если смешать их в один backlog, команда начинает путать важность, срочность и доказанность.
 
+## Схема трёх контуров
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Discovery:\nпроблема /\ninsight /\nclarity" as Discovery
+rectangle "Delivery:\nbuild /\nrelease /\nquality" as Delivery
+rectangle "Learning:\ndata /\ncausal read /\ndecision" as Learning
+rectangle "Backlog /\nroadmap update" as Backlog
+
+Discovery --> Delivery
+Delivery --> Learning
+Learning --> Backlog
+Backlog --> Discovery
+@enduml
+```
+
 ## Почему это разделение критично
 Многие команды ведут один большой backlog и считают, что этого достаточно. На практике это ломает систему:
 - идеи выглядят как почти готовые задачи;

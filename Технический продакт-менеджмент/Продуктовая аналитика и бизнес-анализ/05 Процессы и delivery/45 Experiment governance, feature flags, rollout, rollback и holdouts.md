@@ -42,6 +42,45 @@ completion_state_auto: not-started
 > [!summary]
 > Аналитика становится частью delivery только тогда, когда результат эксперимента или causal-анализа доводится до controlled rollout, понятного rollback path и post-launch monitoring. Этот note описывает operating model: как не потерять сигнал между readout и реальным изменением в продукте.
 
+## Схема rollout governance
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Experiment readout" as Readout
+rectangle "Decision memo" as Memo
+rectangle "Feature flag /\nkill switch" as Flag
+rectangle "Internal ring" as Ring1
+rectangle "Small external ring" as Ring2
+rectangle "Broader segment ring" as Ring3
+rectangle "Full rollout" as Full
+rectangle "Monitoring /\nholdout" as Monitor
+rectangle "Rollback" as Rollback
+
+Readout --> Memo
+Memo --> Flag
+Flag --> Ring1
+Ring1 --> Ring2
+Ring2 --> Ring3
+Ring3 --> Full
+Full --> Monitor
+Ring1 --> Rollback
+Ring2 --> Rollback
+Ring3 --> Rollback
+Full --> Rollback
+@enduml
+```
+
 ## Почему governance нужен отдельным слоем
 Даже хороший readout часто умирает на переходе к действию:
 - никто не знает, как раскатывать;

@@ -32,6 +32,32 @@ completion_state_auto: not-started
 > [!summary]
 > Продуктовая аналитика ломается не только на статистике, но и намного раньше: на уровне событий, grain таблиц, joins и неверно посчитанных метрик. Для техпродакта это критично: можно идеально знать A/B-тесты и при этом принимать решения на испорченной базе.
 
+## Схема data correctness
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Events /\nsemantics /\nids / duplicates" as Events
+rectangle "Tables /\ngrain /\njoins" as Tables
+rectangle "Metric definition:\nnumerator /\ndenominator /\nfilters" as Metrics
+rectangle "Analysis /\nexperiment /\ndecision" as Decision
+
+Events --> Tables
+Tables --> Metrics
+Metrics --> Decision
+@enduml
+```
+
 ## Почему это важно техпродакту
 - Решения часто принимаются не по “идеальной витрине”, а по выгрузке, SQL и ad hoc анализу.
 - Ошибка в единице анализа ломает выводы раньше, чем начинается статистика.

@@ -37,6 +37,11 @@ related:
 | Cleaned lecture note | структурированный конспект с выводами и ссылками | в тематическом домене |
 | Coverage trace | отметка, что источник разобран и куда интегрирован | в `90 Сервисные материалы` и картах покрытия |
 
+## Быстрый shortcut через Google Colab
+- Для one-off извлечения текста из `pdf`, `docx`, `pptx`, `html`, captions и public `kinescope.io` можно использовать [[Scripts/study/lecture_extractor_colab.ipynb|lecture_extractor_colab.ipynb]].
+- Notebook пишет markdown-отчёт в colab-папку `lecture_output/reports`, после чего этот raw note можно перенести в нужный `Capture Drafts`.
+- Для `MTS Link` notebook тоже полезен как fallback, но если URL отдаёт только shell-страницу, сначала нужен реальный media artifact или ручной export.
+
 ## Канонический пайплайн
 ```plantuml
 @startuml

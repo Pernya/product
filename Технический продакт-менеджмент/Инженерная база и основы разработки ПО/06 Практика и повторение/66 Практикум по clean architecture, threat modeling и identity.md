@@ -42,6 +42,32 @@ completion_state_auto: not-started
 > [!summary]
 > Этот практикум переводит CU-домашние задания в рабочие кейсы техпродакта: как читать layered-структуру, как быстро строить threat model и как выбирать identity-подход под продукт.
 
+## Схема практического разбора
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Clean architecture:\nслои / boundaries /\nuse cases" as Clean
+rectangle "Identity:\nOIDC / OAuth2 /\nRBAC / SAML" as Identity
+rectangle "Threat model:\nassets / entry points /\nrisks" as Threat
+rectangle "Controls /\nrelease risk" as Controls
+
+Clean --> Identity
+Identity --> Threat
+Threat --> Controls
+@enduml
+```
+
 ## Кейс 1. Разобрать сервис объявлений из `HW04`
 ### Условие
 Есть учебный сервис объявлений с папками `entities`, `services`, `usecases`, `repository`, `controllers`.

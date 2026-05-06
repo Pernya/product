@@ -33,6 +33,36 @@ completion_state_auto: not-started
 > [!summary]
 > Scikit-learn - это рабочий конвейер классического ML в Python: datasets -> preprocessing -> train/test split -> model -> metrics -> ensembles/cluster/decomposition.
 
+## Схема sklearn pipeline
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Dataset" as Dataset
+rectangle "Preprocessing" as Prep
+rectangle "Train / test split" as Split
+rectangle "Model fit" as Fit
+rectangle "Metrics" as Metrics
+rectangle "Baseline /\ncomparison" as Compare
+
+Dataset --> Prep
+Prep --> Split
+Split --> Fit
+Fit --> Metrics
+Metrics --> Compare
+@enduml
+```
+
 ## Зачем это техпродакту
 - Нужен для понимания базового machine learning workflow и артефактов, которые команда должна показывать на каждом шаге.
 - Позволяет читать кодовые прототипы и правильно задавать вопросы про split, metric, baseline и reproducibility.

@@ -38,6 +38,69 @@ review_interval_days: 0
 > [!summary]
 > Экзаменационный контур собирает темы курса в логическую сетку: аналитика -> качество данных и EDA -> regression -> classification -> clustering -> CRISP-DM.
 
+## Схема экзаменационного контура
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Analytics /\nproblem framing" as Analytics
+rectangle "Data quality /\nEDA" as Data
+rectangle "Regression" as Regression
+rectangle "Classification" as Classification
+rectangle "Clustering" as Clustering
+rectangle "CRISP-DM /\nproject flow" as Crisp
+
+Analytics --> Data
+Data --> Regression
+Data --> Classification
+Data --> Clustering
+Regression --> Crisp
+Classification --> Crisp
+Clustering --> Crisp
+@enduml
+```
+
+## Схема CRISP-DM
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Business\nunderstanding" as Business
+rectangle "Data\nunderstanding" as Understanding
+rectangle "Data\npreparation" as Preparation
+rectangle "Modeling" as Modeling
+rectangle "Evaluation" as Evaluation
+rectangle "Deployment" as Deployment
+
+Business --> Understanding
+Understanding --> Preparation
+Preparation --> Modeling
+Modeling --> Evaluation
+Evaluation --> Deployment
+Deployment --> Business
+@enduml
+```
+
 ## Зачем это техпродакту
 - Это хороший способ понять, как преподаватель структурирует предмет и какие сквозные навыки реально проверяются.
 - Даёт контрольную рамку для повторения: что знать, что уметь объяснять и где есть пробелы.

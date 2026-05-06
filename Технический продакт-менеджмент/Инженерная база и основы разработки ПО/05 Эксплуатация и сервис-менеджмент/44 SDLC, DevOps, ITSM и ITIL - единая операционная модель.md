@@ -42,6 +42,35 @@ completion_state_auto: not-started
 > [!summary]
 > Главная ошибка — воспринимать `SDLC`, `DevOps` и `ITSM/ITIL` как конкурирующие миры. На самом деле это одна цепочка создания и поддержки сервиса: SDLC описывает жизненный цикл разработки, DevOps ускоряет и автоматизирует delivery, ITSM/ITIL удерживают управляемость, поддержку и качество сервиса после релиза.
 
+## Схема единой операционной модели
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "SDLC:\nidea -> build" as SDLC
+rectangle "DevOps:\nCI/CD -> release" as DevOps
+rectangle "Service in\nproduction" as Service
+rectangle "ITSM / ITIL:\nincident / change /\nproblem / request" as ITSM
+rectangle "Improve /\nbacklog / architecture" as Improve
+
+SDLC --> DevOps
+DevOps --> Service
+Service --> ITSM
+ITSM --> Improve
+Improve --> SDLC
+@enduml
+```
+
 ## Единая картина
 - `SDLC` отвечает на вопрос: как продукт проходит путь от идеи до эксплуатации.
 - `DevOps` отвечает на вопрос: как сделать доставку изменений быстрой, повторяемой и инженерно устойчивой.

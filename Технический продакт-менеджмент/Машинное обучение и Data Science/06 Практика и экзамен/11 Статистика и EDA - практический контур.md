@@ -28,6 +28,36 @@ tags:
 > [!summary]
 > Статистика и экспериментальный дизайн в этом пакете выделены в отдельный backbone: от описания выборки и EDA до гипотез, регрессии и A/B-тестов.
 
+## Схема статистического backbone
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Descriptive\nstats / EDA" as EDA
+rectangle "Probability /\nestimation" as Probability
+rectangle "Hypothesis\ntesting" as Testing
+rectangle "Regression /\ncorrelation" as Regression
+rectangle "A/B /\nexperiment design" as AB
+rectangle "Exam /\npractice cases" as Exam
+
+EDA --> Probability
+Probability --> Testing
+Testing --> Regression
+Regression --> AB
+AB --> Exam
+@enduml
+```
+
 ## Зачем это техпродакту
 - Это слой, на котором принимаются решения до модели: что считать сигналом, как интерпретировать разброс, когда результат статистически устойчив и как ставить эксперимент.
 - Без него ML-проект быстро превращается в подбор алгоритмов без понимания качества данных, силы эффекта и доверия к выводам.

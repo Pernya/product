@@ -15,7 +15,7 @@ import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
-from urllib.parse import urlencode, urljoin, urlparse
+from urllib.parse import unquote, urlencode, urljoin, urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 import zipfile
@@ -34,7 +34,7 @@ DEFAULT_STATE = QUEUE_ROOT / "state" / "lecture_sync_state.json"
 
 SUPPORTED_TEXT_EXTENSIONS = {".txt", ".md", ".html", ".htm", ".srt", ".vtt"}
 SUPPORTED_SLIDE_EXTENSIONS = {".pptx"}
-SUPPORTED_DOCUMENT_EXTENSIONS = {".pdf"}
+SUPPORTED_DOCUMENT_EXTENSIONS = {".pdf", ".docx"}
 SUPPORTED_MEDIA_EXTENSIONS = {".mp3", ".mp4", ".m4a", ".wav", ".ogg", ".webm", ".mov", ".mkv"}
 SUPPORTED_FILE_EXTENSIONS = (
     SUPPORTED_TEXT_EXTENSIONS
@@ -160,17 +160,26 @@ class TextExtractor(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.chunks: list[str] = []
+        self._skip_depth = 0
 
     def handle_data(self, data: str) -> None:
+        if self._skip_depth:
+            return
         if not data.strip():
             return
         self.chunks.append(data)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() in {"script", "style", "noscript"}:
+            self._skip_depth += 1
+            return
         if tag.lower() in {"p", "div", "br", "li", "h1", "h2", "h3", "h4"}:
             self.chunks.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in {"script", "style", "noscript"}:
+            self._skip_depth = max(0, self._skip_depth - 1)
+            return
         if tag.lower() in {"p", "div", "li", "section", "article"}:
             self.chunks.append("\n")
 
@@ -304,6 +313,7 @@ def extract_date(value: str) -> str | None:
     patterns = [
         re.compile(r"\b(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})\b"),
         re.compile(r"\b(\d{1,2})[.](\d{1,2})[.](20\d{2})\b"),
+        re.compile(r"\b(\d{1,2})[.](\d{1,2})[.](\d{2})\b"),
     ]
     for pattern in patterns:
         match = pattern.search(value)
@@ -311,8 +321,11 @@ def extract_date(value: str) -> str | None:
             continue
         if pattern.pattern.startswith(r"\b(20"):
             year, month, day = match.groups()
-        else:
+        elif pattern.pattern.endswith(r"(20\d{2})\b"):
             day, month, year = match.groups()
+        else:
+            day, month, year_2d = match.groups()
+            year = f"20{int(year_2d):02d}"
         return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
     return None
 
@@ -419,6 +432,24 @@ def read_remote_json(
     return json.loads(read_remote_text(url, source, extra_headers=extra_headers, persist_snapshot=persist_snapshot))
 
 
+def post_form_json(
+    url: str,
+    source: SourceConfig,
+    form_data: dict[str, Any],
+    *,
+    extra_headers: dict[str, str] | None = None,
+) -> Any:
+    headers = build_request_headers(source, url)
+    if extra_headers:
+        headers.update(extra_headers)
+    headers.setdefault("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
+    request = Request(url, data=urlencode(form_data).encode("utf-8"), headers=headers, method="POST")
+    with urlopen(request, timeout=30) as response:
+        charset = response.headers.get_content_charset() or "utf-8"
+        payload = response.read().decode(charset, errors="replace")
+    return json.loads(payload)
+
+
 def load_browser_cookie_header(url: str, source: SourceConfig) -> str | None:
     if not source.browser_profile_dir:
         return None
@@ -490,6 +521,12 @@ def build_ispring_api_headers(portal_url: str, csrf_token: str) -> dict[str, str
 
 def normalize_casefold(value: str) -> str:
     return clean_whitespace(value).casefold()
+
+
+def optional_text(value: Any) -> str:
+    if value is None:
+        return ""
+    return clean_whitespace(str(value))
 
 
 def score_title_match(expected_title: str, actual_title: str) -> int:
@@ -564,6 +601,163 @@ def build_ispring_content_url(base_url: str, card: dict[str, Any]) -> str:
     return urljoin(base_url, f"/content/info/{raw_id}")
 
 
+def build_ispring_module_url(base_url: str, payload: dict[str, Any]) -> str:
+    return urljoin(base_url, optional_text(payload.get("view_content_url", "")))
+
+
+def resolve_ispring_module_ref(
+    source: SourceConfig,
+    base_url: str,
+    course_url: str,
+    csrf_token: str,
+    content_payload: dict[str, Any],
+) -> str:
+    module_url = build_ispring_module_url(base_url, content_payload)
+    content_key = optional_text(content_payload.get("key", ""))
+    learning_path_id = optional_text(content_payload.get("learning_path_id", ""))
+    if not content_key or not learning_path_id:
+        return module_url
+
+    view_payload = post_form_json(
+        urljoin(base_url, "/view_content_item_ajax"),
+        source,
+        {"vc_cik": content_key, "vc_lpid": learning_path_id},
+        extra_headers=build_ispring_api_headers(course_url, csrf_token),
+    )
+    redirect_url = optional_text(view_payload.get("redirect_url", ""))
+    if redirect_url:
+        return redirect_url
+
+    view_options = view_payload.get("view_content_options")
+    if isinstance(view_options, dict):
+        download_url = optional_text(view_options.get("download_url", ""))
+        if download_url:
+            return urljoin(base_url, download_url)
+        view_url = optional_text(view_options.get("view_url", ""))
+        if view_url:
+            return urljoin(base_url, view_url)
+    return module_url
+
+
+def build_ispring_module_title(section_title: str, module_title: str) -> str:
+    if not section_title:
+        return module_title
+    if normalize_casefold(section_title) in normalize_casefold(module_title):
+        return module_title
+    return f"{section_title} - {module_title}"
+
+
+def build_ispring_module_filter_text(section_title: str, module: dict[str, Any]) -> str:
+    module_title = clean_whitespace(str(module.get("title", "")))
+    module_description = clean_whitespace(str(module.get("description", "")))
+    display_type = clean_whitespace(str(module.get("displayType", "")))
+    module_type = clean_whitespace(str(module.get("type", "")))
+    parts = [part for part in (section_title, module_title, module_description, display_type, module_type) if part]
+    base_value = clean_whitespace(" ".join(parts))
+    normalized = normalize_casefold(base_value)
+
+    aliases: list[str] = []
+    if "лекци" in normalized:
+        aliases.append("лекция")
+    if "семинар" in normalized:
+        aliases.append("семинар")
+    if "запис" in normalized or "record" in normalized:
+        aliases.append("запись")
+    if "webinar" in normalized or "вебинар" in normalized:
+        aliases.append("webinar")
+    return clean_whitespace(" ".join([base_value, *aliases]))
+
+
+def collect_ispring_section_modules(payload: Any) -> list[tuple[str, dict[str, Any]]]:
+    if not isinstance(payload, dict):
+        return []
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        return []
+
+    results: list[tuple[str, dict[str, Any]]] = []
+    sections = data.get("sections")
+    if not isinstance(sections, list):
+        return results
+
+    for section in sections:
+        if not isinstance(section, dict):
+            continue
+        section_title = clean_whitespace(str(section.get("title", "")))
+        modules = section.get("modules")
+        if not isinstance(modules, list):
+            continue
+        for module in modules:
+            if isinstance(module, dict):
+                results.append((section_title, module))
+    return results
+
+
+def discover_ispring_learning_path_modules(
+    source: SourceConfig,
+    base_url: str,
+    course_url: str,
+    course_card: dict[str, Any],
+    csrf_token: str,
+) -> list[LectureItem]:
+    course_id = clean_whitespace(str(course_card.get("id", "")))
+    if not course_id:
+        return []
+
+    api_headers = build_ispring_api_headers(course_url, csrf_token)
+    structure_payload = read_remote_json(
+        urljoin(base_url, f"/content/info/{course_id}/get_learning_path_structure"),
+        source,
+        extra_headers=api_headers,
+    )
+    include_text = compile_patterns(source.include_text_patterns)
+    include_url = compile_patterns(source.include_url_patterns)
+    exclude_text = compile_patterns(source.exclude_text_patterns)
+    exclude_url = compile_patterns(source.exclude_url_patterns)
+
+    items: list[LectureItem] = []
+    discovered_at = utc_now()
+    for section_title, module in collect_ispring_section_modules(structure_payload):
+        if bool(module.get("disabled", False)):
+            continue
+        module_id = clean_whitespace(str(module.get("id", "")))
+        module_title = clean_whitespace(str(module.get("title", "")))
+        module_description = clean_whitespace(str(module.get("description", "")))
+        if not module_id or not module_title:
+            continue
+
+        title_for_filters = build_ispring_module_filter_text(section_title, module)
+        synthetic_ref = f"{course_url}#{module_id}"
+        if not matches_item(title_for_filters or module_title, synthetic_ref, include_text, include_url, exclude_text, exclude_url):
+            continue
+
+        content_payload = post_form_json(
+            urljoin(base_url, "/content/get_info"),
+            source,
+            {"item_id": module_id, "learning_path_id": course_id},
+            extra_headers=api_headers,
+        )
+        view_url = resolve_ispring_module_ref(source, base_url, course_url, csrf_token, content_payload)
+        item_title = build_ispring_module_title(section_title, module_title)
+        content_type = clean_whitespace(str(module.get("type", "") or content_payload.get("type", ""))) or None
+        lecture_date = extract_date(f"{module_title} {module_description}")
+        items.append(
+            LectureItem(
+                item_id=hash_item(source.source_id, module_id or view_url, item_title),
+                title=item_title,
+                ref=view_url or synthetic_ref,
+                ref_kind="url",
+                lecture_date=lecture_date,
+                source_url=course_url,
+                artifact_path=None,
+                discovered_at=discovered_at,
+                item_kind="material",
+                content_type=content_type,
+            )
+        )
+    return sorted(items, key=lambda item: (item.lecture_date or "9999-99-99", item.title.lower()))
+
+
 def discover_from_ispring_user_portal(source: SourceConfig) -> list[LectureItem]:
     portal_url = get_ispring_portal_url(source)
     portal_html = read_remote_text(portal_url, source)
@@ -588,6 +782,11 @@ def discover_from_ispring_user_portal(source: SourceConfig) -> list[LectureItem]
         title = clean_whitespace(str(card.get("title", "")))
         content_url = build_ispring_content_url(base_url, card)
         content_type = clean_whitespace(str(card.get("contentType", ""))) or None
+        if content_type == "learning_path":
+            child_items = discover_ispring_learning_path_modules(source, base_url, content_url, card, csrf_token)
+            if child_items:
+                items.extend(child_items)
+                continue
         item_kind = "learning-track" if content_type == "learning_track" else "course"
         items.append(
             LectureItem(
@@ -815,10 +1014,29 @@ def is_downloadable_url(url: str) -> bool:
     return suffix in SUPPORTED_FILE_EXTENSIONS
 
 
+def remote_filename_for_item(item: LectureItem) -> str:
+    raw_name = unquote(Path(urlparse(item.ref).path).name)
+    suffix = Path(raw_name).suffix.lower()
+    if not suffix:
+        suffix_map = {
+            "pdf": ".pdf",
+            "doc": ".docx",
+            "docx": ".docx",
+            "ppt": ".html",
+            "presentation": ".html",
+            "link": ".html",
+        }
+        suffix = suffix_map.get((item.content_type or "").lower(), ".bin")
+
+    stem_source = Path(raw_name).stem or item.title or "artifact"
+    stem = slugify(stem_source, limit=96)
+    return f"{stem}{suffix}"
+
+
 def download_remote_artifact(source: SourceConfig, item: LectureItem) -> Path | None:
     target_dir = stage_dir(source, item)
     ensure_dir(target_dir)
-    filename = Path(urlparse(item.ref).path).name or f"{slugify(item.title)}.bin"
+    filename = remote_filename_for_item(item)
     target = target_dir / filename
     if target.exists():
         return target
@@ -895,15 +1113,87 @@ def extract_pptx_text(path: Path) -> str:
 
 def extract_pdf_text(path: Path) -> tuple[str, str]:
     if shutil.which("pdftotext") is None:
-        return ("", "artifact_saved_needs_pdf_ocr")
+        text = extract_pdf_text_with_python(path)
+        return (text, "pdf_text_extracted_python" if text else "artifact_saved_needs_pdf_ocr")
     with tempfile.TemporaryDirectory() as temp_dir:
         output = Path(temp_dir) / "out.txt"
         cmd = ["pdftotext", "-layout", str(path), str(output)]
         completed = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if completed.returncode != 0 or not output.exists():
-            return ("", "artifact_saved_pdf_extract_failed")
+            text = extract_pdf_text_with_python(path)
+            return (text, "pdf_text_extracted_python" if text else "artifact_saved_pdf_extract_failed")
         text = output.read_text(encoding="utf-8", errors="replace").strip()
         return (text, "pdf_text_extracted" if text else "artifact_saved_pdf_empty")
+
+
+def extract_pdf_text_with_python(path: Path) -> str:
+    text = extract_pdf_text_with_module(path)
+    if text:
+        return text
+
+    python_cmd = shutil.which("python3")
+    if not python_cmd:
+        return ""
+    cmd = [
+        python_cmd,
+        "-c",
+        (
+            "import sys\n"
+            "text=''\n"
+            "try:\n"
+            " from pypdf import PdfReader\n"
+            " reader=PdfReader(sys.argv[1])\n"
+            " text='\\n'.join((page.extract_text() or '') for page in reader.pages)\n"
+            "except Exception:\n"
+            " try:\n"
+            "  from PyPDF2 import PdfReader\n"
+            "  reader=PdfReader(sys.argv[1])\n"
+            "  text='\\n'.join((page.extract_text() or '') for page in reader.pages)\n"
+            " except Exception:\n"
+            "  text=''\n"
+            "sys.stdout.write(text)\n"
+        ),
+        str(path),
+    ]
+    completed = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    return completed.stdout.strip() if completed.returncode == 0 else ""
+
+
+def extract_pdf_text_with_module(path: Path) -> str:
+    for module_name in ("pypdf", "PyPDF2"):
+        try:
+            module = __import__(module_name, fromlist=["PdfReader"])
+            reader = module.PdfReader(str(path))
+            parts = [(page.extract_text() or "") for page in reader.pages]
+            text = "\n".join(parts).strip()
+            if text:
+                return text
+        except Exception:
+            continue
+    return ""
+
+
+def extract_docx_text(path: Path) -> tuple[str, str]:
+    namespace = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    try:
+        with zipfile.ZipFile(path) as archive:
+            data = archive.read("word/document.xml")
+    except Exception:
+        return ("", "artifact_saved_docx_extract_failed")
+
+    try:
+        root = ET.fromstring(data)
+    except Exception:
+        return ("", "artifact_saved_docx_extract_failed")
+
+    paragraphs: list[str] = []
+    for paragraph in root.findall(".//w:p", namespace):
+        texts = [node.text for node in paragraph.findall(".//w:t", namespace) if node.text]
+        line = clean_whitespace("".join(texts))
+        if line:
+            paragraphs.append(line)
+    text = "\n".join(paragraphs).strip()
+    return (text, "docx_text_extracted" if text else "artifact_saved_docx_empty")
 
 
 def transcribe_media(path: Path) -> tuple[str, str]:
@@ -971,8 +1261,10 @@ def extract_text_from_artifact(path: Path | None) -> tuple[str, str]:
     if suffix in SUPPORTED_SLIDE_EXTENSIONS:
         text = extract_pptx_text(path)
         return (text, "slides_text_extracted" if text else "slides_empty")
-    if suffix in SUPPORTED_DOCUMENT_EXTENSIONS:
+    if suffix == ".pdf":
         return extract_pdf_text(path)
+    if suffix == ".docx":
+        return extract_docx_text(path)
     if suffix in SUPPORTED_MEDIA_EXTENSIONS:
         return transcribe_media(path)
     return ("", "artifact_saved_unsupported")
@@ -989,10 +1281,11 @@ def note_path_for_item(source: SourceConfig, item: LectureItem, existing_path: s
         year, month, *_ = date_value.split("-")
         target_dir = target_dir / year / month
     ensure_dir(target_dir)
+    raw_kind = "lecture" if item.item_kind == "lecture" else slugify(item.item_kind)
     if item.item_kind != "lecture" and not item.lecture_date:
-        return target_dir / f"{slugify(item.item_kind)} raw - {slugify(item.title)}.md"
+        return target_dir / f"{raw_kind} raw - {slugify(item.title)}.md"
     date_value = item.lecture_date or utc_now()[:10]
-    return target_dir / f"{date_value} - lecture raw - {slugify(item.title)}.md"
+    return target_dir / f"{date_value} - {raw_kind} raw - {slugify(item.title)}.md"
 
 
 def yaml_scalar(value: Any) -> str:

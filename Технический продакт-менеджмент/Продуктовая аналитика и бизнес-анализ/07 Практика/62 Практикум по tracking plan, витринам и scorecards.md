@@ -42,6 +42,36 @@ completion_state_auto: not-started
 > [!summary]
 > Этот практикум нужен, чтобы пройти весь путь `problem -> metric charter -> events -> mart -> scorecard`. Смысл не в том, чтобы написать самый красивый SQL, а в том, чтобы научиться собирать decision-ready analytics layer без semantic chaos.
 
+## Схема analytics layer
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Decision\nquestion" as Question
+rectangle "Metric charter" as Charter
+rectangle "Events /\ntracking plan" as Events
+rectangle "Mart /\ngrain" as Mart
+rectangle "Scorecard /\ndashboard" as Scorecard
+rectangle "Rollout /\nproduct decision" as Decision
+
+Question --> Charter
+Charter --> Events
+Events --> Mart
+Mart --> Scorecard
+Scorecard --> Decision
+@enduml
+```
+
 ## Как проходить практикум
 Для каждого кейса отвечай в одном порядке:
 1. Какой decision question?

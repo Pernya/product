@@ -37,6 +37,34 @@ completion_state_auto: not-started
 > [!summary]
 > Практикум построен по реальным артефактам `mstu`. Это значит, что повторять можно не на абстрактных примерах, а на реальных compose-файлах, Dockerfile и k8s-манифестах.
 
+## Схема практикума
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Docker /\nlocal stack" as Docker
+rectangle "Compose /\ndependencies" as Compose
+rectangle "Kubernetes /\napply + probes" as K8s
+rectangle "Observability /\nlogs + health" as Signals
+rectangle "Release /\nrollback decision" as Decision
+
+Docker --> Compose
+Compose --> K8s
+K8s --> Signals
+Signals --> Decision
+@enduml
+```
+
 ## Docker
 ### Задача
 Поднять стек локально и проверить, что API работает.
