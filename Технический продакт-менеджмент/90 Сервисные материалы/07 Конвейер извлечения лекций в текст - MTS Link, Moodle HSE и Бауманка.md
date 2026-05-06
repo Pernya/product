@@ -39,6 +39,9 @@ related:
 
 ## Быстрый shortcut через Google Colab
 - Для one-off извлечения текста из `pdf`, `docx`, `pptx`, `html`, captions и public `kinescope.io` можно использовать [[Scripts/study/lecture_extractor_colab.ipynb|lecture_extractor_colab.ipynb]].
+- Предпочтительный one-off вариант теперь — [[Scripts/study/lecture_extractor_colab_pro.ipynb|lecture_extractor_colab_pro.ipynb]]: там уже встроен более сильный engine с audit/manifests и лучшей обработкой discovery.
+- Для batch intake по списку источников используйте [[Scripts/study/lecture_batch_pipeline_colab_pro.ipynb|lecture_batch_pipeline_colab_pro.ipynb]].
+- Для локальных прогонов вне Colab канонический entrypoint теперь — `Scripts/study/lecture_pipeline_pro.py`.
 - Notebook пишет markdown-отчёт в colab-папку `lecture_output/reports`, после чего этот raw note можно перенести в нужный `Capture Drafts`.
 - Для `MTS Link` notebook тоже полезен как fallback, но если URL отдаёт только shell-страницу, сначала нужен реальный media artifact или ручной export.
 

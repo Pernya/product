@@ -488,7 +488,7 @@ class LecturePipeline:
         )
         redirect_url = clean_whitespace(payload.get("redirect_url"))
         if redirect_url:
-            return redirect_url
+            return urljoin(base_url, redirect_url)
         view_options = payload.get("view_content_options")
         if isinstance(view_options, dict):
             download_url = clean_whitespace(view_options.get("download_url"))
