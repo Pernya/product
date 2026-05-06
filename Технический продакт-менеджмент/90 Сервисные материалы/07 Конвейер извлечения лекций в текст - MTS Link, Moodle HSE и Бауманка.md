@@ -44,6 +44,7 @@ related:
 - Для локальных прогонов вне Colab канонический entrypoint теперь — `Scripts/study/lecture_pipeline_pro.py`.
 - Notebook пишет markdown-отчёт в colab-папку `lecture_output/reports`, после чего этот raw note можно перенести в нужный `Capture Drafts`.
 - Для `MTS Link` notebook тоже полезен как fallback, но если URL отдаёт только shell-страницу, сначала нужен реальный media artifact или ручной export.
+- Для локального bulk intake в vault теперь есть `Scripts/study/lecture_pipeline_batch_vault.py`, который использует `lecture_pipeline_pro.py` как engine, берёт cookies из `Chrome Profile 9` для `HSE`, создаёт raw notes по доменам и оставляет `BMSTU MTS Link` в `inventory_only`, если прямого артефакта нет.
 
 ## Канонический пайплайн
 ```plantuml

@@ -29,7 +29,7 @@ TABLE WITHOUT ID
   transcript_status AS "Transcript",
   processed AS "Processed"
 FROM "Технический продакт-менеджмент"
-WHERE kind = "capture" AND capture_source = "lecture-sync"
+WHERE kind = "capture" AND (capture_source = "lecture-sync" OR capture_source = "lecture-pipeline-pro")
 SORT lecture_date DESC, file.name ASC
 ```
 
@@ -44,7 +44,7 @@ TABLE WITHOUT ID
   artifact_path AS "Artifact"
 FROM "Технический продакт-менеджмент"
 WHERE kind = "capture"
-  AND capture_source = "lecture-sync"
+  AND (capture_source = "lecture-sync" OR capture_source = "lecture-pipeline-pro")
   AND (
     transcript_status = "metadata_only"
     OR contains(transcript_status, "needs")
@@ -65,7 +65,7 @@ TABLE WITHOUT ID
   transcript_status AS "Transcript"
 FROM "Технический продакт-менеджмент"
 WHERE kind = "capture"
-  AND capture_source = "lecture-sync"
+  AND (capture_source = "lecture-sync" OR capture_source = "lecture-pipeline-pro")
   AND processed = false
 SORT lecture_date DESC, file.name ASC
 ```

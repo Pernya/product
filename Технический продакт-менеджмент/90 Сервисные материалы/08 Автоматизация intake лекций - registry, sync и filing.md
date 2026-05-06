@@ -20,6 +20,9 @@ related:
 > [!summary]
 > Канонический путь теперь такой: `registry -> lecture_sync.py -> _source + Capture Drafts -> automation/inbox -> Codex enrichment`. Это позволяет не ждать ручного разбора после каждого нового вебинара или лекции.
 
+> [!note]
+> Для пакетного разового intake по HSE/BMSTU теперь есть и отдельный pro-runner: `Scripts/study/lecture_pipeline_batch_vault.py` + `Scripts/study/lecture_pipeline_batch_config.json`. Он не заменяет `lecture_sync.py`, а закрывает bulk backfill и route-aware filing в `Capture Drafts`.
+
 ## Что уже автоматизировано
 - discovery новых lecture items из inventory-страницы или локального watch-folder;
 - staging артефактов в доменный `_source`;
@@ -29,6 +32,8 @@ related:
 ## Ключевые артефакты
 - registry: `Scripts/automation/lecture_sources.toml`
 - sync: `Scripts/automation/lecture_sync.py`
+- batch backfill: `Scripts/study/lecture_pipeline_batch_vault.py`
+- batch routing: `Scripts/study/lecture_pipeline_batch_config.json`
 - queue worker: `Scripts/automation/codex_queue_worker.py`
 - state: `automation/state/lecture_sync_state.json`
 

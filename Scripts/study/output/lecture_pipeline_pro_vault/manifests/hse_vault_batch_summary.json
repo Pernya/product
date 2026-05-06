@@ -1,0 +1,1700 @@
+{
+  "mode": "hse",
+  "portal_items": 7,
+  "courses_seen": [
+    "358126",
+    "413904",
+    "441938",
+    "442001",
+    "442298",
+    "442301",
+    "475724"
+  ],
+  "notes_created": 148,
+  "notes_by_status": {
+    "extracted": 76,
+    "metadata_only": 23,
+    "needs-stt-runtime": 45,
+    "needs-export-or-runtime": 4
+  },
+  "skipped": [
+    {
+      "reason": "skip_filing",
+      "title": "Траектория обучения 1 курс",
+      "ref": "https://hse.ispringlearn.ru/app/user-portal/learning-track/358126",
+      "content_type": "learning_track",
+      "lecture_date": ""
+    }
+  ],
+  "notes": [
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-30Y7Q-jzp3t-UHw6p/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTMwWTdRLWp6cDN0LVVIdzZwIiwiY2kiOiJjMmIxNjhhZS1kYjI5LTExZjAtYTk1OS1kZTIyYjMyYWY5MTIiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0MzV9.doc1_1yLyoxV4dTwXthXMzwO0bEvySqs4hvV-6wHbKc/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Лекция 1 - c7bd75e3f41b.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Лекция 1",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-1.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-88yLp-SJn0y-dnsBJ/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTg4eUxwLVNKbjB5LWRuc0JKIiwiY2kiOiI0Y2ZlN2RmMi1mNWQ0LTExZjAtOTdlYS00YTRmNjQ5ZWZjZjgiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0Mzd9.hrObqUfOYK0_fBeUDFEpDuI1peaPRHR1KjgVikR9lL4/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+2.+%D0%9F%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0+%D0%B1%D0%BE%D0%BB%D1%8C+%D0%B8+%D0%B5%D0%B5+%D0%B2%D0%B0%D0%BB%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D1%8F.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Лекция 2. Проблема боль и ее валидация - e7ae486d77df.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Лекция 2. Проблема боль и ее валидация",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-2-проблема-боль-и-ее-валидация.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-kg9cm-XLugW-JF1Nw/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWtnOWNtLVhMdWdXLUpGMU53IiwiY2kiOiJhOGQxNWY3YS0wMGQxLTExZjEtYjZiMC05YTE4MjEwNWQ2MjAiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0Mzh9.1vyRHFOtD5ohVXitB7WpTaGc1vx9CUl-Q715xm9KJ7g/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+3.+%D0%A0%D1%8B%D0%BD%D0%BE%D0%BA.+%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82.+%D0%97%D1%80%D0%B5%D0%BB%D0%BE%D1%81%D1%82%D1%8C..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Лекция 3. Рынок. Продукт. Зрелость - 6cfb8d481ab4.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Лекция 3. Рынок. Продукт. Зрелость",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-3-рынок-продукт-зрелость.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-atDwk-C6YDE-Vv4AZ/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWF0RHdrLUM2WURFLVZ2NEFaIiwiY2kiOiI4ZWU4Yjc5ZS0wZDczLTExZjEtOTVhZC1iMmE1OWM4YjA0OTAiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NDB9.S1UX_uRGKyCvl-neXlqm21W74LM6kBtbilcIOZnyv98/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+4.+%D0%AD%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0+%D0%B8+%D0%A4%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D1%8B..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Лекция 4. Экономика и Финансы - d25bffbadf09.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Лекция 4. Экономика и Финансы",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-4-экономика-и-финансы.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-030YN-hMyvr-ckGzp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTAzMFlOLWhNeXZyLWNrR3pwIiwiY2kiOiI0Y2VkYzFlMi1mNWQ0LTExZjAtODU0Mi1jZTliMTM5ODAzNzkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NDF9.LriL4f_R330CMjjEYPvaf7SqpkOU8t1RpP4R_dj46cU/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BF%D1%80%D0%B8%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE+%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%B0+%D0%9A%D0%BE%D1%80%D1%87%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B9.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация приглашенного спикера Корчинской - e41502b2030a.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация приглашенного спикера Корчинской",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-приглашенного-спикера-корчинской.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-Vjusw-gGJgG-o8aaU/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVZqdXN3LWdHSmdHLW84YWFVIiwiY2kiOiI0Y2ViZjUxYS1mNWQ0LTExZjAtODBlMC1lNmRjMjVjOThiNzAiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NDN9.v79c5gZI3snOrcgCpnoBRwVeXhE2ykN33I269cmhWcc/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BF%D1%80%D0%B8%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE+%D1%81%D0%BF%D0%B8%D0%BA%D0%B5%D1%80%D0%B0+%D0%95%D0%B3%D0%BE%D1%80%D0%B0+%D0%9D%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%B9.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация приглашенного спикера Егора Нанимай - 5d25ba609c38.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация приглашенного спикера Егора Нанимай",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-приглашенного-спикера-егора-нанимай.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-1kxuG-7unHZ-zXggW/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTFreHVHLTd1bkhaLXpYZ2dXIiwiY2kiOiI5ZWJlZjYzYS1mNTE2LTExZjAtYWM0Yi1kNmZjMjIzYzEyNjkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NDR9.1hH7tJWwcPdlYcSFiZl_1Hc9QJljmL2vEn3uEX7e9f0/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+1.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Семинар 1.pdf - 780167570448.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Семинар 1.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-семинар-1.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-6C2px-L3EGp-G53oi/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTZDMnB4LUwzRUdwLUc1M29pIiwiY2kiOiJjMjEyODlmNC1mYjU1LTExZjAtODg1Ni00ZTU0MWZkYzRhZWUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NDZ9.jPDRv_fW_dwqTDFLB7PUetB10FlAZrSoHkOfNOcxzgE/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+2.+%D0%A6%D0%90+%D0%B1%D0%BE%D0%BB%D1%8C+%D0%B2%D0%B0%D0%BB%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D1%8F.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Семинар 2. ЦА боль валидация - 3fbb4b542886.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Семинар 2. ЦА боль валидация",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-семинар-2-ца-боль-валидация.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-a6F5A-hB2Jo-bJ2PW/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWE2RjVBLWhCMkpvLWJKMlBXIiwiY2kiOiIzNWRhODc1MC0wNjViLTExZjEtYWI3MC0xZWUzMzYwNTEzZTkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NDd9.Wq8Zu6gDcXUE8dCP4t8iWAQNKlyOaIUZfrajy1bzD_c/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+3.+%D0%A2%D1%80%D0%B5%D0%BA%D1%88%D0%BD..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Семинар 3. Трекшн - 78b36710fedf.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Семинар 3. Трекшн",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-семинар-3-трекшн.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-CvEWd-WnNnJ-J81E0/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUN2RVdkLVduTm5KLUo4MUUwIiwiY2kiOiIzN2RmNzFjYy0xN2M4LTExZjEtYTA1Ny1hZTk5MmMxYTBmYjIiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NDl9.c9NeNHUPveeBdGXY_THrv2MMVOPlt00zbelmheSEk68/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+4.+%D0%AD%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0+%D0%B8+%D0%A4%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D1%8B.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Семинар 4. Экономика и Финансы.pdf - 96b71cbbd384.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Семинар 4. Экономика и Финансы.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-семинар-4-экономика-и-финансы.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-4hku6-VUwS0-44zaE/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTRoa3U2LVZVd1MwLTQ0emFFIiwiY2kiOiIxYTZlNjcwNC0yNDQwLTExZjEtOWJiZS1mMjRjODlhNDljOTYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NTB9.3Xx16QFx8ry9srmy-9ODjlMKLLwDwfR-qWvP8eDsv74/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+5.+%D0%A1%D0%BA%D0%BE%D1%80%D0%B8%D0%BD%D0%B3..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Презентации - Презентация. Семинар 5. Скоринг - 67d1ab64f864.md",
+      "title": "HSE - Техноброкер - Презентации - Презентация. Семинар 5. Скоринг",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-семинар-5-скоринг.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-jFGnU-ufmUn-ibbLx/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWpGR25VLXVmbVVuLWliYkx4IiwiY2kiOiJkMzZmOGY0MC1kYjI5LTExZjAtYjdjZS04YWU2MGY4Yjg1MjciLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NTJ9.Ku-ROOhcnEcvwC6cP9xRLok5j66vQtguO4cRxYGGWLg/support/%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+1+%D0%9A%D0%B5%D0%B9%D1%81.+%D0%9D%D0%B5%D1%82%D0%B2%D0%BE%D1%80%D0%BA%D0%B8%D0%BD%D0%B3.+%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0.+%D0%9E%D0%B6%D0%B8%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Задания - Домашнее задание 1 Кейс. Нетворкинг. Правила. Ожидания - bbed4de3d352.md",
+      "title": "HSE - Техноброкер - Задания - Домашнее задание 1 Кейс. Нетворкинг. Правила. Ожидания",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/домашнее-задание-1-кейс-нетворкинг-правила-ожидания.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-De7KV-bn91r-qrW50/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LURlN0tWLWJuOTFyLXFyVzUwIiwiY2kiOiJlZGM4NmRjZS1mNTE2LTExZjAtOTIwNS03ZTJhMDAxNTUwZmUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NTR9._hamuAiBNUo1ZyRt756KQnT9Oa8F4KDg022zKT41AaQ/support/%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%BE%D0%B2%D0%BE%D0%B5.+%D0%A2%D1%80%D0%B5%D0%BD%D0%B4%D1%8B+%D0%98%D0%B4%D0%B5%D0%B8..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Задания - Задание групповое. Тренды Идеи - d7225a37d854.md",
+      "title": "HSE - Техноброкер - Задания - Задание групповое. Тренды Идеи",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/задание-групповое-тренды-идеи.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-2p75T-1d2vR-PrbUr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTJwNzVULTFkMnZSLVByYlVyIiwiY2kiOiJjNTg1ZmM3ZS0wNjVlLTExZjEtOTY4YS1jZWVhOWJhNzcwYzgiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NTV9.cZ33Uvg6e_xhCV0rJfRJgFiLwC8dzqWakITaLNzs9Ww/support/%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+2.+%D0%A2%D1%80%D0%B5%D0%BA%D1%88%D0%BD+%D0%BA%D0%B0%D1%80%D1%82%D0%B0+%D0%B8+%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Задания - Домашнее задание 2. Трекшн карта и тестирование гипотез - af2c6c2be9f5.md",
+      "title": "HSE - Техноброкер - Задания - Домашнее задание 2. Трекшн карта и тестирование гипотез",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/домашнее-задание-2-трекшн-карта-и-тестирование-гипотез.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-uCQ1P-ok3Zf-jC7ef/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXVDUTFQLW9rM1pmLWpDN2VmIiwiY2kiOiI0OTg5ODQxYy0xN2M4LTExZjEtOTAwNy1jMjdlMGVmMmY2MWIiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NTd9.Kx6Suzguoq1zS-QpsMrwqirZsIz4LYnwXJW_yWEkTuA/support/%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+3.+%D0%9A%D0%B5%D0%B9%D1%81-%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D0%A4%D0%B8%D0%BD%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Задания - Домашнее задание 3. Кейс-задание Финмодель - 555ee6788fd5.md",
+      "title": "HSE - Техноброкер - Задания - Домашнее задание 3. Кейс-задание Финмодель",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/домашнее-задание-3-кейс-задание-финмодель.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-1mKHv-cw5XW-V6x4R/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTFtS0h2LWN3NVhXLVY2eDRSIiwiY2kiOiJkMzg1ZTY4Yy1kYjI5LTExZjAtYTQxOS04ZWQ2ZTU0MzVkMTQiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NTh9.Im5Y9QSeNiBCkx1umGjNZqun7TNEABkpZn9lezwmgrU/support/%D0%9A%D0%B5%D0%B9%D1%81+2_+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0_%D0%BB%D1%83%D0%BD%D0%B0.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Кейс 2_ задание_команда_луна.pdf - 196c2aee04ac.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Кейс 2_ задание_команда_луна.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс-2_-задание_команда_луна.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-hxYjK-Y2iTh-mC9pz/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWh4WWpLLVkyaVRoLW1DOXB6IiwiY2kiOiJkMzhmNWE0Ni1kYjI5LTExZjAtOTQ2MC1lYTE3NDQzNDJjMmIiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NjB9.00X-jZHY4dLpOL8Ln5PS9qW1JfT-VeqsKY1cdN8_5mI/support/%D0%9A%D0%B5%D0%B9%D1%81+2_+%D0%BA%D0%BB%D1%8E%D1%87_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0_%D0%BB%D1%83%D0%BD%D0%B0.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Кейс 2_ ключ_команда_луна.pdf - d2d042f7582d.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Кейс 2_ ключ_команда_луна.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс-2_-ключ_команда_луна.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-zNP5L-VEy6G-yrz8Q/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXpOUDVMLVZFeTZHLXlyejhRIiwiY2kiOiJlZGNlOWZhYS1mNTE2LTExZjAtYjdiZS1mZTVkNDgzYTgzZjQiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NjJ9.MSVC4_AhrUGucr_XU0NQflb6J3zDs69IvtTOfT3Jlew/support/100+%D1%82%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2+2024+%28%D0%9D%D0%90%D0%A4%D0%98%29.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - 100 трендов 2024 (НАФИ).pdf - a2aaefc11793.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - 100 трендов 2024 (НАФИ).pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/100-трендов-2024-нафи.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-BnzAU-PZY3d-6jmu4/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUJuekFVLVBaWTNkLTZqbXU0IiwiY2kiOiI0N2M1OWZmYS1mNWQ0LTExZjAtYmQ0Mi02YTIxZjUyNzcxMWEiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0Njd9.3KpcY81wIlw2JeL7Lbr9uIM9W_og9mP1tbgn9oPIEgE/support/%D0%A1%D0%BF%D1%80%D0%BE%D1%81%D0%B8+%D0%BC%D0%B0%D0%BC%D1%83-+The+Mom+Test-+RU.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Спроси маму- The Mom Test- RU.pdf - 41b5b351ca8a.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Спроси маму- The Mom Test- RU.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/спроси-маму-the-mom-test-ru.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-4S1ck-NhCeB-YGsZ8/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTRTMWNrLU5oQ2VCLVlHc1o4IiwiY2kiOiJjZDQyMGRjYy1mYjU1LTExZjAtODE0YS0yMjkyNzlkZWZiMjkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0Njl9.fZm2xmosfYlrYUcPXVVmrwA5YVRj_W175Rrsx146zB0/support/%D0%9A%D0%B5%D0%B9%D1%81-%D0%B8%D0%B3%D1%80%D0%B0+%D0%98%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D1%81%D1%83%D0%BC%D0%BA%D0%B0.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Кейс-игра Идеальная сумка - 22c107c15133.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Кейс-игра Идеальная сумка",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс-игра-идеальная-сумка.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-RymCB-HnzPu-1wfiV/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVJ5bUNCLUhuelB1LTF3ZmlWIiwiY2kiOiJjM2E0MDMzNC0wMGQxLTExZjEtOTg2Yi03MjQwMGU4NmJkMTYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NzB9.EtIXeUPpP7Qda0xO4W2i0V8wzL2S27oUpR3NU6RhZ_Y/support/%D0%9A%D0%BE%D0%BD%D1%81%D0%B0%D0%BB%D1%82%D0%B8%D0%BD%D0%B3%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B+%D0%BF%D0%BE%D0%B8%D1%81%D0%BA%D0%B0+%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B8.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Консалтинговые методы поиска информации.pdf - ff3a75f21126.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Консалтинговые методы поиска информации.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/консалтинговые-методы-поиска-информации.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-YwB6m-6MFsp-pifdr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVl3QjZtLTZNRnNwLXBpZmRyIiwiY2kiOiJjM2EyYzIxMi0wMGQxLTExZjEtYTU4Zi1mNjUwYjFiNWYzNGYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NzJ9.hZsfgw_KBkuYCmO9MYaBPh8bUp0gylUHIPFAsP7j5FY/support/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F+%D0%BA+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5+%D1%81+%D1%82%D1%80%D0%B5%D0%BA%D1%88%D0%BD+%D0%B8+hadi.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Инструкция к работе с трекшн и hadi.pdf - 4679dc42f989.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Инструкция к работе с трекшн и hadi.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/инструкция-к-работе-с-трекшн-и-hadi.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-aaYxi-PqN3e-Cpqs6/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWFhWXhpLVBxTjNlLUNwcXM2IiwiY2kiOiJjM2E2MjQ4ZS0wMGQxLTExZjEtOTIzNi1mNjUwYjFiNWYzNGYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NzN9.GrI2bqMfphpL_WAfUU2yXm4-u-zHnx_7WQQ9K5qOvWY/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%BD%D0%B0+%D1%80%D0%B0%D1%81%D1%87%D0%B5%D1%82+%D1%80%D1%8B%D0%BD%D0%BA%D0%B0.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Кейс на расчет рынка.pdf - 80cee3f1be38.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Кейс на расчет рынка.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс-на-расчет-рынка.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-6QnLt-hZ4xx-ExXTT/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTZRbkx0LWhaNHh4LUV4WFRUIiwiY2kiOiJjM2E4YTg2Mi0wMGQxLTExZjEtOThlZS1kZTk4ZjI2YTZlMjgiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NzR9.cWA8yI0SEX3JwkpvJcbfMlTyXqPPkuZZY7_GzsGs1wc/support/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%D0%B7%D1%80%D0%B5%D0%BB%D0%BE%D1%81%D1%82%D0%B8_%D0%9C%D0%A2%D0%9A.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Матрица_зрелости_МТК.pdf - d325971c3713.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Матрица_зрелости_МТК.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/матрица_зрелости_мтк.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-JAKes-fNHxp-mwTMH/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUpBS2VzLWZOSHhwLW13VE1IIiwiY2kiOiJhZjUyMzUxOC0wYmQ1LTExZjEtOGU5Yy0zMjQzZGI3Nzk2NzciLCJhbSI6MSwiZXQiOjE3Nzg2Njg0ODJ9.loEk0cZXv1bT8oCSyMDI8blSE__6TuHNJiKm1XOWWAY/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%BD%D0%B0+%D1%82%D0%BE%D1%87%D0%BA%D1%83+%D0%B1%D0%B5%D0%B7%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Кейс на точку безубыточности.pdf - 169544020308.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Кейс на точку безубыточности.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс-на-точку-безубыточности.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-bshST-VUzUW-jrTDP/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWJzaFNULVZVelVXLWpyVERQIiwiY2kiOiJhZjYwNDQ4Yy0wYmQ1LTExZjEtYjRmNy04NmFkZTMzZTNjZGIiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0ODN9.Zts_jO6mSjNVa-VfoibOCiLc3uFyQ40pYFoAqdqQ4uE/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%BD%D0%B0+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8+%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Кейс на модели монетизации.pdf - 6aeb63f14ca6.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Кейс на модели монетизации.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс-на-модели-монетизации.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-Fqrd4-kzdVd-cvBqb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUZxcmQ0LWt6ZFZkLWN2QnFiIiwiY2kiOiJjZjMyYzJlZS0wYmQ1LTExZjEtOTU1Zi0xZWEwYzA1YjUzMWMiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0ODV9.LKrHCXL5bTjb5cYKK8Tq0Vaww9wiGJqlSb5VfdCBbzo/support/%D0%A4%D0%BE%D1%80%D0%BC%D1%83%D0%BB%D1%8B+%D1%82%D0%BE%D1%87%D0%BA%D0%B0+%D0%B1%D0%B5%D0%B7%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Формулы точка безубыточности.pdf - 6f427316d0e5.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Формулы точка безубыточности.pdf",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/формулы-точка-безубыточности.pdf",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-PQCSp-PRF3q-4EzFD/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVBRQ1NwLVBSRjNxLTRFekZEIiwiY2kiOiI5OWY5ZDY5YS0xN2M4LTExZjEtYTI4Ni1iZTM0NDFhNjRhOWYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0ODZ9.7lBp9sunWyVrnIiqSWDFhaU3zBQzEX487Amu-qm-W5c/support/%D0%A4%D0%B8%D0%BD%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C+%D0%BE%D1%82+%D0%A1%D0%B0%D0%B8%D0%B4%D1%8B+%D0%A1%D0%B5%D0%B9%D0%B4%D0%B0%D1%85%D0%BC%D0%B0%D1%82%D0%BE%D0%B2%D0%BE%D0%B9.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Финмодель от Саиды Сейдахматовой.pdf - 5fd1dca23217.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Финмодель от Саиды Сейдахматовой.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/финмодель-от-саиды-сейдахматовой.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-JZ3jr-5GMsN-8TWbH/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUpaM2pyLTVHTXNOLThUV2JIIiwiY2kiOiI5OWZhNWQyYy0xN2M4LTExZjEtYjMwOS1mYTc1NGFhMDdkN2MiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0ODh9.50sNxynbF882eR77bfDm3vfy5V-N4dE1e4x-Dl_gyh8/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%A4%D0%A0%D0%98%D0%98+%D0%BD%D0%B0+%D1%84%D0%B8%D0%BD%D0%BA%D1%83+%D0%B8+%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D1%83+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Кейс ФРИИ на финку и оценку бизнеса.pdf - 61e9d67c9550.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Кейс ФРИИ на финку и оценку бизнеса.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс-фрии-на-финку-и-оценку-бизнеса.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GeX0s-gHDWC-m3kwM/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUdlWDBzLWdIRFdDLW0za3dNIiwiY2kiOiI3MTg0NzNkZS0xN2Q1LTExZjEtODczOC1lMjkxZjliZDI1YjkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0ODl9.n1GjU8rscnGq5FcVi1kRl1xtpRYvx--W8CdflDITYPI/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%B2%D1%8B%D0%B1%D0%BE%D1%80+%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0+%D1%84%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Кейс выбор источника финансирования.pdf - 5d34529c7caa.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Кейс выбор источника финансирования.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс-выбор-источника-финансирования.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-aFgBF-PZRUU-BW1sW/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWFGZ0JGLVBaUlVVLUJXMXNXIiwiY2kiOiIyYjNkMjAxNi0yNDQwLTExZjEtYjBjMy05MmU0N2JjMTlhYjMiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0OTF9.mhz-5TbdpohNHXVyZoCwMIlHrGiDxh4U9uohYqRbENk/support/%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD+%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%BC%D0%B5%D0%BC%D0%BE.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - шаблон инвестмемо.pdf - 3cb33df69df9.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - шаблон инвестмемо.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/шаблон-инвестмемо.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-k4env-8cgQL-nVkrs/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWs0ZW52LThjZ1FMLW5Wa3JzIiwiY2kiOiIyYjNjY2RkMi0yNDQwLTExZjEtODRjMC0yYWM4MTQ0ZGNkYmIiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0OTJ9.ZKKX6YC5LUuEB6aT1EohyphxM9ltDP9gPemv15wM80g/support/%D0%BA%D0%B5%D0%B9%D1%81_NeuroWood.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - кейс_NeuroWood.pdf - b3dc21326987.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - кейс_NeuroWood.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс_neurowood.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-3wvTH-puU0Y-qpVRg/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTN3dlRILXB1VTBZLXFwVlJnIiwiY2kiOiIyYjQwMDYwYS0yNDQwLTExZjEtOGQ2OS0xYTlhYmJmYjUxMGUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0OTN9.q1MXL5qPsrOO9qM_mUdI2qmWRXD9EtEeb4kYJIAvS7w/support/%D0%98%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%A4%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0_%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD_%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B7%D0%B0%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F_1.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Исследования_Фабрика_Шаблон_инвестзаключения_1.pdf - 5176069ae8a9.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Исследования_Фабрика_Шаблон_инвестзаключения_1.pdf",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/исследования_фабрика_шаблон_инвестзаключения_1.pdf",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-mu8Wz-65hPd-eHU0q/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW11OFd6LTY1aFBkLWVIVTBxIiwiY2kiOiIyYjQ1YjFlYS0yNDQwLTExZjEtOTNjMy02YTRlNjg5NWMzY2UiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0OTV9.Q7R4cj_uRlTD5OAnknOvsURL9LF6IS7MEM2j_qWqY6o/support/%D0%BA%D0%B5%D0%B9%D1%81_%D0%BC%D0%B0%D1%81%D0%BA%D0%B8.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - кейс_маски.pdf - 7fdaa5109d05.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - кейс_маски.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/кейс_маски.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-Cuqwd-reAyg-N9rLT/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUN1cXdkLXJlQXlnLU45ckxUIiwiY2kiOiIyYjUwM2RhNC0yNDQwLTExZjEtOWZkMi0xNjZiMjFiYmQ5NTkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0OTZ9.sN-6i_yI0kWlF1jBL22bFmfWFmPiGfNs4uooEFGYNWo/support/%D0%A2%D0%B5%D0%BC%D0%BF%D0%BB%D0%B5%D0%B8%CC%86%D1%82_%D0%A1%D0%BA%D0%BE%D1%80%D0%B8%D0%BD%D0%B3%D0%B0_YelloyRocets.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Темплейт_Скоринга_YelloyRocets.pdf - 16d3eb48bc43.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Темплейт_Скоринга_YelloyRocets.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/темплеи-т_скоринга_yelloyrocets.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-HEYG1-68hYn-GMA9r/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUhFWUcxLTY4aFluLUdNQTlyIiwiY2kiOiI4MjZlM2IzYS0wNjVmLTExZjEtOGExMC1lNjQ5NjdjMzNmYzYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0Nzh9.WZC6TjYVmgzdIAqubwZGV1DNrZO9d7TYrScC_PJr5GM/support/%D0%A8%D0%90%D0%91%D0%9B%D0%9E%D0%9D_%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80+%D0%BE%D0%B1+%D0%BE%D1%82%D1%87%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8+%D0%B8%D1%81%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BF%D1%80%D0%B0%D0%B2%D0%B0+%D0%BD%D0%B0+%D0%B1%D0%B0%D0%B7%D1%83+%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.docx",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - ШАБЛОН_Договор об отчуждении исключительного права на базу данн - f8e87203e82c.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - ШАБЛОН_Договор об отчуждении исключительного права на базу данн",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/_.docx",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/t5eNevtgaD54SXrt4XCvJY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-15 - HSE - Техноброкер - Записи лекций - Лекция 1 - 2227675f7bee.md",
+      "title": "HSE - Техноброкер - Записи лекций - Лекция 1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/41MLfmJa9N3miHJ1aAEgTU",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-19 - HSE - Техноброкер - Записи лекций - Лекция 2 - ce6213ec58bc.md",
+      "title": "HSE - Техноброкер - Записи лекций - Лекция 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/xmytwoP8U3gVEEjydpFZ73",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Записи лекций - Приглашенный эксперт Корчинская - 1ba686d3f60d.md",
+      "title": "HSE - Техноброкер - Записи лекций - Приглашенный эксперт Корчинская",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/wkutTyzERnm2riBojbQwXX",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-02 - HSE - Техноброкер - Записи лекций - Лекция 3 - a3f247a5746d.md",
+      "title": "HSE - Техноброкер - Записи лекций - Лекция 3",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/qLjaHUfHGEQrgWcSKn23wa",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-16 - HSE - Техноброкер - Записи лекций - Лекция 4 - 548a8acb83d3.md",
+      "title": "HSE - Техноброкер - Записи лекций - Лекция 4",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/kUtesG9KeJBh9jM99Ls2hU",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-17 - HSE - Техноброкер - Записи семинаров - Семинар 1. Группа 4 - ff45f04cbf4f.md",
+      "title": "HSE - Техноброкер - Записи семинаров - Семинар 1. Группа 4",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/nBUWvqohbEMQpZqTobjtQH",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-26 - HSE - Техноброкер - Записи семинаров - Семинар 2 - b555a2eecc43.md",
+      "title": "HSE - Техноброкер - Записи семинаров - Семинар 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/tQzipSyi9QkvuZStPehcUS",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-01 - HSE - Техноброкер - Записи семинаров - Семинар 3 - f9899c90ef78.md",
+      "title": "HSE - Техноброкер - Записи семинаров - Семинар 3",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/oyVP7k73eo4TwRP5zqLLaX",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Записи семинаров - Семинар 4 - dffe9bb2e7e4.md",
+      "title": "HSE - Техноброкер - Записи семинаров - Семинар 4",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-njoQt-TkDEh-y10Je/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW5qb1F0LVRrREVoLXkxMEplIiwiY2kiOiI1MTViOTNjNC1mYjdiLTExZjAtYmMzYS1iZTU5NzY5NmViMzkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NjR9.HPRF8AxkCd-63K8ra42fdn8w3duya5Na9SeRH6QCkqE/support/%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD+%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7+%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85+%D1%82%D0%B8%D0%BF%D0%BE%D0%B2.xlsx",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Шаблон гипотез разных типов.xlsx - ff67ff50719f.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Шаблон гипотез разных типов.xlsx",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lecture.xlsx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-VE7v2-C3Bci-pFTEp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVZFN3YyLUMzQmNpLXBGVEVwIiwiY2kiOiI1MTU1ZmI4MC1mYjdiLTExZjAtOWE4MS1jZTA5Y2NkMjU1ZmUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NjV9.Y9jiRtIYNzBVLD9gwB6P2fMHyrQ_x8xsu0KXshKhKOQ/support/%D0%A1%D0%BA%D1%80%D0%B8%D0%BF%D1%82+%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE+%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D1%8C%D1%8E.xlsx",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Скрипт проблемного интервью.xlsx - 7d7dfa87c195.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Скрипт проблемного интервью.xlsx",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lecture-2.xlsx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-BHP3n-1qPCN-XquQ0/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUJIUDNuLTFxUENOLVhxdVEwIiwiY2kiOiJmMWMxZmE4Yy0wMGQxLTExZjEtOTA1OS1hMmI5NmNhNWZiMGYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0NzZ9.AFkVA0fcyCGMoZiBH3nzDZhlLhMb_gql4mI1lhiHT10/support/%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80+%D0%B8+%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD+%D1%82%D1%80%D0%B5%D0%BA%D1%88%D0%BD-%D0%BA%D0%B0%D1%80%D1%82%D1%8B.xlsx",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - Пример и шаблон трекшн-карты.xlsx - ed866f854036.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - Пример и шаблон трекшн-карты.xlsx",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lecture-3.xlsx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-yfNXf-uAAb4-6fH8t/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXlmTlhmLXVBQWI0LTZmSDh0IiwiY2kiOiI4MjZmY2Y5MC0wNjVmLTExZjEtYTI5NS0xNjhmNzQwYzI3ZjYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg0ODB9.PNK9kDKEq68AH4s5g9S0i35ufhGtxHL49OY4Y201bv4/support/NDA+%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD.doc",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Дополнительные материалы - NDA шаблон.doc - a8c366ec87be.md",
+      "title": "HSE - Техноброкер - Дополнительные материалы - NDA шаблон.doc",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/hse-ispringlearn-ru/a8c366ec87be/nda.doc",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-dbeEc-kfGzd-tcrd0/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWRiZUVjLWtmR3pkLXRjcmQwIiwiY2kiOiI0YjE1NGEyNC0zNzQ4LTExZjEtYTEwNy0yYTYzYWJiMjM0OTAiLCJhbSI6MSwiZXQiOjE3Nzg2Njg1NzZ9.SJmAfR5CJa9PZmmrbgzxFphWTID_Be2MfrEM5CuEF0I/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+2.+%D0%A2%D0%B5%D0%BC%D0%B0%3A+%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F+%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8+%D0%9F%D0%9E%2C+%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BE%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/05/2026-05-06 - HSE - Основы разработки программного обеспечения - Презентации - Лекция 2. Тема - История разработки ПО, базов - 022c9735544f.md",
+      "title": "HSE - Основы разработки программного обеспечения - Презентации - Лекция 2. Тема - История разработки ПО, базовые определения",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/лекция-2-тема-история-разработки-по-базовые-определения.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-qXQq3-P6Rty-ZgjJe/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXFYUXEzLVA2UnR5LVpnakplIiwiY2kiOiJjOWQ2YzM4NC00MjE5LTExZjEtODI0OS04MmExZDY2NGEzYjQiLCJhbSI6MSwiZXQiOjE3Nzg2Njg1Nzh9.9dvd7sGLRNkxv1L0YkE_n9xd2qeBODMKJvFa3QbniaY/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+3-4.+%D0%A2%D0%B5%D0%BC%D1%8B%3A%C2%A0%C2%AB%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F+%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8+%D0%9F%D0%9E%C2%BB+%D0%B8+%C2%AB%D0%A0%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D1%8F+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C+%D0%B2+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B5+%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8%C2%BB.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/05/2026-05-06 - HSE - Основы разработки программного обеспечения - Презентации - Лекция 3-4. Темы - «Методология разработки ПО - d2903f75354a.md",
+      "title": "HSE - Основы разработки программного обеспечения - Презентации - Лекция 3-4. Темы - «Методология разработки ПО» и «Ролевая модель в процессе ",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/лекция-3-4-темы-методология-разработки-по-и-ролевая-модель-в-процессе-разработки.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-gYftf-0Zm7t-p6tZk/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWdZZnRmLTBabTd0LXA2dFprIiwiY2kiOiJlNTlkYjg0OC0zN2UyLTExZjEtODYyYi0xYTg0OTY4NjAwZWIiLCJhbSI6MSwiZXQiOjE3Nzg2Njg1ODF9.jOMX2W9TGbFW_E_-J5l79rMK03VDVMtQcJSmwR25b_w/support/%D0%92%D1%8B%D0%B1%D0%BE%D1%80+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9+-+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+1.docx",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/05/2026-05-06 - HSE - Основы разработки программного обеспечения - Дополнительные материалы - Выбор моделей - семинар 1.docx - be609c821eef.md",
+      "title": "HSE - Основы разработки программного обеспечения - Дополнительные материалы - Выбор моделей - семинар 1.docx",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/1.docx",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-h5GSA-2HQMr-8iEB2/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWg1R1NBLTJIUU1yLThpRUIyIiwiY2kiOiI2NTExNGJhYS00MmQ2LTExZjEtYTYyMC03YWYzYWMwNGU0ZDkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg1ODN9.mxusXlCRVaW8NMEyEYhrAcb4pijSNhDkSvIe_huXCKM/support/%D0%A0%D0%BE%D0%BB%D0%B8+-+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+2.docx",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/05/2026-05-06 - HSE - Основы разработки программного обеспечения - Дополнительные материалы - Роли - семинар 2.docx - fea81bcd123f.md",
+      "title": "HSE - Основы разработки программного обеспечения - Дополнительные материалы - Роли - семинар 2.docx",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/2.docx",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/2m5fc12Pcw7mrDnobxQQ4s",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-06 - HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 1 - f215cfcc80bd.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/64JuKUcW5hG4jAoK2kcdAQ",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-24 - HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4 - dd49c2af4aeb.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/oQCXkp4NandzK3Qu8od3VE",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2024/04/2024-04-15 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 2 - ddc5f96781a1.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/oV6Pee4kRYUiCUSxstnTtr",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-15 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 3 - e395a5b6e4a5.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 3",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/fL6XsR8GTnUavhzzkZy1kB",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-27 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1 - b9c5dd9b496f.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/8jHam3VGUjqkrwxZkHw96d",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-28 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 2 - 1d5382388e6f.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/4iZt5HPzy5PRujExUa9h6x",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-28 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 3 - cd32231dac94.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 3",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-GuHtr-c3Ys7-hyhdr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUd1SHRyLWMzWXM3LWh5aGRyIiwiY2kiOiI1NGZmZThhYS0zMjUyLTExZjEtOGE0NC1kMjBmMTY4MTc2NDgiLCJhbSI6MSwiZXQiOjE3Nzg2Njg1NzR9.HNr-8Gmh8vlRCziRRh4J3i5tYGMSPU5yygsXMN7wnX0/presentation.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/05/2026-05-06 - HSE - Основы разработки программного обеспечения - Презентации - Лекция 1.Тема - «Жизненный цикл программного  - 9a3b0ec0f6db.md",
+      "title": "HSE - Основы разработки программного обеспечения - Презентации - Лекция 1.Тема - «Жизненный цикл программного обеспечения (SDLC)»",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/presentation.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://hse.ispringlearn.ru/content/info/501659/from/442298",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/05/2026-05-06 - HSE - Основы разработки программного обеспечения - Ведомость - Заполняет преподаватель - 80a56bf6b19f.md",
+      "title": "HSE - Основы разработки программного обеспечения - Ведомость - Заполняет преподаватель",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/442298.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://my.mts-link.ru/j/gsbhse1/17435917759/record-new/16561923931",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-13 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 1 - e084dd685add.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 1",
+      "transcript_status": "needs-export-or-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "MTS Link отдаёт shell-страницу без прямого media artifact. Нужен export записи, captions или прямой файл."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-SovD6-AU0J4-HdWAh/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVNvdkQ2LUFVMEo0LUhkV0FoIiwiY2kiOiI2MTc0Zjk3Yy0zNzQ4LTExZjEtYjFmOS02NjhhYTE3OWJhZjkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg1ODB9.2QWbH2pL2sih5G9FU2AXO1rzLb6l_eQhLlK6TYLoGfM/support/%D0%A2%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F.xlsx",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/05/2026-05-06 - HSE - Основы разработки программного обеспечения - Дополнительные материалы - Терминология.xlsx - 87a6ea3a2544.md",
+      "title": "HSE - Основы разработки программного обеспечения - Дополнительные материалы - Терминология.xlsx",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lecture.xlsx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://hse.mts-link.ru/j/gsbhse1/17424584388/record-new/16550214341",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-10 - HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 2 - 71b7be8bafbb.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 2",
+      "transcript_status": "needs-export-or-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "MTS Link отдаёт shell-страницу без прямого media artifact. Нужен export записи, captions или прямой файл."
+      ]
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-nFkhz-p8oSL-MEvTG/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW5Ga2h6LXA4b1NMLU1FdlRHIiwiY2kiOiIyNGI0M2E4ZS0yZjMyLTExZjEtOTgzNi04MjU5OWQ1M2YyNTkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2MDl9.I7oLY30EfU-M0E5wsyPXGLNB8T39sDfaxH63YbWp1Kk/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1.+%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F+%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Презентации - Лекция 1. Цифровая экономика - f8ebd1d225ff.md",
+      "title": "HSE - Цифровые бизнес-модели - Презентации - Лекция 1. Цифровая экономика",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/лекция-1-цифровая-экономика.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-tPHrc-iynTK-d1gx3/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXRQSHJjLWl5blRLLWQxZ3gzIiwiY2kiOiIyNGFlMDZmYS0yZjMyLTExZjEtYmFkYS01MjM2N2VmYWI2OGQiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2MTB9.M2-GppxpHdjtMNj0vebMs_VKWU4ttCzCPGczP8uxjgw/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+2.+%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5+%D1%80%D1%8B%D0%BD%D0%BA%D0%B8.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Презентации - Лекция 2. Платформенные рынки - 0db0c0c03fb3.md",
+      "title": "HSE - Цифровые бизнес-модели - Презентации - Лекция 2. Платформенные рынки",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/лекция-2-платформенные-рынки.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-s268w-Nyq0o-qbbDX/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXMyNjh3LU55cTBvLXFiYkRYIiwiY2kiOiI0M2M4YTUzMC0zZWU3LTExZjEtOGExZi1lNjU1ZGZkYzcyNTMiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2MTN9.KA0KHv6bkNmkY4G5ye3VE_Xpp2-a_RlNz0NX8i0aeKk/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+4.+%D0%9F%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BE%D1%87%D0%BD%D1%8B%D0%B5+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Презентации - Лекция 4. Подписочные модели - 1fe1f2870501.md",
+      "title": "HSE - Цифровые бизнес-модели - Презентации - Лекция 4. Подписочные модели",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/лекция-4-подписочные-модели.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-A3gth-mtFhe-rXLXP/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUEzZ3RoLW10RmhlLXJYTFhQIiwiY2kiOiI0M2JkNWFiOC0zZWU3LTExZjEtODFhZi0zNjU5ZjNkYjUyZTYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2MTV9.rOXNZkDI-6DNdcvFl-dpR6FfiJhAQnNYCDMigMefM94/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+3.+%D0%9C%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BF%D0%BB%D0%B5%D0%B9%D1%81+%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Презентации - Лекция 3. Маркетплейс экономика - 2fe839fc5178.md",
+      "title": "HSE - Цифровые бизнес-модели - Презентации - Лекция 3. Маркетплейс экономика",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/лекция-3-маркетплейс-экономика.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://kinescope.io/mzYLSFw4bjhwb4yHvV5aLZ",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-02 - HSE - Цифровые бизнес-модели - Записи лекций - Лекции 1-2 - af22c5e8f568.md",
+      "title": "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 1-2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://kinescope.io/0BDHDWyba4m15xE2xWf3zY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-22 - HSE - Цифровые бизнес-модели - Записи лекций - Лекции 3-4 - 6947be58a03d.md",
+      "title": "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 3-4",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://kinescope.io/6w87ywJTmcibYAnSSkEsPC",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-08 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 1. Гр 1 - f288eb11e596.md",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 1. Гр 1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://kinescope.io/2RDGkBsG4JUSDX4WH3ceAK",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-08 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2 - adb28304b279.md",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://kinescope.io/sTU5m6zcM28xNAYmTGTd1b",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-29 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.1 - 55310bc891ec.md",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://kinescope.io/pJfH8PHSrxnZhJnExDNYEV",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-29 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2 - 8113dff7b7b2.md",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-wtgH8-keTyt-9DSvZ/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXd0Z0g4LWtlVHl0LTlEU3ZaIiwiY2kiOiIyYmJlNjliMi0zM2ZiLTExZjEtODdmYS0xZTc0N2IxZWIzOGUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2MTd9.AfhREMajpOJ4uKbBkVqzyGNwLv-wLO5Yn5wo7GKwNvY/presentation.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Презентации - Семинар 1 - 003c6fc2522f.md",
+      "title": "HSE - Цифровые бизнес-модели - Презентации - Семинар 1",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/presentation.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-hD3RK-fiTm8-P5F6K/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWhEM1JLLWZpVG04LVA1RjZLIiwiY2kiOiI1NWFkMzNkNi00NDk4LTExZjEtOWJlNy04MmU5MDUxNDA3MjkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2MTl9.eA4REemCdfdwmaOUbua4ktBvZ9epU8fBmi3FjaEvt8I/presentation.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Презентации - Семинар 2.pptx - 6a3d451e6f4e.md",
+      "title": "HSE - Цифровые бизнес-модели - Презентации - Семинар 2.pptx",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/presentation-2.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/proxy/longread/2/b8a619ce-31a5-11f1-8327-fe9ce2d107d9/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUo1dU1iLWFvM2Q2LUxMUDFnIiwiY2kiOiJiOGE2MTljZS0zMWE1LTExZjEtODMyNy1mZTljZTJkMTA3ZDkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2MjR9.647hNAGM0J7rJ7UYUS5Eu2mleHHpm1k3w1qcBwRtrJQ/index.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Дополнительные материалы - Список литературы - 2b4809604884.md",
+      "title": "HSE - Цифровые бизнес-модели - Дополнительные материалы - Список литературы",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/index.html",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/content/info/475730/from/475724",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Ведомость преподавателя - Ведомость - 5a60f3f6dd3a.md",
+      "title": "HSE - Цифровые бизнес-модели - Ведомость преподавателя - Ведомость",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/475724.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-dPQnA-NzTFW-jhpsG/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWRQUW5BLU56VEZXLWpocHNHIiwiY2kiOiJlYWM0ZmIxMC0zNGU1LTExZjEtOWFlNS04NmU2NjMxNzJhNDYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2MjZ9.34a4fv9P0L5RAQfmq8Ncmq982xlUnv3kNAps7XQHI48/support/%D0%A2%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F.xlsx",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Цифровые бизнес-модели - Дополнительные материалы - Терминология.xlsx - 19915df4121f.md",
+      "title": "HSE - Цифровые бизнес-модели - Дополнительные материалы - Терминология.xlsx",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lecture-4.xlsx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-aZwat-6Vsia-EY2tz/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWFad2F0LTZWc2lhLUVZMnR6IiwiY2kiOiJhMmRhNzJiNi1mYTk5LTExZjAtOTNiMi05Mjk5ZWE0NTNmNjMiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2NTZ9.kNy-F--CFk3Dx90Wg7bDHLM-ZkxGfIwyp1Wt4S8Q014/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1.+%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8+%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0+digital-%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 1. Особенности анализа digital-продуктов.pdf - a113cd27c16f.md",
+      "title": "HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 1. Особенности анализа digital-продуктов.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-1-особенности-анализа-digital-продуктов.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-AD5Eq-av0AN-zDnxf/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUFENUVxLWF2MEFOLXpEbnhmIiwiY2kiOiJhMmQ5ZTg1MC1mYTk5LTExZjAtOGZmMi00MjQxOWQxYWVmNTMiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2NTl9.rYL9PGk4dgELE8LPbOqtdNZY31j6sIyQmMA7orxoWdE/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+2.+%D0%9F%D0%BE%D0%B8%D1%81%D0%BA+%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%BA.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 2. Поиск метрик.pdf - 1c136d6f593b.md",
+      "title": "HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 2. Поиск метрик.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-2-поиск-метрик.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-LRf1P-nqFKT-rQGe0/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUxSZjFQLW5xRktULXJRR2UwIiwiY2kiOiIxZWY2YzE2NC0wNThiLTExZjEtOTY3MS0yNjUzOGI5ZjY0ZGUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2NjB9.P57cPM7zgRSSfzbi0vkwyHswgzVfeLVzqfSNDfp9k7A/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%C2%A0+3.+%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B5+%D1%84%D1%80%D0%B5%D0%B9%D0%BC%D0%B2%D0%BE%D1%80%D0%BA%D0%B8+-+AARRR+-2.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 3. Продуктовые фреймворки - AARRR -2 - 2186fd948841.md",
+      "title": "HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 3. Продуктовые фреймворки - AARRR -2",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-3-продуктовые-фреймворки-aarrr-2.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-VRYTH-FH3F5-TNRbC/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVZSWVRILUZIM0Y1LVROUmJDIiwiY2kiOiIxZWY2YmEwYy0wNThiLTExZjEtYjliOC0yNjUzOGI5ZjY0ZGUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2NjJ9.ylQf8gIyZAu-aLIm21OcehU26iYH3MAveDLKFbUfxmk/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F++4.+%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B5+%D1%84%D1%80%D0%B5%D0%B9%D0%BC%D0%B2%D0%BE%D1%80%D0%BA%D0%B8+-+HEART+-2.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 4. Продуктовые фреймворки - HEART -2 - 40ede1431bdd.md",
+      "title": "HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 4. Продуктовые фреймворки - HEART -2",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-4-продуктовые-фреймворки-heart-2.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-pKQgb-Q6fZ7-5JjPH/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXBLUWdiLVE2Zlo3LTVKalBIIiwiY2kiOiJkOGExOWNiYy0xNjE0LTExZjEtYTRhNi1jYWJkYWZhZmYyYjkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2NjR9.vdEwYDekYk-y-iP1ggpiBxCYiYrBG-Rk6htTjhU86Qk/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+5.+%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0+%D1%81+%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7%D0%B0%D0%BC%D0%B8.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 5. Работа с гипотезами - 6abf080cafff.md",
+      "title": "HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 5. Работа с гипотезами",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-5-работа-с-гипотезами.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-tTmPR-bhkbU-bXaTe/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXRUbVBSLWJoa2JVLWJYYVRlIiwiY2kiOiJkZGNiNDkwNC0xNjE0LTExZjEtOTk0NS00NjFkNTNmNzJhNTQiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2NjZ9.1YZVtSqWwxL7a_F1EJpge-w--I73OgYR7t5Ow1dtRg0/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+6.+Growth+Hacking.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 6. Growth Hacking - bf69db09872c.md",
+      "title": "HSE - Продуктовая аналитика - Презентации - Презентация. Лекция 6. Growth Hacking",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-6-growth-hacking.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://kinescope.io/3ZRnoUmyu7HmjNbiwRHZSz",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-24 - HSE - Продуктовая аналитика - Записи лекций - Лекции 1-2 - a1e76868657e.md",
+      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 1-2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://kinescope.io/j151AzCQn6j5t7HRWnDJqs",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2036/02/2036-02-07 - HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4 - 65c7b1a09dc2.md",
+      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://kinescope.io/tcUFqssVqEZZH9Tk99jNbc",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-28 - HSE - Продуктовая аналитика - Записи лекций - Лекции 5-6 - 35c20e257a44.md",
+      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 5-6",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://kinescope.io/dgTVcqsikoMxuN3mPmTdQm",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-20 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 1 - 5944d3da6917.md",
+      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://kinescope.io/gw8dhowGr6sASqSsSCUzFu",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-03 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 2 - fc9cd5e53a2d.md",
+      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://kinescope.io/fdxrEcyy93cbr4NnAmpL4r",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-06 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 1 - 98678080f9cf.md",
+      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://kinescope.io/87abfogMhnDgb8uAF1Afce",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-10 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2 - e21ba1da7fde.md",
+      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/content/info/463952/from/442301",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Домашнее задание - Задание 1-2 - 6bfe7e05b991.md",
+      "title": "HSE - Продуктовая аналитика - Домашнее задание - Задание 1-2",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/442301.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/content/info/463955/from/442301",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Домашнее задание - Задание 3 - ed7a14a66b69.md",
+      "title": "HSE - Продуктовая аналитика - Домашнее задание - Задание 3",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/442301.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/content/info/464585/from/442301",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Ведомость - Здесь будет отображаться ведомость преподавателя - dffed1fb028e.md",
+      "title": "HSE - Продуктовая аналитика - Ведомость - Здесь будет отображаться ведомость преподавателя",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/442301.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.mts-link.ru/j/gsbhse1/15196650956/record-new/14341278987",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-17 - HSE - Продуктовая аналитика - Записи лекций - Лекции 7-8 - b0d389166ab9.md",
+      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 7-8",
+      "transcript_status": "needs-export-or-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "MTS Link отдаёт shell-страницу без прямого media artifact. Нужен export записи, captions или прямой файл."
+      ]
+    },
+    {
+      "route_id": "hse-442301-product-analytics",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-wNtQ4-nJzkV-Dc6ey/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXdOdFE0LW5KemtWLURjNmV5IiwiY2kiOiI2NzcwODE2NC0wNjU4LTExZjEtYmNkMi1kMjk3YjEwZmEzMjMiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2Njh9.D_6QTqj4EhNk_PnbQ8PXcPaMluplskW60e0eN4kymeM/imsmanifest.xml",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Продуктовая аналитика - Дополнительные материалы - Онлайн-курс - 9d22eef21cad.md",
+      "title": "HSE - Продуктовая аналитика - Дополнительные материалы - Онлайн-курс",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/hse-ispringlearn-ru/9d22eef21cad/imsmanifest.xml",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-1dasK-RTCdN-tMwEv/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTFkYXNLLVJUQ2ROLXRNd0V2IiwiY2kiOiI2ZTZjNDc5Ni0wZDc0LTExZjEtYTIyOS1jMjViYzZlNTI1OTMiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3MTJ9.Tb8IMLItKwcd4EsFnPDKtVSPsjsNK8wFVhrIsjxkKLw/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+2.+%D0%A2%D0%B5%D0%BC%D0%B0%3A+%D0%9A%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%B0+%D0%B8+%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0+%D1%81%D1%82%D0%B0%D1%80%D1%82%D0%B0%D0%BF%D0%B0.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Презентация. Лекция 2. Тема - Культура - d3f70efcaaef.md",
+      "title": "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Презентация. Лекция 2. Тема - Культура и команда с",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-2-тема-культура-и-команда-стартапа.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-CVXkH-FaLYx-KF9P4/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUNWWGtILUZhTFl4LUtGOVA0IiwiY2kiOiI0NDNiYTNhNC0xZDUwLTExZjEtOGMxMC00YTNjNmMxOTRiNDciLCJhbSI6MSwiZXQiOjE3Nzg2Njg3NDZ9.Kiez9TGDYYb34K3iyM16pfPqNCzEGg-Et9UMHBOg2Fc/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A2%D0%B5%D0%BC%D0%B0+6.+%D0%98%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8+%D0%B8+%D0%91%D0%90..pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Презентация. Тема 6. Инвестиции и БА - 767a4e1e2796.md",
+      "title": "HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Презентация. Тема 6. Инвестиции и БА",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-тема-6-инвестиции-и-ба.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://kinescope.io/vP9LL7tU51PAx3Z6RawFHb",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-21 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Запись лекции 1 - e77224d67571.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Запись лекции 1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://kinescope.io/5FJ4xDJvoXXZWJXDH5Kpgp",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-04 - HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Запись лекции 2. Культура и команда ст - e0bc3ec5fdc9.md",
+      "title": "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Запись лекции 2. Культура и команда стартапа",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://kinescope.io/mC6TXaTF1Z2ZZy8wVEtJhZ",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-11 - HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Запись лекции 3 - d46497b009a1.md",
+      "title": "HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Запись лекции 3",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://kinescope.io/tCkixMo4N9YGPHSS2nPFQA",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-18 - HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Запись лекции 4 - 6e9099d79954.md",
+      "title": "HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Запись лекции 4",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://kinescope.io/igZveDeiCf7X2FkFStNBYc",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-24 - HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Запись лекции - 646abaeb9ee8.md",
+      "title": "HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Запись лекции",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://kinescope.io/6zmWAzs9V4CSwGwCamHsLY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Запись лекции - cb78c405f74f.md",
+      "title": "HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Запись лекции",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/longread/2/71271f98-05ba-11f1-9e6e-faa48bd0caff/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWQyektDLWtCbWlWLTZ5b0c3IiwiY2kiOiI3MTI3MWY5OC0wNWJhLTExZjEtOWU2ZS1mYWE0OGJkMGNhZmYiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2OTF9.1Q2xPm2PG8JTvFcj4Fr-TGUbKu0Y-13waozYfspt0W4/index.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Описание - fde60ac753fd.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Описание",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/index.html",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-W1M0H-n9ozh-varRB/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVcxTTBILW45b3poLXZhclJCIiwiY2kiOiI2Y2U1MDEyZS0wMjg5LTExZjEtODBmMS0yYWI0MDgyYzJjNTUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg2OTR9.OdnCwGuvgKTGRUkA4mCJXtB2gClULRwyqB-GciyA0iw/presentation.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Презентация. Тема_1_Идея_D_.1.pptx - a318be9e2031.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Презентация. Тема_1_Идея_D_.1.pptx",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/presentation-3.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/longread/2/e09a5962-05ba-11f1-b750-b6d55330fca8/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWoxdXZiLVY5SEVHLVFmaWFiIiwiY2kiOiJlMDlhNTk2Mi0wNWJhLTExZjEtYjc1MC1iNmQ1NTMzMGZjYTgiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3MDl9.C-r96quFcivVyes6BRNXeQwi0vecViu_Hp1go45fqdg/index.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Описание - aa2e354bb106.md",
+      "title": "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Описание",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/index.html",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/longread/2/eae9b178-0d74-11f1-86d1-1e1658e1e38a/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUJDeUsyLWR1WjRuLWJ3NkI4IiwiY2kiOiJlYWU5YjE3OC0wZDc0LTExZjEtODZkMS0xZTE2NThlMWUzOGEiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3MjB9.cs9i7R0XJet81m32_iBFlBFwLUOaD5n4cqrIf52vKWE/index.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Описание - 3a5e717a2a2a.md",
+      "title": "HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Описание",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/index.html",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/longread/2/9d8fbe1f-1189-11f1-90a4-c2e14774ea64/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWhGVEpqLTkwNGdyLU04cWpSIiwiY2kiOiI5ZDhmYmUxZi0xMTg5LTExZjEtOTBhNC1jMmUxNDc3NGVhNjQiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3MjN9.er9aaYwsQg3_tYQkH_3ckpNFU3qAFRIDJD7wsEw-lkk/index.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Описание - 3979347270ec.md",
+      "title": "HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Описание",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/index.html",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-7mT91-dunuP-0JT1V/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTdtVDkxLWR1bnVQLTBKVDFWIiwiY2kiOiI5OWNjMDBjMi0xMTg3LTExZjEtOGVkNS1mNjNlZWQ4MGVkOGUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3Mjd9.NvW3dpwrTO27dftlI5mP3KA63cFDldiuwNPz5xGu_oY/presentation.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Презентация. Тема_4_Стратегия  - 6553dbaddefd.md",
+      "title": "HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Презентация. Тема_4_Стратегия _V_.5.pptx",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/presentation-4.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/longread/2/77f0bd41-1d50-11f1-9ce4-0ebe6c7cc98e/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUxjcVZmLXI3YXRxLTZkVEppIiwiY2kiOiI3N2YwYmQ0MS0xZDUwLTExZjEtOWNlNC0wZWJlNmM3Y2M5OGUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3NDN9.Yxbda3qYz6Pz7ek-ZjcuLwQd_iZGNdW5V3-IHaG_2Yo/index.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Описание - 3c574d645cc9.md",
+      "title": "HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Описание",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/index.html",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/longread/2/23471e1c-243e-11f1-98cc-fa58d9005b74/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTE5dkJELXJxOHZkLVdxUW90IiwiY2kiOiIyMzQ3MWUxYy0yNDNlLTExZjEtOThjYy1mYTU4ZDkwMDViNzQiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3NDd9.L02HGZB5Z9CzSM9tfaZcuhh0dhAfhWpCo0gcZk_VaXU/index.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 7. - Описание - 52969fe50443.md",
+      "title": "HSE - Инновационное лидерство - Лекция 7. - Описание",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/index.html",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-a4McA-8SvPp-qpX8m/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWE0TWNBLThTdlBwLXFwWDhtIiwiY2kiOiIxMDk3ZWU5Ni0yNDNlLTExZjEtYjNkYS02YTRlNjg5NWMzY2UiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3NTF9.DQAeJNPRk8rnPqNTzbfWX1OmLTkIIBFhifBvHmLSwtg/presentation.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 7. - 11032026_ИЛ_Тема_7_Масштабирование_и_рост_V_DP.pptx - ddc3007fc3f5.md",
+      "title": "HSE - Инновационное лидерство - Лекция 7. - 11032026_ИЛ_Тема_7_Масштабирование_и_рост_V_DP.pptx",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/presentation-5.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-asiX4-73ZCp-TUFDt/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWFzaVg0LTczWkNwLVRVRkR0IiwiY2kiOiIxNWNkYTkzYy0yNDNlLTExZjEtOGE4NS03YWFlMzgzODMzNjUiLCJhbSI6MSwiZXQiOjE3Nzg2Njg3NTR9.SMroTezCj4AuwYMIX6uDYbHbOnHVb_rQ7tOWb95W2_g/presentation.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 7. - 11032026Захвати свою историю!.pptx - 2620544bedab.md",
+      "title": "HSE - Инновационное лидерство - Лекция 7. - 11032026Захвати свою историю!.pptx",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/presentation-6.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://mentor.ieee.org/802.11/documents",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - IEEE Standards Association - Documents - 9a1c78e0b159.md",
+      "title": "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - IEEE Standards Association - Documents",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/documents.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://mentor.ieee.org/802.11/documents",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - IEEE Standards Association - D - 9a1c78e0b159.md",
+      "title": "HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - IEEE Standards Association - Documents",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/documents-2.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://mentor.ieee.org/802.11/documents",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 5. Внешняя среда - IEEE Standards Association - Documents - 9a1c78e0b159.md",
+      "title": "HSE - Инновационное лидерство - Лекция 5. Внешняя среда - IEEE Standards Association - Documents",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/documents-3.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://my.mts-link.ru/21476108/10906528523/record-new/14257505916",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-11 - HSE - Инновационное лидерство - Лекция 7. - Запись лекции 7 - f3a6ec465f9e.md",
+      "title": "HSE - Инновационное лидерство - Лекция 7. - Запись лекции 7",
+      "transcript_status": "needs-export-or-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "MTS Link отдаёт shell-страницу без прямого media artifact. Нужен export записи, captions или прямой файл."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://docs.google.com/spreadsheets/d/1K_KwOlMR3JF2Nbunfhub2Pc-CMoGLmpNdH5UVQTP3Z8/edit?gid=0#gid=0",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Задание к занятию 1. Выбор кейса - 811cd8a29f36.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Задание к занятию 1. Выбор кейса",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/edit.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://drive.google.com/drive/folders/1uspjvU0_FIdJEkKBhfR9PSzfwyASNqPG?usp=drive_link",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Задание к занятию 1. Доступ к кейсам - 6cd0759707b7.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Задание к занятию 1. Доступ к кейсам",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/1uspjvu0_fidjekkbhfr9pszfwyasnqpg.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://www.trendwatching.com/",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Trendwatching - 7c1aa18315a5.md",
+      "title": "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Trendwatching",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/trendwatching-com.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://rb.ru/",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Rusbase - 07a44915b43e.md",
+      "title": "HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Rusbase",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/rb-ru.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://www.orbit.com/#PatentEasySearchPage",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Патентный поиск - c7fa5bd8c78c.md",
+      "title": "HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Патентный поиск",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/orbit-com.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://www.trendwatching.com/",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Trendwatching - 7c1aa18315a5.md",
+      "title": "HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Trendwatching",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/trendwatching-com-2.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://www.orbit.com/#PatentEasySearchPage",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Патентный поиск - c7fa5bd8c78c.md",
+      "title": "HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Патентный поиск",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/orbit-com-2.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://ebookcentral.proquest.com/lib/hselibrary-ebooks/reader.action?docID=165606",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Теория экономического развития (Исследование предпри - 31e28d2dcf04.md",
+      "title": "HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Теория экономического развития (Исследование предпринимательской",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/ebookcentral-proquest-com/31e28d2dcf04/reader.action",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://search.ebscohost.com/login.aspx?direct=true&db=nlebk&AN=2417445",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - The Startup Owner's Manual - The Step-By-Step Guide - 5a0c2b1e8cd4.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - The Startup Owner's Manual - The Step-By-Step Guide for Buildin",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/search-ebscohost-com/5a0c2b1e8cd4/login.aspx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://search.ebscohost.com/login.aspx?direct=true&site=eds-live&db=edsebk&AN=2518920",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Technology Entrepreneurship - Taking Innovation to  - c18fcb3ecbca.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Technology Entrepreneurship - Taking Innovation to the Marketpl",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/search-ebscohost-com/c18fcb3ecbca/login.aspx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://search.ebscohost.com/login.aspx?direct=true&site=eds-live&db=edsebk&AN=81165",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - How to Prepare a Business Plan - Planning for Succe - c9b6a4ad2aa3.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - How to Prepare a Business Plan - Planning for Successful Start-",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/search-ebscohost-com/c9b6a4ad2aa3/login.aspx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://search.ebscohost.com/login.aspx?direct=true&site=eds-live&db=edsebk&AN=102355",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Entrepreneurship and Small Business Burns, Paul - fbbc35e4ffbd.md",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Entrepreneurship and Small Business Burns, Paul",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/search-ebscohost-com/fbbc35e4ffbd/login.aspx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-442001-innovation-leadership",
+      "source": "https://search.ebscohost.com/login.aspx?direct=true&db=nlebk&AN=846822",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Innovation and Entrepreneurship Drucke - d6e29f9e3271.md",
+      "title": "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Innovation and Entrepreneurship Drucker, Peter F",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/search-ebscohost-com/d6e29f9e3271/login.aspx",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GzseM-jDqm4-MGcAV/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUd6c2VNLWpEcW00LU1HY0FWIiwiY2kiOiI3ODAyZGZkYS1iYTRiLTExZjAtYmU1Yi1jYWU1NWU5ODZiNzkiLCJhbSI6MSwiZXQiOjE3Nzg2Njg4NTR9.PDMrd_7zBcqyfSZ-gHemwr_xJwT2BTMMIFojKUlk2UQ/support/%D0%9F%D0%A3%D0%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%B8%D0%BD%D0%B3+%D0%B8+%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA+%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D1%8B%D1%85+%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Маркетинг и запуск цифровых продуктов - ПУД_Маркетинг и запуск цифровых продуктов.pdf - e95073adf0fb.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - ПУД_Маркетинг и запуск цифровых продуктов.pdf",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/пуд_маркетинг-и-запуск-цифровых-продуктов.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-wFoJi-6D5ri-4Eh1D/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXdGb0ppLTZENXJpLTRFaDFEIiwiY2kiOiJhOTIwMTBiNi1iZmFlLTExZjAtOGIxZS0zYTllZDEzMjA4NGMiLCJhbSI6MSwiZXQiOjE3Nzg2Njg4NzV9.ts7uabGNISzYCZFSvGEX-eJp_QmpWLl_eWM3-zB0WRM/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1.+%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D0%B9+%D1%81%D0%BE%D1%84%D1%82-%D0%BB%D0%BE%D0%BD%D1%87%3A+%D0%BE%D1%82+%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D1%85+%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85+%D0%B4%D0%BE+%D0%BC%D0%B0%D1%81%D1%88%D1%82%D0%B0%D0%B1%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.pdf",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Маркетинг и запуск цифровых продуктов - Презентации - Презентация. Лекция 1. Системный софт-лонч - от пе - e8dab3853c00.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Презентации - Презентация. Лекция 1. Системный софт-лонч - от первых данных до масштабиров",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/презентация-лекция-1-системный-софт-лонч-от-первых-данных-до-масштабирования.pdf",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/g3DKCHu5oeidxTWWXKXwtc",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-08 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 1 - 7d11cffbe15b.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 1",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/mnnffqVPk68BznMXPQQkBY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-22 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 2 - 91104ac008e8.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/uQc2u99ej9JYP8dySznn3b",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-29 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3 - b0dda30b3e8a.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/3zLwr9Fv1oQuWrAjiLtowB",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-13 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 5 - a739bc194a72.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 5",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/4iU4kezwJdpWwL7V4FvM2T",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-17 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 6 - 4b0628527624.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 6",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/9Aru9ro59DULxDvcxxFNiT",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-15 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (1 группа) - f3680eec05f4.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (1 группа)",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/2rWarpjNtfLg78icoMAqsp",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-15 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (2 группа) - 3bb7ba00bed9.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (2 группа)",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/obq61Hbj38ykhRUL7DPjvX",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-06 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 2 (1 группа) - 0d8b7a5a9ad9.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 2 (1 группа)",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/mcKSNLaS2S6inTDvKSVBTs",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-06 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 2 (2 группа) - 1657070c9cb9.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 2 (2 группа)",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/jtRRFMigZpwz8eeFF4CySh",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-06 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа) - f0a8508c107b.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа)",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://hse.ispringlearn.ru/proxy/longread/2/a4a33a1c-b66b-11f0-a95f-62d8bc071c44/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWtVN2NILXBRenZlLXdDSFZ2IiwiY2kiOiJhNGEzM2ExYy1iNjZiLTExZjAtYTk1Zi02MmQ4YmMwNzFjNDQiLCJhbSI6MSwiZXQiOjE3Nzg2Njg4NTJ9.ybM6TjMWALtSLJ67GyL2MnHv59LVP3oafVv0Kj-WGOs/index.html",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Маркетинг и запуск цифровых продуктов - Программа учебной дисциплины - f5e9165a7c99.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Программа учебной дисциплины",
+      "transcript_status": "metadata_only",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/index.html",
+      "discovered_children": [],
+      "warnings": [
+        "Артефакт скачан, но extractor не дал поисковый текст. Нужен OCR, STT или ручной разбор."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://docs.google.com/presentation/d/15FqhefR3JujQD6hz-oPnXbJqDEUwZoD4SYP08slhS_s/edit?slide=id.g3a08fc4e182_0_279#slide=id.g3a08fc4e182_0_279",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Маркетинг и запуск цифровых продуктов - Презентации - Общая презентация - fb65ed4af687.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Презентации - Общая презентация",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/edit-2.html",
+      "discovered_children": [],
+      "warnings": []
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://docs.google.com/spreadsheets/d/1zgpGI3TN4ZtfXQhDmvanDr8ICjUdPoS_h8gQoDRXdDo/edit?gid=0#gid=0",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Маркетинг и запуск цифровых продуктов - Промежуточная аттестация - Проектное задание - 9bc3a1a4a2c4.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Промежуточная аттестация - Проектное задание",
+      "transcript_status": "extracted",
+      "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/edit-3.html",
+      "discovered_children": [],
+      "warnings": []
+    }
+  ]
+}
