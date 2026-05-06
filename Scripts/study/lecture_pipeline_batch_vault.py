@@ -445,6 +445,26 @@ def write_inventory_report(path: Path, title: str, rows: list[dict[str, Any]], *
         atomic_write_text(path, "\n".join(lines).strip() + "\n")
 
 
+def infer_lecture_date_from_note_path(note_path: str) -> str:
+    name = Path(note_path).name
+    if len(name) >= 10 and name[4] == "-" and name[7] == "-":
+        return name[:10]
+    return ""
+
+
+def load_retry_candidates(summary_manifest: Path) -> list[dict[str, Any]]:
+    payload = json.loads(summary_manifest.read_text(encoding="utf-8"))
+    if isinstance(payload, dict):
+        return list(payload.get("notes", []))
+    if isinstance(payload, list):
+        notes: list[dict[str, Any]] = []
+        for item in payload:
+            if isinstance(item, dict):
+                notes.extend(item.get("notes", []))
+        return notes
+    return []
+
+
 def run_hse(
     *,
     pipeline: LecturePipeline,
@@ -578,12 +598,70 @@ def run_bmstu(
     return summary
 
 
+def run_retry_stt(
+    *,
+    pipeline: LecturePipeline,
+    routes: list[RouteConfig],
+    vault_root: Path,
+    dry_run: bool,
+    runtime: dict[str, bool],
+    summary_manifest: Path,
+    limit: int,
+) -> dict[str, Any]:
+    route_by_id = {route.route_id: route for route in routes}
+    candidates = [
+        note
+        for note in load_retry_candidates(summary_manifest)
+        if note.get("transcript_status") == "needs-stt-runtime"
+    ]
+    if limit > 0:
+        candidates = candidates[:limit]
+    print(f"[retry-stt] candidates: {len(candidates)}", flush=True)
+    note_results: list[NoteResult] = []
+    skipped: list[dict[str, Any]] = []
+    for index, note in enumerate(candidates, start=1):
+        route = route_by_id.get(clean_whitespace(note.get("route_id")))
+        source = clean_whitespace(note.get("source"))
+        if not route or not source:
+            skipped.append({"reason": "route_or_source_missing", **note})
+            continue
+        note_results.append(
+            process_item(
+                pipeline=pipeline,
+                vault_root=vault_root,
+                route=route,
+                source=source,
+                item_title="",
+                lecture_date=infer_lecture_date_from_note_path(clean_whitespace(note.get("note_path"))),
+                runtime=runtime,
+                dry_run=dry_run,
+                title_override=clean_whitespace(note.get("title")),
+                note_path_override=Path(clean_whitespace(note.get("note_path"))),
+            )
+        )
+        if index % 5 == 0 or index == len(candidates):
+            print(f"[retry-stt] processed {index}/{len(candidates)}", flush=True)
+    summary = {
+        "mode": "retry-stt",
+        "summary_manifest": str(summary_manifest),
+        "notes_attempted": len(candidates),
+        "notes_by_status": summarize_statuses(note_results),
+        "skipped": skipped,
+        "notes": [asdict(note) for note in note_results],
+    }
+    if not dry_run:
+        atomic_write_json(pipeline.config.manifests_dir / "retry_stt_summary.json", summary)
+    return summary
+
+
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Vault-aware lecture batch intake for HSE/BMSTU")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
-    parser.add_argument("--mode", choices=("all", "hse", "bmstu"), default="all")
+    parser.add_argument("--mode", choices=("all", "hse", "bmstu", "retry-stt"), default="all")
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
     parser.add_argument("--vault-root", type=Path, default=DEFAULT_VAULT_ROOT)
+    parser.add_argument("--summary-manifest", type=Path, default=DEFAULT_OUTPUT_ROOT / "manifests" / "hse_vault_batch_summary.json")
+    parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--max-depth", type=int, default=2)
@@ -637,6 +715,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                 vault_root=args.vault_root.resolve(),
                 dry_run=args.dry_run,
                 runtime=runtime,
+            )
+        )
+    if args.mode == "retry-stt":
+        summaries.append(
+            run_retry_stt(
+                pipeline=pipeline,
+                routes=[*hse_routes, *bmstu_routes],
+                vault_root=args.vault_root.resolve(),
+                dry_run=args.dry_run,
+                runtime=runtime,
+                summary_manifest=args.summary_manifest.resolve(),
+                limit=max(0, args.limit),
             )
         )
 
