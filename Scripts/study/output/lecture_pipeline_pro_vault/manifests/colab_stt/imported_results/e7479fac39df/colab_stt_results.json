@@ -1,0 +1,27 @@
+{
+  "jobs": [
+    {
+      "job_id": "2a8dca4ffd6b",
+      "route_id": "hse-441938-technobroker",
+      "provider": "hse",
+      "course_id": "441938",
+      "course_title": "Техноброкер",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Техноброкер - Записи семинаров - Семинар 3",
+      "source": "https://kinescope.io/tQzipSyi9QkvuZStPehcUS",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-01 - HSE - Техноброкер - Записи семинаров - Семинар 3 - f9899c90ef78.md",
+      "lecture_date": "2026-02-01",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 5009.999,
+      "duration_minutes": 83.5,
+      "remote_title": "Запись Техноброкер Семинар 3",
+      "warnings": [],
+      "priority_rank": 1,
+      "status": "extracted",
+      "raw_text": "[00:00] zip import test"
+    }
+  ]
+}

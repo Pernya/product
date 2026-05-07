@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-05-07T01:21:39+00:00",
+  "generated_at": "2026-05-07T01:24:54+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "batch-13",
-  "duration_minutes": 178.7,
+  "duration_minutes": 176.0,
   "jobs": [
     {
-      "job_id": "5cb9302fb862",
-      "route_id": "hse-442298-engineering",
+      "job_id": "b6e229c3d11f",
+      "route_id": "hse-442301-product-analytics",
       "provider": "hse",
-      "course_id": "442298",
-      "course_title": "Основы разработки программного обеспечения",
-      "domain_name": "Инженерная база и основы разработки ПО",
-      "domain_slug": "software-engineering",
+      "course_id": "442301",
+      "course_title": "Продуктовая аналитика",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
       "platform": "kinescope",
-      "title": "HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4",
-      "source": "https://kinescope.io/64JuKUcW5hG4jAoK2kcdAQ",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-24 - HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4 - dd49c2af4aeb.md",
-      "lecture_date": "2026-04-24",
+      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 1-2",
+      "source": "https://kinescope.io/3ZRnoUmyu7HmjNbiwRHZSz",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-24 - HSE - Продуктовая аналитика - Записи лекций - Лекции 1-2 - a1e76868657e.md",
+      "lecture_date": "2026-01-24",
       "current_transcript_status": "needs-stt-runtime",
       "existing_artifact_path": "",
-      "duration_seconds": 10720.738,
-      "duration_minutes": 178.7,
-      "remote_title": "Разработка программного обеспечения. Лекция. 24.04.2026 2026-04-24 18:04:06",
+      "duration_seconds": 10557.366,
+      "duration_minutes": 176.0,
+      "remote_title": "Продуктовая аналитика. Лекция. 24.01.2026",
       "warnings": [],
-      "priority_rank": 26
+      "priority_rank": 25
     }
   ]
 }

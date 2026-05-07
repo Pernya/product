@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-07T01:21:39+00:00",
+  "generated_at": "2026-05-07T01:24:54+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "jobs_total": 38,
   "target_batch_minutes": 240,
@@ -551,27 +551,6 @@
       "priority_rank": 26
     },
     {
-      "job_id": "8c36c1d966da",
-      "route_id": "hse-442301-product-analytics",
-      "provider": "hse",
-      "course_id": "442301",
-      "course_title": "Продуктовая аналитика",
-      "domain_name": "Продуктовая аналитика и бизнес-анализ",
-      "domain_slug": "product-analytics",
-      "platform": "kinescope",
-      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2",
-      "source": "https://kinescope.io/87abfogMhnDgb8uAF1Afce",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-10 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2 - e21ba1da7fde.md",
-      "lecture_date": "2026-03-10",
-      "current_transcript_status": "needs-stt-runtime",
-      "existing_artifact_path": "",
-      "duration_seconds": 10780.738,
-      "duration_minutes": 179.7,
-      "remote_title": "Продуктовая аналитика Семинар Гр2 10.03.2026",
-      "warnings": [],
-      "priority_rank": 27
-    },
-    {
       "job_id": "ce181152133a",
       "route_id": "hse-442301-product-analytics",
       "provider": "hse",
@@ -590,7 +569,7 @@
       "duration_minutes": 182.3,
       "remote_title": "Продуктовая аналитика Семинар Гр2 03.03.2026",
       "warnings": [],
-      "priority_rank": 28
+      "priority_rank": 27
     },
     {
       "job_id": "a8a0f710e1c1",
@@ -611,7 +590,7 @@
       "duration_minutes": 183.1,
       "remote_title": "Продуктовая аналитика. Лекция. 28.02.2026",
       "warnings": [],
-      "priority_rank": 29
+      "priority_rank": 28
     },
     {
       "job_id": "926f4af0ac24",
@@ -632,7 +611,7 @@
       "duration_minutes": 184.2,
       "remote_title": "Продуктовая аналитика Семинар Гр1 20.02.2026",
       "warnings": [],
-      "priority_rank": 30
+      "priority_rank": 29
     },
     {
       "job_id": "f0b46561e41b",
@@ -653,7 +632,7 @@
       "duration_minutes": 184.3,
       "remote_title": "Цифровые бизнес-модели Лекция 22.04.2026 2026-04-22 18:04:10",
       "warnings": [],
-      "priority_rank": 31
+      "priority_rank": 30
     },
     {
       "job_id": "917c41550cdd",
@@ -674,7 +653,7 @@
       "duration_minutes": 188.9,
       "remote_title": "11.02.26 Культура и инструменты",
       "warnings": [],
-      "priority_rank": 32
+      "priority_rank": 31
     },
     {
       "job_id": "99213032ff5a",
@@ -695,7 +674,7 @@
       "duration_minutes": 189.8,
       "remote_title": "Цифровые бизнес-модели Лекция. 02.04.2026",
       "warnings": [],
-      "priority_rank": 33
+      "priority_rank": 32
     },
     {
       "job_id": "fa32e0d4ef82",
@@ -716,7 +695,7 @@
       "duration_minutes": 193.2,
       "remote_title": "Маркетинг и запуск ЦП Лекция 1-2 - Флоркина Елена 08.11.25",
       "warnings": [],
-      "priority_rank": 34
+      "priority_rank": 33
     },
     {
       "job_id": "2d76d722e493",
@@ -737,7 +716,7 @@
       "duration_minutes": 194.2,
       "remote_title": "Инвестиции и бизнес анализ _Инновационное лидерство от стартапа к корпорации 04.03",
       "warnings": [],
-      "priority_rank": 35
+      "priority_rank": 34
     },
     {
       "job_id": "facfcc0324fc",
@@ -758,7 +737,7 @@
       "duration_minutes": 200.9,
       "remote_title": "Маркетинг и запуск ЦП Семинар 1 (2 группа) 15.11.25",
       "warnings": [],
-      "priority_rank": 36
+      "priority_rank": 35
     },
     {
       "job_id": "8db0f50fd95d",
@@ -779,7 +758,7 @@
       "duration_minutes": 222.1,
       "remote_title": "Лекция 5. Внешняя среда. 24.02.26",
       "warnings": [],
-      "priority_rank": 37
+      "priority_rank": 36
     },
     {
       "job_id": "2a4c70e31896",
@@ -800,6 +779,29 @@
       "duration_minutes": 236.8,
       "remote_title": "Маркетинг и запуск ЦП Семинар 2 -2 группа- 06.12.25",
       "warnings": [],
+      "priority_rank": 37
+    },
+    {
+      "job_id": "8c36c1d966da",
+      "route_id": "hse-442301-product-analytics",
+      "provider": "hse",
+      "course_id": "442301",
+      "course_title": "Продуктовая аналитика",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2",
+      "source": "https://kinescope.io/87abfogMhnDgb8uAF1Afce",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-10 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2 - e21ba1da7fde.md",
+      "lecture_date": "2026-03-10",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 0.0,
+      "duration_minutes": 0.0,
+      "remote_title": "",
+      "warnings": [
+        "metadata fetch failed: RuntimeError: curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n"
+      ],
       "priority_rank": 38
     }
   ],
@@ -861,91 +863,86 @@
     },
     {
       "batch_id": "batch-12",
-      "duration_minutes": 179.7,
-      "jobs_count": 1
-    },
-    {
-      "batch_id": "batch-13",
       "duration_minutes": 178.7,
       "jobs_count": 1
     },
     {
-      "batch_id": "batch-14",
+      "batch_id": "batch-13",
       "duration_minutes": 176.0,
       "jobs_count": 1
     },
     {
-      "batch_id": "batch-15",
+      "batch_id": "batch-14",
       "duration_minutes": 175.3,
       "jobs_count": 1
     },
     {
-      "batch_id": "batch-16",
+      "batch_id": "batch-15",
       "duration_minutes": 171.5,
       "jobs_count": 1
     },
     {
-      "batch_id": "batch-17",
+      "batch_id": "batch-16",
       "duration_minutes": 168.7,
       "jobs_count": 1
     },
     {
-      "batch_id": "batch-18",
+      "batch_id": "batch-17",
       "duration_minutes": 168.5,
       "jobs_count": 1
     },
     {
-      "batch_id": "batch-19",
+      "batch_id": "batch-18",
       "duration_minutes": 165.6,
       "jobs_count": 1
     },
     {
-      "batch_id": "batch-20",
+      "batch_id": "batch-19",
       "duration_minutes": 163.7,
       "jobs_count": 1
     },
     {
-      "batch_id": "batch-21",
+      "batch_id": "batch-20",
       "duration_minutes": 238.7,
-      "jobs_count": 2
+      "jobs_count": 3
     },
     {
-      "batch_id": "batch-22",
+      "batch_id": "batch-21",
       "duration_minutes": 237.8,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-23",
+      "batch_id": "batch-22",
       "duration_minutes": 237.0,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-24",
+      "batch_id": "batch-23",
       "duration_minutes": 234.9,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-25",
+      "batch_id": "batch-24",
       "duration_minutes": 222.2,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-26",
+      "batch_id": "batch-25",
       "duration_minutes": 184.6,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-27",
+      "batch_id": "batch-26",
       "duration_minutes": 179.1,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-28",
+      "batch_id": "batch-27",
       "duration_minutes": 176.8,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-29",
+      "batch_id": "batch-28",
       "duration_minutes": 172.2,
       "jobs_count": 2
     }

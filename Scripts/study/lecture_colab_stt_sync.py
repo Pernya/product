@@ -9,6 +9,7 @@ import json
 import subprocess
 import sys
 import time
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
@@ -39,6 +40,7 @@ from lecture_pipeline_pro import (  # noqa: E402
 DEFAULT_SUMMARY_MANIFEST = DEFAULT_OUTPUT_ROOT / "manifests" / "hse_vault_batch_summary.json"
 DEFAULT_PROGRESS_MANIFEST = DEFAULT_OUTPUT_ROOT / "manifests" / "retry_stt_progress.json"
 DEFAULT_COLAB_DIR = DEFAULT_OUTPUT_ROOT / "manifests" / "colab_stt"
+NOTEBOOK_PATH = Path(__file__).with_name("lecture_kinescope_retry_colab.ipynb")
 
 
 def utc_now_iso() -> str:
@@ -172,6 +174,75 @@ def write_progress_manifest(summary_manifest: Path, output_path: Path) -> dict[s
     return payload
 
 
+def write_handoff_readme(output_dir: Path) -> Path:
+    content = "\n".join(
+        [
+            "# Colab STT Handoff",
+            "",
+            "1. Open `lecture_kinescope_retry_colab.ipynb` in Google Colab.",
+            "2. Upload one manifest from `quickstart/` first, or a larger batch from `batches/`.",
+            "3. Run all notebook cells and download `colab_stt_results.zip`.",
+            "4. Back locally, run:",
+            "   `python3 Scripts/study/lecture_colab_stt_sync.py import --results-manifest /path/to/colab_stt_results.zip`",
+            "",
+            "Files in this folder:",
+            "- `colab_stt_jobs_remaining.json`: all remaining video-tail jobs.",
+            "- `colab_stt_quickstart_batches.json`: shortest-first batches for fast progress.",
+            "- `colab_stt_batches.json`: more balanced packing by batch duration.",
+            "- `colab_stt_progress_snapshot.json`: current local progress at export time.",
+            "",
+            "Recommended starting point:",
+            "- `quickstart/quick-01.json`",
+            "- `quickstart/quick-02.json`",
+            "- `quickstart/quick-03.json`",
+            "",
+        ]
+    ).strip() + "\n"
+    target = output_dir / "README.md"
+    target.write_text(content, encoding="utf-8")
+    return target
+
+
+def build_handoff_bundle(output_dir: Path) -> Path:
+    bundle_path = output_dir / "colab_stt_handoff_bundle.zip"
+    readme_path = write_handoff_readme(output_dir)
+    with zipfile.ZipFile(bundle_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for rel_path in [
+            "README.md",
+            "colab_stt_jobs_remaining.json",
+            "colab_stt_batches.json",
+            "colab_stt_quickstart_batches.json",
+            "colab_stt_progress_snapshot.json",
+        ]:
+            path = output_dir / rel_path
+            if path.exists():
+                zf.write(path, arcname=rel_path)
+        if NOTEBOOK_PATH.exists():
+            zf.write(NOTEBOOK_PATH, arcname=NOTEBOOK_PATH.name)
+        for folder_name in ("batches", "quickstart"):
+            folder = output_dir / folder_name
+            if folder.exists():
+                for child in sorted(folder.glob("*.json")):
+                    zf.write(child, arcname=f"{folder_name}/{child.name}")
+    return bundle_path
+
+
+def resolve_results_manifest_path(results_path: Path, output_dir: Path) -> Path:
+    if results_path.suffix.lower() != ".zip":
+        return results_path
+    extract_dir = output_dir / "imported_results" / stable_id(f"{results_path.resolve()}|{results_path.stat().st_mtime}")
+    extract_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(results_path) as zf:
+        zf.extractall(extract_dir)
+    preferred = extract_dir / "colab_stt_results.json"
+    if preferred.exists():
+        return preferred
+    json_files = sorted(extract_dir.rglob("*.json"))
+    if json_files:
+        return json_files[0]
+    raise FileNotFoundError(f"No JSON manifest found in {results_path}")
+
+
 def export_jobs(args: argparse.Namespace) -> int:
     config_payload, hse_routes, bmstu_routes = load_route_configs(args.config.resolve(), args.vault_root.resolve())
     del config_payload
@@ -294,6 +365,7 @@ def export_jobs(args: argparse.Namespace) -> int:
         )
     atomic_write_json(args.output_dir / "colab_stt_quickstart_batches.json", quickstart_summary)
     progress = write_progress_manifest(args.summary_manifest.resolve(), args.output_dir / "colab_stt_progress_snapshot.json")
+    bundle_path = build_handoff_bundle(args.output_dir)
 
     print(
         json.dumps(
@@ -304,6 +376,7 @@ def export_jobs(args: argparse.Namespace) -> int:
                 "quickstart_batches_total": len(quickstart_batches),
                 "processed_from_video_tail": progress["processed_from_video_tail"],
                 "remaining_video_tail": progress["remaining_video_tail"],
+                "handoff_bundle": str(bundle_path),
             },
             ensure_ascii=False,
             indent=2,
@@ -313,7 +386,8 @@ def export_jobs(args: argparse.Namespace) -> int:
 
 
 def import_results(args: argparse.Namespace) -> int:
-    payload = json.loads(args.results_manifest.resolve().read_text(encoding="utf-8"))
+    resolved_results_manifest = resolve_results_manifest_path(args.results_manifest.resolve(), args.output_dir.resolve())
+    payload = json.loads(resolved_results_manifest.read_text(encoding="utf-8"))
     jobs = list(payload.get("jobs", [])) if isinstance(payload, dict) else []
     config_payload, hse_routes, bmstu_routes = load_route_configs(args.config.resolve(), args.vault_root.resolve())
     del config_payload
@@ -358,6 +432,7 @@ def import_results(args: argparse.Namespace) -> int:
     summary = {
         "generated_at": utc_now_iso(),
         "results_manifest": str(args.results_manifest.resolve()),
+        "resolved_results_manifest": str(resolved_results_manifest),
         "dry_run": args.dry_run,
         "changed": changed,
         "skipped": skipped,

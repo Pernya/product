@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-05-07T01:21:39+00:00",
+  "generated_at": "2026-05-07T01:24:54+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "quick-22",
-  "duration_minutes": 183.1,
+  "duration_minutes": 184.2,
   "jobs": [
     {
-      "job_id": "a8a0f710e1c1",
+      "job_id": "926f4af0ac24",
       "route_id": "hse-442301-product-analytics",
       "provider": "hse",
       "course_id": "442301",
@@ -13,15 +13,15 @@
       "domain_name": "Продуктовая аналитика и бизнес-анализ",
       "domain_slug": "product-analytics",
       "platform": "kinescope",
-      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 5-6",
-      "source": "https://kinescope.io/tcUFqssVqEZZH9Tk99jNbc",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-28 - HSE - Продуктовая аналитика - Записи лекций - Лекции 5-6 - 35c20e257a44.md",
-      "lecture_date": "2026-02-28",
+      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 1",
+      "source": "https://kinescope.io/dgTVcqsikoMxuN3mPmTdQm",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-20 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 1 - 5944d3da6917.md",
+      "lecture_date": "2026-02-20",
       "current_transcript_status": "needs-stt-runtime",
       "existing_artifact_path": "",
-      "duration_seconds": 10984.66,
-      "duration_minutes": 183.1,
-      "remote_title": "Продуктовая аналитика. Лекция. 28.02.2026",
+      "duration_seconds": 11054.322,
+      "duration_minutes": 184.2,
+      "remote_title": "Продуктовая аналитика Семинар Гр1 20.02.2026",
       "warnings": [],
       "priority_rank": 29
     }
