@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {
+      "route_id": "hse-441938-technobroker",
+      "source": "https://kinescope.io/kUtesG9KeJBh9jM99Ls2hU",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-17 - HSE - Техноброкер - Записи семинаров - Семинар 1. Группа 4 - ff45f04cbf4f.md",
+      "title": "HSE - Техноброкер - Записи семинаров - Семинар 1. Группа 4",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "source": "https://kinescope.io/4iU4kezwJdpWwL7V4FvM2T",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-17 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 6 - 4b0628527624.md",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 6",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    }
+  ]
+}

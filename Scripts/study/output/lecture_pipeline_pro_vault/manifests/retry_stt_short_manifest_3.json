@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/oQCXkp4NandzK3Qu8od3VE",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2024/04/2024-04-15 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 2 - ddc5f96781a1.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 2",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "source": "https://kinescope.io/oV6Pee4kRYUiCUSxstnTtr",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-15 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 3 - e395a5b6e4a5.md",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 3",
+      "transcript_status": "needs-stt-runtime",
+      "artifact_path": "",
+      "discovered_children": [],
+      "warnings": [
+        "Whisper runtime не установлен, поэтому видео пока не поднято в текст.",
+        "ffmpeg не найден, поэтому media pipeline не может собрать артефакт для транскрибации."
+      ]
+    }
+  ]
+}

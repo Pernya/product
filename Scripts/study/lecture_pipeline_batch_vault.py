@@ -465,6 +465,19 @@ def load_retry_candidates(summary_manifest: Path) -> list[dict[str, Any]]:
     return []
 
 
+def current_note_transcript_status(note_path: str) -> str:
+    path = Path(note_path)
+    if not path.exists():
+        return ""
+    try:
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[:60]:
+            if line.startswith("transcript_status:"):
+                return clean_whitespace(line.split(":", 1)[1])
+    except Exception:
+        return ""
+    return ""
+
+
 def run_hse(
     *,
     pipeline: LecturePipeline,
@@ -613,6 +626,7 @@ def run_retry_stt(
         note
         for note in load_retry_candidates(summary_manifest)
         if note.get("transcript_status") == "needs-stt-runtime"
+        and current_note_transcript_status(clean_whitespace(note.get("note_path"))) != "extracted"
     ]
     if limit > 0:
         candidates = candidates[:limit]

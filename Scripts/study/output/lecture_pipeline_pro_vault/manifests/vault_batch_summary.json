@@ -1,7 +1,7 @@
 [
   {
     "mode": "retry-stt",
-    "summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/retry_stt_short_manifest.json",
+    "summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/retry_stt_short_manifest_3.json",
     "notes_attempted": 2,
     "notes_by_status": {
       "extracted": 2
@@ -9,22 +9,22 @@
     "skipped": [],
     "notes": [
       {
-        "route_id": "hse-441938-technobroker",
-        "source": "https://kinescope.io/xmytwoP8U3gVEEjydpFZ73",
-        "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Записи лекций - Приглашенный эксперт Корчинская - 1ba686d3f60d.md",
-        "title": "HSE - Техноброкер - Записи лекций - Приглашенный эксперт Корчинская",
+        "route_id": "hse-442298-engineering",
+        "source": "https://kinescope.io/oQCXkp4NandzK3Qu8od3VE",
+        "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2024/04/2024-04-15 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 2 - ddc5f96781a1.md",
+        "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 2",
         "transcript_status": "extracted",
-        "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/1ba686d3f60d/запись_кастдев_эксперт_корчинская-audio.m4a",
+        "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/ddc5f96781a1/разработка-программного-обеспечения-семинар-2-гр-14-04-2026-audio.m4a",
         "discovered_children": [],
         "warnings": []
       },
       {
-        "route_id": "hse-441938-technobroker",
-        "source": "https://kinescope.io/nBUWvqohbEMQpZqTobjtQH",
-        "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-26 - HSE - Техноброкер - Записи семинаров - Семинар 2 - b555a2eecc43.md",
-        "title": "HSE - Техноброкер - Записи семинаров - Семинар 2",
+        "route_id": "hse-442298-engineering",
+        "source": "https://kinescope.io/oV6Pee4kRYUiCUSxstnTtr",
+        "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-15 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 3 - e395a5b6e4a5.md",
+        "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 3",
         "transcript_status": "extracted",
-        "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/b555a2eecc43/техноброкер-семинар-2-audio.m4a",
+        "artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/e395a5b6e4a5/разработка-программного-обеспечения-семинар-3-гр-14-04-2026-audio.m4a",
         "discovered_children": [],
         "warnings": []
       }
