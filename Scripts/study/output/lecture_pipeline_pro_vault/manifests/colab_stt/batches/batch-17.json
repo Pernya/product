@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "batch-17",
+  "duration_minutes": 168.7,
+  "jobs": [
+    {
+      "job_id": "54970a13e1d9",
+      "route_id": "hse-442001-innovation-leadership",
+      "provider": "hse",
+      "course_id": "442001",
+      "course_title": "Инновационное лидерство",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Запись лекции 1",
+      "source": "https://kinescope.io/vP9LL7tU51PAx3Z6RawFHb",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-21 - HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Запись лекции 1 - e77224d67571.md",
+      "lecture_date": "2026-01-21",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 10120.832,
+      "duration_minutes": 168.7,
+      "remote_title": "Лекция 1. 21012026_Инновационное лидерство от стартапа к корпорации",
+      "warnings": [],
+      "priority_rank": 22
+    }
+  ]
+}

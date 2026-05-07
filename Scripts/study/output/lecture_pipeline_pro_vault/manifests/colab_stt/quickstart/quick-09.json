@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-09",
+  "duration_minutes": 143.2,
+  "jobs": [
+    {
+      "job_id": "f8d5ad8307df",
+      "route_id": "hse-442301-product-analytics",
+      "provider": "hse",
+      "course_id": "442301",
+      "course_title": "Продуктовая аналитика",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4",
+      "source": "https://kinescope.io/j151AzCQn6j5t7HRWnDJqs",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2036/02/2036-02-07 - HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4 - 65c7b1a09dc2.md",
+      "lecture_date": "2036-02-07",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 8589.125,
+      "duration_minutes": 143.2,
+      "remote_title": "Продуктовая аналитика. Лекция. 07.02.2026",
+      "warnings": [],
+      "priority_rank": 16
+    }
+  ]
+}

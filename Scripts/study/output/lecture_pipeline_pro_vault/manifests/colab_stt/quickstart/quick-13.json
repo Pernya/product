@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-13",
+  "duration_minutes": 165.6,
+  "jobs": [
+    {
+      "job_id": "d2edb0ac8466",
+      "route_id": "hse-441938-technobroker",
+      "provider": "hse",
+      "course_id": "441938",
+      "course_title": "Техноброкер",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Техноброкер - Записи лекций - Лекция 2",
+      "source": "https://kinescope.io/41MLfmJa9N3miHJ1aAEgTU",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/01/2026-01-19 - HSE - Техноброкер - Записи лекций - Лекция 2 - ce6213ec58bc.md",
+      "lecture_date": "2026-01-19",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 9937.874,
+      "duration_minutes": 165.6,
+      "remote_title": "Лекция 2 19.01.26",
+      "warnings": [],
+      "priority_rank": 20
+    }
+  ]
+}

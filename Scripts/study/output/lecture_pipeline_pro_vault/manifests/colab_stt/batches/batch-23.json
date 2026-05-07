@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "batch-23",
+  "duration_minutes": 237.0,
+  "jobs": [
+    {
+      "job_id": "01c379a7dcc8",
+      "route_id": "hse-442298-engineering",
+      "provider": "hse",
+      "course_id": "442298",
+      "course_title": "Основы разработки программного обеспечения",
+      "domain_name": "Инженерная база и основы разработки ПО",
+      "domain_slug": "software-engineering",
+      "platform": "kinescope",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1",
+      "source": "https://kinescope.io/fL6XsR8GTnUavhzzkZy1kB",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-27 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1 - b9c5dd9b496f.md",
+      "lecture_date": "2026-04-27",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 5631.532,
+      "duration_minutes": 93.9,
+      "remote_title": "Разработка программного обеспечения. Семинар Гр1. 27.04.2026 2026-04-27 19:34:11",
+      "warnings": [],
+      "priority_rank": 11
+    },
+    {
+      "job_id": "f8d5ad8307df",
+      "route_id": "hse-442301-product-analytics",
+      "provider": "hse",
+      "course_id": "442301",
+      "course_title": "Продуктовая аналитика",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4",
+      "source": "https://kinescope.io/j151AzCQn6j5t7HRWnDJqs",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2036/02/2036-02-07 - HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4 - 65c7b1a09dc2.md",
+      "lecture_date": "2036-02-07",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 8589.125,
+      "duration_minutes": 143.2,
+      "remote_title": "Продуктовая аналитика. Лекция. 07.02.2026",
+      "warnings": [],
+      "priority_rank": 16
+    }
+  ]
+}

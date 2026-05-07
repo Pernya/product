@@ -1,0 +1,277 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "target_batch_minutes": 240,
+  "batches": [
+    {
+      "batch_id": "batch-01",
+      "duration_minutes": 236.8,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-01.json",
+      "titles": [
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 2 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "batch-02",
+      "duration_minutes": 222.1,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-02.json",
+      "titles": [
+        "HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Запись лекции"
+      ]
+    },
+    {
+      "batch_id": "batch-03",
+      "duration_minutes": 200.9,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-03.json",
+      "titles": [
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "batch-04",
+      "duration_minutes": 194.2,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-04.json",
+      "titles": [
+        "HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Запись лекции"
+      ]
+    },
+    {
+      "batch_id": "batch-05",
+      "duration_minutes": 193.2,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-05.json",
+      "titles": [
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 1"
+      ]
+    },
+    {
+      "batch_id": "batch-06",
+      "duration_minutes": 189.8,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-06.json",
+      "titles": [
+        "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 1-2"
+      ]
+    },
+    {
+      "batch_id": "batch-07",
+      "duration_minutes": 188.9,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-07.json",
+      "titles": [
+        "HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Запись лекции 3"
+      ]
+    },
+    {
+      "batch_id": "batch-08",
+      "duration_minutes": 184.3,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-08.json",
+      "titles": [
+        "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 3-4"
+      ]
+    },
+    {
+      "batch_id": "batch-09",
+      "duration_minutes": 184.2,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-09.json",
+      "titles": [
+        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "batch-10",
+      "duration_minutes": 183.1,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-10.json",
+      "titles": [
+        "HSE - Продуктовая аналитика - Записи лекций - Лекции 5-6"
+      ]
+    },
+    {
+      "batch_id": "batch-11",
+      "duration_minutes": 182.3,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-11.json",
+      "titles": [
+        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "batch-12",
+      "duration_minutes": 179.7,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-12.json",
+      "titles": [
+        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "batch-13",
+      "duration_minutes": 178.7,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-13.json",
+      "titles": [
+        "HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4"
+      ]
+    },
+    {
+      "batch_id": "batch-14",
+      "duration_minutes": 176.0,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-14.json",
+      "titles": [
+        "HSE - Продуктовая аналитика - Записи лекций - Лекции 1-2"
+      ]
+    },
+    {
+      "batch_id": "batch-15",
+      "duration_minutes": 175.3,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-15.json",
+      "titles": [
+        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "batch-16",
+      "duration_minutes": 171.5,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-16.json",
+      "titles": [
+        "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Запись лекции 2. Культура и команда стартапа"
+      ]
+    },
+    {
+      "batch_id": "batch-17",
+      "duration_minutes": 168.7,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-17.json",
+      "titles": [
+        "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Запись лекции 1"
+      ]
+    },
+    {
+      "batch_id": "batch-18",
+      "duration_minutes": 168.5,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-18.json",
+      "titles": [
+        "HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Запись лекции 4"
+      ]
+    },
+    {
+      "batch_id": "batch-19",
+      "duration_minutes": 165.6,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-19.json",
+      "titles": [
+        "HSE - Техноброкер - Записи лекций - Лекция 2"
+      ]
+    },
+    {
+      "batch_id": "batch-20",
+      "duration_minutes": 163.7,
+      "jobs_count": 1,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-20.json",
+      "titles": [
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3"
+      ]
+    },
+    {
+      "batch_id": "batch-21",
+      "duration_minutes": 238.7,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-21.json",
+      "titles": [
+        "HSE - Техноброкер - Записи семинаров - Семинар 3",
+        "HSE - Техноброкер - Записи лекций - Лекция 3"
+      ]
+    },
+    {
+      "batch_id": "batch-22",
+      "duration_minutes": 237.8,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-22.json",
+      "titles": [
+        "HSE - Техноброкер - Записи семинаров - Семинар 4",
+        "HSE - Техноброкер - Записи лекций - Лекция 4"
+      ]
+    },
+    {
+      "batch_id": "batch-23",
+      "duration_minutes": 237.0,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-23.json",
+      "titles": [
+        "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1",
+        "HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4"
+      ]
+    },
+    {
+      "batch_id": "batch-24",
+      "duration_minutes": 234.9,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-24.json",
+      "titles": [
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 2 (1 группа)",
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 2"
+      ]
+    },
+    {
+      "batch_id": "batch-25",
+      "duration_minutes": 222.2,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-25.json",
+      "titles": [
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (1 группа)",
+        "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "batch-26",
+      "duration_minutes": 184.6,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-26.json",
+      "titles": [
+        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2",
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "batch-27",
+      "duration_minutes": 179.1,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-27.json",
+      "titles": [
+        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 1. Гр 1",
+        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2"
+      ]
+    },
+    {
+      "batch_id": "batch-28",
+      "duration_minutes": 176.8,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-28.json",
+      "titles": [
+        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.1",
+        "HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 1"
+      ]
+    },
+    {
+      "batch_id": "batch-29",
+      "duration_minutes": 172.2,
+      "jobs_count": 2,
+      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-29.json",
+      "titles": [
+        "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 2",
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 5"
+      ]
+    }
+  ]
+}

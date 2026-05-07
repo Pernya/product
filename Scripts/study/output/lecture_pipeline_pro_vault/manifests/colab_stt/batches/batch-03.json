@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "batch-03",
+  "duration_minutes": 200.9,
+  "jobs": [
+    {
+      "job_id": "facfcc0324fc",
+      "route_id": "hse-413904-marketing-launch",
+      "provider": "hse",
+      "course_id": "413904",
+      "course_title": "Маркетинг и запуск цифровых продуктов",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (2 группа)",
+      "source": "https://kinescope.io/2rWarpjNtfLg78icoMAqsp",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-15 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (2 группа) - 3bb7ba00bed9.md",
+      "lecture_date": "2025-11-15",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 12051.985,
+      "duration_minutes": 200.9,
+      "remote_title": "Маркетинг и запуск ЦП Семинар 1 (2 группа) 15.11.25",
+      "warnings": [],
+      "priority_rank": 36
+    }
+  ]
+}

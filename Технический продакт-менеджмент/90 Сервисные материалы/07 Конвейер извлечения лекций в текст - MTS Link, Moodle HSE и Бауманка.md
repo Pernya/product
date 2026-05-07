@@ -46,6 +46,15 @@ related:
 - Для `MTS Link` notebook тоже полезен как fallback, но если URL отдаёт только shell-страницу, сначала нужен реальный media artifact или ручной export.
 - Для локального bulk intake в vault теперь есть `Scripts/study/lecture_pipeline_batch_vault.py`, который использует `lecture_pipeline_pro.py` как engine, берёт cookies из `Chrome Profile 9` для `HSE`, создаёт raw notes по доменам и оставляет `BMSTU MTS Link` в `inventory_only`, если прямого артефакта нет.
 
+## Гибридный режим: локальный intake + Colab для STT
+- Для длинного `Kinescope`-хвоста выгоднее не транскрибировать всё локально, а выносить `STT` в `Google Colab`.
+- Локальный bridge теперь такой:
+  - `Scripts/study/lecture_colab_stt_sync.py export` собирает оставшиеся `needs-stt-runtime` notes, сортирует их по длительности и пишет handoff-manifest в `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt`.
+  - `Scripts/study/build_lecture_stt_colab_retry_notebook.py` генерирует notebook `Scripts/study/lecture_kinescope_retry_colab.ipynb`.
+  - В Colab загружается `colab_stt_jobs_remaining.json` или один из `quickstart/quick-XX.json` / `batches/batch-XX.json`, после чего notebook сам скачивает `audio_only` поток из `Kinescope` и возвращает `colab_stt_results.zip`.
+  - Локально `Scripts/study/lecture_colab_stt_sync.py import --results-manifest ...` переписывает raw notes в vault и обновляет прогресс video-tail.
+- Для быстрого прогресса сначала используйте `quickstart`-manifest-ы: они отсортированы от коротких записей к более длинным.
+
 ## Канонический пайплайн
 ```plantuml
 @startuml

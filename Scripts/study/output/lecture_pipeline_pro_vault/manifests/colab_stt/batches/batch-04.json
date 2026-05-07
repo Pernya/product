@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "batch-04",
+  "duration_minutes": 194.2,
+  "jobs": [
+    {
+      "job_id": "2d76d722e493",
+      "route_id": "hse-442001-innovation-leadership",
+      "provider": "hse",
+      "course_id": "442001",
+      "course_title": "Инновационное лидерство",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Запись лекции",
+      "source": "https://kinescope.io/6zmWAzs9V4CSwGwCamHsLY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Запись лекции - cb78c405f74f.md",
+      "lecture_date": "2026-05-06",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 11649.694,
+      "duration_minutes": 194.2,
+      "remote_title": "Инвестиции и бизнес анализ _Инновационное лидерство от стартапа к корпорации 04.03",
+      "warnings": [],
+      "priority_rank": 35
+    }
+  ]
+}

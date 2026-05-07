@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-16",
+  "duration_minutes": 171.5,
+  "jobs": [
+    {
+      "job_id": "c8955f6c6de5",
+      "route_id": "hse-442001-innovation-leadership",
+      "provider": "hse",
+      "course_id": "442001",
+      "course_title": "Инновационное лидерство",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Запись лекции 2. Культура и команда стартапа",
+      "source": "https://kinescope.io/5FJ4xDJvoXXZWJXDH5Kpgp",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-04 - HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Запись лекции 2. Культура и команда ст - e0bc3ec5fdc9.md",
+      "lecture_date": "2026-02-04",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 10290.582,
+      "duration_minutes": 171.5,
+      "remote_title": "4 февраля 2026_Инновационное лидерство от стартапа к корпорации",
+      "warnings": [],
+      "priority_rank": 23
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-20",
+  "duration_minutes": 179.7,
+  "jobs": [
+    {
+      "job_id": "8c36c1d966da",
+      "route_id": "hse-442301-product-analytics",
+      "provider": "hse",
+      "course_id": "442301",
+      "course_title": "Продуктовая аналитика",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2",
+      "source": "https://kinescope.io/87abfogMhnDgb8uAF1Afce",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-10 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2 - e21ba1da7fde.md",
+      "lecture_date": "2026-03-10",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 10780.738,
+      "duration_minutes": 179.7,
+      "remote_title": "Продуктовая аналитика Семинар Гр2 10.03.2026",
+      "warnings": [],
+      "priority_rank": 27
+    }
+  ]
+}

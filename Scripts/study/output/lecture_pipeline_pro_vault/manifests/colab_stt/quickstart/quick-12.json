@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-12",
+  "duration_minutes": 163.7,
+  "jobs": [
+    {
+      "job_id": "2d63bce6e66f",
+      "route_id": "hse-413904-marketing-launch",
+      "provider": "hse",
+      "course_id": "413904",
+      "course_title": "Маркетинг и запуск цифровых продуктов",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3",
+      "source": "https://kinescope.io/uQc2u99ej9JYP8dySznn3b",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-29 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3 - b0dda30b3e8a.md",
+      "lecture_date": "2025-11-29",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 9822.291,
+      "duration_minutes": 163.7,
+      "remote_title": "Маркетинг и запуск ЦП Лекция 4-5 29.11.25",
+      "warnings": [],
+      "priority_rank": 19
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-24",
+  "duration_minutes": 184.3,
+  "jobs": [
+    {
+      "job_id": "f0b46561e41b",
+      "route_id": "hse-475724-digital-business-models",
+      "provider": "hse",
+      "course_id": "475724",
+      "course_title": "Цифровые бизнес-модели",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 3-4",
+      "source": "https://kinescope.io/0BDHDWyba4m15xE2xWf3zY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-22 - HSE - Цифровые бизнес-модели - Записи лекций - Лекции 3-4 - 6947be58a03d.md",
+      "lecture_date": "2026-04-22",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 11057.33,
+      "duration_minutes": 184.3,
+      "remote_title": "Цифровые бизнес-модели Лекция 22.04.2026 2026-04-22 18:04:10",
+      "warnings": [],
+      "priority_rank": 31
+    }
+  ]
+}

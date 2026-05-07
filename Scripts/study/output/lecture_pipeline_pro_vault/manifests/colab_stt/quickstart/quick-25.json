@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-25",
+  "duration_minutes": 188.9,
+  "jobs": [
+    {
+      "job_id": "917c41550cdd",
+      "route_id": "hse-442001-innovation-leadership",
+      "provider": "hse",
+      "course_id": "442001",
+      "course_title": "Инновационное лидерство",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Запись лекции 3",
+      "source": "https://kinescope.io/mC6TXaTF1Z2ZZy8wVEtJhZ",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-11 - HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Запись лекции 3 - d46497b009a1.md",
+      "lecture_date": "2026-02-11",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 11335.957,
+      "duration_minutes": 188.9,
+      "remote_title": "11.02.26 Культура и инструменты",
+      "warnings": [],
+      "priority_rank": 32
+    }
+  ]
+}

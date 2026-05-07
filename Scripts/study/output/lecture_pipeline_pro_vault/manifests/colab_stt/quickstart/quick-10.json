@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-10",
+  "duration_minutes": 146.7,
+  "jobs": [
+    {
+      "job_id": "9c2947b81734",
+      "route_id": "hse-441938-technobroker",
+      "provider": "hse",
+      "course_id": "441938",
+      "course_title": "Техноброкер",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Техноброкер - Записи лекций - Лекция 4",
+      "source": "https://kinescope.io/qLjaHUfHGEQrgWcSKn23wa",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-16 - HSE - Техноброкер - Записи лекций - Лекция 4 - 548a8acb83d3.md",
+      "lecture_date": "2026-02-16",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 8804.166,
+      "duration_minutes": 146.7,
+      "remote_title": "Запись Лекция Экономика и финансы",
+      "warnings": [],
+      "priority_rank": 17
+    }
+  ]
+}

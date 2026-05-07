@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-05-07T01:21:39+00:00",
+  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "batch_id": "quick-04",
+  "duration_minutes": 181.1,
+  "jobs": [
+    {
+      "job_id": "1a2f545fe656",
+      "route_id": "hse-475724-digital-business-models",
+      "provider": "hse",
+      "course_id": "475724",
+      "course_title": "Цифровые бизнес-модели",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2",
+      "source": "https://kinescope.io/2RDGkBsG4JUSDX4WH3ceAK",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-08 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2 - adb28304b279.md",
+      "lecture_date": "2026-04-08",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 5416.615,
+      "duration_minutes": 90.3,
+      "remote_title": "Цифровые бизнес-модели Семинар Группа 2. 08.04.2026",
+      "warnings": [],
+      "priority_rank": 7
+    },
+    {
+      "job_id": "ea6a44177bd1",
+      "route_id": "hse-475724-digital-business-models",
+      "provider": "hse",
+      "course_id": "475724",
+      "course_title": "Цифровые бизнес-модели",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2",
+      "source": "https://kinescope.io/pJfH8PHSrxnZhJnExDNYEV",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-29 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2 - 8113dff7b7b2.md",
+      "lecture_date": "2026-04-29",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 5450.618,
+      "duration_minutes": 90.8,
+      "remote_title": "Цифровые бизнес-модели. Семинар Гр2. 29.04.2026 2026-04-29 19:34:07",
+      "warnings": [],
+      "priority_rank": 8
+    }
+  ]
+}
