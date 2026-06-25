@@ -22,5 +22,6 @@
   "hints-plugin",
   "telegram-sync",
   "ics",
-  "obsidian-plantuml"
+  "obsidian-plantuml",
+  "smart-lookup"
 ]

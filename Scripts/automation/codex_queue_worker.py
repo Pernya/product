@@ -9,6 +9,7 @@ import re
 import signal
 import socket
 import subprocess
+import sys
 import tempfile
 import threading
 from dataclasses import dataclass
@@ -40,6 +41,8 @@ RESULTS_DIR = QUEUE_ROOT / "results"
 STATE_DIR = QUEUE_ROOT / "state"
 LOCKS_DIR = QUEUE_ROOT / "locks"
 LOGS_DIR = QUEUE_ROOT / "logs"
+PERSONAL_AUTOPILOT_BIN = SCRIPT_DIR / "personal_autopilot.py"
+TELEGRAM_CONTROL_PLANE_BIN = SCRIPT_DIR / "telegram_control_plane.py"
 
 TASK_FILE_RE = re.compile(r"^task-(?P<task_id>.+)\.json$")
 DEFAULT_CODEX_WORKDIR = Path.home() / ".codex" / "workspace_aliases" / "obsidian_vault"
@@ -335,6 +338,176 @@ def archive_invalid_task(path: Path, reason: str) -> None:
     logging.error("Moved invalid task %s to failed: %s", path.name, reason)
 
 
+def extract_autopilot_command(prompt: str) -> str | None:
+    command_re = re.compile(r"^/(start|done|block|snooze|drop)\s+ap-[A-Za-z0-9]+\s*$")
+    lines = [line.strip() for line in prompt.splitlines() if line.strip()]
+    for idx, line in enumerate(lines):
+        if line == "raw_text:" and idx + 1 < len(lines):
+            candidate = lines[idx + 1]
+            if command_re.match(candidate):
+                return candidate
+        if command_re.match(line):
+            return line
+    return None
+
+
+def extract_telegram_control_command(prompt: str) -> str | None:
+    command_re = re.compile(r"^/(scopes|digest\s+[A-Za-z0-9._-]+|search\s+[A-Za-z0-9._-]+\s+.+|capture\s+[A-Za-z0-9._-]+\s+\S+)\s*$", re.I)
+    lines = [line.strip() for line in prompt.splitlines() if line.strip()]
+    for idx, line in enumerate(lines):
+        if line == "raw_text:" and idx + 1 < len(lines):
+            candidate = lines[idx + 1]
+            if command_re.match(candidate):
+                return candidate
+        if command_re.match(line):
+            return line
+    return None
+
+
+def extract_telegram_meta(task: TaskEnvelope) -> dict[str, str]:
+    payload_meta = task.payload.get("telegram_meta") if isinstance(task.payload, dict) else {}
+    result = {
+        "chat_id": "",
+        "chat_type": "",
+        "message_id": "",
+        "message_thread_id": "",
+        "reply_to_message_id": "",
+    }
+    if isinstance(payload_meta, dict):
+        for key in result:
+            result[key] = str(payload_meta.get(key, "") or "")
+        if any(result.values()):
+            return result
+    for line in task.prompt.splitlines():
+        if ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        key = key.strip()
+        value = value.strip()
+        if key == "telegram_chat_id":
+            result["chat_id"] = value
+        elif key == "telegram_chat_type":
+            result["chat_type"] = value
+        elif key == "telegram_message_id":
+            result["message_id"] = value
+        elif key == "telegram_message_thread_id":
+            result["message_thread_id"] = value
+        elif key == "telegram_reply_to_message_id":
+            result["reply_to_message_id"] = value
+    return result
+
+
+def allowed_command_chat_id() -> str:
+    return (
+        os.getenv("AUTOPILOT_TELEGRAM_FORUM_CHAT_ID", "").strip()
+        or os.getenv("AUTOPILOT_TELEGRAM_CHAT_ID", "").strip()
+        or os.getenv("TELEGRAM_ALLOWED_USER_ID", "").strip()
+    )
+
+
+def command_from_allowed_chat(task: TaskEnvelope) -> bool:
+    allowed_chat = allowed_command_chat_id()
+    if not allowed_chat:
+        return True
+    meta = extract_telegram_meta(task)
+    return meta.get("chat_id", "") == allowed_chat
+
+
+def run_autopilot_command(task: TaskEnvelope, command_text: str) -> CodexRunResult:
+    started_at = utc_now()
+    cmd = [
+        sys.executable,
+        str(PERSONAL_AUTOPILOT_BIN),
+        "handle-command",
+        command_text,
+    ]
+    result = subprocess.run(
+        cmd,
+        cwd=CODEX_WORKDIR,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    final_message = result.stdout.strip()
+    return CodexRunResult(
+        command=cmd,
+        exit_code=result.returncode,
+        final_message=final_message,
+        stdout=result.stdout,
+        stderr=result.stderr,
+        started_at=started_at,
+        finished_at=utc_now(),
+    )
+
+
+def run_telegram_control_command(task: TaskEnvelope, command_text: str) -> CodexRunResult:
+    started_at = utc_now()
+    cmd = [
+        sys.executable,
+        str(TELEGRAM_CONTROL_PLANE_BIN),
+        "handle-command",
+        command_text,
+    ]
+    result = subprocess.run(
+        cmd,
+        cwd=CODEX_WORKDIR,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    final_message = result.stdout.strip()
+    return CodexRunResult(
+        command=cmd,
+        exit_code=result.returncode,
+        final_message=final_message,
+        stdout=result.stdout,
+        stderr=result.stderr,
+        started_at=started_at,
+        finished_at=utc_now(),
+    )
+
+
+def reply_text_from_result(result: CodexRunResult) -> str:
+    try:
+        payload = json.loads(result.final_message or "{}")
+    except json.JSONDecodeError:
+        payload = {}
+    if isinstance(payload, dict):
+        if payload.get("reply_text"):
+            return str(payload["reply_text"])
+        if payload.get("task_id") and payload.get("status"):
+            return f"{payload['task_id']} -> {payload['status']}"
+        if payload.get("error") and payload.get("message"):
+            return f"{payload['error']}: {payload['message']}"
+    if result.exit_code == 0 and result.final_message:
+        return result.final_message[:1200]
+    if result.stderr.strip():
+        return f"command failed: {result.stderr.strip()[:800]}"
+    return "command finished"
+
+
+def reply_via_telegram(meta: dict[str, str], text: str) -> None:
+    chat_id = meta.get("chat_id", "").strip()
+    if not chat_id or not text.strip():
+        return
+    cmd = [
+        sys.executable,
+        str(TELEGRAM_CONTROL_PLANE_BIN),
+        "reply",
+        "--chat-id",
+        chat_id,
+        "--text",
+        text,
+    ]
+    if meta.get("message_id"):
+        cmd.extend(["--reply-to-message-id", meta["message_id"]])
+    if meta.get("message_thread_id"):
+        cmd.extend(["--message-thread-id", meta["message_thread_id"]])
+    subprocess.run(cmd, cwd=CODEX_WORKDIR, capture_output=True, text=True, timeout=120, check=False)
+
+
 def run_codex(task: TaskEnvelope) -> CodexRunResult:
     started_at = utc_now()
     with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as handle:
@@ -455,7 +628,16 @@ def process_task_file(path: Path) -> None:
         processing_path = move_task_file(path, PROCESSING_DIR, task)
         task = TaskEnvelope(**{**task.__dict__, "path": processing_path})
 
-        result = run_codex(task)
+        autopilot_command = extract_autopilot_command(task.prompt) if command_from_allowed_chat(task) else None
+        telegram_control_command = extract_telegram_control_command(task.prompt) if command_from_allowed_chat(task) else None
+        if autopilot_command:
+            result = run_autopilot_command(task, autopilot_command)
+            reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
+        elif telegram_control_command:
+            result = run_telegram_control_command(task, telegram_control_command)
+            reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
+        else:
+            result = run_codex(task)
         result_file = write_result(
             task,
             result,

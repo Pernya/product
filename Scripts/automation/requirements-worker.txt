@@ -1,3 +1,7 @@
 watchdog>=6,<7
 browser-cookie3>=0.20,<0.21
 tomli>=2.0,<3
+requests>=2.31,<3
+PyYAML>=6,<7
+telethon>=1.36,<2
+tgcrypto>=1.2,<2

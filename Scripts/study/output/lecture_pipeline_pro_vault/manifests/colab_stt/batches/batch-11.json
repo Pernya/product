@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "batch-11",
   "duration_minutes": 182.3,
@@ -23,7 +23,7 @@
       "duration_minutes": 182.3,
       "remote_title": "Продуктовая аналитика Семинар Гр2 03.03.2026",
       "warnings": [],
-      "priority_rank": 27
+      "priority_rank": 20
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "batch-22",
   "duration_minutes": 237.0,
@@ -17,13 +17,13 @@
       "source": "https://kinescope.io/fL6XsR8GTnUavhzzkZy1kB",
       "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-27 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1 - b9c5dd9b496f.md",
       "lecture_date": "2026-04-27",
-      "current_transcript_status": "needs-stt-runtime",
+      "current_transcript_status": "failed",
       "existing_artifact_path": "",
       "duration_seconds": 5631.532,
       "duration_minutes": 93.9,
       "remote_title": "Разработка программного обеспечения. Семинар Гр1. 27.04.2026 2026-04-27 19:34:11",
       "warnings": [],
-      "priority_rank": 11
+      "priority_rank": 5
     },
     {
       "job_id": "f8d5ad8307df",
@@ -44,7 +44,7 @@
       "duration_minutes": 143.2,
       "remote_title": "Продуктовая аналитика. Лекция. 07.02.2026",
       "warnings": [],
-      "priority_rank": 16
+      "priority_rank": 9
     }
   ]
 }

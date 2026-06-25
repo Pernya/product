@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "quick-09",
-  "duration_minutes": 143.2,
+  "duration_minutes": 163.7,
   "jobs": [
     {
-      "job_id": "f8d5ad8307df",
-      "route_id": "hse-442301-product-analytics",
+      "job_id": "2d63bce6e66f",
+      "route_id": "hse-413904-marketing-launch",
       "provider": "hse",
-      "course_id": "442301",
-      "course_title": "Продуктовая аналитика",
+      "course_id": "413904",
+      "course_title": "Маркетинг и запуск цифровых продуктов",
       "domain_name": "Продуктовая аналитика и бизнес-анализ",
       "domain_slug": "product-analytics",
       "platform": "kinescope",
-      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4",
-      "source": "https://kinescope.io/j151AzCQn6j5t7HRWnDJqs",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2036/02/2036-02-07 - HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4 - 65c7b1a09dc2.md",
-      "lecture_date": "2036-02-07",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3",
+      "source": "https://kinescope.io/uQc2u99ej9JYP8dySznn3b",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-29 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3 - b0dda30b3e8a.md",
+      "lecture_date": "2025-11-29",
       "current_transcript_status": "needs-stt-runtime",
       "existing_artifact_path": "",
-      "duration_seconds": 8589.125,
-      "duration_minutes": 143.2,
-      "remote_title": "Продуктовая аналитика. Лекция. 07.02.2026",
+      "duration_seconds": 9822.291,
+      "duration_minutes": 163.7,
+      "remote_title": "Маркетинг и запуск ЦП Лекция 4-5 29.11.25",
       "warnings": [],
-      "priority_rank": 16
+      "priority_rank": 12
     }
   ]
 }

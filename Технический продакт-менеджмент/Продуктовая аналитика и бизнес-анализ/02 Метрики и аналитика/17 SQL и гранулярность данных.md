@@ -7,6 +7,9 @@ learning_stage: advanced
 pm_value: high
 status: active
 mastery: understood
+canonical_role: deep-dive
+canonical_target:
+- "14 SQL, события и корректность данных"
 tags:
 - technical-product-management
 - product-analytics
@@ -27,6 +30,9 @@ completion_state_auto: not-started
 
 > [!summary]
 > Стратегические решения, принятые на основе некорректных данных, стоят дорого. Главная причина аналитических катастроф — непонимание гранулярности: что именно представляет одна строка в таблице.
+
+> [!info]
+> Эта заметка оставлена как deep-dive по `grain`, fan-out и DWH-моделированию. Канонический вход в тему данных для продуктовой аналитики: [[14 SQL, события и корректность данных]].
 
 ---
 

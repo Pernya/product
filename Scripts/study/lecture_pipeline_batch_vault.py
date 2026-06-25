@@ -61,6 +61,8 @@ class RouteConfig:
     skip_filing: bool = False
     tags: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
+    sync_mode: str = "course"
+    course_ref: str = ""
 
 
 @dataclass
@@ -126,6 +128,8 @@ def load_route_configs(config_path: Path, vault_root: Path) -> tuple[dict[str, A
             skip_filing=bool(item.get("skip_filing", False)),
             tags=list(item.get("tags", [])),
             sources=list(item.get("sources", [])),
+            sync_mode=clean_whitespace(item.get("sync_mode", "course")) or "course",
+            course_ref=clean_whitespace(item.get("course_ref", "")),
         )
         for item in payload.get("hse", {}).get("routes", [])
     ]
@@ -145,6 +149,8 @@ def load_route_configs(config_path: Path, vault_root: Path) -> tuple[dict[str, A
             skip_filing=bool(item.get("skip_filing", False)),
             tags=list(item.get("tags", [])),
             sources=list(item.get("sources", [])),
+            sync_mode=clean_whitespace(item.get("sync_mode", "course")) or "course",
+            course_ref=clean_whitespace(item.get("course_ref", "")),
         )
         for item in payload.get("bmstu", {}).get("routes", [])
     ]

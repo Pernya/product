@@ -1,9 +1,30 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "batch-25",
-  "duration_minutes": 184.6,
+  "duration_minutes": 181.1,
   "jobs": [
+    {
+      "job_id": "1a2f545fe656",
+      "route_id": "hse-475724-digital-business-models",
+      "provider": "hse",
+      "course_id": "475724",
+      "course_title": "Цифровые бизнес-модели",
+      "domain_name": "Продуктовая аналитика и бизнес-анализ",
+      "domain_slug": "product-analytics",
+      "platform": "kinescope",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2",
+      "source": "https://kinescope.io/2RDGkBsG4JUSDX4WH3ceAK",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-08 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2 - adb28304b279.md",
+      "lecture_date": "2026-04-08",
+      "current_transcript_status": "needs-stt-runtime",
+      "existing_artifact_path": "",
+      "duration_seconds": 5416.615,
+      "duration_minutes": 90.3,
+      "remote_title": "Цифровые бизнес-модели Семинар Группа 2. 08.04.2026",
+      "warnings": [],
+      "priority_rank": 1
+    },
     {
       "job_id": "ea6a44177bd1",
       "route_id": "hse-475724-digital-business-models",
@@ -17,34 +38,13 @@
       "source": "https://kinescope.io/pJfH8PHSrxnZhJnExDNYEV",
       "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-29 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2 - 8113dff7b7b2.md",
       "lecture_date": "2026-04-29",
-      "current_transcript_status": "needs-stt-runtime",
-      "existing_artifact_path": "",
+      "current_transcript_status": "formatted",
+      "existing_artifact_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/downloads/kinescope-io/8113dff7b7b2/цифровые-бизнес-модели-семинар-гр2-29-04-2026-2026-04-29-19-34-07-audio.m4a",
       "duration_seconds": 5450.618,
       "duration_minutes": 90.8,
       "remote_title": "Цифровые бизнес-модели. Семинар Гр2. 29.04.2026 2026-04-29 19:34:07",
       "warnings": [],
-      "priority_rank": 8
-    },
-    {
-      "job_id": "97d498c914da",
-      "route_id": "hse-413904-marketing-launch",
-      "provider": "hse",
-      "course_id": "413904",
-      "course_title": "Маркетинг и запуск цифровых продуктов",
-      "domain_name": "Продуктовая аналитика и бизнес-анализ",
-      "domain_slug": "product-analytics",
-      "platform": "kinescope",
-      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа)",
-      "source": "https://kinescope.io/jtRRFMigZpwz8eeFF4CySh",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-06 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа) - f0a8508c107b.md",
-      "lecture_date": "2025-12-06",
-      "current_transcript_status": "needs-stt-runtime",
-      "existing_artifact_path": "",
-      "duration_seconds": 5622.652,
-      "duration_minutes": 93.7,
-      "remote_title": "Маркетинг и запуск ЦП Семинар 3 -1 группа- 06.12.25",
-      "warnings": [],
-      "priority_rank": 10
+      "priority_rank": 2
     }
   ]
 }

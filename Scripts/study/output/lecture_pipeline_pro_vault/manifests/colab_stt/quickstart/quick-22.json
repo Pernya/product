@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "quick-22",
-  "duration_minutes": 184.2,
+  "duration_minutes": 189.8,
   "jobs": [
     {
-      "job_id": "926f4af0ac24",
-      "route_id": "hse-442301-product-analytics",
+      "job_id": "99213032ff5a",
+      "route_id": "hse-475724-digital-business-models",
       "provider": "hse",
-      "course_id": "442301",
-      "course_title": "Продуктовая аналитика",
+      "course_id": "475724",
+      "course_title": "Цифровые бизнес-модели",
       "domain_name": "Продуктовая аналитика и бизнес-анализ",
       "domain_slug": "product-analytics",
       "platform": "kinescope",
-      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 1",
-      "source": "https://kinescope.io/dgTVcqsikoMxuN3mPmTdQm",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-20 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 1 - 5944d3da6917.md",
-      "lecture_date": "2026-02-20",
+      "title": "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 1-2",
+      "source": "https://kinescope.io/mzYLSFw4bjhwb4yHvV5aLZ",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-02 - HSE - Цифровые бизнес-модели - Записи лекций - Лекции 1-2 - af22c5e8f568.md",
+      "lecture_date": "2026-04-02",
       "current_transcript_status": "needs-stt-runtime",
       "existing_artifact_path": "",
-      "duration_seconds": 11054.322,
-      "duration_minutes": 184.2,
-      "remote_title": "Продуктовая аналитика Семинар Гр1 20.02.2026",
+      "duration_seconds": 11389.534,
+      "duration_minutes": 189.8,
+      "remote_title": "Цифровые бизнес-модели Лекция. 02.04.2026",
       "warnings": [],
-      "priority_rank": 29
+      "priority_rank": 25
     }
   ]
 }

@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pernya//Personal Autopilot//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Autopilot
+BEGIN:VEVENT
+UID:autopilot-ap-679ec18d2f14
+DTSTAMP:20260522T175648Z
+DTSTART:20260523T060000Z
+DTEND:20260523T064500Z
+SUMMARY:[Autopilot] HSE: Совершенствование архитектуры предприятия — найти source и материал
+DESCRIPTION:calendar_event_id: autopilot-ap-679ec18d2f14
+END:VEVENT
+BEGIN:VEVENT
+UID:autopilot-ap-fb7d2d40f2c4
+DTSTAMP:20260522T175648Z
+DTSTART:20260523T070000Z
+DTEND:20260523T074500Z
+SUMMARY:[Autopilot] HSE: Модели упр ЦП — найти source и материал
+DESCRIPTION:calendar_event_id: autopilot-ap-fb7d2d40f2c4
+END:VEVENT
+BEGIN:VEVENT
+UID:autopilot-ap-0a79a9424ac4
+DTSTAMP:20260522T175648Z
+DTSTART:20260523T080000Z
+DTEND:20260523T084500Z
+SUMMARY:[Autopilot] HSE: Продуктовая аналитика — Домашнее задание - Задание 1-2
+DESCRIPTION:calendar_event_id: autopilot-ap-0a79a9424ac4
+END:VEVENT
+END:VCALENDAR

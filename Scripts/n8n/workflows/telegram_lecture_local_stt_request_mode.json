@@ -1,0 +1,350 @@
+{
+  "name": "Telegram Lecture Local STT Request Mode",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "description": "Docker-safe Telegram ingress for local lecture STT: write request JSON into /automation/local_stt_requests/inbox and let the macOS host consume it."
+  },
+  "nodes": [
+    {
+      "id": "telegram-trigger",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        120
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "normalize-telegram-update",
+      "name": "Normalize Telegram Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -500,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const msg = $json.message ?? {};\nconst chat = msg.chat ?? {};\nconst from = msg.from ?? {};\nconst text = (msg.text ?? msg.caption ?? '').trim();\nconst scope = (chat.type ?? 'unknown') === 'private' ? 'dm' : 'supergroup';\n\nreturn {\n  json: {\n    telegram_message_id: String(msg.message_id ?? ''),\n    telegram_chat_id: String(chat.id ?? ''),\n    telegram_user_id: String(from.id ?? ''),\n    telegram_username: from.username ?? '',\n    telegram_scope: scope,\n    raw_text: text,\n    message_date: msg.date ?? Math.floor(Date.now() / 1000)\n  }\n};"
+      }
+    },
+    {
+      "id": "allowed-sender-and-chat",
+      "name": "Allowed Sender And Chat",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "combineOperation": "all",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.telegram_user_id === '7109119832' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.telegram_chat_id === '-1003844098030' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lecture-stt-intent",
+      "name": "Lecture STT Intent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        20,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "combineOperation": "all",
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ /^\\/lecture-stt\\b/i.test($json.raw_text || '') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "build-local-stt-request",
+      "name": "Build Local STT Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "function safeId(value) {\n  return String(value || '')\n    .replace(/[^\\p{L}\\p{N}._-]+/gu, '_')\n    .replace(/^-+/, 'neg_')\n    .slice(0, 80) || 'id';\n}\n\nconst raw = ($json.raw_text || '').trim();\nconst tokens = raw.split(/\\s+/).filter(Boolean);\nconst args = tokens.slice(1);\n\nlet batchType = 'quick';\nlet model = 'small';\nlet language = 'ru';\nlet maxTasks = 1;\n\nfor (const token of args) {\n  const low = token.toLowerCase();\n  if (low === 'quick' || low === 'balanced') {\n    batchType = low;\n    continue;\n  }\n  if (low.startsWith('model=')) {\n    model = token.split('=', 2)[1] || model;\n    continue;\n  }\n  if (low.startsWith('lang=')) {\n    language = token.split('=', 2)[1] || language;\n    continue;\n  }\n  if (low.startsWith('max=')) {\n    const parsed = Number(token.split('=', 2)[1]);\n    if (Number.isFinite(parsed) && parsed > 0) {\n      maxTasks = Math.min(5, Math.floor(parsed));\n    }\n  }\n}\n\nconst ts = new Date(($json.message_date || Math.floor(Date.now() / 1000)) * 1000);\nconst iso = ts.toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nconst compact = iso.replace(/:/g, '-');\nconst requestId = `lecture-stt-${compact}_${safeId($json.telegram_chat_id)}_${safeId($json.telegram_message_id)}`;\nconst queueRoot = '/automation/local_stt_requests';\n\nconst request = {\n  request_id: requestId,\n  created_at: iso,\n  source: 'docker-n8n',\n  action: 'run_next_batch',\n  batch_type: batchType,\n  batch_manifest: '',\n  model,\n  language,\n  device: 'cpu',\n  compute_type: 'int8',\n  max_tasks: maxTasks,\n};\n\nreturn {\n  json: {\n    ...$json,\n    request_id: requestId,\n    batch_type: batchType,\n    model,\n    language,\n    max_tasks: maxTasks,\n    request_path_tmp: `${queueRoot}/inbox/request-${requestId}.tmp`,\n    request_path_json: `${queueRoot}/inbox/request-${requestId}.json`,\n    request_json: JSON.stringify(request, null, 2) + '\\n',\n  }\n};"
+      }
+    },
+    {
+      "id": "convert-request-json-to-file",
+      "name": "Convert Request JSON To File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        120
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "request_json",
+        "binaryPropertyName": "data",
+        "options": {
+          "encoding": "utf8",
+          "fileName": "={{`request-${$json.request_id}.tmp`}}"
+        }
+      }
+    },
+    {
+      "id": "merge-request-context",
+      "name": "Merge Request Context",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        840,
+        120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 2,
+        "options": {}
+      }
+    },
+    {
+      "id": "write-request-tmp",
+      "name": "Write Request Tmp",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        120
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{$json.request_path_tmp}}",
+        "dataPropertyName": "data",
+        "options": {}
+      }
+    },
+    {
+      "id": "atomic-rename-request-tmp-to-json",
+      "name": "Atomic Rename Request Tmp To Json",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        120
+      ],
+      "parameters": {
+        "command": "=/bin/sh -lc 'mkdir -p /automation/local_stt_requests/inbox && mv \"{{$json.request_path_tmp}}\" \"{{$json.request_path_json}}\"'"
+      }
+    },
+    {
+      "id": "merge-request-ack-context",
+      "name": "Merge Request Ack Context",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1680,
+        120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 2,
+        "options": {}
+      }
+    },
+    {
+      "id": "ack-local-stt-request",
+      "name": "Ack Local STT Request",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        1960,
+        120
+      ],
+      "parameters": {
+        "operation": "sendMessage",
+        "chatId": "={{$json.telegram_chat_id}}",
+        "text": "=Lecture STT request queued:\\n{{$json.request_id}}\\nbatch={{$json.batch_type}} model={{$json.model}} lang={{$json.language}} max={{$json.max_tasks}}",
+        "additionalFields": {}
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Telegram Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Telegram Update": {
+      "main": [
+        [
+          {
+            "node": "Allowed Sender And Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Allowed Sender And Chat": {
+      "main": [
+        [
+          {
+            "node": "Lecture STT Intent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Lecture STT Intent": {
+      "main": [
+        [
+          {
+            "node": "Build Local STT Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Request Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Build Local STT Request": {
+      "main": [
+        [
+          {
+            "node": "Convert Request JSON To File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Request JSON To File": {
+      "main": [
+        [
+          {
+            "node": "Merge Request Context",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Request Context": {
+      "main": [
+        [
+          {
+            "node": "Write Request Tmp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Request Tmp": {
+      "main": [
+        [
+          {
+            "node": "Atomic Rename Request Tmp To Json",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Request Ack Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atomic Rename Request Tmp To Json": {
+      "main": [
+        [
+          {
+            "node": "Merge Request Ack Context",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Request Ack Context": {
+      "main": [
+        [
+          {
+            "node": "Ack Local STT Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

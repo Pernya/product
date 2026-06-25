@@ -1,53 +1,9 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "batch-20",
-  "duration_minutes": 238.7,
+  "duration_minutes": 155.2,
   "jobs": [
-    {
-      "job_id": "8c36c1d966da",
-      "route_id": "hse-442301-product-analytics",
-      "provider": "hse",
-      "course_id": "442301",
-      "course_title": "Продуктовая аналитика",
-      "domain_name": "Продуктовая аналитика и бизнес-анализ",
-      "domain_slug": "product-analytics",
-      "platform": "kinescope",
-      "title": "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2",
-      "source": "https://kinescope.io/87abfogMhnDgb8uAF1Afce",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-10 - HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2 - e21ba1da7fde.md",
-      "lecture_date": "2026-03-10",
-      "current_transcript_status": "needs-stt-runtime",
-      "existing_artifact_path": "",
-      "duration_seconds": 0.0,
-      "duration_minutes": 0.0,
-      "remote_title": "",
-      "warnings": [
-        "metadata fetch failed: RuntimeError: curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n"
-      ],
-      "priority_rank": 38
-    },
-    {
-      "job_id": "2a8dca4ffd6b",
-      "route_id": "hse-441938-technobroker",
-      "provider": "hse",
-      "course_id": "441938",
-      "course_title": "Техноброкер",
-      "domain_name": "Продуктовая аналитика и бизнес-анализ",
-      "domain_slug": "product-analytics",
-      "platform": "kinescope",
-      "title": "HSE - Техноброкер - Записи семинаров - Семинар 3",
-      "source": "https://kinescope.io/tQzipSyi9QkvuZStPehcUS",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-01 - HSE - Техноброкер - Записи семинаров - Семинар 3 - f9899c90ef78.md",
-      "lecture_date": "2026-02-01",
-      "current_transcript_status": "needs-stt-runtime",
-      "existing_artifact_path": "",
-      "duration_seconds": 5009.999,
-      "duration_minutes": 83.5,
-      "remote_title": "Запись Техноброкер Семинар 3",
-      "warnings": [],
-      "priority_rank": 1
-    },
     {
       "job_id": "0e9d0f30ec84",
       "route_id": "hse-441938-technobroker",
@@ -67,7 +23,7 @@
       "duration_minutes": 155.2,
       "remote_title": "Лекция 3. 02.02.26",
       "warnings": [],
-      "priority_rank": 18
+      "priority_rank": 11
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-05-22T20:56:48+03:00",
+  "dry_run": true,
+  "phase": "evening",
+  "selected_tasks": [
+    {
+      "task_id": "ap-0a79a9424ac4",
+      "title": "HSE: Продуктовая аналитика — Домашнее задание - Задание 1-2",
+      "origin": "hse-assignment",
+      "deadline_at": "",
+      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - hse-продуктовая-аналитика-домашнее-задание---задание-1-2 - ap-0a79a9424ac4.md"
+    },
+    {
+      "task_id": "ap-679ec18d2f14",
+      "title": "HSE: Совершенствование архитектуры предприятия — найти source и материал",
+      "origin": "hse-assignment",
+      "deadline_at": "2026-05-23T09:25+03:00",
+      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - hse-совершенствование-архитектуры-предприятия-найти-sour - ap-679ec18d2f14.md"
+    },
+    {
+      "task_id": "ap-fb7d2d40f2c4",
+      "title": "HSE: Модели упр ЦП — найти source и материал",
+      "origin": "hse-assignment",
+      "deadline_at": "2026-05-21T19:35+03:00",
+      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - hse-модели-упр-цп-найти-source-и-материал - ap-fb7d2d40f2c4.md"
+    }
+  ],
+  "suppressed_reviews": [
+    "Review: 04 Python-библиотеки для анализа данных и ML",
+    "Review: 06 Подготовка выборки и качество данных"
+  ],
+  "stale": [],
+  "demoted": [],
+  "telegram": {
+    "status": "skipped",
+    "reason": "already-sent",
+    "phase": "evening"
+  },
+  "telegram_commands": [
+    {
+      "status": "webhook-mode",
+      "reason": "https://n8n.pernyaev.ru/webhook/9be4c94b-1f50-4d75-ab90-96014ab0c3d4/webhook"
+    }
+  ],
+  "telegram_signal_candidates": [],
+  "calendar": {
+    "status": "calendar",
+    "ics_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/calendar/personal_autopilot.ics",
+    "messages": []
+  },
+  "service_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации.md",
+  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-05-22.md",
+  "weekly_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/weekly/2026-W21.md"
+}

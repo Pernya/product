@@ -38,6 +38,39 @@ completion_state_auto: not-started
 > [!summary]
 > Формат этой заметки: `ситуация -> команда -> зачем`. Используй её как быструю колоду повторения перед работой или интервью.
 
+## Схема выбора команды
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Проблема /\nвопрос" as Problem
+rectangle "Bash:\nlogs / files /\nconfig" as Bash
+rectangle "Docker Compose:\nlocal stack /\nservice status" as Docker
+rectangle "SQL / DB ops:\naccess / migrations /\nschema" as SQL
+rectangle "kubectl:\ncluster / pods /\nrollout" as K8s
+rectangle "Сигнал успеха /\nследующий шаг" as Signal
+
+Problem --> Bash
+Problem --> Docker
+Problem --> SQL
+Problem --> K8s
+Bash --> Signal
+Docker --> Signal
+SQL --> Signal
+K8s --> Signal
+@enduml
+```
+
 ## Bash
 - Нужно найти ошибки в логах -> `grep -i "error" postgresql.log` -> быстро выделить проблемные строки.
 - Нужно посмотреть последние события -> `tail -n 5 postgresql.log` -> увидеть свежий контекст.

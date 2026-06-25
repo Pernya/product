@@ -32,6 +32,34 @@ completion_state_auto: not-started
 > [!summary]
 > Практика приоритизации начинается не с формулы, а с правильной постановки контекста: на какой стадии находится инициатива, что мы знаем и что ограничивает систему. Ниже — набор типовых ситуаций, в которых важен не только score, но и логика выбора.
 
+## Схема разбора backlog-решения
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "Тип задачи /\nstage of certainty" as Type
+rectangle "Metric driver /\npain / value" as Driver
+rectangle "Constraint /\nbottleneck /\nrisk" as Constraint
+rectangle "Framework choice:\nRICE / WSJF /\nKano / discovery first" as Framework
+rectangle "Sequencing /\nbacklog action" as Sequence
+
+Type --> Driver
+Driver --> Constraint
+Constraint --> Framework
+Framework --> Sequence
+@enduml
+```
+
 ## Как работать с кейсами
 На каждый кейс полезно отвечать в одном и том же порядке:
 1. Что это за тип задачи?

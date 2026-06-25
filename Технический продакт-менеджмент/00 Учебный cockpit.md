@@ -1,0 +1,110 @@
+---
+title: "00 Учебный cockpit"
+kind: "index"
+domain: "vault"
+status: "active"
+tags:
+  - technical-product-management
+  - dashboard
+  - study-system
+  - cockpit
+---
+
+# 00 Учебный cockpit
+
+> [!summary]
+> Это первый экран для учёбы. Его задача простая: показать, что делать дальше, где повторять, что разобрать из новых материалов и где проверить синхронизацию лекций.
+
+## Быстрый цикл
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "1. Intake:\nновые лекции,\nматериалы, raw notes" as Intake
+rectangle "2. Filing:\nположить в домен\nи связать с картой" as Filing
+rectangle "3. Study:\nпрочитать\nи понять" as Study
+rectangle "4. Practice:\nзадача, кейс,\nвопросы" as Practice
+rectangle "5. Review:\nкарточки и\nnote review" as Review
+rectangle "6. Mastery:\nread + practice +\nSR interval >= 21" as Mastery
+
+Intake --> Filing
+Filing --> Study
+Study --> Practice
+Practice --> Review
+Review --> Mastery
+Review --> Study : если ответ расплылся
+@enduml
+```
+
+## Что открыть сейчас
+
+- [[Технический продакт-менеджмент/_bases/Учебный pipeline.base|Учебный pipeline.base]] - очереди по чтению, практике, карточкам и intake.
+- [[Технический продакт-менеджмент/_bases/Повторение и mastery.base|Повторение и mastery.base]] - текущий mastery по notes и колодам.
+- [[Технический продакт-менеджмент/00 Учебный Roadmap (Kanban)|Учебный Roadmap]] - крупный план обучения.
+- [[Технический продакт-менеджмент/90 Сервисные материалы/98 Синхронизация лекций и источников|Синхронизация лекций и источников]] - где искать материалы и что нужно для входа.
+- [[Технический продакт-менеджмент/90 Сервисные материалы/97 Аудит UX vault и учебного pipeline|Аудит UX vault и учебного pipeline]] - что улучшено и что осталось.
+
+## Очередь чтения
+
+```dataview
+TABLE domain AS "Домен", module AS "Модуль", completion_state_auto AS "Статус", review_interval_days AS "SR"
+FROM "Технический продакт-менеджмент"
+WHERE contains(file.tags, "review")
+  AND !contains(file.tags, "flashcards")
+  AND completion_state_auto
+  AND completion_state_auto != "mastered"
+SORT choice(completion_state_auto = "not-started", 0, choice(completion_state_auto = "read", 1, choice(completion_state_auto = "practiced", 2, 3))) ASC, file.mtime DESC
+LIMIT 12
+```
+
+## Практика без закрепления
+
+```dataview
+TABLE domain AS "Домен", module AS "Модуль", study_read AS "Прочитал", study_practiced AS "Практика"
+FROM "Технический продакт-менеджмент"
+WHERE contains(file.tags, "review")
+  AND !contains(file.tags, "flashcards")
+  AND study_read = true
+  AND study_practiced = false
+SORT file.mtime DESC
+LIMIT 12
+```
+
+## Карточки
+
+```dataview
+TABLE domain AS "Домен", review_group AS "Группа", cards_total AS "Карточек"
+FROM "Технический продакт-менеджмент"
+WHERE contains(file.tags, "flashcards")
+SORT file.mtime DESC
+LIMIT 12
+```
+
+## Новые материалы на разбор
+
+```dataview
+TABLE course AS "Курс", source_platform AS "Платформа", transcript_status AS "Текст", date_created AS "Добавлено"
+FROM "Технический продакт-менеджмент"
+WHERE kind = "capture"
+SORT file.mtime DESC
+LIMIT 12
+```
+
+## Как пользоваться
+
+- Если есть новая лекция или raw note - сначала понять, есть ли уже каноническая note.
+- Если канонической note нет - создать или расширить её в доменной папке.
+- После чтения поставить `study_read: true`.
+- После задачи, кейса или пересказа поставить `study_practiced: true`.
+- После этого повторять через Spaced Repetition до `completion_state_auto: mastered`.
+

@@ -36,6 +36,35 @@ completion_state_auto: not-started
 > [!summary]
 > Эта заметка тренирует не программирование, а чтение кода. Формат: `файл/зона -> что там искать -> зачем это важно продукту`.
 
+## Схема runtime-flow чтения кода
+
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F172A
+  FontColor #0F172A
+}
+
+rectangle "API routes /\nentry points" as API
+rectangle "Business logic /\nuse cases" as Logic
+rectangle "DB / events /\nexternal effects" as SideEffects
+rectangle "Workers /\nasync processing" as Workers
+rectangle "Scripts /\nops / deploy /\ndocs" as Scripts
+
+API --> Logic
+Logic --> SideEffects
+SideEffects --> Workers
+Scripts --> API
+Scripts --> Workers
+@enduml
+```
+
 ## API layer
 - `routes_auth.py` -> register/login/logout/refresh -> auth funnel и user lifecycle.
 - `routes_products.py` -> search/get product/view/reviews -> каталог и discovery.

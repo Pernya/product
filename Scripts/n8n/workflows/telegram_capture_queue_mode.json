@@ -37,7 +37,7 @@
       "parameters": {
         "mode": "runOnceForEachItem",
         "language": "javaScript",
-        "jsCode": "const msg = $json.message ?? {};\nconst chat = msg.chat ?? {};\nconst from = msg.from ?? {};\nconst text = (msg.text ?? msg.caption ?? '').trim();\nconst scope = (chat.type ?? 'unknown') === 'private' ? 'dm' : 'supergroup';\n\nreturn {\n  json: {\n    telegram_message_id: String(msg.message_id ?? ''),\n    telegram_chat_id: String(chat.id ?? ''),\n    telegram_user_id: String(from.id ?? ''),\n    telegram_username: from.username ?? '',\n    telegram_scope: scope,\n    raw_text: text,\n    message_date: msg.date ?? Math.floor(Date.now() / 1000)\n  }\n};"
+        "jsCode": "const msg = $json.message ?? {};\nconst chat = msg.chat ?? {};\nconst from = msg.from ?? {};\nconst text = (msg.text ?? msg.caption ?? '').trim();\nconst chatType = chat.type ?? 'unknown';\nconst scope = chatType === 'private' ? 'dm' : 'supergroup';\nconst threadTitle = msg.forum_topic_created?.name ?? msg.forum_topic_edited?.name ?? '';\n\nreturn {\n  json: {\n    telegram_message_id: String(msg.message_id ?? ''),\n    telegram_chat_id: String(chat.id ?? ''),\n    telegram_chat_type: String(chatType),\n    telegram_chat_title: String(chat.title ?? chat.username ?? chat.first_name ?? ''),\n    telegram_user_id: String(from.id ?? ''),\n    telegram_username: from.username ?? '',\n    telegram_scope: scope,\n    telegram_message_thread_id: String(msg.message_thread_id ?? ''),\n    telegram_is_topic_message: Boolean(msg.is_topic_message),\n    telegram_reply_to_message_id: String((msg.reply_to_message ?? {}).message_id ?? ''),\n    telegram_thread_title: String(threadTitle),\n    raw_text: text,\n    message_date: msg.date ?? Math.floor(Date.now() / 1000)\n  }\n};"
       }
     },
     {
@@ -68,7 +68,7 @@
               }
             },
             {
-              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.telegram_chat_id === '-1003844098030' }}",
+              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.telegram_chat_id === '-1003844098030' || (($env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID || '') !== '' && $json.telegram_chat_id === $env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -99,7 +99,7 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.raw_text.startsWith('/capture') }}",
+              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.raw_text.startsWith('/capture') || ((($env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID || '') !== '') && $json.telegram_chat_id === $env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID && /^\\/(start|done|block|snooze|drop|digest|search|capture|scopes)\\b/i.test($json.raw_text || '')) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -123,7 +123,7 @@
       "parameters": {
         "mode": "runOnceForEachItem",
         "language": "javaScript",
-        "jsCode": "function slugify(value) {\n  return String(value || '')\n    .toLowerCase()\n    .replace(/[^\\p{L}\\p{N}\\s-]+/gu, ' ')\n    .trim()\n    .replace(/\\s+/g, '-')\n    .slice(0, 40) || 'task';\n}\n\nfunction safeId(value) {\n  return String(value || '')\n    .replace(/[^\\p{L}\\p{N}._-]+/gu, '_')\n    .replace(/^-+/, 'neg_')\n    .slice(0, 80) || 'id';\n}\n\nconst raw = $json.raw_text || '';\nconst cleaned = $json.telegram_scope === 'supergroup'\n  ? raw.replace(/^\\/capture\\s*/i, '').trim()\n  : raw;\n\nconst ts = new Date(($json.message_date || Math.floor(Date.now() / 1000)) * 1000);\nconst iso = ts.toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nconst compact = iso.replace(/:/g, '-');\nconst chatId = safeId($json.telegram_chat_id);\nconst messageId = safeId($json.telegram_message_id);\nconst taskId = `${compact}_${chatId}_${messageId}_${slugify(cleaned)}`;\nconst queueRoot = '/automation';\n\nconst prompt = [\n  'Обработай входящее сообщение из Telegram внутри Obsidian vault.',\n  'Если это содержательная заметка или материал для базы знаний, разложи информацию по существующим notes или создай корректный draft.',\n  'Если это короткий capture, сохрани и структурируй его безопасно.',\n  '',\n  `telegram_scope: ${$json.telegram_scope}`,\n  `telegram_chat_id: ${$json.telegram_chat_id}`,\n  `telegram_message_id: ${$json.telegram_message_id}`,\n  '',\n  'raw_text:',\n  cleaned || '-',\n].join('\\n');\n\nconst task = {\n  task_id: taskId,\n  created_at: iso,\n  source: 'n8n',\n  type: 'codex_job',\n  payload: {\n    prompt,\n  },\n};\n\nreturn {\n  json: {\n    ...$json,\n    cleaned_text: cleaned,\n    task_id: taskId,\n    task_path_tmp: `${queueRoot}/inbox/task-${taskId}.tmp`,\n    task_path_json: `${queueRoot}/inbox/task-${taskId}.json`,\n    task_json: JSON.stringify(task, null, 2) + '\\n',\n  }\n};"
+        "jsCode": "function slugify(value) {\n  return String(value || '')\n    .toLowerCase()\n    .replace(/[^\\p{L}\\p{N}\\s-]+/gu, ' ')\n    .trim()\n    .replace(/\\s+/g, '-')\n    .slice(0, 40) || 'task';\n}\n\nfunction safeId(value) {\n  return String(value || '')\n    .replace(/[^\\p{L}\\p{N}._-]+/gu, '_')\n    .replace(/^-+/, 'neg_')\n    .slice(0, 80) || 'id';\n}\n\nconst raw = $json.raw_text || '';\nconst sourceGroupId = $env.TELEGRAM_ALLOWED_GROUP_ID || '-1003844098030';\nconst isSourceGroupCapture = $json.telegram_scope === 'supergroup' && $json.telegram_chat_id === sourceGroupId && /^\\/capture\\b/i.test(raw);\nconst cleaned = isSourceGroupCapture ? raw.replace(/^\\/capture\\s*/i, '').trim() : raw;\n\nconst ts = new Date(($json.message_date || Math.floor(Date.now() / 1000)) * 1000);\nconst iso = ts.toISOString().replace(/\\.\\d{3}Z$/, 'Z');\nconst compact = iso.replace(/:/g, '-');\nconst chatId = safeId($json.telegram_chat_id);\nconst messageId = safeId($json.telegram_message_id);\nconst taskId = `${compact}_${chatId}_${messageId}_${slugify(cleaned)}`;\nconst queueRoot = '/automation';\n\nconst prompt = [\n  'Обработай входящее сообщение из Telegram внутри Obsidian vault.',\n  'Если это содержательная заметка или материал для базы знаний, разложи информацию по существующим notes или создай корректный draft.',\n  'Если это короткий capture, сохрани и структурируй его безопасно.',\n  '',\n  `telegram_scope: ${$json.telegram_scope}`,\n  `telegram_chat_id: ${$json.telegram_chat_id}`,\n  `telegram_chat_type: ${$json.telegram_chat_type}`,\n  `telegram_message_id: ${$json.telegram_message_id}`,\n  `telegram_message_thread_id: ${$json.telegram_message_thread_id}`,\n  `telegram_reply_to_message_id: ${$json.telegram_reply_to_message_id}`,\n  `telegram_is_topic_message: ${$json.telegram_is_topic_message}`,\n  '',\n  'raw_text:',\n  cleaned || '-',\n].join('\\n');\n\nconst task = {\n  task_id: taskId,\n  created_at: iso,\n  source: 'n8n',\n  type: 'codex_job',\n  payload: {\n    prompt,\n    telegram_meta: {\n      scope: $json.telegram_scope,\n      chat_id: $json.telegram_chat_id,\n      chat_type: $json.telegram_chat_type,\n      chat_title: $json.telegram_chat_title,\n      user_id: $json.telegram_user_id,\n      username: $json.telegram_username,\n      message_id: $json.telegram_message_id,\n      message_thread_id: $json.telegram_message_thread_id,\n      is_topic_message: $json.telegram_is_topic_message,\n      reply_to_message_id: $json.telegram_reply_to_message_id,\n      thread_title: $json.telegram_thread_title,\n    },\n  },\n};\n\nreturn {\n  json: {\n    ...$json,\n    cleaned_text: cleaned,\n    task_id: taskId,\n    task_path_tmp: `${queueRoot}/inbox/task-${taskId}.tmp`,\n    task_path_json: `${queueRoot}/inbox/task-${taskId}.json`,\n    task_json: JSON.stringify(task, null, 2) + '\\n',\n  }\n};"
       }
     },
     {
@@ -209,16 +209,19 @@
     {
       "id": "ack-queued",
       "name": "Ack Queued",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         1960,
         120
       ],
       "parameters": {
-        "operation": "sendMessage",
-        "chatId": "={{$json.telegram_chat_id}}",
-        "text": "=Task queued for Codex:\\n{{$json.task_id.replace(/_/g, '-')}}"
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "=(() => { const payload = { chat_id: $json.telegram_chat_id, text: `Task queued for Codex:\\n${$json.task_id.replace(/_/g, '-')}`, disable_web_page_preview: true }; if ($json.telegram_message_thread_id) payload.message_thread_id = Number($json.telegram_message_thread_id); if ($json.telegram_message_id) payload.reply_parameters = { message_id: Number($json.telegram_message_id) }; return payload; })()"
       }
     }
   ],

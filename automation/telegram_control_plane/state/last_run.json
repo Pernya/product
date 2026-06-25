@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-06-25T14:37:55+03:00",
+  "dry_run": false,
+  "registry_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/15 Telegram control plane - registry.md",
+  "health_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/16 Telegram control plane - health.md",
+  "setup_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/17 Telegram control plane - setup.md",
+  "write_surface": {
+    "chat_id": "7109119832",
+    "chat_type": "private",
+    "title": "wsecapsom",
+    "is_forum": false,
+    "status": "degraded",
+    "reason": "private-chat-has-no-topics"
+  },
+  "topics": {
+    "status": "degraded",
+    "reason": "private-chat-has-no-topics",
+    "write_surface": {
+      "chat_id": "7109119832",
+      "chat_type": "private",
+      "title": "wsecapsom",
+      "is_forum": false,
+      "status": "degraded",
+      "reason": "private-chat-has-no-topics"
+    },
+    "topics": {},
+    "created": [],
+    "skipped": []
+  },
+  "reader": {
+    "status": "degraded",
+    "reason": "missing-mtproto-api-credentials",
+    "scopes": [
+      {
+        "scope_id": "education-intel",
+        "chat_id": "-1003844098030",
+        "chat_title": "Education",
+        "chat_mode": "whole_chat",
+        "allowed_thread_ids": [],
+        "allowed_thread_titles": [],
+        "ingest_mode": "digest",
+        "enabled": true
+      }
+    ],
+    "action_candidates": []
+  },
+  "action_candidates": []
+}

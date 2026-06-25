@@ -18,6 +18,7 @@ from lecture_pipeline_pro import (
     stable_id,
 )
 from lecture_pipeline_batch_vault import transcript_warning
+from hse_schedule_sync import is_recording_item, map_event_to_route, matches_target_dates, parse_ics_events, resolve_child_lecture_date
 from generate_term_flashcards_pro import split_markdown_table_row, parse_table
 from sync_review_status_pro import compute_completion_state, normalize_tags, parse_interval
 
@@ -106,3 +107,88 @@ def test_parse_kinescope_player_options_extracts_audio():
     assert meta["duration_seconds"] == 120.5
     assert meta["audio_only_url"].endswith("audio_only=1")
     assert meta["stream_url"].endswith("master.m3u8")
+
+
+def test_parse_ics_events_extracts_url_and_times():
+    text = """BEGIN:VCALENDAR
+BEGIN:VEVENT
+UID:abc
+DTSTART:20260507T100000Z
+DTEND:20260507T113000Z
+SUMMARY:Встреча «Цифровые бизнес-модели. Лекция.»
+DESCRIPTION:Ссылка:\\nhttps://hse.ispringlearn.ru/app/user-portal/training/session/xyz/view
+END:VEVENT
+END:VCALENDAR
+"""
+    events = parse_ics_events(text)
+    assert len(events) == 1
+    assert events[0].uid == "abc"
+    assert events[0].session_url.endswith("/xyz/view")
+    assert events[0].summary.startswith("Встреча")
+
+
+def test_map_event_to_route_matches_alias():
+    config_path = Path(__file__).resolve().parent / "lecture_pipeline_batch_config.json"
+    from lecture_pipeline_batch_vault import load_route_configs
+    _, hse_routes, _ = load_route_configs(config_path, Path(__file__).resolve().parents[2])
+    event = parse_ics_events(
+        """BEGIN:VCALENDAR
+BEGIN:VEVENT
+UID:abc
+DTSTART:20260507T100000Z
+DTEND:20260507T113000Z
+SUMMARY:Встреча «Цифровые бизнес-модели. Лекция.»
+DESCRIPTION:https://hse.ispringlearn.ru/app/user-portal/training/session/xyz/view
+END:VEVENT
+END:VCALENDAR
+"""
+    )[0]
+    route_id, status = map_event_to_route(event, hse_routes)
+    assert status == "mapped"
+    assert route_id == "hse-475724-digital-business-models"
+
+    engineering_event = parse_ics_events(
+        """BEGIN:VCALENDAR
+BEGIN:VEVENT
+UID:def
+DTSTART:20260507T100000Z
+DTEND:20260507T113000Z
+SUMMARY:Занятие «Разработка программного обеспечения. Лекция.»
+DESCRIPTION:https://hse.ispringlearn.ru/app/user-portal/training/session/abc/view
+END:VEVENT
+END:VCALENDAR
+"""
+    )[0]
+    engineering_route_id, engineering_status = map_event_to_route(engineering_event, hse_routes)
+    assert engineering_status == "mapped"
+    assert engineering_route_id == "hse-442298-engineering"
+
+    architecture_event = parse_ics_events(
+        """BEGIN:VCALENDAR
+BEGIN:VEVENT
+UID:ghi
+DTSTART:20260507T100000Z
+DTEND:20260507T113000Z
+SUMMARY:Вебинар «Совершенствование архитектуры предприятия. Лекция.»
+DESCRIPTION:https://hse.ispringlearn.ru/app/user-portal/training/session/ghi/view
+END:VEVENT
+END:VCALENDAR
+"""
+    )[0]
+    architecture_route_id, architecture_status = map_event_to_route(architecture_event, hse_routes)
+    assert architecture_status == "mapped"
+    assert architecture_route_id == "hse-enterprise-architecture-improvement"
+
+
+def test_schedule_helpers_resolve_and_match_dates():
+    child = {
+        "title": "Лекция 02.04.2026",
+        "lecture_date": "",
+        "ref": "https://kinescope.io/example/master.m3u8",
+        "content_type": "link",
+    }
+    resolved = resolve_child_lecture_date(child)
+    assert resolved == "2026-04-02"
+    assert is_recording_item(child)
+    assert matches_target_dates(resolved, ["2026-04-01"])
+    assert not matches_target_dates(resolved, ["2026-04-10"])

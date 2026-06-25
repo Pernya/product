@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "quick-21",
-  "duration_minutes": 183.1,
+  "duration_minutes": 188.9,
   "jobs": [
     {
-      "job_id": "a8a0f710e1c1",
-      "route_id": "hse-442301-product-analytics",
+      "job_id": "917c41550cdd",
+      "route_id": "hse-442001-innovation-leadership",
       "provider": "hse",
-      "course_id": "442301",
-      "course_title": "Продуктовая аналитика",
+      "course_id": "442001",
+      "course_title": "Инновационное лидерство",
       "domain_name": "Продуктовая аналитика и бизнес-анализ",
       "domain_slug": "product-analytics",
       "platform": "kinescope",
-      "title": "HSE - Продуктовая аналитика - Записи лекций - Лекции 5-6",
-      "source": "https://kinescope.io/tcUFqssVqEZZH9Tk99jNbc",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-28 - HSE - Продуктовая аналитика - Записи лекций - Лекции 5-6 - 35c20e257a44.md",
-      "lecture_date": "2026-02-28",
+      "title": "HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Запись лекции 3",
+      "source": "https://kinescope.io/mC6TXaTF1Z2ZZy8wVEtJhZ",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-11 - HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Запись лекции 3 - d46497b009a1.md",
+      "lecture_date": "2026-02-11",
       "current_transcript_status": "needs-stt-runtime",
       "existing_artifact_path": "",
-      "duration_seconds": 10984.66,
-      "duration_minutes": 183.1,
-      "remote_title": "Продуктовая аналитика. Лекция. 28.02.2026",
+      "duration_seconds": 11335.957,
+      "duration_minutes": 188.9,
+      "remote_title": "11.02.26 Культура и инструменты",
       "warnings": [],
-      "priority_rank": 28
+      "priority_rank": 24
     }
   ]
 }

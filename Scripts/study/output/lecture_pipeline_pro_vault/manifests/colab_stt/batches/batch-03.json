@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "batch-03",
   "duration_minutes": 200.9,
@@ -23,7 +23,7 @@
       "duration_minutes": 200.9,
       "remote_title": "Маркетинг и запуск ЦП Семинар 1 (2 группа) 15.11.25",
       "warnings": [],
-      "priority_rank": 35
+      "priority_rank": 28
     }
   ]
 }

@@ -218,6 +218,13 @@ def pretty_clock(seconds: float) -> str:
 
 
 def extract_date(value: Any) -> str:
+    def normalize_two_digit_year(year_2d: str) -> int:
+        candidate = 2000 + int(year_2d)
+        max_reasonable_year = datetime.now(timezone.utc).year + 1
+        while candidate > max_reasonable_year:
+            candidate -= 10
+        return candidate
+
     text = clean_whitespace(value)
     patterns = [
         re.compile(r"\b(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})\b"),
@@ -234,7 +241,7 @@ def extract_date(value: Any) -> str:
             day, month, year = match.groups()
         else:
             day, month, year_2d = match.groups()
-            year = f"20{int(year_2d):02d}"
+            year = str(normalize_two_digit_year(year_2d))
         return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
     return ""
 

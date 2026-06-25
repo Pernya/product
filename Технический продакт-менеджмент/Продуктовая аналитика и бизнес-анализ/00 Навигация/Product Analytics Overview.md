@@ -12,6 +12,8 @@ depends_on:
   - "00 Карта темы"
 related:
   - "Технический продакт-менеджмент/Машинное обучение и Data Science/06 Практика и экзамен/11.7 A-B тесты и экспериментальный дизайн"
+  - "02 Канонический маршрут - продуктовая аналитика, бизнес-анализ и МУЦП"
+  - "94 Дедупликация продуктовой аналитики и МУЦП"
 tags:
   - technical-product-management
   - product-analytics
@@ -28,13 +30,17 @@ tags:
 - Если нужен ответ на вопрос “какую метрику мы вообще двигаем”, начинай с таблицы уровней.
 - Если нужен маршрут от ценности к решению, смотри рабочий поток.
 - Если нужен мост к статистике или архитектуре данных, смотри раздел bridges.
+- Если непонятно, читать core-note или МУЦП-заметку, сначала смотри [[02 Канонический маршрут - продуктовая аналитика, бизнес-анализ и МУЦП]].
+
+> [!info]
+> После пересборки `Product Analytics Overview` остаётся обзором метрик и decision-system, а не главным MOC всего раздела. Главный вход: [[00 Карта темы]]. Карта дублей: [[94 Дедупликация продуктовой аналитики и МУЦП]].
 
 ## Иерархия метрик
 | Metric / Layer | Level | Note | Typical owner |
 | --- | --- | --- | --- |
 | North Star Metric | product / company | [[11 Метрики продукта — полная система|12 North Star Metric, AAARRR и HEART]] | product leadership |
 | OEC / metric charter / business thresholds | strategy / decision | [[12 Decision architecture - metric charter, OEC и guardrails]] | product lead + analyst |
-| Business model / platform logic | strategy / economics | [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|70 Цифровые бизнес-модели]] | product lead |
+| Business model / platform logic | strategy / economics | [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/00 Навигация/70 Цифровые бизнес-модели и платформенная стратегия|70 Цифровые бизнес-модели]] | product lead |
 | Revenue / LTV / ARPU | business | [[11 Метрики продукта — полная система]] | product + finance |
 | Activation / Retention / Churn | product | [[10 Продуктовая аналитика - что это и как она помогает продукту]] | product manager |
 | AAARRR stages | growth | [[11 Метрики продукта — полная система|12 North Star Metric, AAARRR и HEART]] | growth / product |
@@ -52,9 +58,9 @@ tags:
 | Quasi-experiments | causal design beyond RCT | [[31.1 Quasi-experiments - DiD, RD, IV, Synthetic Control, PSM]] | analyst + lead |
 | Product ML / policy | ML-driven product decisions | [[31.2 Product ML, uplift и policy layer]] | product + ML + analyst |
 | Rollout / rollback / holdouts | delivery governance | [[45 Experiment governance, feature flags, rollout, rollback и holdouts]] | product + engineering + analyst |
-| GTM / launch system | launch / market entry | [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/71 Маркетинг, go-to-market и системный запуск цифровых продуктов|71 Маркетинг и запуск]] | product + growth |
-| Innovation / team / growth strategy | leadership / operating model | [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|72 Инновационное лидерство]] | product lead |
-| Validation / traction / finance | discovery / investment readiness | [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|73 Техноброкер]] | product + founder / lead |
+| GTM / launch system | launch / market entry | [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Маркетинг и запуск цифровых продуктов/00 Навигация/71 Маркетинг, go-to-market и системный запуск цифровых продуктов|71 Маркетинг и запуск]] | product + growth |
+| Innovation / team / growth strategy | leadership / operating model | [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Инновационное лидерство/00 Навигация/72 Инновационное лидерство, культура стартапа и корпоративный рост|72 Инновационное лидерство]] | product lead |
+| Validation / traction / finance | discovery / investment readiness | [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Техноброкер/00 Навигация/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|73 Техноброкер]] | product + founder / lead |
 | Event quality / grain correctness | data quality | [[14 SQL, события и корректность данных]] | analyst / data engineer |
 | Decision dashboards | communication | [[15 Визуализация данных и data storytelling]] | analyst / product |
 
@@ -97,7 +103,7 @@ G --> L
 
 ### Опорные узлы потока
 - `Value model` -> [[02 Как продукт создает ценность]]
-- `Business model / platform logic` -> [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|70 Цифровые бизнес-модели]]
+- `Business model / platform logic` -> [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/00 Навигация/70 Цифровые бизнес-модели и платформенная стратегия|70 Цифровые бизнес-модели]]
 - `Lifecycle framing` -> [[03 Discovery, Delivery и Learning Loop]]
 - `Metrics system` -> [[11 Метрики продукта — полная система]]
 - `Decision architecture` -> [[12 Decision architecture - metric charter, OEC и guardrails]]
@@ -114,8 +120,8 @@ G --> L
 - `Product ML bridge` -> [[31.2 Product ML, uplift и policy layer]]
 - `Learning readout` -> [[03.1 Learning - как превращать запуск в знание, решение и следующий шаг]]
 - `Rollout governance` -> [[45 Experiment governance, feature flags, rollout, rollback и holdouts]]
-- `Launch / GTM` -> [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/71 Маркетинг, go-to-market и системный запуск цифровых продуктов|71 Маркетинг и запуск]]
-- `Traction / finance / validation` -> [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|73 Техноброкер]]
+- `Launch / GTM` -> [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Маркетинг и запуск цифровых продуктов/00 Навигация/71 Маркетинг, go-to-market и системный запуск цифровых продуктов|71 Маркетинг и запуск]]
+- `Traction / finance / validation` -> [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Техноброкер/00 Навигация/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|73 Техноброкер]]
 - `Decision` -> [[20 Приоритизация как система управления ресурсом]]
 - `Delivery under constraints` -> [[40 Процессы продуктовой разработки и flow management]]
 

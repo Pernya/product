@@ -3,6 +3,7 @@
 ## Which mode to use
 
 - If `n8n` runs in Docker: use `telegram_capture_queue_mode.json` for import and `telegram_capture_queue_mode.md` as the step-by-step explainer
+- If `n8n` runs in Docker and you want host-side lecture transcription: use `telegram_lecture_local_stt_request_mode.json` and `telegram_lecture_local_stt_request_mode.md`
 - If `n8n` runs natively on macOS and you explicitly want the old direct-exec path: use `telegram_capture_local_mode.md` as a legacy reference
 - If you need the old GitHub raw-ingress blueprint: use `telegram_capture_v1.json` as legacy reference
 
@@ -85,6 +86,35 @@
 - `Scripts/n8n/workflows/telegram_capture_queue_mode.md`
 - `Scripts/automation/codex_queue_worker.py`
 - `automation/` как файловую очередь
+
+## Lecture Local STT mode
+
+Для автоматической расшифровки видеолекций через локальный Mac, а не через Colab, используй отдельный queue-style сценарий:
+
+`n8n -> /automation/local_stt_requests/inbox -> local request consumer -> local STT worker -> outbox -> vault import`
+
+Канонический entrypoint:
+
+```bash
+/bin/zsh /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/automation/run_local_stt_request_consumer.sh --once
+```
+
+Что делает этот сценарий:
+
+- читает request-файл из `/automation/local_stt_requests/inbox`
+- берёт текущий `colab_stt/next_quick_batch.json` или указанный manifest
+- ставит batch в `local_stt/queue/inbox`
+- локально качает media через `yt-dlp`
+- прогоняет `faster-whisper` или `whisper`
+- кладёт совместимый manifest в `local_stt/outbox`
+- автоматически импортирует transcript обратно в raw lecture notes
+- обновляет `colab_stt/upload_ready` и следующий batch
+
+Если `n8n` в Docker и не может вызывать host-command напрямую, канонический path такой:
+
+- workflow пишет `request-*.json` в shared bind mount
+- `launchd` на macOS запускает `run_local_stt_request_consumer.sh`
+- consumer сам делает `cycle`
 
 ## Voice attachment branch
 

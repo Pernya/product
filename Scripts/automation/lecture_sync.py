@@ -5,17 +5,21 @@ import argparse
 import hashlib
 import html
 from html.parser import HTMLParser
+from http.client import IncompleteRead
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+import ssl
 import subprocess
 import tempfile
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import unquote, urlencode, urljoin, urlparse
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 import zipfile
@@ -33,8 +37,8 @@ DEFAULT_REGISTRY = SCRIPT_DIR / "lecture_sources.toml"
 DEFAULT_STATE = QUEUE_ROOT / "state" / "lecture_sync_state.json"
 
 SUPPORTED_TEXT_EXTENSIONS = {".txt", ".md", ".html", ".htm", ".srt", ".vtt"}
-SUPPORTED_SLIDE_EXTENSIONS = {".pptx"}
-SUPPORTED_DOCUMENT_EXTENSIONS = {".pdf", ".docx"}
+SUPPORTED_SLIDE_EXTENSIONS = {".pptx", ".pptm", ".ppt"}
+SUPPORTED_DOCUMENT_EXTENSIONS = {".pdf", ".docx", ".doc", ".xls", ".xlsx"}
 SUPPORTED_MEDIA_EXTENSIONS = {".mp3", ".mp4", ".m4a", ".wav", ".ogg", ".webm", ".mov", ".mkv"}
 SUPPORTED_FILE_EXTENSIONS = (
     SUPPORTED_TEXT_EXTENSIONS
@@ -47,12 +51,21 @@ PPTX_NAMESPACE = {
     "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
 }
 TOKEN_RE = re.compile(r"[\wА-Яа-яЁё-]{3,}", re.UNICODE)
+UUID_SUFFIX_RE = re.compile(r"(?:\s*[-–—]\s*)?[0-9a-f]{8}(?:\s+[0-9a-f]{4}){3}\s+[0-9a-f]{12}$", re.IGNORECASE)
 CSRF_TOKEN_RE = re.compile(r'<meta[^>]+name=["\']csrf-token["\'][^>]+content=["\']([^"\']+)', re.IGNORECASE)
+URL_RE = re.compile(r"https?://[^\s\"'<>]+", re.IGNORECASE)
+SCRIPT_STYLE_RE = re.compile(r"<(script|style|noscript)\b[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 DEFAULT_HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
     "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 QUEUE_SCAN_FOLDERS = ("inbox", "processing", "done", "failed", "state", "results")
+MAX_NESTED_DISCOVERY_LINKS = 8
+MAX_REGEX_URL_SCAN_CHARS = 500_000
+MAX_RAW_LINKS_PER_PAGE = 64
+HTTP_RETRY_ATTEMPTS = 4
+HTTP_RETRY_SLEEP_SECONDS = 1.5
 
 
 @dataclass
@@ -81,6 +94,7 @@ class SourceConfig:
     headers_env: str | None
     browser_profile_dir: str | None
     chrome_root: Path | None
+    cookie_snapshot_path: Path | None
     notes_subdir_by_month: bool
 
 
@@ -123,6 +137,8 @@ class ArtifactIndex:
 _BROWSER_COOKIE_HEADER_CACHE: dict[tuple[str, str, str], str | None] = {}
 _ARTIFACT_INDEX_CACHE: dict[str, ArtifactIndex] = {}
 _QUEUE_TASK_IDS_CACHE: set[str] | None = None
+_REMOTE_TEXT_CACHE: dict[tuple[str, str, tuple[tuple[str, str], ...]], str] = {}
+_NESTED_LINK_CACHE: dict[tuple[str, str], list[tuple[str, str]]] = {}
 
 
 class AnchorCollector(HTMLParser):
@@ -182,6 +198,52 @@ class TextExtractor(HTMLParser):
             return
         if tag.lower() in {"p", "div", "li", "section", "article"}:
             self.chunks.append("\n")
+
+
+class EmbeddedLinkCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self._current_href: str | None = None
+        self._current_text: list[str] = []
+        self.links: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = {key.lower(): value for key, value in attrs}
+        tag_name = tag.lower()
+
+        href = clean_whitespace(attr_map.get("href") or "")
+        if tag_name == "a" and href:
+            self._current_href = href
+            self._current_text = []
+
+        if tag_name in {"iframe", "frame", "embed", "object", "source", "video", "audio"}:
+            for key in ("src", "data-src", "data-url", "poster"):
+                value = clean_whitespace(attr_map.get(key) or "")
+                if value:
+                    self.links.append((value, ""))
+
+        if tag_name in {"div", "section", "article", "button", "span"}:
+            for key, value in attr_map.items():
+                if not value:
+                    continue
+                normalized_key = key.lower()
+                if normalized_key.startswith("data-") and ("url" in normalized_key or "href" in normalized_key or "src" in normalized_key):
+                    link_value = clean_whitespace(value)
+                    if link_value:
+                        self.links.append((link_value, ""))
+
+    def handle_data(self, data: str) -> None:
+        if self._current_href is None:
+            return
+        self._current_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() != "a" or self._current_href is None:
+            return
+        text = clean_whitespace(" ".join(self._current_text))
+        self.links.append((self._current_href, text))
+        self._current_href = None
+        self._current_text = []
 
 
 def utc_now() -> str:
@@ -253,6 +315,9 @@ def load_registry(path: Path) -> list[SourceConfig]:
         inventory_snapshot_path = resolve_path(str(raw.get("inventory_snapshot_path", "")).strip())
         if inventory_snapshot_path is None:
             inventory_snapshot_path = (source_folder / "_inventory" / f"{str(raw.get('id', 'source')).strip()}.html").resolve()
+        cookie_snapshot_path = resolve_path(str(raw.get("cookie_snapshot_path", "")).strip())
+        if cookie_snapshot_path is None and inventory_snapshot_path is not None:
+            cookie_snapshot_path = (inventory_snapshot_path.parent / "cookie_header.txt").resolve()
         watch_folders = [path for path in (resolve_path(str(value)) for value in raw.get("watch_folders", [])) if path]
         configs.append(
             SourceConfig(
@@ -280,6 +345,7 @@ def load_registry(path: Path) -> list[SourceConfig]:
                 headers_env=str(raw.get("headers_env", "")).strip() or None,
                 browser_profile_dir=str(raw.get("browser_profile_dir", "")).strip() or None,
                 chrome_root=resolve_path(str(raw.get("chrome_root", "")).strip()),
+                cookie_snapshot_path=cookie_snapshot_path,
                 notes_subdir_by_month=bool(raw.get("notes_subdir_by_month", True)),
             )
         )
@@ -310,6 +376,13 @@ def save_state(path: Path, state: dict[str, Any]) -> None:
 
 
 def extract_date(value: str) -> str | None:
+    def normalize_two_digit_year(year_2d: str) -> int:
+        candidate = 2000 + int(year_2d)
+        max_reasonable_year = datetime.now(timezone.utc).year + 1
+        while candidate > max_reasonable_year:
+            candidate -= 10
+        return candidate
+
     patterns = [
         re.compile(r"\b(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})\b"),
         re.compile(r"\b(\d{1,2})[.](\d{1,2})[.](20\d{2})\b"),
@@ -325,7 +398,7 @@ def extract_date(value: str) -> str | None:
             day, month, year = match.groups()
         else:
             day, month, year_2d = match.groups()
-            year = f"20{int(year_2d):02d}"
+            year = str(normalize_two_digit_year(year_2d))
         return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
     return None
 
@@ -375,6 +448,20 @@ def persist_inventory_snapshot(source: SourceConfig, payload: str) -> None:
     source.inventory_snapshot_path.write_text(payload, encoding="utf-8")
 
 
+def persist_cookie_snapshot(source: SourceConfig, cookie_header: str) -> None:
+    if not source.cookie_snapshot_path or not cookie_header:
+        return
+    ensure_dir(source.cookie_snapshot_path.parent)
+    source.cookie_snapshot_path.write_text(cookie_header, encoding="utf-8")
+
+
+def load_cookie_snapshot(source: SourceConfig) -> str | None:
+    if not source.cookie_snapshot_path or not source.cookie_snapshot_path.exists():
+        return None
+    value = source.cookie_snapshot_path.read_text(encoding="utf-8", errors="replace").strip()
+    return value or None
+
+
 def load_extra_headers(source: SourceConfig) -> dict[str, str]:
     if not source.headers_env:
         return {}
@@ -403,6 +490,51 @@ def build_request_headers(source: SourceConfig, url: str) -> dict[str, str]:
     return headers
 
 
+def should_retry_http_error(exc: Exception) -> bool:
+    if isinstance(exc, IncompleteRead):
+        return True
+    if isinstance(exc, HTTPError):
+        return exc.code in {408, 425, 429, 500, 502, 503, 504}
+    if isinstance(exc, URLError):
+        reason = exc.reason
+        if isinstance(reason, ssl.SSLError):
+            return True
+        return True
+    return isinstance(exc, ssl.SSLError)
+
+
+def urlopen_with_retries(request: Request, *, timeout: int) -> Any:
+    last_error: Exception | None = None
+    for attempt in range(1, HTTP_RETRY_ATTEMPTS + 1):
+        try:
+            return urlopen(request, timeout=timeout)
+        except Exception as exc:
+            last_error = exc
+            if attempt >= HTTP_RETRY_ATTEMPTS or not should_retry_http_error(exc):
+                raise
+            time.sleep(HTTP_RETRY_SLEEP_SECONDS * attempt)
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("urlopen_with_retries failed without an exception")
+
+
+def read_response_text_with_retries(request: Request, *, timeout: int) -> str:
+    last_error: Exception | None = None
+    for attempt in range(1, HTTP_RETRY_ATTEMPTS + 1):
+        try:
+            with urlopen_with_retries(request, timeout=timeout) as response:
+                charset = response.headers.get_content_charset() or "utf-8"
+                return response.read().decode(charset, errors="replace")
+        except Exception as exc:
+            last_error = exc
+            if attempt >= HTTP_RETRY_ATTEMPTS or not should_retry_http_error(exc):
+                raise
+            time.sleep(HTTP_RETRY_SLEEP_SECONDS * attempt)
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("read_response_text_with_retries failed without an exception")
+
+
 def read_remote_text(
     url: str,
     source: SourceConfig,
@@ -410,13 +542,20 @@ def read_remote_text(
     extra_headers: dict[str, str] | None = None,
     persist_snapshot: bool = True,
 ) -> str:
+    cache_headers = tuple(sorted((extra_headers or {}).items()))
+    cache_key = (source.source_id, url, cache_headers)
+    if cache_key in _REMOTE_TEXT_CACHE:
+        payload = _REMOTE_TEXT_CACHE[cache_key]
+        if persist_snapshot:
+            persist_inventory_snapshot(source, payload)
+        return payload
+
     headers = build_request_headers(source, url)
     if extra_headers:
         headers.update(extra_headers)
     request = Request(url, headers=headers)
-    with urlopen(request, timeout=30) as response:
-        charset = response.headers.get_content_charset() or "utf-8"
-        payload = response.read().decode(charset, errors="replace")
+    payload = read_response_text_with_retries(request, timeout=30)
+    _REMOTE_TEXT_CACHE[cache_key] = payload
     if persist_snapshot:
         persist_inventory_snapshot(source, payload)
     return payload
@@ -444,9 +583,7 @@ def post_form_json(
         headers.update(extra_headers)
     headers.setdefault("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
     request = Request(url, data=urlencode(form_data).encode("utf-8"), headers=headers, method="POST")
-    with urlopen(request, timeout=30) as response:
-        charset = response.headers.get_content_charset() or "utf-8"
-        payload = response.read().decode(charset, errors="replace")
+    payload = read_response_text_with_retries(request, timeout=30)
     return json.loads(payload)
 
 
@@ -469,11 +606,22 @@ def load_browser_cookie_header(url: str, source: SourceConfig) -> str | None:
     domain = urlparse(url).hostname or ""
     cache_key = (str(cookie_file), source.browser_profile_dir, domain)
     if cache_key in _BROWSER_COOKIE_HEADER_CACHE:
-        return _BROWSER_COOKIE_HEADER_CACHE[cache_key]
+        cached_value = _BROWSER_COOKIE_HEADER_CACHE[cache_key]
+        if cached_value:
+            persist_cookie_snapshot(source, cached_value)
+        return cached_value
 
-    jar = browser_cookie3.chrome(cookie_file=str(cookie_file), domain_name=domain)
-    parts = [f"{cookie.name}={cookie.value}" for cookie in jar if cookie.value]
-    value = "; ".join(parts) if parts else None
+    try:
+        jar = browser_cookie3.chrome(cookie_file=str(cookie_file), domain_name=domain)
+        parts = [f"{cookie.name}={cookie.value}" for cookie in jar if cookie.value]
+        value = "; ".join(parts) if parts else None
+    except Exception:
+        value = load_cookie_snapshot(source)
+        if value is None:
+            raise
+
+    if value:
+        persist_cookie_snapshot(source, value)
     _BROWSER_COOKIE_HEADER_CACHE[cache_key] = value
     return value
 
@@ -665,6 +813,14 @@ def build_ispring_module_filter_text(section_title: str, module: dict[str, Any])
         aliases.append("запись")
     if "webinar" in normalized or "вебинар" in normalized:
         aliases.append("webinar")
+    if "презентац" in normalized:
+        aliases.append("презентация")
+    if "материал" in normalized:
+        aliases.append("материал")
+    if "задан" in normalized:
+        aliases.append("задание")
+    if "описан" in normalized:
+        aliases.append("описание")
     return clean_whitespace(" ".join([base_value, *aliases]))
 
 
@@ -680,6 +836,16 @@ def collect_ispring_section_modules(payload: Any) -> list[tuple[str, dict[str, A
     if not isinstance(sections, list):
         return results
 
+    def walk_modules(section_title: str, values: list[Any]) -> None:
+        for module in values:
+            if not isinstance(module, dict):
+                continue
+            results.append((section_title, module))
+            for child_key in ("modules", "items", "children"):
+                nested = module.get(child_key)
+                if isinstance(nested, list):
+                    walk_modules(section_title, nested)
+
     for section in sections:
         if not isinstance(section, dict):
             continue
@@ -687,10 +853,238 @@ def collect_ispring_section_modules(payload: Any) -> list[tuple[str, dict[str, A
         modules = section.get("modules")
         if not isinstance(modules, list):
             continue
-        for module in modules:
-            if isinstance(module, dict):
-                results.append((section_title, module))
+        walk_modules(section_title, modules)
     return results
+
+
+def is_probable_html_ref(ref: str) -> bool:
+    parsed = urlparse(ref)
+    suffix = Path(parsed.path).suffix.lower()
+    if suffix in {"", ".html", ".htm", ".php", ".aspx", ".jsp"}:
+        return True
+    path = parsed.path.lower()
+    return "/content/info/" in path or "/app/user-portal/learning-track/" in path
+
+
+def is_media_platform_ref(ref: str) -> bool:
+    host = (urlparse(ref).hostname or "").lower()
+    return any(token in host for token in ("kinescope", "mts-link", "webinar", "zoom"))
+
+
+def is_useful_nested_ref(ref: str) -> bool:
+    parsed = urlparse(ref)
+    if parsed.scheme and parsed.scheme not in {"http", "https"}:
+        return False
+    path = parsed.path.lower()
+    suffix = Path(path).suffix.lower()
+    if not path and not parsed.netloc:
+        return False
+    if suffix in {".js", ".mjs", ".css", ".map", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".eot"}:
+        return False
+    if any(
+        token in path
+        for token in (
+            "/oembed",
+            "/logout",
+            "/profile",
+            "/user-portal",
+            "/settings",
+            "/calendar",
+            "/grade",
+            "/forum",
+            "/api/",
+            "/app/assets/",
+            "/conn/",
+            "/emoji-translations/",
+            "/lng/",
+        )
+    ):
+        return False
+    if is_downloadable_url(ref) or is_media_platform_ref(ref):
+        return True
+    if any(token in path for token in ("/content/", "/proxy/", "/support/", "/record")):
+        return True
+    return is_probable_html_ref(ref)
+
+
+def extract_links_from_html(payload: str, base_url: str | None) -> list[tuple[str, str]]:
+    collector = EmbeddedLinkCollector()
+    collector.feed(payload)
+    discovered: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    payload_for_regex = HTML_COMMENT_RE.sub(" ", SCRIPT_STYLE_RE.sub(" ", payload))
+
+    def add_link(raw_ref: str, raw_title: str, *, from_regex: bool = False) -> None:
+        ref = clean_whitespace(raw_ref)
+        if not ref:
+            return
+        resolved = urljoin(base_url, ref) if base_url else ref
+        resolved = resolved.split("#", 1)[0].rstrip(".,);")
+        if not resolved or resolved in seen:
+            return
+        if not is_useful_nested_ref(resolved):
+            return
+        if from_regex and not (is_downloadable_url(resolved) or is_media_platform_ref(resolved) or "/content/info/" in urlparse(resolved).path.lower()):
+            return
+        seen.add(resolved)
+        discovered.append((resolved, clean_whitespace(raw_title)))
+
+    for href, text in collector.links[:MAX_RAW_LINKS_PER_PAGE]:
+        add_link(href, text)
+
+    for match in URL_RE.findall(payload_for_regex[:MAX_REGEX_URL_SCAN_CHARS]):
+        add_link(match, "", from_regex=True)
+    return discovered
+
+
+def is_wrapper_noise_title(title: str) -> bool:
+    normalized = normalize_casefold(title)
+    return normalized in {"untitled lecture", "oembed", "player", "embed"} or normalized.endswith(" - oembed")
+
+
+def nested_link_priority(title: str, ref: str, include_text: list[re.Pattern[str]], include_url: list[re.Pattern[str]]) -> tuple[int, int, int]:
+    title_value = clean_whitespace(title)
+    matches_text = int(any(pattern.search(title_value) for pattern in include_text)) if include_text else 0
+    matches_url = int(any(pattern.search(ref) for pattern in include_url)) if include_url else 0
+    downloadable = int(is_downloadable_url(ref) or is_media_platform_ref(ref))
+    return (downloadable, matches_text, matches_url)
+
+
+def canonicalize_item_title(title: str) -> str:
+    value = clean_whitespace(title)
+    value = UUID_SUFFIX_RE.sub("", value)
+    return clean_whitespace(value)
+
+
+def dedupe_lecture_items(items: list[LectureItem]) -> list[LectureItem]:
+    unique: dict[tuple[str, str, str, str], LectureItem] = {}
+    for item in items:
+        dedupe_key = (
+            canonicalize_item_title(item.title).casefold(),
+            item.lecture_date or "",
+            item.item_kind,
+            (item.source_url or "").casefold(),
+        )
+        existing = unique.get(dedupe_key)
+        if existing is None:
+            unique[dedupe_key] = item
+            continue
+        existing_has_date = bool(existing.lecture_date)
+        candidate_has_date = bool(item.lecture_date)
+        if candidate_has_date and not existing_has_date:
+            unique[dedupe_key] = item
+            continue
+        existing_canonical = canonicalize_item_title(existing.title)
+        item_canonical = canonicalize_item_title(item.title)
+        if item_canonical != existing_canonical and len(item_canonical) > len(existing_canonical):
+            unique[dedupe_key] = item
+            continue
+        existing_ref_score = int(is_downloadable_url(existing.ref) or is_media_platform_ref(existing.ref))
+        item_ref_score = int(is_downloadable_url(item.ref) or is_media_platform_ref(item.ref))
+        if item_ref_score > existing_ref_score:
+            unique[dedupe_key] = item
+            continue
+        if len(item.title) < len(existing.title):
+            unique[dedupe_key] = item
+    return sorted(unique.values(), key=lambda item: (item.lecture_date or "9999-99-99", item.title.lower()))
+
+
+def discover_nested_items_from_ref(
+    source: SourceConfig,
+    parent_item: LectureItem,
+    ref: str,
+    *,
+    include_text: list[re.Pattern[str]],
+    include_url: list[re.Pattern[str]],
+    exclude_text: list[re.Pattern[str]],
+    exclude_url: list[re.Pattern[str]],
+    depth: int = 1,
+    visited: set[str] | None = None,
+) -> list[LectureItem]:
+    if depth < 0:
+        return []
+    if visited is None:
+        visited = set()
+    if ref in visited:
+        return []
+    visited.add(ref)
+
+    parsed = urlparse(ref)
+    if parsed.scheme not in {"http", "https"}:
+        return []
+
+    parent_origin = url_origin(parent_item.source_url or ref)
+    current_origin = url_origin(ref)
+    if parent_origin and current_origin and parent_origin != current_origin and not is_media_platform_ref(ref):
+        return []
+    if not is_probable_html_ref(ref):
+        return []
+
+    cache_key = (source.source_id, ref)
+    if cache_key in _NESTED_LINK_CACHE:
+        raw_links = _NESTED_LINK_CACHE[cache_key]
+    else:
+        try:
+            payload = read_remote_text(ref, source, persist_snapshot=False)
+        except Exception:
+            return []
+        raw_links = extract_links_from_html(payload, ref)
+        _NESTED_LINK_CACHE[cache_key] = raw_links
+
+    discovered_at = utc_now()
+    items: list[LectureItem] = []
+    ranked_links = sorted(
+        raw_links,
+        key=lambda pair: nested_link_priority(pair[1], pair[0], include_text, include_url),
+        reverse=True,
+    )
+    for child_ref, child_text in ranked_links[:MAX_NESTED_DISCOVERY_LINKS]:
+        if child_ref == ref:
+            continue
+        title = child_text or guess_title_from_ref(child_ref)
+        if is_wrapper_noise_title(title):
+            continue
+        derived_title = build_ispring_module_title(parent_item.title, title)
+        if is_wrapper_noise_title(derived_title):
+            continue
+        if not matches_item(derived_title, child_ref, include_text, include_url, exclude_text, exclude_url):
+            if not is_downloadable_url(child_ref) and not is_media_platform_ref(child_ref):
+                continue
+        lecture_date = extract_date(f"{derived_title} {child_ref}") or parent_item.lecture_date
+        content_type = Path(urlparse(child_ref).path).suffix.lower().lstrip(".") or None
+        child_item = LectureItem(
+            item_id=hash_item(source.source_id, child_ref, derived_title),
+            title=derived_title,
+            ref=child_ref,
+            ref_kind="url",
+            lecture_date=lecture_date,
+            source_url=parent_item.source_url or ref,
+            artifact_path=None,
+            discovered_at=discovered_at,
+            item_kind="material",
+            content_type=content_type,
+        )
+        items.append(child_item)
+        if (
+            depth > 0
+            and is_probable_html_ref(child_ref)
+            and current_origin == url_origin(child_ref)
+            and "/user-portal/" not in urlparse(child_ref).path.lower()
+        ):
+            items.extend(
+                discover_nested_items_from_ref(
+                    source,
+                    child_item,
+                    child_ref,
+                    include_text=include_text,
+                    include_url=include_url,
+                    exclude_text=exclude_text,
+                    exclude_url=exclude_url,
+                    depth=depth - 1,
+                    visited=visited,
+                )
+            )
+    return items
 
 
 def discover_ispring_learning_path_modules(
@@ -755,7 +1149,20 @@ def discover_ispring_learning_path_modules(
                 content_type=content_type,
             )
         )
-    return sorted(items, key=lambda item: (item.lecture_date or "9999-99-99", item.title.lower()))
+        if view_url:
+            items.extend(
+                discover_nested_items_from_ref(
+                    source,
+                    items[-1],
+                    view_url,
+                    include_text=include_text,
+                    include_url=include_url,
+                    exclude_text=exclude_text,
+                    exclude_url=exclude_url,
+                    depth=0,
+                )
+            )
+    return dedupe_lecture_items(items)
 
 
 def discover_from_ispring_user_portal(source: SourceConfig) -> list[LectureItem]:
@@ -806,8 +1213,7 @@ def discover_from_ispring_user_portal(source: SourceConfig) -> list[LectureItem]
 
 
 def discover_from_html(source: SourceConfig, html_text: str, base_url: str | None) -> list[LectureItem]:
-    collector = AnchorCollector()
-    collector.feed(html_text)
+    discovered_links = extract_links_from_html(html_text, base_url)
     include_text = compile_patterns(source.include_text_patterns)
     include_url = compile_patterns(source.include_url_patterns)
     exclude_text = compile_patterns(source.exclude_text_patterns)
@@ -815,8 +1221,7 @@ def discover_from_html(source: SourceConfig, html_text: str, base_url: str | Non
 
     items: dict[str, LectureItem] = {}
     discovered_at = utc_now()
-    for href, text in collector.anchors:
-        resolved = urljoin(base_url, href) if base_url else href
+    for resolved, text in discovered_links:
         title = text or guess_title_from_ref(resolved)
         if not matches_item(title, resolved, include_text, include_url, exclude_text, exclude_url):
             continue
@@ -1020,9 +1425,15 @@ def remote_filename_for_item(item: LectureItem) -> str:
     if not suffix:
         suffix_map = {
             "pdf": ".pdf",
+            "docx": ".docx",
+            "doc": ".doc",
+            "xls": ".xls",
+            "xlsx": ".xlsx",
             "doc": ".docx",
             "docx": ".docx",
-            "ppt": ".html",
+            "ppt": ".ppt",
+            "pptm": ".pptm",
+            "pptx": ".pptx",
             "presentation": ".html",
             "link": ".html",
         }
@@ -1042,7 +1453,7 @@ def download_remote_artifact(source: SourceConfig, item: LectureItem) -> Path | 
         return target
 
     request = Request(item.ref, headers=build_request_headers(source, item.ref))
-    with urlopen(request, timeout=60) as response, target.open("wb") as handle:
+    with urlopen_with_retries(request, timeout=60) as response, target.open("wb") as handle:
         shutil.copyfileobj(response, handle)
     return target
 
@@ -1259,12 +1670,18 @@ def extract_text_from_artifact(path: Path | None) -> tuple[str, str]:
         text = read_caption_file(path)
         return (text, "captions_imported" if text else "captions_empty")
     if suffix in SUPPORTED_SLIDE_EXTENSIONS:
+        if suffix != ".pptx":
+            return ("", "slides_saved_needs_conversion")
         text = extract_pptx_text(path)
         return (text, "slides_text_extracted" if text else "slides_empty")
     if suffix == ".pdf":
         return extract_pdf_text(path)
     if suffix == ".docx":
         return extract_docx_text(path)
+    if suffix in {".doc"}:
+        return ("", "doc_saved_needs_conversion")
+    if suffix in {".xls", ".xlsx"}:
+        return ("", "spreadsheet_saved")
     if suffix in SUPPORTED_MEDIA_EXTENSIONS:
         return transcribe_media(path)
     return ("", "artifact_saved_unsupported")
@@ -1622,15 +2039,20 @@ def main(argv: list[str] | None = None) -> int:
         "notes_updated": 0,
         "tasks_queued": 0,
     }
+    errors = 0
     for config in configs:
-        summary = process_source(config, state, args.dry_run)
-        for key, value in summary.items():
-            totals[key] += value
-        print(
-            f"{config.source_id}: discovered={summary['discovered']} "
-            f"notes_created={summary['notes_created']} notes_updated={summary['notes_updated']} "
-            f"tasks_queued={summary['tasks_queued']}"
-        )
+        try:
+            summary = process_source(config, state, args.dry_run)
+            for key, value in summary.items():
+                totals[key] += value
+            print(
+                f"{config.source_id}: discovered={summary['discovered']} "
+                f"notes_created={summary['notes_created']} notes_updated={summary['notes_updated']} "
+                f"tasks_queued={summary['tasks_queued']}"
+            )
+        except Exception as exc:
+            errors += 1
+            print(f"{config.source_id}: error={type(exc).__name__}: {exc}")
 
     if not args.dry_run:
         save_state(state_path, state)
@@ -1639,9 +2061,10 @@ def main(argv: list[str] | None = None) -> int:
         f"discovered={totals['discovered']} "
         f"notes_created={totals['notes_created']} "
         f"notes_updated={totals['notes_updated']} "
-        f"tasks_queued={totals['tasks_queued']}"
+        f"tasks_queued={totals['tasks_queued']} "
+        f"errors={errors}"
     )
-    return 0
+    return 0 if errors == 0 else 1
 
 
 if __name__ == "__main__":

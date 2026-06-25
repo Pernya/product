@@ -1,32 +1,11 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "batch_id": "quick-05",
-  "duration_minutes": 184.8,
+  "duration_minutes": 137.7,
   "jobs": [
     {
-      "job_id": "fc7b0976983a",
-      "route_id": "hse-441938-technobroker",
-      "provider": "hse",
-      "course_id": "441938",
-      "course_title": "Техноброкер",
-      "domain_name": "Продуктовая аналитика и бизнес-анализ",
-      "domain_slug": "product-analytics",
-      "platform": "kinescope",
-      "title": "HSE - Техноброкер - Записи семинаров - Семинар 4",
-      "source": "https://kinescope.io/oyVP7k73eo4TwRP5zqLLaX",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Записи семинаров - Семинар 4 - dffe9bb2e7e4.md",
-      "lecture_date": "2026-05-06",
-      "current_transcript_status": "needs-stt-runtime",
-      "existing_artifact_path": "",
-      "duration_seconds": 5462.643,
-      "duration_minutes": 91.0,
-      "remote_title": "Запись Техноброкер семинар 02-02.03",
-      "warnings": [],
-      "priority_rank": 9
-    },
-    {
-      "job_id": "97d498c914da",
+      "job_id": "b4cc75f14c96",
       "route_id": "hse-413904-marketing-launch",
       "provider": "hse",
       "course_id": "413904",
@@ -34,17 +13,17 @@
       "domain_name": "Продуктовая аналитика и бизнес-анализ",
       "domain_slug": "product-analytics",
       "platform": "kinescope",
-      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа)",
-      "source": "https://kinescope.io/jtRRFMigZpwz8eeFF4CySh",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-06 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа) - f0a8508c107b.md",
-      "lecture_date": "2025-12-06",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 2",
+      "source": "https://kinescope.io/mnnffqVPk68BznMXPQQkBY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-22 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 2 - 91104ac008e8.md",
+      "lecture_date": "2025-11-22",
       "current_transcript_status": "needs-stt-runtime",
       "existing_artifact_path": "",
-      "duration_seconds": 5622.652,
-      "duration_minutes": 93.7,
-      "remote_title": "Маркетинг и запуск ЦП Семинар 3 -1 группа- 06.12.25",
+      "duration_seconds": 8262.109,
+      "duration_minutes": 137.7,
+      "remote_title": "Маркетинг и запуск ЦП Лекция 3-4 22.11.25",
       "warnings": [],
-      "priority_rank": 10
+      "priority_rank": 8
     }
   ]
 }

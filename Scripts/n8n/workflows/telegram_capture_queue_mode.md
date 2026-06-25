@@ -67,14 +67,22 @@ const msg = $json.message ?? {};
 const chat = msg.chat ?? {};
 const from = msg.from ?? {};
 const text = (msg.text ?? msg.caption ?? '').trim();
-const scope = (chat.type ?? 'unknown') === 'private' ? 'dm' : 'supergroup';
+const chatType = chat.type ?? 'unknown';
+const scope = chatType === 'private' ? 'dm' : 'supergroup';
+const threadTitle = msg.forum_topic_created?.name ?? msg.forum_topic_edited?.name ?? '';
 
 return {
   json: {
     telegram_message_id: String(msg.message_id ?? ''),
     telegram_chat_id: String(chat.id ?? ''),
+    telegram_chat_type: String(chatType),
+    telegram_chat_title: String(chat.title ?? chat.username ?? chat.first_name ?? ''),
     telegram_user_id: String(from.id ?? ''),
     telegram_scope: scope,
+    telegram_message_thread_id: String(msg.message_thread_id ?? ''),
+    telegram_is_topic_message: Boolean(msg.is_topic_message),
+    telegram_reply_to_message_id: String((msg.reply_to_message ?? {}).message_id ?? ''),
+    telegram_thread_title: String(threadTitle),
     raw_text: text,
     message_date: msg.date ?? Math.floor(Date.now() / 1000),
   }
@@ -86,7 +94,11 @@ return {
 ```javascript
 ={{ 
   $json.telegram_user_id === '7109119832' &&
-  ($json.telegram_scope === 'dm' || $json.telegram_chat_id === '-1003844098030')
+  (
+    $json.telegram_scope === 'dm' ||
+    $json.telegram_chat_id === '-1003844098030' ||
+    (($env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID || '') !== '' && $json.telegram_chat_id === $env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID)
+  )
 }}
 ```
 
@@ -95,7 +107,12 @@ return {
 ```javascript
 ={{ 
   $json.telegram_scope === 'dm' ||
-  $json.raw_text.startsWith('/capture')
+  $json.raw_text.startsWith('/capture') ||
+  (
+    (($env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID || '') !== '') &&
+    $json.telegram_chat_id === $env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID &&
+    /^\/(start|done|block|snooze|drop|digest|search|capture|scopes)\b/i.test($json.raw_text || '')
+  )
 }}
 ```
 
@@ -119,9 +136,9 @@ function safeId(value) {
 }
 
 const raw = $json.raw_text || '';
-const cleaned = $json.telegram_scope === 'supergroup'
-  ? raw.replace(/^\/capture\s*/i, '').trim()
-  : raw;
+const sourceGroupId = $env.TELEGRAM_ALLOWED_GROUP_ID || '-1003844098030';
+const isSourceGroupCapture = $json.telegram_scope === 'supergroup' && $json.telegram_chat_id === sourceGroupId && /^\/capture\b/i.test(raw);
+const cleaned = isSourceGroupCapture ? raw.replace(/^\/capture\s*/i, '').trim() : raw;
 
 const ts = new Date(($json.message_date || Math.floor(Date.now() / 1000)) * 1000);
 const iso = ts.toISOString().replace(/\.\d{3}Z$/, 'Z');
@@ -137,7 +154,12 @@ const prompt = [
   'Если это короткий capture, сохрани и структурируй его безопасно.',
   '',
   `telegram_scope: ${$json.telegram_scope}`,
+  `telegram_chat_id: ${$json.telegram_chat_id}`,
+  `telegram_chat_type: ${$json.telegram_chat_type}`,
   `telegram_message_id: ${$json.telegram_message_id}`,
+  `telegram_message_thread_id: ${$json.telegram_message_thread_id}`,
+  `telegram_reply_to_message_id: ${$json.telegram_reply_to_message_id}`,
+  `telegram_is_topic_message: ${$json.telegram_is_topic_message}`,
   '',
   'raw_text:',
   cleaned || '-',
@@ -150,6 +172,19 @@ const task = {
   type: 'codex_job',
   payload: {
     prompt,
+    telegram_meta: {
+      scope: $json.telegram_scope,
+      chat_id: $json.telegram_chat_id,
+      chat_type: $json.telegram_chat_type,
+      chat_title: $json.telegram_chat_title,
+      user_id: $json.telegram_user_id,
+      username: $json.telegram_username,
+      message_id: $json.telegram_message_id,
+      message_thread_id: $json.telegram_message_thread_id,
+      is_topic_message: $json.telegram_is_topic_message,
+      reply_to_message_id: $json.telegram_reply_to_message_id,
+      thread_title: $json.telegram_thread_title,
+    },
   },
 };
 
@@ -232,23 +267,28 @@ Input 2:
 Why this is needed:
 
 - `Execute Command` returns command output, not the full incoming task context
-- `Ack` still needs `telegram_chat_id` and `task_id`
+- `Ack` still needs `telegram_chat_id`, `telegram_message_id`, `telegram_message_thread_id` and `task_id`
 - so we merge the rename result with the original write context before replying
 
-## 11. Telegram — Ack
+## 11. HTTP Request — Ack
 
-- Operation: `Send Message`
-- Chat ID:
+Use raw Telegram Bot API instead of the `Telegram` node, so the workflow preserves `message_thread_id` and replies inside the same thread/topic:
 
 ```javascript
-={{$json.telegram_chat_id}}
-```
-
-- Text:
-
-```text
-Task queued for Codex:
-{{$json.task_id.replace(/_/g, '-')}}
+=(() => {
+  const payload = {
+    chat_id: $json.telegram_chat_id,
+    text: `Task queued for Codex:\n${$json.task_id.replace(/_/g, '-')}`,
+    disable_web_page_preview: true,
+  };
+  if ($json.telegram_message_thread_id) {
+    payload.message_thread_id = Number($json.telegram_message_thread_id);
+  }
+  if ($json.telegram_message_id) {
+    payload.reply_parameters = { message_id: Number($json.telegram_message_id) };
+  }
+  return payload;
+})()
 ```
 
 ## What happens next

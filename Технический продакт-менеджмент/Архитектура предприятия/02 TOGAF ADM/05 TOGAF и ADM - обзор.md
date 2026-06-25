@@ -179,6 +179,13 @@ ADM нужен именно для того, чтобы архитектура �
 - После этого переходи к delivery economics и sequencing: [[05.6 Phase E - Opportunities and Solutions]], [[05.7 Phase F - Migration Planning]].
 - В конце обязательно прочитай governance и lifecycle: [[05.8 Phase G - Implementation Governance]], [[05.9 Phase H - Architecture Change Management]], [[05.10 Requirements Management]].
 
+## Экзаменационный срез из тестов
+
+- В цикле ADM считают 8 фаз: `A-H`.
+- `Preliminary` предшествует `Phase A / Architecture Vision`, но не является одной из фаз A-H.
+- `Requirements Management` - сквозной контур, а не ответ на вопрос "какая фаза перед Phase A".
+- Экзаменационная ловушка: если спрашивают "сколько фаз в цикле ADM", отвечай `8`, не добавляй Preliminary и Requirements Management к числу фаз.
+
 ## Контрольные вопросы
 - Где в текущей инициативе заканчивается product discovery и начинается architecture work?
 - Какие ADM-фазы для неё обязательны, а какие можно упростить?
@@ -205,3 +212,4 @@ ADM нужен именно для того, чтобы архитектура �
 - [[05.8 Phase G - Implementation Governance]]
 - [[05.9 Phase H - Architecture Change Management]]
 - [[05.10 Requirements Management]]
+- [[13 Разбор тестов - ADM, Repository, ArchiMate и Data]]

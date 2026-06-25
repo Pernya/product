@@ -6,6 +6,7 @@ import argparse
 import concurrent.futures
 import contextlib
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -40,11 +41,17 @@ from lecture_pipeline_pro import (  # noqa: E402
 DEFAULT_SUMMARY_MANIFEST = DEFAULT_OUTPUT_ROOT / "manifests" / "hse_vault_batch_summary.json"
 DEFAULT_PROGRESS_MANIFEST = DEFAULT_OUTPUT_ROOT / "manifests" / "retry_stt_progress.json"
 DEFAULT_COLAB_DIR = DEFAULT_OUTPUT_ROOT / "manifests" / "colab_stt"
+DEFAULT_UPLOAD_READY_DIR = DEFAULT_COLAB_DIR / "upload_ready"
+DEFAULT_DOWNLOADS_NEXT_QUICK = Path.home() / "Downloads" / "colab_next_quick_batch.json"
 NOTEBOOK_PATH = Path(__file__).with_name("lecture_kinescope_retry_colab.ipynb")
 
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def read_json_file(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def read_note_scalar(note_path: str, key: str) -> str:
@@ -227,7 +234,71 @@ def build_handoff_bundle(output_dir: Path) -> Path:
     return bundle_path
 
 
+def write_queue_markdown(
+    output_dir: Path,
+    *,
+    progress: dict[str, Any],
+    quickstart_summary: dict[str, Any],
+    balanced_summary: dict[str, Any],
+) -> Path:
+    lines = [
+        "# Colab STT Queue",
+        "",
+        f"- processed_from_video_tail: {progress['processed_from_video_tail']}",
+        f"- remaining_video_tail: {progress['remaining_video_tail']}",
+        "",
+        "## Next Quickstart Batches",
+    ]
+    if quickstart_summary.get("batches"):
+        for batch in quickstart_summary["batches"][:8]:
+            lines.append(f"- `{batch['batch_id']}` — {batch['duration_minutes']} min — {batch['jobs_count']} jobs")
+            for title in batch["titles"][:3]:
+                lines.append(f"  - {title}")
+    else:
+        lines.append("- none")
+    lines.extend(["", "## Next Balanced Batches"])
+    if balanced_summary.get("batches"):
+        for batch in balanced_summary["batches"][:8]:
+            lines.append(f"- `{batch['batch_id']}` — {batch['duration_minutes']} min — {batch['jobs_count']} jobs")
+            for title in batch["titles"][:3]:
+                lines.append(f"  - {title}")
+    else:
+        lines.append("- none")
+    target = output_dir / "QUEUE.md"
+    target.write_text("\n".join(lines).strip() + "\n", encoding="utf-8")
+    return target
+
+
+def write_next_batch_aliases(output_dir: Path, *, quickstart_summary: dict[str, Any], balanced_summary: dict[str, Any]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    quick_batches = quickstart_summary.get("batches", [])
+    if quick_batches:
+        source_path = Path(quick_batches[0]["manifest_path"])
+        target_path = output_dir / "next_quick_batch.json"
+        if source_path.exists():
+            target_path.write_text(source_path.read_text(encoding="utf-8"), encoding="utf-8")
+            out["next_quick_batch"] = str(target_path)
+    balanced_batches = balanced_summary.get("batches", [])
+    if balanced_batches:
+        source_path = Path(balanced_batches[0]["manifest_path"])
+        target_path = output_dir / "next_balanced_batch.json"
+        if source_path.exists():
+            target_path.write_text(source_path.read_text(encoding="utf-8"), encoding="utf-8")
+            out["next_balanced_batch"] = str(target_path)
+    return out
+
+
 def resolve_results_manifest_path(results_path: Path, output_dir: Path) -> Path:
+    if not results_path.exists():
+        raise FileNotFoundError(
+            "Results manifest not found: "
+            f"{results_path}\n"
+            "Pass a real path to either:\n"
+            "- a Colab results zip, for example "
+            "`~/Downloads/colab_stt_results.zip`\n"
+            "- or an extracted JSON manifest, for example "
+            "`~/Downloads/colab_stt_results/colab_stt_results.json`"
+        )
     if results_path.suffix.lower() != ".zip":
         return results_path
     extract_dir = output_dir / "imported_results" / stable_id(f"{results_path.resolve()}|{results_path.stat().st_mtime}")
@@ -243,18 +314,230 @@ def resolve_results_manifest_path(results_path: Path, output_dir: Path) -> Path:
     raise FileNotFoundError(f"No JSON manifest found in {results_path}")
 
 
-def export_jobs(args: argparse.Namespace) -> int:
-    config_payload, hse_routes, bmstu_routes = load_route_configs(args.config.resolve(), args.vault_root.resolve())
+def _copy_if_exists(source_path: Path, target_path: Path) -> bool:
+    if not source_path.exists():
+        return False
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source_path, target_path)
+    return True
+
+
+def _write_text(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+
+def _result_titles(changed: list[dict[str, Any]], limit: int = 2) -> list[str]:
+    out: list[str] = []
+    for row in changed[:limit]:
+        title = clean_whitespace(row.get("title"))
+        if title:
+            out.append(title)
+    return out
+
+
+def refresh_upload_ready(
+    *,
+    output_dir: Path = DEFAULT_COLAB_DIR,
+    upload_ready_dir: Path = DEFAULT_UPLOAD_READY_DIR,
+    downloads_next_quick: Path = DEFAULT_DOWNLOADS_NEXT_QUICK,
+) -> dict[str, Any]:
+    output_dir = output_dir.resolve()
+    upload_ready_dir = upload_ready_dir.resolve()
+    upload_ready_dir.mkdir(parents=True, exist_ok=True)
+
+    quick_source = output_dir / "next_quick_batch.json"
+    balanced_source = output_dir / "next_balanced_batch.json"
+    quick_target = upload_ready_dir / "colab_next_quick_batch.json"
+    balanced_target = upload_ready_dir / "colab_next_balanced_batch.json"
+    copied_quick = _copy_if_exists(quick_source, quick_target)
+    copied_balanced = _copy_if_exists(balanced_source, balanced_target)
+
+    downloads_copy_ok = False
+    downloads_copy_error = ""
+    if quick_source.exists():
+        try:
+            _copy_if_exists(quick_source, downloads_next_quick.expanduser())
+            downloads_copy_ok = True
+        except Exception as exc:
+            downloads_copy_error = f"{type(exc).__name__}: {exc}"
+
+    quick_payload = read_json_file(quick_source) if quick_source.exists() else {}
+    balanced_payload = read_json_file(balanced_source) if balanced_source.exists() else {}
+    import_summary_path = output_dir / "colab_stt_import_summary.json"
+    import_summary = read_json_file(import_summary_path) if import_summary_path.exists() else {}
+
+    quick_jobs = list(quick_payload.get("jobs", [])) if isinstance(quick_payload, dict) else []
+    balanced_jobs = list(balanced_payload.get("jobs", [])) if isinstance(balanced_payload, dict) else []
+    changed_rows = list(import_summary.get("changed", [])) if isinstance(import_summary, dict) else []
+
+    current_batch_lines = [
+        "# Current Batch",
+        "",
+        "- state: `READY`",
+        "- batch_file: `colab_next_quick_batch.json`",
+        f"- local_copy: `{downloads_next_quick.expanduser()}`",
+        f"- batch_id: `{clean_whitespace(quick_payload.get('batch_id')) or '-'}`",
+        f"- generated_at: `{clean_whitespace(quick_payload.get('generated_at')) or '-'}`",
+        f"- duration_minutes: `{quick_payload.get('duration_minutes', '-')}`",
+        f"- jobs_total: `{len(quick_jobs)}`",
+        "",
+        "## Jobs",
+    ]
+    if quick_jobs:
+        for index, job in enumerate(quick_jobs, start=1):
+            current_batch_lines.append(f"{index}. `{clean_whitespace(job.get('title'))}`")
+    else:
+        current_batch_lines.append("1. `No quick batch available`")
+    current_batch_lines.extend(
+        [
+            "",
+            "## Next Action",
+            f"Upload `{downloads_next_quick.expanduser()}` into `lecture_kinescope_retry_colab.ipynb`.",
+            "",
+            "## Alternative",
+            "- batch_file: `colab_next_balanced_batch.json`",
+            f"- batch_id: `{clean_whitespace(balanced_payload.get('batch_id')) or '-'}`",
+            f"- duration_minutes: `{balanced_payload.get('duration_minutes', '-')}`",
+            f"- jobs_total: `{len(balanced_jobs)}`",
+        ]
+    )
+    _write_text(upload_ready_dir / "CURRENT_BATCH.md", "\n".join(current_batch_lines).rstrip() + "\n")
+
+    last_import_lines = [
+        "# Last Imported Results",
+        "",
+        f"- imported_at: `{clean_whitespace(import_summary.get('generated_at')) or '-'}`",
+        f"- results_manifest: `{clean_whitespace(import_summary.get('results_manifest')) or '-'}`",
+        f"- resolved_manifest: `{clean_whitespace(import_summary.get('resolved_results_manifest')) or '-'}`",
+        f"- changed_notes_total: `{len(changed_rows)}`",
+        f"- skipped_total: `{len(import_summary.get('skipped', [])) if isinstance(import_summary, dict) else 0}`",
+        "",
+        "## Changed Notes",
+    ]
+    if changed_rows:
+        for index, row in enumerate(changed_rows, start=1):
+            last_import_lines.extend(
+                [
+                    f"{index}. `{clean_whitespace(row.get('title'))}`",
+                    f"   `{clean_whitespace(row.get('note_path'))}`",
+                    f"   `status={clean_whitespace(row.get('status'))}`, `text_chars={row.get('text_chars', 0)}`",
+                ]
+            )
+    else:
+        last_import_lines.append("1. `No imported results yet`")
+    progress_snapshot = output_dir / "colab_stt_progress_snapshot.json"
+    remaining_jobs = "-"
+    if progress_snapshot.exists():
+        with contextlib.suppress(Exception):
+            remaining_jobs = str(read_json_file(progress_snapshot).get("remaining_video_tail", "-"))
+    last_import_lines.extend(
+        [
+            "",
+            "## Queue Snapshot",
+            f"- remaining_video_tail_jobs: `{remaining_jobs}`",
+            f"- handoff_bundle: `{output_dir / 'colab_stt_handoff_bundle.zip'}`",
+        ]
+    )
+    _write_text(upload_ready_dir / "LAST_IMPORTED.md", "\n".join(last_import_lines).rstrip() + "\n")
+
+    status_lines = [
+        "# Colab STT Status",
+        "",
+        "- state: `READY`",
+        "- current_batch_type: `quick`",
+        "- current_batch_file: `colab_next_quick_batch.json`",
+        f"- current_batch_copy: `{downloads_next_quick.expanduser()}`",
+        f"- current_batch_id: `{clean_whitespace(quick_payload.get('batch_id')) or '-'}`",
+        f"- current_batch_duration_minutes: `{quick_payload.get('duration_minutes', '-')}`",
+        f"- current_batch_jobs_total: `{len(quick_jobs)}`",
+        "- alternative_batch_file: `colab_next_balanced_batch.json`",
+        f"- alternative_batch_id: `{clean_whitespace(balanced_payload.get('batch_id')) or '-'}`",
+        f"- alternative_batch_duration_minutes: `{balanced_payload.get('duration_minutes', '-')}`",
+        f"- last_import_at: `{clean_whitespace(import_summary.get('generated_at')) or '-'}`",
+        f"- last_import_results: `{clean_whitespace(import_summary.get('results_manifest')) or '-'}`",
+    ]
+    if downloads_copy_error:
+        status_lines.append(f"- downloads_copy_error: `{downloads_copy_error}`")
+    status_lines.extend(
+        [
+            "",
+            "## Meaning",
+            "- `READY`: batch prepared locally and ready for upload into Colab.",
+            "- `UPLOADED`: batch already sent to Colab, waiting for result zip.",
+            "- `IMPORTED`: result zip already merged back into vault, next batch should be prepared.",
+            "",
+            "## Current Action",
+            "Upload `colab_next_quick_batch.json` into `lecture_kinescope_retry_colab.ipynb`.",
+            "",
+            "## Marker Notes",
+            "- current_batch: `CURRENT_BATCH.md`",
+            "- last_import: `LAST_IMPORTED.md`",
+        ]
+    )
+    _write_text(upload_ready_dir / "STATUS.md", "\n".join(status_lines).rstrip() + "\n")
+
+    upload_lines = [
+        "# Colab Upload Ready",
+        "",
+        "Upload `colab_next_quick_batch.json` into `lecture_kinescope_retry_colab.ipynb` first.",
+        "Use `colab_next_balanced_batch.json` if you want a single larger job instead of the quickstart pair.",
+        "",
+        f"Quick batch: {clean_whitespace(quick_payload.get('batch_id')) or '-'} ({quick_payload.get('duration_minutes', '-')} min, {len(quick_jobs)} jobs)",
+        f"Balanced batch: {clean_whitespace(balanced_payload.get('batch_id')) or '-'} ({balanced_payload.get('duration_minutes', '-')} min, {len(balanced_jobs)} jobs)",
+    ]
+    _write_text(upload_ready_dir / "UPLOAD.md", "\n".join(upload_lines).rstrip() + "\n")
+
+    bundle_path = upload_ready_dir / "colab_next_batch_upload_bundle.zip"
+    with zipfile.ZipFile(bundle_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for name in [
+            "colab_next_quick_batch.json",
+            "colab_next_balanced_batch.json",
+            "UPLOAD.md",
+            "STATUS.md",
+            "CURRENT_BATCH.md",
+            "LAST_IMPORTED.md",
+        ]:
+            path = upload_ready_dir / name
+            if path.exists():
+                zf.write(path, arcname=name)
+
+    return {
+        "upload_ready_dir": str(upload_ready_dir),
+        "quick_batch_id": clean_whitespace(quick_payload.get("batch_id")),
+        "quick_jobs_total": len(quick_jobs),
+        "balanced_batch_id": clean_whitespace(balanced_payload.get("batch_id")),
+        "downloads_copy_ok": downloads_copy_ok,
+        "downloads_copy_target": str(downloads_next_quick.expanduser()),
+        "downloads_copy_error": downloads_copy_error,
+        "bundle_path": str(bundle_path),
+        "last_import_titles": _result_titles(changed_rows),
+        "copied_quick_manifest": copied_quick,
+        "copied_balanced_manifest": copied_balanced,
+    }
+
+
+def create_export_state(
+    *,
+    config_path: Path,
+    summary_manifest: Path,
+    vault_root: Path,
+    output_dir: Path,
+    limit: int,
+    metadata_workers: int,
+    target_batch_minutes: int,
+) -> dict[str, Any]:
+    config_payload, hse_routes, bmstu_routes = load_route_configs(config_path.resolve(), vault_root.resolve())
     del config_payload
     route_by_id = {route.route_id: route for route in [*hse_routes, *bmstu_routes]}
     candidates = [
         note
-        for note in load_retry_candidates(args.summary_manifest.resolve())
+        for note in load_retry_candidates(summary_manifest.resolve())
         if note.get("transcript_status") == "needs-stt-runtime"
         and current_note_transcript_status(clean_whitespace(note.get("note_path"))) != "extracted"
     ]
-    if args.limit > 0:
-        candidates = candidates[: args.limit]
+    if limit > 0:
+        candidates = candidates[:limit]
     jobs: list[dict[str, Any]] = []
     for note in candidates:
         route = route_by_id.get(clean_whitespace(note.get("route_id")))
@@ -279,9 +562,9 @@ def export_jobs(args: argparse.Namespace) -> int:
                 "existing_artifact_path": read_note_scalar(note_path, "artifact_path"),
             }
         )
-    metadata_workers = max(1, args.metadata_workers)
+    workers = max(1, metadata_workers)
     enriched: list[dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=metadata_workers) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
         futures = [executor.submit(enrich_kinescope_job, job) for job in jobs]
         for future in concurrent.futures.as_completed(futures):
             enriched.append(future.result())
@@ -295,31 +578,31 @@ def export_jobs(args: argparse.Namespace) -> int:
     )
     for index, job in enumerate(jobs_sorted, start=1):
         job["priority_rank"] = index
-    batches = build_batches(jobs_sorted, target_batch_minutes=args.target_batch_minutes)
+    batches = build_batches(jobs_sorted, target_batch_minutes=target_batch_minutes)
 
-    args.output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
     jobs_manifest = {
         "generated_at": utc_now_iso(),
-        "source_summary_manifest": str(args.summary_manifest.resolve()),
+        "source_summary_manifest": str(summary_manifest.resolve()),
         "jobs_total": len(jobs_sorted),
-        "target_batch_minutes": args.target_batch_minutes,
+        "target_batch_minutes": target_batch_minutes,
         "jobs": jobs_sorted,
         "batches": [{"batch_id": batch["batch_id"], "duration_minutes": batch["duration_minutes"], "jobs_count": len(batch["jobs"])} for batch in batches],
     }
-    atomic_write_json(args.output_dir / "colab_stt_jobs_remaining.json", jobs_manifest)
+    atomic_write_json(output_dir / "colab_stt_jobs_remaining.json", jobs_manifest)
 
     batches_summary = {
         "generated_at": utc_now_iso(),
-        "source_summary_manifest": str(args.summary_manifest.resolve()),
-        "target_batch_minutes": args.target_batch_minutes,
+        "source_summary_manifest": str(summary_manifest.resolve()),
+        "target_batch_minutes": target_batch_minutes,
         "batches": [],
     }
-    batch_dir = args.output_dir / "batches"
+    batch_dir = output_dir / "batches"
     batch_dir.mkdir(parents=True, exist_ok=True)
     for batch in batches:
         batch_payload = {
             "generated_at": utc_now_iso(),
-            "source_summary_manifest": str(args.summary_manifest.resolve()),
+            "source_summary_manifest": str(summary_manifest.resolve()),
             "batch_id": batch["batch_id"],
             "duration_minutes": batch["duration_minutes"],
             "jobs": batch["jobs"],
@@ -334,21 +617,21 @@ def export_jobs(args: argparse.Namespace) -> int:
                 "titles": [job["title"] for job in batch["jobs"]],
             }
         )
-    atomic_write_json(args.output_dir / "colab_stt_batches.json", batches_summary)
+    atomic_write_json(output_dir / "colab_stt_batches.json", batches_summary)
 
-    quickstart_batches = build_quickstart_batches(jobs_sorted, target_batch_minutes=args.target_batch_minutes)
+    quickstart_batches = build_quickstart_batches(jobs_sorted, target_batch_minutes=target_batch_minutes)
     quickstart_summary = {
         "generated_at": utc_now_iso(),
-        "source_summary_manifest": str(args.summary_manifest.resolve()),
-        "target_batch_minutes": args.target_batch_minutes,
+        "source_summary_manifest": str(summary_manifest.resolve()),
+        "target_batch_minutes": target_batch_minutes,
         "batches": [],
     }
-    quick_dir = args.output_dir / "quickstart"
+    quick_dir = output_dir / "quickstart"
     quick_dir.mkdir(parents=True, exist_ok=True)
     for batch in quickstart_batches:
         batch_payload = {
             "generated_at": utc_now_iso(),
-            "source_summary_manifest": str(args.summary_manifest.resolve()),
+            "source_summary_manifest": str(summary_manifest.resolve()),
             "batch_id": batch["batch_id"],
             "duration_minutes": batch["duration_minutes"],
             "jobs": batch["jobs"],
@@ -363,30 +646,49 @@ def export_jobs(args: argparse.Namespace) -> int:
                 "titles": [job["title"] for job in batch["jobs"]],
             }
         )
-    atomic_write_json(args.output_dir / "colab_stt_quickstart_batches.json", quickstart_summary)
-    progress = write_progress_manifest(args.summary_manifest.resolve(), args.output_dir / "colab_stt_progress_snapshot.json")
-    bundle_path = build_handoff_bundle(args.output_dir)
+    atomic_write_json(output_dir / "colab_stt_quickstart_batches.json", quickstart_summary)
+    progress = write_progress_manifest(summary_manifest.resolve(), output_dir / "colab_stt_progress_snapshot.json")
+    queue_path = write_queue_markdown(output_dir, progress=progress, quickstart_summary=quickstart_summary, balanced_summary=batches_summary)
+    next_aliases = write_next_batch_aliases(output_dir, quickstart_summary=quickstart_summary, balanced_summary=batches_summary)
+    bundle_path = build_handoff_bundle(output_dir)
+    return {
+        "output_dir": str(output_dir),
+        "jobs_total": len(jobs_sorted),
+        "batches_total": len(batches),
+        "quickstart_batches_total": len(quickstart_batches),
+        "processed_from_video_tail": progress["processed_from_video_tail"],
+        "remaining_video_tail": progress["remaining_video_tail"],
+        "handoff_bundle": str(bundle_path),
+        "queue_path": str(queue_path),
+        **next_aliases,
+    }
 
-    print(
-        json.dumps(
-            {
-                "output_dir": str(args.output_dir),
-                "jobs_total": len(jobs_sorted),
-                "batches_total": len(batches),
-                "quickstart_batches_total": len(quickstart_batches),
-                "processed_from_video_tail": progress["processed_from_video_tail"],
-                "remaining_video_tail": progress["remaining_video_tail"],
-                "handoff_bundle": str(bundle_path),
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
+
+def export_jobs(args: argparse.Namespace) -> int:
+    summary = create_export_state(
+        config_path=args.config,
+        summary_manifest=args.summary_manifest,
+        vault_root=args.vault_root,
+        output_dir=args.output_dir,
+        limit=args.limit,
+        metadata_workers=args.metadata_workers,
+        target_batch_minutes=args.target_batch_minutes,
     )
+    if not args.no_refresh_upload_ready:
+        summary["upload_ready"] = refresh_upload_ready(output_dir=args.output_dir)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 
 
 def import_results(args: argparse.Namespace) -> int:
-    resolved_results_manifest = resolve_results_manifest_path(args.results_manifest.resolve(), args.output_dir.resolve())
+    results_manifest = args.results_manifest.expanduser()
+    if not results_manifest.exists():
+        raise FileNotFoundError(
+            "Results manifest not found: "
+            f"{results_manifest}\n"
+            "Replace `/path/to/colab_stt_results.zip` with the real file path."
+        )
+    resolved_results_manifest = resolve_results_manifest_path(results_manifest.resolve(), args.output_dir.resolve())
     payload = json.loads(resolved_results_manifest.read_text(encoding="utf-8"))
     jobs = list(payload.get("jobs", [])) if isinstance(payload, dict) else []
     config_payload, hse_routes, bmstu_routes = load_route_configs(args.config.resolve(), args.vault_root.resolve())
@@ -441,6 +743,28 @@ def import_results(args: argparse.Namespace) -> int:
         args.output_dir.mkdir(parents=True, exist_ok=True)
         atomic_write_json(args.output_dir / "colab_stt_import_summary.json", summary)
         write_progress_manifest(args.summary_manifest.resolve(), DEFAULT_PROGRESS_MANIFEST)
+        if not args.no_refresh_export:
+            summary["refresh_export"] = create_export_state(
+                config_path=args.config,
+                summary_manifest=args.summary_manifest,
+                vault_root=args.vault_root,
+                output_dir=args.output_dir,
+                limit=0,
+                metadata_workers=args.metadata_workers,
+                target_batch_minutes=args.target_batch_minutes,
+            )
+        if not args.no_refresh_upload_ready:
+            summary["upload_ready"] = refresh_upload_ready(output_dir=args.output_dir)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return 0
+
+
+def refresh_upload_ready_command(args: argparse.Namespace) -> int:
+    summary = refresh_upload_ready(
+        output_dir=args.output_dir,
+        upload_ready_dir=args.upload_ready_dir,
+        downloads_next_quick=args.downloads_next_quick,
+    )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 
@@ -457,6 +781,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     export_parser.add_argument("--limit", type=int, default=0)
     export_parser.add_argument("--metadata-workers", type=int, default=6)
     export_parser.add_argument("--target-batch-minutes", type=int, default=240)
+    export_parser.add_argument("--no-refresh-upload-ready", action="store_true")
 
     import_parser = sub.add_parser("import", help="Import Colab STT results back into the vault")
     import_parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
@@ -464,7 +789,16 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     import_parser.add_argument("--results-manifest", type=Path, required=True)
     import_parser.add_argument("--vault-root", type=Path, default=DEFAULT_VAULT_ROOT)
     import_parser.add_argument("--output-dir", type=Path, default=DEFAULT_COLAB_DIR)
+    import_parser.add_argument("--metadata-workers", type=int, default=6)
+    import_parser.add_argument("--target-batch-minutes", type=int, default=240)
+    import_parser.add_argument("--no-refresh-export", action="store_true")
+    import_parser.add_argument("--no-refresh-upload-ready", action="store_true")
     import_parser.add_argument("--dry-run", action="store_true")
+
+    refresh_parser = sub.add_parser("refresh-upload-ready", help="Refresh upload_ready marker notes and bundle")
+    refresh_parser.add_argument("--output-dir", type=Path, default=DEFAULT_COLAB_DIR)
+    refresh_parser.add_argument("--upload-ready-dir", type=Path, default=DEFAULT_UPLOAD_READY_DIR)
+    refresh_parser.add_argument("--downloads-next-quick", type=Path, default=DEFAULT_DOWNLOADS_NEXT_QUICK)
     return parser.parse_args(argv)
 
 
@@ -474,6 +808,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return export_jobs(args)
     if args.command == "import":
         return import_results(args)
+    if args.command == "refresh-upload-ready":
+        return refresh_upload_ready_command(args)
     raise SystemExit(f"Unsupported command: {args.command}")
 
 

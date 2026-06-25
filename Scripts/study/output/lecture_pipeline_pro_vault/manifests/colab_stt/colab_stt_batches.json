@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
   "target_batch_minutes": 240,
   "batches": [
@@ -104,11 +104,11 @@
     },
     {
       "batch_id": "batch-12",
-      "duration_minutes": 178.7,
+      "duration_minutes": 179.7,
       "jobs_count": 1,
       "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-12.json",
       "titles": [
-        "HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4"
+        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2"
       ]
     },
     {
@@ -176,12 +176,10 @@
     },
     {
       "batch_id": "batch-20",
-      "duration_minutes": 238.7,
-      "jobs_count": 3,
+      "duration_minutes": 155.2,
+      "jobs_count": 1,
       "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-20.json",
       "titles": [
-        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2",
-        "HSE - Техноброкер - Записи семинаров - Семинар 3",
         "HSE - Техноброкер - Записи лекций - Лекция 3"
       ]
     },
@@ -217,52 +215,22 @@
     },
     {
       "batch_id": "batch-24",
-      "duration_minutes": 222.2,
+      "duration_minutes": 204.3,
       "jobs_count": 2,
       "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-24.json",
       "titles": [
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (1 группа)",
-        "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 3"
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа)",
+        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (1 группа)"
       ]
     },
     {
       "batch_id": "batch-25",
-      "duration_minutes": 184.6,
+      "duration_minutes": 181.1,
       "jobs_count": 2,
       "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-25.json",
       "titles": [
-        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2",
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа)"
-      ]
-    },
-    {
-      "batch_id": "batch-26",
-      "duration_minutes": 179.1,
-      "jobs_count": 2,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-26.json",
-      "titles": [
-        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 1. Гр 1",
-        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2"
-      ]
-    },
-    {
-      "batch_id": "batch-27",
-      "duration_minutes": 176.8,
-      "jobs_count": 2,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-27.json",
-      "titles": [
-        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.1",
-        "HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 1"
-      ]
-    },
-    {
-      "batch_id": "batch-28",
-      "duration_minutes": 172.2,
-      "jobs_count": 2,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/batches/batch-28.json",
-      "titles": [
-        "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 2",
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 5"
+        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2",
+        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2"
       ]
     }
   ]

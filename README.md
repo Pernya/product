@@ -15,7 +15,7 @@ tags:
 - machine learning / data science;
 - product analytics / business analysis.
 
-Стартовая точка: [[Home]].
+Стартовая точка: [[Home]]. Архитектурный контракт: [[Технический продакт-менеджмент/90 Сервисные материалы/18 Архитектура vault - жесткие границы|Архитектура vault - жесткие границы]].
 
 ## Структура
 - `Технический продакт-менеджмент/Архитектура предприятия`
@@ -32,3 +32,9 @@ tags:
 ## Инфраструктура
 - В vault уже используются `properties`, `daily notes`, `templates`, `bases`.
 - Community plugins подключаются через `.obsidian/plugins`.
+- Для EA-работы можно подключить `Archi MCP Server` как внешний MCP endpoint через [`.mcp.json`](./.mcp.json).
+
+## Жесткая граница knowledge/ops
+- `Home`, доменные `00 Карта темы` и canonical notes - учебная поверхность.
+- `Scripts`, `automation`, `output`, `_source`, `_assets`, `Capture Drafts`, `logs`, `manifests` - инфраструктура и raw/source слой.
+- Инфраструктурный слой исключен из активной навигации Obsidian через `.obsidian/app.json`.

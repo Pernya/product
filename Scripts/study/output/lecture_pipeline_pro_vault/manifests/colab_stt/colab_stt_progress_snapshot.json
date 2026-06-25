@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-05-07T01:24:54+00:00",
+  "generated_at": "2026-05-25T03:37:42+00:00",
   "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
-  "processed_from_video_tail": 7,
-  "remaining_video_tail": 38,
+  "processed_from_video_tail": 15,
+  "remaining_video_tail": 30,
   "processed_notes": [
     {
       "route_id": "hse-441938-technobroker",
@@ -33,6 +33,27 @@
       "current_transcript_status": "extracted"
     },
     {
+      "route_id": "hse-441938-technobroker",
+      "title": "HSE - Техноброкер - Записи семинаров - Семинар 3",
+      "source": "https://kinescope.io/tQzipSyi9QkvuZStPehcUS",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-01 - HSE - Техноброкер - Записи семинаров - Семинар 3 - f9899c90ef78.md",
+      "current_transcript_status": "extracted"
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "title": "HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 1",
+      "source": "https://kinescope.io/2m5fc12Pcw7mrDnobxQQ4s",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-06 - HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 1 - f215cfcc80bd.md",
+      "current_transcript_status": "extracted"
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "title": "HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4",
+      "source": "https://kinescope.io/64JuKUcW5hG4jAoK2kcdAQ",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-24 - HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4 - dd49c2af4aeb.md",
+      "current_transcript_status": "extracted"
+    },
+    {
       "route_id": "hse-442298-engineering",
       "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 2",
       "source": "https://kinescope.io/oQCXkp4NandzK3Qu8od3VE",
@@ -44,6 +65,41 @@
       "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 3",
       "source": "https://kinescope.io/oV6Pee4kRYUiCUSxstnTtr",
       "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-15 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 1. Группа 3 - e395a5b6e4a5.md",
+      "current_transcript_status": "extracted"
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 2",
+      "source": "https://kinescope.io/8jHam3VGUjqkrwxZkHw96d",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-28 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 2 - 1d5382388e6f.md",
+      "current_transcript_status": "extracted"
+    },
+    {
+      "route_id": "hse-442298-engineering",
+      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 3",
+      "source": "https://kinescope.io/4iZt5HPzy5PRujExUa9h6x",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-28 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 3 - cd32231dac94.md",
+      "current_transcript_status": "extracted"
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 1. Гр 1",
+      "source": "https://kinescope.io/6w87ywJTmcibYAnSSkEsPC",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-08 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 1. Гр 1 - f288eb11e596.md",
+      "current_transcript_status": "extracted"
+    },
+    {
+      "route_id": "hse-475724-digital-business-models",
+      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.1",
+      "source": "https://kinescope.io/sTU5m6zcM28xNAYmTGTd1b",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-29 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.1 - 55310bc891ec.md",
+      "current_transcript_status": "extracted"
+    },
+    {
+      "route_id": "hse-413904-marketing-launch",
+      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 5",
+      "source": "https://kinescope.io/3zLwr9Fv1oQuWrAjiLtowB",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-13 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 5 - a739bc194a72.md",
       "current_transcript_status": "extracted"
     },
     {
@@ -78,13 +134,6 @@
     },
     {
       "route_id": "hse-441938-technobroker",
-      "title": "HSE - Техноброкер - Записи семинаров - Семинар 3",
-      "source": "https://kinescope.io/tQzipSyi9QkvuZStPehcUS",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-01 - HSE - Техноброкер - Записи семинаров - Семинар 3 - f9899c90ef78.md",
-      "current_transcript_status": "needs-stt-runtime"
-    },
-    {
-      "route_id": "hse-441938-technobroker",
       "title": "HSE - Техноброкер - Записи семинаров - Семинар 4",
       "source": "https://kinescope.io/oyVP7k73eo4TwRP5zqLLaX",
       "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-06 - HSE - Техноброкер - Записи семинаров - Семинар 4 - dffe9bb2e7e4.md",
@@ -92,38 +141,10 @@
     },
     {
       "route_id": "hse-442298-engineering",
-      "title": "HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 1",
-      "source": "https://kinescope.io/2m5fc12Pcw7mrDnobxQQ4s",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-06 - HSE - Основы разработки программного обеспечения - Записи лекций - Лекция 1 - f215cfcc80bd.md",
-      "current_transcript_status": "needs-stt-runtime"
-    },
-    {
-      "route_id": "hse-442298-engineering",
-      "title": "HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4",
-      "source": "https://kinescope.io/64JuKUcW5hG4jAoK2kcdAQ",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-24 - HSE - Основы разработки программного обеспечения - Записи лекций - Лекции 3 и 4 - dd49c2af4aeb.md",
-      "current_transcript_status": "needs-stt-runtime"
-    },
-    {
-      "route_id": "hse-442298-engineering",
       "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1",
       "source": "https://kinescope.io/fL6XsR8GTnUavhzzkZy1kB",
       "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-27 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1 - b9c5dd9b496f.md",
-      "current_transcript_status": "needs-stt-runtime"
-    },
-    {
-      "route_id": "hse-442298-engineering",
-      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 2",
-      "source": "https://kinescope.io/8jHam3VGUjqkrwxZkHw96d",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-28 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 2 - 1d5382388e6f.md",
-      "current_transcript_status": "needs-stt-runtime"
-    },
-    {
-      "route_id": "hse-442298-engineering",
-      "title": "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 3",
-      "source": "https://kinescope.io/4iZt5HPzy5PRujExUa9h6x",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/04/2026-04-28 - HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 3 - cd32231dac94.md",
-      "current_transcript_status": "needs-stt-runtime"
+      "current_transcript_status": "failed"
     },
     {
       "route_id": "hse-475724-digital-business-models",
@@ -137,14 +158,7 @@
       "title": "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 3-4",
       "source": "https://kinescope.io/0BDHDWyba4m15xE2xWf3zY",
       "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-22 - HSE - Цифровые бизнес-модели - Записи лекций - Лекции 3-4 - 6947be58a03d.md",
-      "current_transcript_status": "needs-stt-runtime"
-    },
-    {
-      "route_id": "hse-475724-digital-business-models",
-      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 1. Гр 1",
-      "source": "https://kinescope.io/6w87ywJTmcibYAnSSkEsPC",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-08 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 1. Гр 1 - f288eb11e596.md",
-      "current_transcript_status": "needs-stt-runtime"
+      "current_transcript_status": "failed"
     },
     {
       "route_id": "hse-475724-digital-business-models",
@@ -155,17 +169,10 @@
     },
     {
       "route_id": "hse-475724-digital-business-models",
-      "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.1",
-      "source": "https://kinescope.io/sTU5m6zcM28xNAYmTGTd1b",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-29 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.1 - 55310bc891ec.md",
-      "current_transcript_status": "needs-stt-runtime"
-    },
-    {
-      "route_id": "hse-475724-digital-business-models",
       "title": "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2",
       "source": "https://kinescope.io/pJfH8PHSrxnZhJnExDNYEV",
       "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/04/2026-04-29 - HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2 - 8113dff7b7b2.md",
-      "current_transcript_status": "needs-stt-runtime"
+      "current_transcript_status": "formatted"
     },
     {
       "route_id": "hse-442301-product-analytics",
@@ -277,13 +284,6 @@
       "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3",
       "source": "https://kinescope.io/uQc2u99ej9JYP8dySznn3b",
       "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-29 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3 - b0dda30b3e8a.md",
-      "current_transcript_status": "needs-stt-runtime"
-    },
-    {
-      "route_id": "hse-413904-marketing-launch",
-      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 5",
-      "source": "https://kinescope.io/3zLwr9Fv1oQuWrAjiLtowB",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/12/2025-12-13 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 5 - a739bc194a72.md",
       "current_transcript_status": "needs-stt-runtime"
     },
     {

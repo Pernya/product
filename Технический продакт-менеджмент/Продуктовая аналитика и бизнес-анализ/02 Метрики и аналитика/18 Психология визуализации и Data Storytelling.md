@@ -5,6 +5,11 @@ module: Метрики и аналитика
 domain: product-analytics
 learning_stage: advanced
 pm_value: high
+status: active
+canonical_role: deep-dive
+canonical_target:
+- "15 Визуализация данных и data storytelling"
+- "15.1 Decision dashboards, experiment scorecards и monitor dashboards"
 tags:
 - technical-product-management
 - data-visualization
@@ -25,6 +30,9 @@ completion_state_auto: not-started
 
 > [!summary]
 > Трансляция сложных данных стейкхолдерам требует data storytelling. Главная ошибка — показывать весь исследовательский процесс вместо очищенного explanatory signal. Сильная визуализация не просто “красиво рисует график”, а помогает аудитории быстро увидеть, что происходит, почему это важно и какое решение нужно принять.
+
+> [!info]
+> Эта заметка - deep-dive про внимание, clutter и storytelling. Канонический вход в визуализацию: [[15 Визуализация данных и data storytelling]], а в decision dashboards: [[15.1 Decision dashboards, experiment scorecards и monitor dashboards]].
 
 ## Exploratory vs explanatory
 ### Exploratory analytics
