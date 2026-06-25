@@ -12,7 +12,7 @@ tags:
 # 16 Telegram control plane - health
 
 > [!summary]
-> Последний прогон: `2026-06-25T15:22:59+03:00`. Этот слой отвечает за thread-aware bot write surface и read-only Telegram user session.
+> Последний прогон: `2026-06-25T15:38:00+03:00`. Этот слой отвечает за thread-aware bot write surface и read-only Telegram user session.
 
 ## Write surface
 - chat_id: `7109119832`
