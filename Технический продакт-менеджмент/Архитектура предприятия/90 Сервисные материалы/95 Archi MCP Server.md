@@ -4,16 +4,16 @@ kind: tooling
 domain: enterprise-architecture
 status: evergreen
 tags:
-- enterprise-architecture
-- archi
-- mcp
-- tooling
-- review
-- review/enterprise-architecture
-- review/concepts
-study_read: false
-study_practiced: false
-review_group: ''
+  - enterprise-architecture
+  - archi
+  - mcp
+  - tooling
+  - review
+  - review/enterprise-architecture
+  - review/concepts
+study_read: true
+study_practiced: true
+review_group: ""
 review_interval_days: 0
 completion_state_auto: not-started
 ---
