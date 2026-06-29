@@ -33,6 +33,8 @@ tags:
 | Разработка ПО | [Вопросы и ответы Разработка ПО.md](https://baza-znaniy-ucp.vercel.app/downloads/dev/voprosy-i-otvety-razrabotka-po.md) | ~34k chars | exam route, Q/A targets |
 | ЦБМ | [База знаний ЦБМ.md](https://baza-znaniy-ucp.vercel.app/downloads/cbm/baza-znaniy-cbm.md) | ~129k chars | [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/ЦБМ/00 Навигация/ЦБМ - карта курса и экзаменационный маршрут|ЦБМ course map]] |
 | ЦБМ | [RAG-данные ЦБМ.md](https://baza-znaniy-ucp.vercel.app/downloads/cbm/rag-dannye-cbm.md) | ~119k chars | формулы, glossary, bank Q/A |
+| Лидерство | [База знаний Лидерство.md](https://baza-znaniy-ucp.vercel.app/downloads/leadership/baza-znaniy-liderstvo.md) | ~177k chars | [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Лидерство в корпоративной среде/00 Навигация/Лидерство в корпоративной среде - карта курса и экзаменационный маршрут|Лидерство course map]], 10 topic notes |
+| Лидерство | [RAG-данные Лидерство.md](https://baza-znaniy-ucp.vercel.app/downloads/leadership/rag-dannye-liderstvo.md) | ~215k chars | terms, models, cheat sheet, exam/case bank |
 
 ## Что не делаем автоматически
 
@@ -46,3 +48,4 @@ tags:
 - [x] Если нужен полный offline mirror, положить markdown-файлы в `_source/ucp-site/2026-06-28`. ✅ 2026-06-29
 - [x] После offline mirror добавить `source_hash`, чтобы отслеживать изменения сайта. ✅ 2026-06-29
 - [x] Сгенерировать flashcards только после dedup с existing `95 Flashcards`: source-of-truth decks зафиксированы в [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/02 UCP flashcards dedup registry|02 UCP flashcards dedup registry]]. ✅ 2026-06-29
+- [x] Добавить `leadership/web` как полноценный UCP source: 10 тем, справочник, глоссарий, шпаргалка, экзамен, кейсы. ✅ 2026-06-29
