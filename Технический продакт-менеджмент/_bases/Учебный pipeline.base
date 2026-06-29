@@ -1,51 +1,48 @@
 filters:
   and:
-    - 'file.inFolder("Технический продакт-менеджмент")'
-    - 'file.ext == "md"'
-
+    - file.inFolder("Технический продакт-менеджмент")
+    - file.ext == "md"
 formulas:
-  action_label: 'if(file.hasTag("flashcards"), "review cards", if(kind == "capture", "process intake", if(study_read && !study_practiced, "practice", if(!study_read, "read", "review"))))'
-  age_days: '(today() - file.mtime).days.round(0)'
-
+  action_label: if(file.hasTag("flashcards"), "review cards", if(kind == "capture", "process intake", if(study_read && !study_practiced, "practice", if(!study_read, "read", "review"))))
+  age_days: (today() - file.mtime).days.round(0)
 properties:
   title:
-    displayName: "Заметка"
+    displayName: Заметка
   domain:
-    displayName: "Домен"
+    displayName: Домен
   module:
-    displayName: "Модуль"
+    displayName: Модуль
   kind:
-    displayName: "Тип"
+    displayName: Тип
   course:
-    displayName: "Курс"
+    displayName: Курс
   source_platform:
-    displayName: "Источник"
+    displayName: Источник
   transcript_status:
-    displayName: "Текст"
+    displayName: Текст
   study_read:
-    displayName: "Прочитал"
+    displayName: Прочитал
   study_practiced:
-    displayName: "Практика"
+    displayName: Практика
   completion_state_auto:
-    displayName: "Mastery"
+    displayName: Mastery
   review_interval_days:
-    displayName: "SR"
+    displayName: SR
   cards_total:
-    displayName: "Карточек"
+    displayName: Карточек
   formula.action_label:
-    displayName: "Следующее действие"
+    displayName: Следующее действие
   formula.age_days:
-    displayName: "Дней с изменения"
-
+    displayName: Дней с изменения
 views:
   - type: table
-    name: "Следующее чтение"
+    name: Следующее чтение
     filters:
       and:
-        - 'file.hasTag("review")'
+        - file.hasTag("review")
         - '!file.hasTag("flashcards")'
-        - 'completion_state_auto != "mastered"'
-        - 'kind != "review"'
+        - completion_state_auto != "mastered"
+        - kind != "review"
     groupBy:
       property: domain
       direction: ASC
@@ -56,26 +53,24 @@ views:
       - study_read
       - study_practiced
       - formula.action_label
-
   - type: table
-    name: "Нужна практика"
+    name: Нужна практика
     filters:
       and:
-        - 'file.hasTag("review")'
-        - 'study_read == true'
-        - 'study_practiced == false'
+        - file.hasTag("review")
+        - study_read == true
+        - study_practiced == false
     order:
       - title
       - domain
       - module
       - completion_state_auto
       - formula.action_label
-
   - type: table
-    name: "Новые материалы"
+    name: Новые материалы
     filters:
       and:
-        - 'kind == "capture"'
+        - kind == "capture"
     groupBy:
       property: domain
       direction: ASC
@@ -85,20 +80,18 @@ views:
       - source_platform
       - transcript_status
       - formula.age_days
-
   - type: cards
-    name: "Колоды"
+    name: Колоды
     filters:
       and:
-        - 'file.hasTag("flashcards")'
+        - file.hasTag("flashcards")
     order:
       - title
       - domain
       - review_group
       - cards_total
-
   - type: table
-    name: "Недавно изменено"
+    name: Недавно изменено
     filters:
       and:
         - '!file.inFolder("Технический продакт-менеджмент/_templates")'
@@ -108,4 +101,3 @@ views:
       - domain
       - module
       - formula.age_days
-
