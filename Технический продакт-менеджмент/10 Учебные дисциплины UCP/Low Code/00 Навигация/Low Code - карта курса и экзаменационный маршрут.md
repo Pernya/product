@@ -18,6 +18,9 @@ tags:
 > [!summary]
 > Это новый закрытый gap vault: на сайте есть отдельная дисциплина Low Code, а в текущей структуре она была растворена в `n8n`, automation и engineering notes. Теперь выделен canonical cluster: [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/08 Low-code, automation и AI-инструменты/60 Low-code, no-code и citizen development|Low-code, no-code и citizen development]].
 
+> [!important] Рабочий экран
+> Для подготовки и практики открывать [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Low Code/00 Навигация/00 Low Code cockpit - экзамен, практика, повторение|00 Low Code cockpit - экзамен, практика, повторение]].
+
 ## Темы сайта
 
 | Тема | Canonical target |
