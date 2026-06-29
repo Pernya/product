@@ -19,6 +19,9 @@ tags:
 > [!success] Offline mirror
 > Полный markdown mirror зафиксирован в [[Технический продакт-менеджмент/_source/ucp-site/2026-06-28/README|UCP site offline mirror 2026-06-28]]. Integrity hashes лежат в `SHA256SUMS`.
 
+> [!success] Leadership mirror
+> Раздел `leadership/web` добавлен отдельным mirror: [[Технический продакт-менеджмент/_source/ucp-site/2026-06-29/README|UCP leadership source mirror 2026-06-29]]. Это закрывает gap между новым UCP-разделом и старым mirror 2026-06-28.
+
 ## Использованные публичные источники
 
 | Дисциплина | Файл | Объем выгрузки | Что извлечено в vault |
