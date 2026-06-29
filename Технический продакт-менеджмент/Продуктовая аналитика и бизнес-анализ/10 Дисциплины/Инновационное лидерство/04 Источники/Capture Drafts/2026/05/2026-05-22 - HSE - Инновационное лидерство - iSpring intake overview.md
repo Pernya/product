@@ -2,8 +2,11 @@
 title: "HSE - Инновационное лидерство - iSpring intake overview"
 kind: "capture"
 domain: "product-analytics"
-status: "working"
-processed: false
+status: "integrated"
+processed: true
+promoted_at: 2026-06-29
+promoted_to:
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Инновационное лидерство/01 Концепты/72.1 Innovation leadership - идея, культура, стратегия роста и масштабирование"
 capture_source: "lecture-sync"
 capture_type: "overview"
 capture_stage: "humanized"

@@ -2,8 +2,12 @@
 title: "Материал - Техноброкер - Презентации - Презентация приглашенного спикера Корчинской - raw capture"
 kind: "capture"
 domain: "cross-domain"
-status: "raw"
-processed: false
+status: "integrated"
+processed: true
+promoted_at: 2026-06-29
+promoted_to:
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Техноброкер/01 Концепты/73.1 Техноброкер - от боли до invest memo"
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Техноброкер/02 Практика/73.P1 Практика и домашние задания - валидация, трекшн, финмодель"
 capture_source: "lecture-sync"
 capture_type: "material"
 capture_stage: "raw"

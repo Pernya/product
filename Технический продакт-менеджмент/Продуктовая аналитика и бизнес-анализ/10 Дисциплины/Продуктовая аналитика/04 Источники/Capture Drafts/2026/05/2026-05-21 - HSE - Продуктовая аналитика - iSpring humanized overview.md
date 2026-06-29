@@ -2,8 +2,11 @@
 title: "HSE - Продуктовая аналитика - iSpring humanized overview"
 kind: "capture"
 domain: "product-analytics"
-status: "working"
-processed: false
+status: "integrated"
+processed: true
+promoted_at: 2026-06-29
+promoted_to:
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Продуктовая аналитика/01 Концепты/75.2 Product analytics practice layer - метрики, AB и decision memo"
 capture_source: "lecture-sync"
 capture_type: "overview"
 capture_stage: "humanized"

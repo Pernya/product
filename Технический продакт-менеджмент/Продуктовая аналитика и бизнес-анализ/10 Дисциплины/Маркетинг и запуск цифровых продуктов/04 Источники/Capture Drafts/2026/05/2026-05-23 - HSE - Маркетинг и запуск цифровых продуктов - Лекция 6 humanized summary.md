@@ -2,8 +2,11 @@
 title: "HSE - Маркетинг и запуск цифровых продуктов - Лекция 6 humanized summary"
 kind: "capture"
 domain: "product-analytics"
-status: "working"
-processed: false
+status: "integrated"
+processed: true
+promoted_at: 2026-06-29
+promoted_to:
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Маркетинг и запуск цифровых продуктов/01 Концепты/71.1 GTM operating system - сегмент, promise, канал и learning"
 capture_source: "lecture-pipeline-pro"
 capture_type: "summary"
 capture_stage: "humanized"

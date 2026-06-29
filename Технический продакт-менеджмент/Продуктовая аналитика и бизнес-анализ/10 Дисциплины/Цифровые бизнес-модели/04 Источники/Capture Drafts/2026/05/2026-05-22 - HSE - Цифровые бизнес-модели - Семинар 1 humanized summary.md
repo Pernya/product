@@ -2,8 +2,11 @@
 title: "HSE - Цифровые бизнес-модели - Семинар 1 humanized summary"
 kind: "capture"
 domain: "product-analytics"
-status: "working"
-processed: false
+status: "integrated"
+processed: true
+promoted_at: 2026-06-29
+promoted_to:
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/00 Навигация/92 ЦБМ - Расшифровки курса, кейсы и экзаменационные акценты"
 capture_source: "lecture-pipeline-pro"
 capture_type: "summary"
 capture_stage: "humanized"

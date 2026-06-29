@@ -2,8 +2,11 @@
 title: "Материал - Цифровые бизнес-модели - Презентации - Лекция 1. Цифровая экономика - raw capture"
 kind: "capture"
 domain: "cross-domain"
-status: "raw"
-processed: false
+status: "integrated"
+processed: true
+promoted_at: 2026-06-29
+promoted_to:
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/01 Концепты/85 ЦБМ - Цифровая экономика, данные и value network"
 capture_source: "lecture-sync"
 capture_type: "material"
 capture_stage: "raw"

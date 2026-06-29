@@ -2,8 +2,12 @@
 title: "Материал - Продуктовая аналитика - Презентации - Презентация. Лекция 5. Работа с гипотезами - raw capture"
 kind: "capture"
 domain: "cross-domain"
-status: "raw"
-processed: false
+status: "integrated"
+processed: true
+promoted_at: 2026-06-29
+promoted_to:
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Продуктовая аналитика/01 Концепты/75.2 Product analytics practice layer - метрики, AB и decision memo"
+  - "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Продуктовая аналитика/02 Практика/75.P1 Практика и домашние задания - метрики, AB и решения"
 capture_source: "lecture-sync"
 capture_type: "material"
 capture_stage: "raw"
