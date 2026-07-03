@@ -8,9 +8,7 @@ deadline_at: ''
 hard_deadline: false
 energy_mode: routine
 stall_profile: start30
-next_action: Открыть [[Технический продакт-менеджмент/Машинное обучение и Data Science/01
-  Foundations/04 Python-библиотеки для анализа данных и ML|04 Python-библиотеки для
-  анализа данных и ML]] и сделать один реальный recall pass без чтения по диагонали.
+next_action: Открыть [[Технический продакт-менеджмент/Машинное обучение и Data Science/01 Foundations/04 Python-библиотеки для анализа данных и ML|04 Python-библиотеки для анализа данных и ML]] и сделать один реальный recall pass без чтения по диагонали.
 finish_checklist:
 - Ответить на 3-5 вопросов или карточек по памяти.
 - Отметить пробелы, а не маскировать их перечитыванием.
@@ -18,14 +16,13 @@ finish_checklist:
 last_progress_at: ''
 calendar_event_id: ''
 telegram_message_key: ''
-source_ref: '[[Технический продакт-менеджмент/Машинное обучение и Data Science/01
-  Foundations/04 Python-библиотеки для анализа данных и ML|04 Python-библиотеки для
-  анализа данных и ML]]'
+source_ref: '[[Технический продакт-менеджмент/Машинное обучение и Data Science/01 Foundations/04 Python-библиотеки для анализа данных и ML|04 Python-библиотеки для анализа данных и ML]]'
 source_url: ''
 route_id: ''
 task_type: review
+workbench_note_path: ''
 task_id: ap-915712a227ac
-updated_at: '2026-05-22T20:56:47+03:00'
+updated_at: '2026-07-02T11:42:51+03:00'
 date_created: '2026-05-21'
 tags:
 - technical-product-management

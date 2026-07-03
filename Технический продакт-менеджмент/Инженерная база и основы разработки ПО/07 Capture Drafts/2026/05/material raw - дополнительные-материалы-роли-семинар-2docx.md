@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Инженерная база и основы разработки ПО"
 source_item_id: "hse-software-engineering-4c3a7ec22e063d"
 source_url: "https://hse.ispringlearn.ru/content/info/442298"
-artifact_path: "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/2026/06/дополнительные-материалы-роли-семинар-2docx/роли-семинар2.docx"
+artifact_path: "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/2026/07/дополнительные-материалы-роли-семинар-2docx/роли-семинар2.docx"
 transcript_status: "docx_text_extracted"
 integration_targets:
   - "[[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/00 Навигация/00 Карта темы|домен engineering]]"
@@ -33,10 +33,10 @@ tags:
 - domain candidate: Инженерная база и основы разработки ПО
 - item kind: material
 - source item: `hse-software-engineering-4c3a7ec22e063d`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-h5GSA-2HQMr-8iEB2/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWg1R1NBLTJIUU1yLThpRUIyIiwiY2kiOiI2NTExNGJhYS00MmQ2LTExZjEtYTYyMC03YWYzYWMwNGU0ZDkiLCJhbSI6MSwiZXQiOjE3ODI5ODg4NzB9.sqB9VMtM8JGBQawUlONLfL_riSXAjGyZQ76S52idpTk/support/%D0%A0%D0%BE%D0%BB%D0%B8+-+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+2.docx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-h5GSA-2HQMr-8iEB2/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWg1R1NBLTJIUU1yLThpRUIyIiwiY2kiOiI2NTExNGJhYS00MmQ2LTExZjEtYTYyMC03YWYzYWMwNGU0ZDkiLCJhbSI6MSwiZXQiOjE3ODM1ODU0ODZ9.vSeUt1SAdSvQ7mDrJSJSAF5sr992yBnSe7Jq2Plob0Y/support/%D0%A0%D0%BE%D0%BB%D0%B8+-+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+2.docx
 - content type: doc
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/2026/06/дополнительные-материалы-роли-семинар-2docx/роли-семинар2.docx
+- artifact path: Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/2026/07/дополнительные-материалы-роли-семинар-2docx/роли-семинар2.docx
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/00 Навигация/00 Карта темы|домен engineering]]

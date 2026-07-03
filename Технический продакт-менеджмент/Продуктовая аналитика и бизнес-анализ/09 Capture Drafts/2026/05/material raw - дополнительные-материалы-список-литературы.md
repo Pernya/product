@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-digital-business-models-310936010ce2c9"
 source_url: "https://hse.ispringlearn.ru/content/info/475724"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/06/дополнительные-материалы-список-литературы/index.html"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/07/дополнительные-материалы-список-литературы/index.html"
 transcript_status: "html_empty"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|Цифровые бизнес-модели и платформенная стратегия]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-digital-business-models-310936010ce2c9`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/b8a619ce-31a5-11f1-8327-fe9ce2d107d9/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUo1dU1iLWFvM2Q2LUxMUDFnIiwiY2kiOiJiOGE2MTljZS0zMWE1LTExZjEtODMyNy1mZTljZTJkMTA3ZDkiLCJhbSI6MSwiZXQiOjE3ODI5ODg5NDl9.fKYWOS6hZwHDGPxhBrHF4zOkyMwrInX4LPgCfdBVH3M/index.html
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/b8a619ce-31a5-11f1-8327-fe9ce2d107d9/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUo1dU1iLWFvM2Q2LUxMUDFnIiwiY2kiOiJiOGE2MTljZS0zMWE1LTExZjEtODMyNy1mZTljZTJkMTA3ZDkiLCJhbSI6MSwiZXQiOjE3ODM1ODU1MjR9._C0EiGkjcEa70zrZxSUv7Z7WllLvH6jWfHcpZ2P6TSA/index.html
 - content type: longread
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/06/дополнительные-материалы-список-литературы/index.html
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/07/дополнительные-материалы-список-литературы/index.html
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|Цифровые бизнес-модели и платформенная стратегия]]

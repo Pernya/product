@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-marketing-launch-1b4aa843d986f0"
 source_url: "https://hse.ispringlearn.ru/content/info/413904"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-marketing-launch/2026/06/программа-учебной-дисциплины/index.html"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-marketing-launch/2026/07/программа-учебной-дисциплины/index.html"
 transcript_status: "html_empty"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00 Навигация/Product Analytics Overview|Product Analytics Overview]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-marketing-launch-1b4aa843d986f0`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/a4a33a1c-b66b-11f0-a95f-62d8bc071c44/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWtVN2NILXBRenZlLXdDSFZ2IiwiY2kiOiJhNGEzM2ExYy1iNjZiLTExZjAtYTk1Zi02MmQ4YmMwNzFjNDQiLCJhbSI6MSwiZXQiOjE3ODI5ODkxMDV9.BpmoFg_GlS5Mnt7-C6KEKJYpw3kCxky3oXL-sqhAF5Q/index.html
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/a4a33a1c-b66b-11f0-a95f-62d8bc071c44/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWtVN2NILXBRenZlLXdDSFZ2IiwiY2kiOiJhNGEzM2ExYy1iNjZiLTExZjAtYTk1Zi02MmQ4YmMwNzFjNDQiLCJhbSI6MSwiZXQiOjE3ODM1ODU2MTV9.xTnBvt8EimSQ7tU-udIEoSdbo1CizIO6j85VfL2m1Xs/index.html
 - content type: longread
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-marketing-launch/2026/06/программа-учебной-дисциплины/index.html
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-marketing-launch/2026/07/программа-учебной-дисциплины/index.html
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00 Навигация/Product Analytics Overview|Product Analytics Overview]]

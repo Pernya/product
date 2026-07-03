@@ -13,8 +13,8 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-digital-business-models-1193a5eecf3ede"
 source_url: "https://hse.ispringlearn.ru/content/info/475724"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/06/презентации-лекция-5-ai-бизнес-модели-как-ai-меняет-экономику-компаний/лекция5-ai-бизнес-моделикакaiменяетэкономикукомпаний.pdf"
-transcript_status: "artifact_saved_needs_pdf_ocr"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/07/презентации-лекция-5-ai-бизнес-модели-как-ai-меняет-экономику-компаний/лекция5-ai-бизнес-моделикакaiменяетэкономикукомпаний.pdf"
+transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|Цифровые бизнес-модели и платформенная стратегия]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]"
@@ -34,18 +34,95 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-digital-business-models-1193a5eecf3ede`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-jTsKf-0rnpe-j1T7W/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWpUc0tmLTBybnBlLWoxVDdXIiwiY2kiOiIwNWVmZWFmNC01MzYyLTExZjEtYWQ5My01NjY4MzlkODdlNjgiLCJhbSI6MSwiZXQiOjE3ODI5ODg5MzB9.80wFlSmw98mZFyk7rSpja5rh6JM9ukiVZXj2jpEDsJk/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+5.%C2%A0AI-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8%3A+%D0%BA%D0%B0%D0%BA+AI+%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D1%82+%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B9.%C2%A0.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-jTsKf-0rnpe-j1T7W/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWpUc0tmLTBybnBlLWoxVDdXIiwiY2kiOiIwNWVmZWFmNC01MzYyLTExZjEtYWQ5My01NjY4MzlkODdlNjgiLCJhbSI6MSwiZXQiOjE3ODM1ODU1MTZ9.vdvcA0JP89rqMbcNKRKGuqT8YvF-A7-i6RFkuXI_le8/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+5.%C2%A0AI-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8%3A+%D0%BA%D0%B0%D0%BA+AI+%D0%BC%D0%B5%D0%BD%D1%8F%D0%B5%D1%82+%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B9.%C2%A0.pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/06/презентации-лекция-5-ai-бизнес-модели-как-ai-меняет-экономику-компаний/лекция5-ai-бизнес-моделикакaiменяетэкономикукомпаний.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/07/презентации-лекция-5-ai-бизнес-модели-как-ai-меняет-экономику-компаний/лекция5-ai-бизнес-моделикакaiменяетэкономикукомпаний.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|Цифровые бизнес-модели и платформенная стратегия]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]
 
 # Raw Text
-> [!warning]
-> Автоматический sync создал только карточку источника. Для полного raw text нужен доступный артефакт: captions, text/html, pptx/pdf или media для транскриба.
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+
+→
+ →
+ →
+ →
+
+
+
+•
+•
+•
+•
+•
+•
+
+•
+•
+•
+•
+•
+•
+•
+
+•
+•
+•
+•
+•
+•
+•
+
+→
+ →
+ →
+ →
+•
+•
+•
+•
+
+→
+ →
+ →
+
+•
+•
+•
+•
+•
+•
+
+•
+•
+•
+•
+•
+
+•
+•
+•
+•
+•
+•
 
 # Что интегрировать в vault
 - темы:

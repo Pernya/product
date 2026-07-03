@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-innovation-leadership-7b31ba7cf1d56c"
 source_url: "https://hse.ispringlearn.ru/content/info/442001"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/06/лекция-7-11032026захвати-свою-историюpptx/presentation.html"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/07/лекция-7-11032026захвати-свою-историюpptx/presentation.html"
 transcript_status: "html_text_extracted"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|Инновационное лидерство]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-innovation-leadership-7b31ba7cf1d56c`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-asiX4-73ZCp-TUFDt/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWFzaVg0LTczWkNwLVRVRkR0IiwiY2kiOiIxNWNkYTkzYy0yNDNlLTExZjEtOGE4NS03YWFlMzgzODMzNjUiLCJhbSI6MSwiZXQiOjE3ODI5ODkyNTN9.6l6vYO2zSOagE7CvEztRkCapegmpYuSksS-1spDuK9I/presentation.html
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-asiX4-73ZCp-TUFDt/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWFzaVg0LTczWkNwLVRVRkR0IiwiY2kiOiIxNWNkYTkzYy0yNDNlLTExZjEtOGE4NS03YWFlMzgzODMzNjUiLCJhbSI6MSwiZXQiOjE3ODM1ODU3NDN9.M7QmYfCeBHSIxNxAt_lkcFczUiA2OPc2IERDNy_22fQ/presentation.html
 - content type: ppt
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/06/лекция-7-11032026захвати-свою-историюpptx/presentation.html
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/07/лекция-7-11032026захвати-свою-историюpptx/presentation.html
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|Инновационное лидерство]]

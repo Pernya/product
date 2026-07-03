@@ -13,8 +13,8 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-digital-business-models-982931cdec7f53"
 source_url: "https://hse.ispringlearn.ru/content/info/475724"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/06/презентации-лекция-4-подписочные-модели/лекция4подписочныемодели.pdf"
-transcript_status: "artifact_saved_needs_pdf_ocr"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/07/презентации-лекция-4-подписочные-модели/лекция4подписочныемодели.pdf"
+transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|Цифровые бизнес-модели и платформенная стратегия]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]"
@@ -34,18 +34,50 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-digital-business-models-982931cdec7f53`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-s268w-Nyq0o-qbbDX/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXMyNjh3LU55cTBvLXFiYkRYIiwiY2kiOiI0M2M4YTUzMC0zZWU3LTExZjEtOGExZi1lNjU1ZGZkYzcyNTMiLCJhbSI6MSwiZXQiOjE3ODI5ODg5Mjh9.rvFwGU0ZhhXchtCYqGyWiZF2-Sg3tdEpXjxGibdZ6-s/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+4.+%D0%9F%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BE%D1%87%D0%BD%D1%8B%D0%B5+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8..pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-s268w-Nyq0o-qbbDX/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXMyNjh3LU55cTBvLXFiYkRYIiwiY2kiOiI0M2M4YTUzMC0zZWU3LTExZjEtOGExZi1lNjU1ZGZkYzcyNTMiLCJhbSI6MSwiZXQiOjE3ODM1ODU1MTV9.lQqg1gcTQ-Gyi2vT-EY9sy0VQpOYKUN2SD5ZUEu1Qd8/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+4.+%D0%9F%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%BE%D1%87%D0%BD%D1%8B%D0%B5+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8..pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/06/презентации-лекция-4-подписочные-модели/лекция4подписочныемодели.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/07/презентации-лекция-4-подписочные-модели/лекция4подписочныемодели.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|Цифровые бизнес-модели и платформенная стратегия]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]
 
 # Raw Text
-> [!warning]
-> Автоматический sync создал только карточку источника. Для полного raw text нужен доступный артефакт: captions, text/html, pptx/pdf или media для транскриба.
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+
+•
+•
+•
+
+→
+
+
+
+
+
+
+
+
+→
+ →
+
+•
+•
+•
+•
+•
+•
 
 # Что интегрировать в vault
 - темы:

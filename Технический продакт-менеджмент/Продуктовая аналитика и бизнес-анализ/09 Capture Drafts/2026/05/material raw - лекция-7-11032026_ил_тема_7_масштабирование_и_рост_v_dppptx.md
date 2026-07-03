@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-innovation-leadership-c254df0f008085"
 source_url: "https://hse.ispringlearn.ru/content/info/442001"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/06/лекция-7-11032026_ил_тема_7_масштабирование_и_рост_v_dppptx/presentation.html"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/07/лекция-7-11032026_ил_тема_7_масштабирование_и_рост_v_dppptx/presentation.html"
 transcript_status: "html_text_extracted"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|Инновационное лидерство]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-innovation-leadership-c254df0f008085`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-a4McA-8SvPp-qpX8m/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWE0TWNBLThTdlBwLXFwWDhtIiwiY2kiOiIxMDk3ZWU5Ni0yNDNlLTExZjEtYjNkYS02YTRlNjg5NWMzY2UiLCJhbSI6MSwiZXQiOjE3ODI5ODkyNTB9.MQxvuzqlk7OnekQAFX5LGrXfq2f_2QRVXTgroQr4ZKY/presentation.html
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-a4McA-8SvPp-qpX8m/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWE0TWNBLThTdlBwLXFwWDhtIiwiY2kiOiIxMDk3ZWU5Ni0yNDNlLTExZjEtYjNkYS02YTRlNjg5NWMzY2UiLCJhbSI6MSwiZXQiOjE3ODM1ODU3Mzd9.nTFGahAsOiriaN6pE3V35gw1Yn0Yd1iUHCepd0uPMnY/presentation.html
 - content type: ppt
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/06/лекция-7-11032026_ил_тема_7_масштабирование_и_рост_v_dppptx/presentation.html
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/07/лекция-7-11032026_ил_тема_7_масштабирование_и_рост_v_dppptx/presentation.html
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|Инновационное лидерство]]

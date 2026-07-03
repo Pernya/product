@@ -180,11 +180,14 @@ There is also a separate local-first orchestrator for the study vault:
 What it does:
 
 - reads `00 Учебный Roadmap (Kanban)` plus the HSE board and sync state
+- reads product analytics `19 Output artifact factory` and promotes concrete outputs over passive study
 - picks at most `1-3` committed tasks
 - creates and updates dedicated `kind: action` notes
+- creates fillable `kind: output` workbench drafts for product-analytics output action notes
 - writes the central service note and enriches daily/weekly notes
 - sends Telegram enforcement pings and polls bot commands back in
 - tries Apple Calendar first and falls back to `ICS` if Calendar is unavailable
+- demotes stale `committed` / `in-progress` action notes when they have not moved for weeks, so old tasks do not permanently occupy WIP
 
 Typical commands:
 

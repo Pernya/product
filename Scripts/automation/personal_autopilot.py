@@ -45,6 +45,8 @@ HSE_SYNC_STATE = VAULT_ROOT / "Scripts" / "study" / "output" / "lecture_pipeline
 HSE_BATCH_SUMMARY = VAULT_ROOT / "Scripts" / "study" / "output" / "lecture_pipeline_pro_vault" / "manifests" / "hse_vault_batch_summary.json"
 AUTOMATION_QUEUE_ROOT = VAULT_ROOT / "automation"
 LOCAL_STT_QUEUE_ROOT = VAULT_ROOT / "Scripts" / "study" / "output" / "lecture_pipeline_pro_vault" / "manifests" / "local_stt"
+PRODUCT_ANALYTICS_ROOT = TPM_ROOT / "Продуктовая аналитика и бизнес-анализ"
+OUTPUT_FACTORY_NOTE = PRODUCT_ANALYTICS_ROOT / "90 Сервисные материалы" / "19 Output artifact factory - product analytics.md"
 
 RUNTIME_ROOT = AUTOMATION_QUEUE_ROOT / "personal_autopilot"
 STATE_ROOT = RUNTIME_ROOT / "state"
@@ -69,6 +71,8 @@ AUTOPILOT_START = "<!-- autopilot:start -->"
 AUTOPILOT_END = "<!-- autopilot:end -->"
 ACTION_BODY_START = "<!-- autopilot-body:start -->"
 ACTION_BODY_END = "<!-- autopilot-body:end -->"
+OUTPUT_WORKBENCH_START = "<!-- output-workbench:auto:start -->"
+OUTPUT_WORKBENCH_END = "<!-- output-workbench:auto:end -->"
 
 CALENDAR_LABEL = "Autopilot"
 CALENDAR_TITLE_PREFIX = "[Autopilot]"
@@ -146,6 +150,7 @@ class Candidate:
     note_path: str = ""
     route_id: str = ""
     task_type: str = ""
+    workbench_note_path: str = ""
 
 
 @dataclass
@@ -215,7 +220,7 @@ def split_frontmatter(text: str) -> tuple[dict[str, Any], str]:
 
 
 def dump_frontmatter(data: dict[str, Any]) -> str:
-    rendered = yaml.safe_dump(data, allow_unicode=True, sort_keys=False).strip()
+    rendered = yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=100000).strip()
     return f"---\n{rendered}\n---\n"
 
 
@@ -257,6 +262,59 @@ def safe_int(value: Any, default: int = 0) -> int:
         return int(float(text))
     except ValueError:
         return default
+
+
+def parse_local_datetime(value: Any) -> datetime | None:
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+            return datetime.strptime(raw, "%Y-%m-%d").replace(tzinfo=LOCAL_TZ)
+        parsed = datetime.fromisoformat(raw)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=LOCAL_TZ)
+        return parsed.astimezone(LOCAL_TZ)
+    except ValueError:
+        return None
+
+
+def action_age_days(value: Any) -> int | None:
+    parsed = parse_local_datetime(value)
+    if parsed is None:
+        return None
+    return (now_local().date() - parsed.date()).days
+
+
+def score_open_action_priority(
+    status: str,
+    last_progress_at: str,
+    deadline_at: str,
+    hard_deadline: bool,
+    date_created: str,
+) -> tuple[int, bool, list[str]]:
+    priority = 98 if status in {"committed", "in-progress"} else 45
+    context: list[str] = []
+    if last_progress_at:
+        parsed_progress = parse_local_datetime(last_progress_at)
+        if parsed_progress is not None:
+            stale_hours = (now_local() - parsed_progress).total_seconds() / 3600
+            if status in {"committed", "in-progress"} and stale_hours >= 21 * 24:
+                priority = min(priority, 42)
+                context.append(f"stale_progress_days: {stale_hours / 24:.1f}")
+            elif stale_hours >= 24:
+                priority += 4
+                context.append(f"stale_hours: {stale_hours:.1f}")
+    overdue_days = action_age_days(deadline_at)
+    if hard_deadline and overdue_days is not None and overdue_days >= 14:
+        priority = min(priority, 38)
+        hard_deadline = False
+        context.append(f"expired_deadline_days: {overdue_days}")
+    created_age_days = action_age_days(date_created)
+    if status in {"committed", "in-progress"} and not last_progress_at and created_age_days is not None and created_age_days >= 21:
+        priority = min(priority, 42)
+        context.append(f"stale_without_progress_days: {created_age_days}")
+    return priority, hard_deadline, context
 
 
 def slugify(value: str, limit: int = 80) -> str:
@@ -667,6 +725,145 @@ def review_due_from_frontmatter() -> list[Candidate]:
     return [candidate for _, candidate in scored[:12]]
 
 
+def vault_wikilink(path: Path, alias: str | None = None) -> str:
+    try:
+        rel = str(path.relative_to(VAULT_ROOT)).replace(".md", "")
+    except ValueError:
+        rel = str(path).replace(".md", "")
+    return f"[[{rel}|{alias or path.stem}]]"
+
+
+def output_workbench_root() -> Path:
+    return PRODUCT_ANALYTICS_ROOT / "07 Практика" / "Output Workbench"
+
+
+def output_workbench_path(task_id: str, key: str) -> Path:
+    current = now_local()
+    filename = f"{current.strftime('%Y-%m-%d')} - output - {slugify(key, 56)} - {task_id}.md"
+    return output_workbench_root() / current.strftime("%Y") / current.strftime("%m") / filename
+
+
+def candidate_workbench_link(candidate: Candidate, alias: str = "output draft") -> str:
+    if not candidate.workbench_note_path:
+        return ""
+    return vault_wikilink(Path(candidate.workbench_note_path), alias)
+
+
+def registry_action_terminal(task_id: str, registry: dict[str, Any]) -> bool:
+    payload = registry.get("actions", {}).get(task_id, {})
+    note_path = str(payload.get("note_path", "")).strip()
+    if not note_path:
+        return False
+    frontmatter = load_action_frontmatter(Path(note_path))
+    return str(frontmatter.get("status", "")).strip() in {"done", "dropped"}
+
+
+def build_output_factory_candidates(registry: dict[str, Any]) -> list[Candidate]:
+    if not OUTPUT_FACTORY_NOTE.exists():
+        return []
+    factory_link = vault_wikilink(OUTPUT_FACTORY_NOTE, "19 Output artifact factory")
+    specs = [
+        {
+            "key": "metric-charter",
+            "title": "Output: Product analytics — metric charter по текущему HSE assignment",
+            "priority": 94,
+            "energy_mode": "sprint",
+            "template": "metric charter",
+            "source": PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / "Продуктовая аналитика" / "02 Практика" / "75.P1 Практика и домашние задания - метрики, AB и решения.md",
+            "source_alias": "75.P1 Практика продуктовой аналитики",
+            "next_action": "Открыть 75.P1 и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.",
+            "checklist": [
+                "Есть product decision, а не пересказ задания.",
+                "Есть primary metric, denominator, segment и observation window.",
+                "Есть guardrails и decision rule.",
+                "Результат можно перенести в homework/memo без устного контекста.",
+            ],
+        },
+        {
+            "key": "avito-decision-memo",
+            "title": "Output: МУЦП / Avito — product decision memo",
+            "priority": 92,
+            "energy_mode": "deep",
+            "template": "product decision memo",
+            "source": PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / "Модели управления цифровым продуктом" / "02 Практика" / "81.P3 Домашние задания и артефакты - Avito, discovery и product decisions.md",
+            "source_alias": "81.P3 Avito",
+            "next_action": "Открыть 81.P3 и сформулировать Avito problem statement без готового решения внутри формулировки.",
+            "checklist": [
+                "Problem statement отделён от solution idea.",
+                "Есть evidence из PDF/Excel/docx.",
+                "Есть hypothesis, primary metric, guardrail и data sanity check.",
+                "Есть решение: ship, test, iterate, reject или research-needed.",
+            ],
+        },
+        {
+            "key": "business-model-readout",
+            "title": "Output: ЦБМ — business-model transformation readout",
+            "priority": 90,
+            "energy_mode": "deep",
+            "template": "business-model readout",
+            "source": PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / "Цифровые бизнес-модели" / "02 Практика" / "67 Проект и домашние задания - трансформация бизнес-модели.md",
+            "source_alias": "67 Проект ЦБМ",
+            "next_action": "Открыть 67 и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.",
+            "checklist": [
+                "Есть before -> after модель.",
+                "Есть data feedback loop, а не только цифровой канал.",
+                "Есть monetization logic и failure mode.",
+                "Есть решение: scale, iterate, partner, kill или narrow segment.",
+            ],
+        },
+        {
+            "key": "leadership-case-answer",
+            "title": "Output: Leadership — case answer по модели `model -> action -> metric`",
+            "priority": 86,
+            "energy_mode": "sprint",
+            "template": "leadership case answer",
+            "source": TPM_ROOT / "10 Учебные дисциплины UCP" / "Лидерство в корпоративной среде" / "00 Навигация" / "00 Leadership cockpit - экзамен, практика, повторение.md",
+            "source_alias": "Leadership cockpit",
+            "next_action": "Открыть Leadership cockpit и решить один кейс в формате `symptom -> model -> intervention -> metric`.",
+            "checklist": [
+                "Назван leadership symptom.",
+                "Выбрана модель курса и источник власти/влияния.",
+                "Есть intervention на неделю и метрика улучшения.",
+                "Weak question перенесён в review, если ответ был расплывчатым.",
+            ],
+        },
+    ]
+    candidates: list[Candidate] = []
+    for spec in specs:
+        task_id = make_task_id("output-factory", str(spec["key"]))
+        if registry_action_terminal(task_id, registry):
+            continue
+        source_path = Path(spec["source"])
+        source_link = vault_wikilink(source_path, str(spec["source_alias"]))
+        workbench_path = output_workbench_path(task_id, str(spec["key"]))
+        workbench_link = vault_wikilink(workbench_path, "fillable output")
+        candidates.append(
+            Candidate(
+                task_id=task_id,
+                title=str(spec["title"]),
+                origin="output-factory",
+                domain="product-analytics",
+                priority=int(spec["priority"]),
+                source_ref=factory_link,
+                hard_deadline=False,
+                energy_mode=str(spec["energy_mode"]),
+                stall_profile="false_finish90",
+                next_action=str(spec["next_action"]),
+                finish_checklist=[str(item) for item in spec["checklist"]],
+                context=[
+                    f"output_template: {spec['template']}",
+                    f"factory: {factory_link}",
+                    f"practice_note: {source_link}",
+                    f"workbench_note: {workbench_link}",
+                ],
+                route_id="product-analytics-output-factory",
+                task_type=str(spec["template"]),
+                workbench_note_path=str(workbench_path),
+            )
+        )
+    return candidates
+
+
 def load_registry() -> dict[str, Any]:
     registry = load_json(REGISTRY_PATH, {})
     if not isinstance(registry, dict):
@@ -706,21 +903,20 @@ def open_action_candidates(registry: dict[str, Any]) -> list[Candidate]:
         if status in {"done", "dropped"}:
             continue
         last_progress = str(frontmatter.get("last_progress_at", "")).strip()
-        priority = 98 if status in {"committed", "in-progress"} else 45
-        if last_progress:
-            try:
-                dt = datetime.fromisoformat(last_progress)
-                if dt.tzinfo is None:
-                    dt = dt.replace(tzinfo=LOCAL_TZ)
-                stale_hours = (now_local() - dt.astimezone(LOCAL_TZ)).total_seconds() / 3600
-                if stale_hours >= 24:
-                    priority += 4
-            except ValueError:
-                pass
+        hard_deadline = bool(frontmatter.get("hard_deadline"))
+        deadline_at = str(frontmatter.get("deadline_at") or "")
+        priority, hard_deadline, priority_context = score_open_action_priority(
+            status=status,
+            last_progress_at=last_progress,
+            deadline_at=deadline_at,
+            hard_deadline=hard_deadline,
+            date_created=str(frontmatter.get("date_created") or ""),
+        )
         finish_checklist = frontmatter.get("finish_checklist") or []
         if not isinstance(finish_checklist, list):
             finish_checklist = []
         context = [f"existing_status: {status}"]
+        context.extend(priority_context)
         candidates.append(
             Candidate(
                 task_id=task_id,
@@ -730,8 +926,8 @@ def open_action_candidates(registry: dict[str, Any]) -> list[Candidate]:
                 priority=priority,
                 source_ref=str(frontmatter.get("source_ref") or ""),
                 source_url=str(frontmatter.get("source_url") or ""),
-                hard_deadline=bool(frontmatter.get("hard_deadline")),
-                deadline_at=str(frontmatter.get("deadline_at") or ""),
+                hard_deadline=hard_deadline,
+                deadline_at=deadline_at,
                 energy_mode=str(frontmatter.get("energy_mode") or "routine"),
                 stall_profile=str(frontmatter.get("stall_profile") or "start30"),
                 next_action=str(frontmatter.get("next_action") or ""),
@@ -740,6 +936,7 @@ def open_action_candidates(registry: dict[str, Any]) -> list[Candidate]:
                 note_path=str(path),
                 route_id=str(frontmatter.get("route_id") or ""),
                 task_type=str(frontmatter.get("task_type") or ""),
+                workbench_note_path=str(frontmatter.get("workbench_note_path") or ""),
             )
         )
     return candidates
@@ -750,6 +947,9 @@ def merge_candidates(*candidate_lists: list[Candidate]) -> dict[str, Candidate]:
     for items in candidate_lists:
         for candidate in items:
             existing = merged.get(candidate.task_id)
+            if existing is not None and existing.origin == "output-factory" and candidate.origin == "output-factory":
+                merged[candidate.task_id] = candidate
+                continue
             if existing is None or candidate.priority > existing.priority:
                 merged[candidate.task_id] = candidate
     return merged
@@ -824,6 +1024,148 @@ def section_block(title: str, lines: list[str]) -> str:
     return f"## {title}\n{rendered}\n"
 
 
+def output_workbench_rows(task_type: str) -> list[tuple[str, str]]:
+    normalized = task_type.lower()
+    templates: dict[str, list[tuple[str, str]]] = {
+        "metric charter": [
+            ("Decision", "Какое продуктовое решение этот charter должен поддержать?"),
+            ("User / segment", "Для кого считаем метрику и где граница сегмента?"),
+            ("OEC / primary metric", "Главная метрика успеха, формула, единица измерения."),
+            ("Denominator", "Что считается базой: users, sessions, orders, accounts, listings."),
+            ("Observation window", "Период наблюдения и лаг эффекта."),
+            ("Input metrics", "2-4 управляемых драйвера primary metric."),
+            ("Guardrails", "Что нельзя ухудшить при оптимизации primary metric."),
+            ("Decision rule", "Какое действие принимаем при росте, падении или неопределённости."),
+        ],
+        "product decision memo": [
+            ("Problem statement", "Проблема без подмешивания готового решения."),
+            ("Audience / JTBD", "Кто испытывает проблему и какая работа должна быть сделана."),
+            ("Evidence", "Факты из PDF, Excel, интервью, логов или задания."),
+            ("Hypothesis", "Проверяемое утверждение о причине или рычаге."),
+            ("Options", "2-3 альтернативы, включая ничего не делать."),
+            ("Metrics", "Primary metric, guardrail, sanity check."),
+            ("Decision", "Ship, test, iterate, reject или research-needed."),
+            ("Next learning", "Что нужно узнать следующим самым дешёвым шагом."),
+        ],
+        "business-model readout": [
+            ("Traditional model", "Как создаётся и захватывается ценность до цифровой трансформации."),
+            ("Digital shift", "Что меняется в продукте, канале, данных, операциях или монетизации."),
+            ("Data feedback loop", "Какие данные улучшают продукт и где замыкается петля."),
+            ("Monetization logic", "Как именно появляется выручка или экономия."),
+            ("Moat / defensibility", "Почему модель трудно скопировать."),
+            ("Failure mode", "Где модель ломается: adoption, unit economics, regulation, ops."),
+            ("Decision", "Scale, iterate, partner, kill или narrow segment."),
+            ("Proof needed", "Какой артефакт доказывает, что модель работает."),
+        ],
+        "leadership case answer": [
+            ("Symptom", "Что видно в кейсе: конфликт, сопротивление, низкое доверие, разрыв целей."),
+            ("Model", "Какая модель лидерства объясняет ситуацию."),
+            ("Power / influence source", "На чём держится влияние: роль, экспертиза, доверие, коалиция."),
+            ("Intervention", "Одно действие лидера на неделю."),
+            ("Risk", "Что может ухудшиться и как это отследить."),
+            ("Metric", "Как понять, что вмешательство сработало."),
+            ("Answer", "Короткий экзаменационный ответ в формате model -> action -> metric."),
+        ],
+    }
+    return templates.get(
+        normalized,
+        [
+            ("Decision", "Какой результат должен быть принят после этого артефакта."),
+            ("Evidence", "Какие факты поддерживают вывод."),
+            ("Output", "Что именно будет сдано или перенесено в основную note."),
+            ("Next step", "Следующий проверяемый шаг."),
+        ],
+    )
+
+
+def context_value(candidate: Candidate, key: str) -> str:
+    prefix = f"{key}:"
+    for item in candidate.context:
+        if item.startswith(prefix):
+            return item.split(":", 1)[1].strip()
+    return ""
+
+
+def render_output_workbench_body(candidate: Candidate, action_path: Path | None) -> str:
+    source_action = vault_wikilink(action_path, "source action") if action_path else ""
+    factory = context_value(candidate, "factory") or candidate.source_ref
+    practice_note = context_value(candidate, "practice_note")
+    rows = output_workbench_rows(candidate.task_type)
+    checklist = candidate.finish_checklist or [
+        "Артефакт отвечает на один decision question.",
+        "Есть evidence и явный критерий принятия решения.",
+        "Можно перенести результат в homework/memo без устного контекста.",
+    ]
+    table_lines = ["| Field | Draft |", "| --- | --- |"]
+    for field, prompt in rows:
+        table_lines.append(f"| {field} | {prompt} |")
+    return "\n".join(
+        [
+            f"# {candidate.title}",
+            "",
+            "> [!summary]",
+            "> Это рабочий лист результата. Его цель - не хранить конспект, а заставить закрыть внешний deliverable: решение, метрику, memo, readout или case answer.",
+            "",
+            OUTPUT_WORKBENCH_START,
+            "",
+            "## Source",
+            f"- action: {source_action or '-'}",
+            f"- factory: {factory or '-'}",
+            f"- practice_note: {practice_note or '-'}",
+            f"- task_id: `{candidate.task_id}`",
+            "",
+            "## Fill This First",
+            "- Decision question:",
+            "- Minimum acceptable output:",
+            "- Where this will be submitted or reused:",
+            "",
+            "## Template",
+            "\n".join(table_lines),
+            "",
+            "## Evidence",
+            "- ",
+            "",
+            "## Draft Output",
+            "- ",
+            "",
+            "## Finish Checklist",
+            *[f"- [ ] {item}" for item in checklist],
+            "",
+            "## Decision / Next Action",
+            "- Decision:",
+            "- Next action:",
+            "",
+            OUTPUT_WORKBENCH_END,
+            "",
+        ]
+    )
+
+
+def ensure_output_workbench_note(candidate: Candidate, action_path: Path | None) -> Path | None:
+    if candidate.origin != "output-factory" or not candidate.workbench_note_path:
+        return None
+    path = Path(candidate.workbench_note_path)
+    if path.exists():
+        return path
+    frontmatter = {
+        "title": candidate.title,
+        "kind": "output",
+        "status": "draft",
+        "origin": "personal-autopilot",
+        "output_type": candidate.task_type,
+        "domain": candidate.domain,
+        "source_action": vault_wikilink(action_path, "source action") if action_path else "",
+        "source_ref": candidate.source_ref,
+        "practice_note": context_value(candidate, "practice_note"),
+        "task_id": candidate.task_id,
+        "date_created": now_local().strftime("%Y-%m-%d"),
+        "updated_at": iso_now(),
+        "tags": ["technical-product-management", "product-analytics", "output", "autopilot"],
+    }
+    write_text_atomic(path, dump_frontmatter(frontmatter) + render_output_workbench_body(candidate, action_path))
+    return path
+
+
 def build_action_body(candidate: Candidate) -> str:
     deadline = candidate.deadline_at or "-"
     context_lines = [f"- origin: {candidate.origin}", f"- domain: {candidate.domain}", f"- deadline_at: {deadline}", f"- hard_deadline: {'true' if candidate.hard_deadline else 'false'}"]
@@ -834,9 +1176,14 @@ def build_action_body(candidate: Candidate) -> str:
     if candidate.note_path:
         rel = str(Path(candidate.note_path).relative_to(VAULT_ROOT))
         context_lines.append(f"- source_note: [[{rel.replace('.md', '')}|capture note]]")
+    workbench_link = candidate_workbench_link(candidate)
+    if workbench_link:
+        context_lines.append(f"- output_note: {workbench_link}")
     for item in candidate.context:
         context_lines.append(f"- {item}")
     start_step = candidate.next_action or fallback_next_action(candidate.title, candidate.origin)
+    if workbench_link:
+        start_step = f"Открыть {workbench_link} и заполнить первый пустой блок; затем: {start_step}"
     ugly_finish = [
         "Не улучшать задачу и не расширять scope.",
         "Закрыть только минимальный deliverable на сегодня.",
@@ -893,6 +1240,7 @@ def build_action_frontmatter(candidate: Candidate, existing: dict[str, Any], sta
         "source_url": candidate.source_url,
         "route_id": candidate.route_id,
         "task_type": candidate.task_type,
+        "workbench_note_path": candidate.workbench_note_path,
         "task_id": candidate.task_id,
         "updated_at": iso_now(),
         "date_created": existing.get("date_created") or now_local().strftime("%Y-%m-%d"),
@@ -928,6 +1276,7 @@ def write_action_note(candidate: Candidate, registry: dict[str, Any], event_meta
         "note_path": str(path),
         "title": candidate.title,
         "origin": candidate.origin,
+        "workbench_note_path": candidate.workbench_note_path,
         "updated_at": iso_now(),
     }
     return path, status
@@ -1045,11 +1394,15 @@ def build_daily_block(tasks: list[Candidate], stale: list[Candidate], suppressed
     lines = ["## Autopilot", f"- last_run: {iso_now()}", f"- phase: {phase}", ""]
     lines.append("### Mandatory 3")
     for task in tasks:
-        lines.append(f"- [ ] {task.title} -> {task.next_action}")
+        output_link = candidate_workbench_link(task)
+        output_suffix = f" -> {output_link}" if output_link else ""
+        lines.append(f"- [ ] {task.title}{output_suffix} -> {task.next_action}")
     lines.append("")
     lines.append("### 2-minute start")
     for task in tasks:
-        lines.append(f"- {task.title}: {task.next_action}")
+        output_link = candidate_workbench_link(task)
+        prefix = f"{output_link}: " if output_link else ""
+        lines.append(f"- {task.title}: {prefix}{task.next_action}")
     lines.append("")
     lines.append("### Finish protocol")
     lines.extend(
@@ -1057,6 +1410,7 @@ def build_daily_block(tasks: list[Candidate], stale: list[Candidate], suppressed
             "- Не расширять scope.",
             "- Не объявлять done без закрытого checklist.",
             "- Если застрял на качестве, сдавать ugly-but-finished.",
+            "- Каждый учебный task должен закончиться внешним output: memo, metric charter, experiment brief, tracking plan или case answer.",
         ]
     )
     if stale:
@@ -1481,6 +1835,9 @@ def render_service_note(tasks: list[Candidate], action_paths: dict[str, Path], s
         lines.append(f"- {link}")
         lines.append(f"  deadline: {task.deadline_at or '-'}")
         lines.append(f"  next_action: {task.next_action}")
+        output_link = candidate_workbench_link(task)
+        if output_link:
+            lines.append(f"  output_note: {output_link}")
     lines.extend(["", "## Stale / Escalated"])
     if stale:
         for task in stale:
@@ -1502,6 +1859,16 @@ def render_service_note(tasks: list[Candidate], action_paths: dict[str, Path], s
             lines.append(f"- {task.title} -> `{task.deadline_at}`")
     else:
         lines.append("- жёстких учебных дедлайнов в текущем committed set нет.")
+    lines.extend(["", "## Output factory"])
+    output_tasks = [task for task in tasks if task.origin == "output-factory"]
+    if output_tasks:
+        for task in output_tasks:
+            output_link = candidate_workbench_link(task)
+            suffix = f" -> {output_link}" if output_link else ""
+            lines.append(f"- {task.title}{suffix}")
+            lines.append(f"  next_action: {task.next_action}")
+    else:
+        lines.append("- output-factory не попал в committed set; проверить WIP, hard deadlines или stale carry-over.")
     lines.extend(["", "## Telegram scope / thread health"])
     if control_plane_load_json is not None:
         plane_summary = control_plane_load_json(TELEGRAM_CONTROL_SUMMARY_PATH, {})
@@ -1673,17 +2040,23 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
     hse_candidates = build_hse_candidates(disciplines, hse_sources)
     review_candidates = review_due_from_frontmatter()
     telegram_signal_candidates = load_telegram_signal_candidates()
-    merged = merge_candidates(existing_actions, hse_candidates, roadmap_candidates, review_candidates, telegram_signal_candidates)
+    output_factory_candidates = build_output_factory_candidates(registry)
+    merged = merge_candidates(existing_actions, hse_candidates, output_factory_candidates, roadmap_candidates, review_candidates, telegram_signal_candidates)
     selected, suppressed_reviews = select_committed(merged)
     scheduled = schedule_events(selected)
     selected_ids = {task.task_id for task in selected}
     action_paths: dict[str, Path] = {}
     action_statuses: dict[str, str] = {}
+    workbench_paths: dict[str, Path] = {}
     for candidate in merged.values():
         event_meta = scheduled.get(candidate.task_id, {})
         path, status = write_action_note(candidate, registry, event_meta, selected_ids)
         action_paths[candidate.task_id] = path
         action_statuses[candidate.task_id] = status
+        if candidate.origin == "output-factory":
+            workbench_path = ensure_output_workbench_note(candidate, path)
+            if workbench_path is not None:
+                workbench_paths[candidate.task_id] = workbench_path
     demoted = demote_nonselected_actions(selected_ids, registry)
     stale = stale_open_actions(selected, registry)
     phase = forced_phase or dispatch_phase(now_local())
@@ -1715,6 +2088,7 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
                 "origin": task.origin,
                 "deadline_at": task.deadline_at,
                 "action_note": str(action_paths.get(task.task_id, "")),
+                "workbench_note": str(workbench_paths.get(task.task_id, "")),
             }
             for task in selected
         ],
@@ -1724,6 +2098,8 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
         "telegram": telegram_status,
         "telegram_commands": command_results,
         "telegram_signal_candidates": [task.title for task in telegram_signal_candidates],
+        "output_factory_candidates": [task.title for task in output_factory_candidates],
+        "output_workbench_notes": {task_id: str(path) for task_id, path in workbench_paths.items()},
         "calendar": calendar_status,
         "service_note": str(AUTOPILOT_NOTE),
         "daily_note": str(daily_note),

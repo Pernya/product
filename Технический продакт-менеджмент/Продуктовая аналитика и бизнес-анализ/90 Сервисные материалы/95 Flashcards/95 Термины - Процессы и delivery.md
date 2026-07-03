@@ -22,6 +22,30 @@ tags:
 > [!summary]
 > Короткая колода по блоку "Процессы и delivery". Отвечай вслух, потом сверяй определение и открывай опорную note, если контекст расплылся.
 
+## Active recall prompts
+
+- Объяснить delivery как поток ценности через систему, а не как набор задач в Jira.
+- Найти bottleneck по lead time, cycle time, throughput и WIP.
+- Отличить deploy, rollout и exposure через feature flags.
+- Назвать, почему planning fallacy возникает даже у сильной команды.
+- Сформулировать decision memo после запуска: что изменилось, чему верим, что делаем дальше.
+
+## Confusion checks
+
+- `Lead Time` vs `Cycle Time`: полный путь запроса против активной работы.
+- `Throughput` vs `velocity`: реально выпущенные единицы работы против командной оценки.
+- `WIP` vs backlog`: активная работа против ожидающих задач.
+- `Bottleneck` vs dependency`: системное ограничение потока против внешнего ожидания.
+- `Feature flag` vs rollout ring`: механизм управления exposure против этапа расширения аудитории.
+- `Decision memo` vs status update`: зафиксированное решение против отчета о ходе работ.
+
+## Apply in practice
+
+- Открыть [[40 Процессы продуктовой разработки и flow management]] и описать один поток работы.
+- Отметить WIP, bottleneck и ближайшее правило ограничения.
+- Для запуска через feature flag описать rollout rings и rollback condition.
+- Написать короткий decision memo после результата: signal, trust, decision, next action.
+
 ## Карточки
 
 Flow management::Управление прохождением ценности через систему, а не только списком задач.

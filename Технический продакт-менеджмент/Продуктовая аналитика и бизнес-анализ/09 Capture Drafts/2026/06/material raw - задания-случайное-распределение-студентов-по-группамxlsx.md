@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-digital-business-models-9d462e3964f1cd"
 source_url: "https://hse.ispringlearn.ru/content/info/475724"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/06/задания-случайное-распределение-студентов-по-группамxlsx/случайноераспределениестудентовпогруппам.xlsx"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/07/задания-случайное-распределение-студентов-по-группамxlsx/случайноераспределениестудентовпогруппам.xlsx"
 transcript_status: "spreadsheet_saved"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|Цифровые бизнес-модели и платформенная стратегия]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-digital-business-models-9d462e3964f1cd`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GaNFN-tA4RW-TzvSA/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUdhTkZOLXRBNFJXLVR6dlNBIiwiY2kiOiJhNTA2NGQ4ZS01YjVjLTExZjEtOTFmZS0xYTA0MzI2MzNlYzQiLCJhbSI6MSwiZXQiOjE3ODI5ODg5MjF9.CqMn_H8TVFjNmz_Rx5G_n3j8p9h1eJPlYIcC7Rj61P4/support/%D0%A1%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D0%BE%D0%B5+%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2+%D0%BF%D0%BE+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%D0%BC.xlsx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GaNFN-tA4RW-TzvSA/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUdhTkZOLXRBNFJXLVR6dlNBIiwiY2kiOiJhNTA2NGQ4ZS01YjVjLTExZjEtOTFmZS0xYTA0MzI2MzNlYzQiLCJhbSI6MSwiZXQiOjE3ODM1ODU1MTB9.67yEFrrhstTL7TGHlH-WNrNs5w8VzgjKqBrntq0HQQI/support/%D0%A1%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D0%BE%D0%B5+%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2+%D0%BF%D0%BE+%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%D0%BC.xlsx
 - content type: xls
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/06/задания-случайное-распределение-студентов-по-группамxlsx/случайноераспределениестудентовпогруппам.xlsx
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-business-models/2026/07/задания-случайное-распределение-студентов-по-группамxlsx/случайноераспределениестудентовпогруппам.xlsx
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/70 Цифровые бизнес-модели и платформенная стратегия|Цифровые бизнес-модели и платформенная стратегия]]

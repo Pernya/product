@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Инженерная база и основы разработки ПО"
 source_item_id: "hse-software-engineering-11cb660503aca8"
 source_url: "https://hse.ispringlearn.ru/content/info/442298"
-artifact_path: "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/2026/06/презентации-лекция-5-6pdf/лекция5-6.pdf"
+artifact_path: "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/2026/07/презентации-лекция-5-6pdf/лекция5-6.pdf"
 transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/00 Навигация/00 Карта темы|домен engineering]]"
@@ -33,10 +33,10 @@ tags:
 - domain candidate: Инженерная база и основы разработки ПО
 - item kind: material
 - source item: `hse-software-engineering-11cb660503aca8`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-8JYv1-kUeqt-BLbzA/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LThKWXYxLWtVZXF0LUJMYnpBIiwiY2kiOiJkNzUyY2FkYy01MmFjLTExZjEtOWFhOC1hMmE3YzYyMjI0NjMiLCJhbSI6MSwiZXQiOjE3ODI5ODg4NTF9.Enngsiuf7d3NVCQET4TShccxam7MyobaNfJ1P6Aic6I/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+5-6.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-8JYv1-kUeqt-BLbzA/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LThKWXYxLWtVZXF0LUJMYnpBIiwiY2kiOiJkNzUyY2FkYy01MmFjLTExZjEtOWFhOC1hMmE3YzYyMjI0NjMiLCJhbSI6MSwiZXQiOjE3ODM1ODU0ODN9.JICGuo3hAlXn7bIx-M_xzrZSxWWG2VCKHMKBR0D1TAU/support/%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+5-6.pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/2026/06/презентации-лекция-5-6pdf/лекция5-6.pdf
+- artifact path: Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/lectures/hse-software-engineering/2026/07/презентации-лекция-5-6pdf/лекция5-6.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/00 Навигация/00 Карта темы|домен engineering]]

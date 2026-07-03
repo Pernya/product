@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import html
 from html.parser import HTMLParser
 from http.client import IncompleteRead
+import io
 import json
+import logging
 import os
 from pathlib import Path
 import re
@@ -66,6 +69,10 @@ MAX_REGEX_URL_SCAN_CHARS = 500_000
 MAX_RAW_LINKS_PER_PAGE = 64
 HTTP_RETRY_ATTEMPTS = 4
 HTTP_RETRY_SLEEP_SECONDS = 1.5
+SOURCE_RETRY_ATTEMPTS = 3
+SOURCE_RETRY_SLEEP_SECONDS = 3.0
+DOWNLOAD_RETRY_ATTEMPTS = 4
+PDF_MIN_REASONABLE_BYTES = 8_192
 
 
 @dataclass
@@ -1450,12 +1457,38 @@ def download_remote_artifact(source: SourceConfig, item: LectureItem) -> Path | 
     filename = remote_filename_for_item(item)
     target = target_dir / filename
     if target.exists():
+        if target.suffix.lower() == ".pdf" and not is_complete_pdf(target):
+            refreshed = redownload_remote_artifact(source, item, target)
+            if refreshed is not None:
+                return refreshed
         return target
 
-    request = Request(item.ref, headers=build_request_headers(source, item.ref))
-    with urlopen_with_retries(request, timeout=60) as response, target.open("wb") as handle:
-        shutil.copyfileobj(response, handle)
-    return target
+    refreshed = redownload_remote_artifact(source, item, target)
+    return refreshed or target
+
+
+def redownload_remote_artifact(source: SourceConfig, item: LectureItem, target: Path) -> Path | None:
+    last_error: Exception | None = None
+    for attempt in range(1, DOWNLOAD_RETRY_ATTEMPTS + 1):
+        tmp_target = target.with_suffix(target.suffix + f".download-{attempt}.tmp")
+        tmp_target.unlink(missing_ok=True)
+        try:
+            request = Request(item.ref, headers=build_request_headers(source, item.ref))
+            with urlopen_with_retries(request, timeout=90) as response, tmp_target.open("wb") as handle:
+                shutil.copyfileobj(response, handle)
+            if target.suffix.lower() == ".pdf" and not is_complete_pdf(tmp_target):
+                tmp_target.unlink(missing_ok=True)
+                time.sleep(HTTP_RETRY_SLEEP_SECONDS * attempt)
+                continue
+            tmp_target.replace(target)
+            return target
+        except Exception as exc:
+            last_error = exc
+            tmp_target.unlink(missing_ok=True)
+            time.sleep(HTTP_RETRY_SLEEP_SECONDS * attempt)
+    if last_error is not None and not target.exists():
+        raise last_error
+    return target if target.exists() else None
 
 
 def stage_dir(source: SourceConfig, item: LectureItem) -> Path:
@@ -1523,6 +1556,9 @@ def extract_pptx_text(path: Path) -> str:
 
 
 def extract_pdf_text(path: Path) -> tuple[str, str]:
+    pdf_state = classify_pdf_file(path)
+    if pdf_state != "complete":
+        return ("", f"artifact_saved_pdf_{pdf_state}")
     if shutil.which("pdftotext") is None:
         text = extract_pdf_text_with_python(path)
         return (text, "pdf_text_extracted_python" if text else "artifact_saved_needs_pdf_ocr")
@@ -1574,14 +1610,42 @@ def extract_pdf_text_with_module(path: Path) -> str:
     for module_name in ("pypdf", "PyPDF2"):
         try:
             module = __import__(module_name, fromlist=["PdfReader"])
-            reader = module.PdfReader(str(path))
-            parts = [(page.extract_text() or "") for page in reader.pages]
+            stderr = io.StringIO()
+            logging.getLogger(module_name).disabled = True
+            with contextlib.redirect_stderr(stderr):
+                reader = module.PdfReader(str(path))
+                parts = [(page.extract_text() or "") for page in reader.pages]
             text = "\n".join(parts).strip()
             if text:
                 return text
         except Exception:
             continue
     return ""
+
+
+def classify_pdf_file(path: Path) -> str:
+    try:
+        size = path.stat().st_size
+        with path.open("rb") as handle:
+            head = handle.read(16)
+            if size > 2048:
+                handle.seek(max(0, size - 2048))
+                tail = handle.read()
+            else:
+                tail = head + handle.read()
+    except Exception:
+        return "unreadable"
+    if not head.startswith(b"%PDF-"):
+        return "not_pdf"
+    if b"%%EOF" not in tail:
+        return "incomplete"
+    if size < PDF_MIN_REASONABLE_BYTES:
+        return "too_small"
+    return "complete"
+
+
+def is_complete_pdf(path: Path) -> bool:
+    return classify_pdf_file(path) == "complete"
 
 
 def extract_docx_text(path: Path) -> tuple[str, str]:
@@ -1687,10 +1751,33 @@ def extract_text_from_artifact(path: Path | None) -> tuple[str, str]:
     return ("", "artifact_saved_unsupported")
 
 
+def note_transcript_status(note_path: Path) -> str:
+    if not note_path.exists():
+        return ""
+    try:
+        for line in note_path.read_text(encoding="utf-8", errors="replace").splitlines()[:80]:
+            if line.startswith("transcript_status:"):
+                return clean_whitespace(line.split(":", 1)[1]).strip("'").strip('"')
+    except OSError:
+        return ""
+    return ""
+
+
 def note_path_for_item(source: SourceConfig, item: LectureItem, existing_path: str | None) -> Path:
     if existing_path:
         candidate = resolve_path(existing_path)
-        if candidate is not None:
+        if candidate is not None and candidate.exists():
+            if item.lecture_date and item.lecture_date.startswith("2026-"):
+                candidate_text = candidate.as_posix()
+                if "/2036/" in candidate_text or candidate.name.startswith("2036-"):
+                    candidate = None
+            if candidate is not None:
+                return candidate
+        elif candidate is not None and item.lecture_date:
+            candidate_text = candidate.as_posix()
+            if item.lecture_date not in candidate_text and ("/2036/" in candidate_text or candidate.name.startswith("2036-")):
+                candidate = None
+        if candidate is not None and candidate.exists():
             return candidate
     target_dir = source.raw_note_folder
     if source.notes_subdir_by_month:
@@ -1853,6 +1940,16 @@ def materialize_item(
     staged_artifact = stage_artifact(source, item, candidate_artifact) if not dry_run else candidate_artifact
     extracted_text, transcript_status = extract_text_from_artifact(staged_artifact)
     note_path = note_path_for_item(source, item, existing.get("note_path"))
+    existing_transcript_status = note_transcript_status(note_path)
+    if existing_transcript_status in {"scorm_video_index_extracted"} and not extracted_text.strip():
+        return MaterializeResult(
+            note_path=note_path,
+            note_created=False,
+            note_updated=False,
+            transcript_status=existing_transcript_status,
+            has_extracted_text=True,
+            artifact_path=staged_artifact,
+        )
     payload = render_note(source, item, staged_artifact, extracted_text, transcript_status)
 
     note_created = False
@@ -1993,9 +2090,28 @@ def process_source(source: SourceConfig, state: dict[str, Any], dry_run: bool) -
         if task_id and task_id != previous_task_id:
             summary["tasks_queued"] += 1
 
+    stale_item_ids = set(source_bucket["items"]) - seen_ids
+    if stale_item_ids and not dry_run:
+        for stale_item_id in stale_item_ids:
+            source_bucket["items"].pop(stale_item_id, None)
     source_bucket["last_run_at"] = utc_now()
     source_bucket["known_item_ids"] = sorted(seen_ids)
     return summary
+
+
+def process_source_with_retries(source: SourceConfig, state: dict[str, Any], dry_run: bool) -> dict[str, int]:
+    last_error: Exception | None = None
+    for attempt in range(1, SOURCE_RETRY_ATTEMPTS + 1):
+        try:
+            return process_source(source, state, dry_run)
+        except Exception as exc:
+            last_error = exc
+            if attempt >= SOURCE_RETRY_ATTEMPTS:
+                raise
+            time.sleep(SOURCE_RETRY_SLEEP_SECONDS * attempt)
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("process_source_with_retries failed without an exception")
 
 
 def print_status(state: dict[str, Any]) -> int:
@@ -2042,7 +2158,7 @@ def main(argv: list[str] | None = None) -> int:
     errors = 0
     for config in configs:
         try:
-            summary = process_source(config, state, args.dry_run)
+            summary = process_source_with_retries(config, state, args.dry_run)
             for key, value in summary.items():
                 totals[key] += value
             print(

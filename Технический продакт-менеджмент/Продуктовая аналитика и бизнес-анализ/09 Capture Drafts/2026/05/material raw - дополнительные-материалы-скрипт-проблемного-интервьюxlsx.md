@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-221df594c79a26"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-скрипт-проблемного-интервьюxlsx/скриптпроблемногоинтервью.xlsx"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-скрипт-проблемного-интервьюxlsx/скриптпроблемногоинтервью.xlsx"
 transcript_status: "spreadsheet_saved"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-221df594c79a26`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-VE7v2-C3Bci-pFTEp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVZFN3YyLUMzQmNpLXBGVEVwIiwiY2kiOiI1MTU1ZmI4MC1mYjdiLTExZjAtOWE4MS1jZTA5Y2NkMjU1ZmUiLCJhbSI6MSwiZXQiOjE3ODI5ODkwMzd9.8cYXH2r-Z1J8GTmI7914UF3UGe8jW_QAYCqpSSfwLXs/support/%D0%A1%D0%BA%D1%80%D0%B8%D0%BF%D1%82+%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE+%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D1%8C%D1%8E.xlsx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-VE7v2-C3Bci-pFTEp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVZFN3YyLUMzQmNpLXBGVEVwIiwiY2kiOiI1MTU1ZmI4MC1mYjdiLTExZjAtOWE4MS1jZTA5Y2NkMjU1ZmUiLCJhbSI6MSwiZXQiOjE3ODM1ODU1NzB9.75lEb1ziVgEpCO-sbZAUMhlaljmuxM901r5LUSzZeME/support/%D0%A1%D0%BA%D1%80%D0%B8%D0%BF%D1%82+%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE+%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D1%8C%D1%8E.xlsx
 - content type: xls
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-скрипт-проблемного-интервьюxlsx/скриптпроблемногоинтервью.xlsx
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-скрипт-проблемного-интервьюxlsx/скриптпроблемногоинтервью.xlsx
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

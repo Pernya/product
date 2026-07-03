@@ -13,8 +13,8 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-e86c728b2e3e06"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/задания-домашнее-задание-2-трекшн-карта-и-тестирование-гипотез/домашнеезадание2трекшнкартаитестированиегипотез.pdf"
-transcript_status: "artifact_saved_needs_pdf_ocr"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/задания-домашнее-задание-2-трекшн-карта-и-тестирование-гипотез/домашнеезадание2трекшнкартаитестированиегипотез.pdf"
+transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]"
@@ -34,18 +34,42 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-e86c728b2e3e06`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-2p75T-1d2vR-PrbUr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTJwNzVULTFkMnZSLVByYlVyIiwiY2kiOiJjNTg1ZmM3ZS0wNjVlLTExZjEtOTY4YS1jZWVhOWJhNzcwYzgiLCJhbSI6MSwiZXQiOjE3ODI5ODkwMTd9.6dvXntw6QUJumI7Yx-Yrv0teqzykHdPxrVaSiwaRqXc/support/%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+2.+%D0%A2%D1%80%D0%B5%D0%BA%D1%88%D0%BD+%D0%BA%D0%B0%D1%80%D1%82%D0%B0+%D0%B8+%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-2p75T-1d2vR-PrbUr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTJwNzVULTFkMnZSLVByYlVyIiwiY2kiOiJjNTg1ZmM3ZS0wNjVlLTExZjEtOTY4YS1jZWVhOWJhNzcwYzgiLCJhbSI6MSwiZXQiOjE3ODM1ODU1NjR9.TATigR4U-MZdyNOWHh35jSdjf-001n5I2BVJkG8Uh0s/support/%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+2.+%D0%A2%D1%80%D0%B5%D0%BA%D1%88%D0%BD+%D0%BA%D0%B0%D1%80%D1%82%D0%B0+%D0%B8+%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7.pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/задания-домашнее-задание-2-трекшн-карта-и-тестирование-гипотез/домашнеезадание2трекшнкартаитестированиегипотез.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/задания-домашнее-задание-2-трекшн-карта-и-тестирование-гипотез/домашнеезадание2трекшнкартаитестированиегипотез.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]
 
 # Raw Text
-> [!warning]
-> Автоматический sync создал только карточку источника. Для полного raw text нужен доступный артефакт: captions, text/html, pptx/pdf или media для транскриба.
+Домашнее задание 2 
+«Трекшн-карта, ЦП, тестирование гипотез, CustDev» 
+1. Объединиться в малые группы (до 10 чел.), произвольно 
+2. Группам предлагается: 
+2.1. Заполнить трекшн -карту (шаблон и инструкция в папке 
+«Материалы»), а именно:  
+ определить бизнес-идею, ценностное предложение, слоган, 
+задачи по SMART 
+ выделить три сегмента целевой аудитории продукта и 
+описать их – портрет потребителя 
+ сформулировать ценностное предложение для продукта для 
+каждого сегмента, используя шаблон: "Мы, компания X, 
+помогаем клиентам типа Y в ситуации Z решать проблему P c 
+помощью S и получать ценность V" 
+ в качестве одной из тестируемых гипотез взять  валидацию 
+проблемы (или решения) через глубинное интервью или 
+опрос, расписать эту гипотезу по HADI, протестировать, 
+сделать выводы 
+2.2. Сделать гайд проблемного интервью (или опросник) для 
+одной из ЦА, определить выборку и каналы для custdev, провеcти, 
+результаты зафиксировать, в т.ч. в трекшн-карте (оставить ссылки 
+на исходные материалы) 
+2.3. Прописать, кто в команде что именно делал, оценка его 
+трудового вклада (по 10-бальной системе). 
+3. О ф о р м и т ь  р е з у л ь т а т ы  и  з а г р у з и т ь  в  п а п к у  с  Д З  в  с р о к  д о  
+16.02.2025
 
 # Что интегрировать в vault
 - темы:

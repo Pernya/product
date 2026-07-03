@@ -17,13 +17,13 @@ finish_checklist:
 last_progress_at: ''
 calendar_event_id: ''
 telegram_message_key: ''
-source_ref: '[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00
-  Навигация/00 Карта темы|Карта темы product analytics]]'
+source_ref: '[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00 Навигация/00 Карта темы|Карта темы product analytics]]'
 source_url: https://hse.ispringlearn.ru/content/info/463955/from/442301
 route_id: hse-442301-product-analytics
 task_type: homework
+workbench_note_path: ''
 task_id: ap-ce99bfcfdddb
-updated_at: '2026-05-22T20:56:47+03:00'
+updated_at: '2026-07-02T11:42:51+03:00'
 date_created: '2026-05-21'
 tags:
 - technical-product-management

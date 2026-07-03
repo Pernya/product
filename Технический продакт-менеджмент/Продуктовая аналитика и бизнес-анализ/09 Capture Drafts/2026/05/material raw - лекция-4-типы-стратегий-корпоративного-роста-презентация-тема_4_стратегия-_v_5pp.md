@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-innovation-leadership-6bb9e26432e6f4"
 source_url: "https://hse.ispringlearn.ru/content/info/442001"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/06/лекция-4-типы-стратегий-корпоративного-роста-презентация-тема_4_стратегия-_v_5pp/presentation.html"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/07/лекция-4-типы-стратегий-корпоративного-роста-презентация-тема_4_стратегия-_v_5pp/presentation.html"
 transcript_status: "html_text_extracted"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|Инновационное лидерство]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-innovation-leadership-6bb9e26432e6f4`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-7mT91-dunuP-0JT1V/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTdtVDkxLWR1bnVQLTBKVDFWIiwiY2kiOiI5OWNjMDBjMi0xMTg3LTExZjEtOGVkNS1mNjNlZWQ4MGVkOGUiLCJhbSI6MSwiZXQiOjE3ODI5ODkyMTR9.3x1LWcxyi_Wwb0QlBrkrlmRHO4wyKJq-YOadd1TPmBE/presentation.html
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-7mT91-dunuP-0JT1V/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTdtVDkxLWR1bnVQLTBKVDFWIiwiY2kiOiI5OWNjMDBjMi0xMTg3LTExZjEtOGVkNS1mNjNlZWQ4MGVkOGUiLCJhbSI6MSwiZXQiOjE3ODM1ODU2ODd9.a9bbQVx2MfSbti6aTeR2j07bshsYdZB6CdsYGBaIN_g/presentation.html
 - content type: ppt
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/06/лекция-4-типы-стратегий-корпоративного-роста-презентация-тема_4_стратегия-_v_5pp/presentation.html
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/07/лекция-4-типы-стратегий-корпоративного-роста-презентация-тема_4_стратегия-_v_5pp/presentation.html
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|Инновационное лидерство]]

@@ -51,7 +51,10 @@ Review --> Study : если ответ расплылся
 - [[Технический продакт-менеджмент/_bases/Учебный pipeline.base|Учебный pipeline.base]] - очереди по чтению, практике, карточкам и intake.
 - [[Технический продакт-менеджмент/_bases/Повторение и mastery.base|Повторение и mastery.base]] - текущий mastery по notes и колодам.
 - [[Технический продакт-менеджмент/00 Учебный Roadmap (Kanban)|Учебный Roadmap]] - крупный план обучения.
+- [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00 Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|Product analytics cockpit]] - главный рабочий экран вкладки product analytics/HSE/UCP.
 - [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/00 UCP cockpit - дисциплины, экзамены, повторение|UCP cockpit]] - общий рабочий экран по дисциплинам сайта: экзамены, повторение, практические выходы.
+- [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/01 UCP weekly board - задания, экзамены и повторение|UCP weekly board]] - недельная доска UCP + HSE assignments + review repair.
+- [[Технический продакт-менеджмент/_bases/UCP дисциплины и экзамены.base|UCP дисциплины и экзамены.base]] - Base-view по cockpit, course-map, exam/review notes.
 - [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/САП/00 Навигация/00 САП cockpit - экзамен, практика, повторение|САП cockpit]] - architecture driver, current/target, GAP, roadmap, governance.
 - [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Разработка ПО/00 Навигация/00 Разработка ПО cockpit - экзамен, практика, повторение|Разработка ПО cockpit]] - SDLC, роли, архитектура, delivery, тестирование, эксплуатация.
 - [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Low Code/00 Навигация/00 Low Code cockpit - экзамен, практика, повторение|Low Code cockpit]] - workflow automation, n8n, AI/RAG, production readiness.
@@ -69,6 +72,8 @@ Review --> Study : если ответ расплылся
 | Фокус | Зачем | Готовый выход |
 |---|---|---|
 | UCP cockpit | единый экран дисциплин сайта | выбор курса, экзаменационный протокол, 7-дневный маршрут |
+| UCP weekly board | UCP + HSE задания в одном месте | Mandatory 3, assignment step, review repair |
+| UCP Base-view | таблица по всем UCP notes | cockpit/course-map/review без поиска по папкам |
 | САП | architecture answer без пересказа TOGAF | driver -> current -> target -> gap -> roadmap -> governance |
 | Разработка ПО | engineering answer без набора терминов | SDLC -> roles -> architecture -> delivery -> testing -> operations |
 | Low Code | automation answer с production readiness | process -> trigger -> data -> workflow -> exception -> ownership |

@@ -1,40 +1,44 @@
 {
-  "generated_at": "2026-05-22T20:56:48+03:00",
+  "generated_at": "2026-07-02T11:42:52+03:00",
   "dry_run": true,
-  "phase": "evening",
+  "phase": "morning",
   "selected_tasks": [
     {
-      "task_id": "ap-0a79a9424ac4",
-      "title": "HSE: Продуктовая аналитика — Домашнее задание - Задание 1-2",
-      "origin": "hse-assignment",
+      "task_id": "ap-44920703a85e",
+      "title": "Output: Product analytics — metric charter по текущему HSE assignment",
+      "origin": "output-factory",
       "deadline_at": "",
-      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - hse-продуктовая-аналитика-домашнее-задание---задание-1-2 - ap-0a79a9424ac4.md"
+      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-product-analytics-metric-charter-по-текущему-hse- - ap-44920703a85e.md",
+      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md"
     },
     {
-      "task_id": "ap-679ec18d2f14",
-      "title": "HSE: Совершенствование архитектуры предприятия — найти source и материал",
-      "origin": "hse-assignment",
-      "deadline_at": "2026-05-23T09:25+03:00",
-      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - hse-совершенствование-архитектуры-предприятия-найти-sour - ap-679ec18d2f14.md"
+      "task_id": "ap-0afba8bb76f1",
+      "title": "Output: МУЦП / Avito — product decision memo",
+      "origin": "output-factory",
+      "deadline_at": "",
+      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-муцп-avito-product-decision-memo - ap-0afba8bb76f1.md",
+      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md"
     },
     {
-      "task_id": "ap-fb7d2d40f2c4",
-      "title": "HSE: Модели упр ЦП — найти source и материал",
-      "origin": "hse-assignment",
-      "deadline_at": "2026-05-21T19:35+03:00",
-      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - hse-модели-упр-цп-найти-source-и-материал - ap-fb7d2d40f2c4.md"
+      "task_id": "ap-6b7cbd28c090",
+      "title": "Output: ЦБМ — business-model transformation readout",
+      "origin": "output-factory",
+      "deadline_at": "",
+      "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-цбм-business-model-transformation-readout - ap-6b7cbd28c090.md",
+      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md"
     }
   ],
   "suppressed_reviews": [
     "Review: 04 Python-библиотеки для анализа данных и ML",
-    "Review: 06 Подготовка выборки и качество данных"
+    "Review: 06 Подготовка выборки и качество данных",
+    "Review: 70 Цифровые бизнес-модели и платформенная стратегия"
   ],
   "stale": [],
   "demoted": [],
   "telegram": {
     "status": "skipped",
     "reason": "already-sent",
-    "phase": "evening"
+    "phase": "morning"
   },
   "telegram_commands": [
     {
@@ -43,12 +47,24 @@
     }
   ],
   "telegram_signal_candidates": [],
+  "output_factory_candidates": [
+    "Output: Product analytics — metric charter по текущему HSE assignment",
+    "Output: МУЦП / Avito — product decision memo",
+    "Output: ЦБМ — business-model transformation readout",
+    "Output: Leadership — case answer по модели `model -> action -> metric`"
+  ],
+  "output_workbench_notes": {
+    "ap-44920703a85e": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md",
+    "ap-0afba8bb76f1": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md",
+    "ap-6b7cbd28c090": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md",
+    "ap-bc410f6d0cd8": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - leadership-case-answer - ap-bc410f6d0cd8.md"
+  },
   "calendar": {
     "status": "calendar",
     "ics_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/calendar/personal_autopilot.ics",
     "messages": []
   },
   "service_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации.md",
-  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-05-22.md",
-  "weekly_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/weekly/2026-W21.md"
+  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-02.md",
+  "weekly_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/weekly/2026-W27.md"
 }

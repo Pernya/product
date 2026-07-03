@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-28c0b16d13aa48"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/презентации-презентация-семинар-5-скоринг/презентациясеминар5скоринг.pdf"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/презентации-презентация-семинар-5-скоринг/презентациясеминар5скоринг.pdf"
 transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-28c0b16d13aa48`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-4hku6-VUwS0-44zaE/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTRoa3U2LVZVd1MwLTQ0emFFIiwiY2kiOiIxYTZlNjcwNC0yNDQwLTExZjEtOWJiZS1mMjRjODlhNDljOTYiLCJhbSI6MSwiZXQiOjE3ODI5ODkwMDh9.MDxheC0mIk4xmx7AGi7ALHbrW4WJGaQU-sFj7tWEeIU/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+5.+%D0%A1%D0%BA%D0%BE%D1%80%D0%B8%D0%BD%D0%B3..pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-4hku6-VUwS0-44zaE/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTRoa3U2LVZVd1MwLTQ0emFFIiwiY2kiOiIxYTZlNjcwNC0yNDQwLTExZjEtOWJiZS1mMjRjODlhNDljOTYiLCJhbSI6MSwiZXQiOjE3ODM1ODU1NjF9.aoJQWbBfvLFsfwGnTzxD0bP2g8oCONPPd-6-PkX4Agc/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+5.+%D0%A1%D0%BA%D0%BE%D1%80%D0%B8%D0%BD%D0%B3..pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/презентации-презентация-семинар-5-скоринг/презентациясеминар5скоринг.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/презентации-презентация-семинар-5-скоринг/презентациясеминар5скоринг.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

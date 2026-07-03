@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-56a764553b05e8"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-спроси-маму-the-mom-test-rupdf/спросимаму-themomtest-ru.pdf"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-спроси-маму-the-mom-test-rupdf/спросимаму-themomtest-ru.pdf"
 transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-56a764553b05e8`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-BnzAU-PZY3d-6jmu4/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUJuekFVLVBaWTNkLTZqbXU0IiwiY2kiOiI0N2M1OWZmYS1mNWQ0LTExZjAtYmQ0Mi02YTIxZjUyNzcxMWEiLCJhbSI6MSwiZXQiOjE3ODI5ODkwNDB9.NVnOYqLEvPD8I7yEawXhPNGHyWzc-J-qNE3XOPq8v6w/support/%D0%A1%D0%BF%D1%80%D0%BE%D1%81%D0%B8+%D0%BC%D0%B0%D0%BC%D1%83-+The+Mom+Test-+RU.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-BnzAU-PZY3d-6jmu4/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUJuekFVLVBaWTNkLTZqbXU0IiwiY2kiOiI0N2M1OWZmYS1mNWQ0LTExZjAtYmQ0Mi02YTIxZjUyNzcxMWEiLCJhbSI6MSwiZXQiOjE3ODM1ODU1NzF9.py9G1vrV-R6iWn4P_xY2fWClNcDnYWTQu1AtLtKRltY/support/%D0%A1%D0%BF%D1%80%D0%BE%D1%81%D0%B8+%D0%BC%D0%B0%D0%BC%D1%83-+The+Mom+Test-+RU.pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-спроси-маму-the-mom-test-rupdf/спросимаму-themomtest-ru.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-спроси-маму-the-mom-test-rupdf/спросимаму-themomtest-ru.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

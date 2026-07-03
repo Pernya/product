@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-b754574543ae96"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-инструкция-к-работе-с-трекшн-и-hadipdf/инструкциякработестрекшниhadi.pdf"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-инструкция-к-работе-с-трекшн-и-hadipdf/инструкциякработестрекшниhadi.pdf"
 transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-b754574543ae96`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-YwB6m-6MFsp-pifdr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVl3QjZtLTZNRnNwLXBpZmRyIiwiY2kiOiJjM2EyYzIxMi0wMGQxLTExZjEtYTU4Zi1mNjUwYjFiNWYzNGYiLCJhbSI6MSwiZXQiOjE3ODI5ODkwNDZ9.gM3IiMtIDcqHhZ7SmO-SfGbWnFVUoerCXLhT9NzZxxc/support/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F+%D0%BA+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5+%D1%81+%D1%82%D1%80%D0%B5%D0%BA%D1%88%D0%BD+%D0%B8+hadi.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-YwB6m-6MFsp-pifdr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVl3QjZtLTZNRnNwLXBpZmRyIiwiY2kiOiJjM2EyYzIxMi0wMGQxLTExZjEtYTU4Zi1mNjUwYjFiNWYzNGYiLCJhbSI6MSwiZXQiOjE3ODM1ODU1NzV9.kHOO4Izik3m4YxS4cmwhbAshX6Mu2S0ntB3necAwlIQ/support/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F+%D0%BA+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5+%D1%81+%D1%82%D1%80%D0%B5%D0%BA%D1%88%D0%BD+%D0%B8+hadi.pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-инструкция-к-работе-с-трекшн-и-hadipdf/инструкциякработестрекшниhadi.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-инструкция-к-работе-с-трекшн-и-hadipdf/инструкциякработестрекшниhadi.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

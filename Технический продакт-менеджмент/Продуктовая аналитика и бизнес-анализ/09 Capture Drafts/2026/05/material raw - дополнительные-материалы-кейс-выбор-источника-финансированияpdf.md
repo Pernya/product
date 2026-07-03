@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-2137153aa28d8a"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-кейс-выбор-источника-финансированияpdf/кейсвыбористочникафинансирования.pdf"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-кейс-выбор-источника-финансированияpdf/кейсвыбористочникафинансирования.pdf"
 transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-2137153aa28d8a`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GeX0s-gHDWC-m3kwM/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUdlWDBzLWdIRFdDLW0za3dNIiwiY2kiOiI3MTg0NzNkZS0xN2Q1LTExZjEtODczOC1lMjkxZjliZDI1YjkiLCJhbSI6MSwiZXQiOjE3ODI5ODkwNjZ9.SDamF46YAp1atfkseqVZeR_mAoBLsuXj6CF3p8geTow/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%B2%D1%8B%D0%B1%D0%BE%D1%80+%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0+%D1%84%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GeX0s-gHDWC-m3kwM/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUdlWDBzLWdIRFdDLW0za3dNIiwiY2kiOiI3MTg0NzNkZS0xN2Q1LTExZjEtODczOC1lMjkxZjliZDI1YjkiLCJhbSI6MSwiZXQiOjE3ODM1ODU1ODV9.LImQkquI3OpX3XRqbvVaY0tX7XZgXTRM2B646_IMaVA/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%B2%D1%8B%D0%B1%D0%BE%D1%80+%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0+%D1%84%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-кейс-выбор-источника-финансированияpdf/кейсвыбористочникафинансирования.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-кейс-выбор-источника-финансированияpdf/кейсвыбористочникафинансирования.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

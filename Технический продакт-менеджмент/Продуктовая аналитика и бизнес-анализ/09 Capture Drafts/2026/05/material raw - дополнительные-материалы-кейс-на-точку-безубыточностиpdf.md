@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-516877781776e6"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-кейс-на-точку-безубыточностиpdf/кейснаточкубезубыточности.pdf"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-кейс-на-точку-безубыточностиpdf/кейснаточкубезубыточности.pdf"
 transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-516877781776e6`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-JAKes-fNHxp-mwTMH/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUpBS2VzLWZOSHhwLW13VE1IIiwiY2kiOiJhZjUyMzUxOC0wYmQ1LTExZjEtOGU5Yy0zMjQzZGI3Nzk2NzciLCJhbSI6MSwiZXQiOjE3ODI5ODkwNTZ9.YZETUS6yEIzKlkFPh8Thc6mbuFllxsxLl66zp4OQv0g/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%BD%D0%B0+%D1%82%D0%BE%D1%87%D0%BA%D1%83+%D0%B1%D0%B5%D0%B7%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-JAKes-fNHxp-mwTMH/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUpBS2VzLWZOSHhwLW13VE1IIiwiY2kiOiJhZjUyMzUxOC0wYmQ1LTExZjEtOGU5Yy0zMjQzZGI3Nzk2NzciLCJhbSI6MSwiZXQiOjE3ODM1ODU1ODB9.WA3n4aPWC-Sk0vvM04wgot7pqFflaYArNNYXgNxMq6I/support/%D0%9A%D0%B5%D0%B9%D1%81+%D0%BD%D0%B0+%D1%82%D0%BE%D1%87%D0%BA%D1%83+%D0%B1%D0%B5%D0%B7%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-кейс-на-точку-безубыточностиpdf/кейснаточкубезубыточности.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-кейс-на-точку-безубыточностиpdf/кейснаточкубезубыточности.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

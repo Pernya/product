@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-12dae8554a7cec"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-nda-шаблонdoc/ndaшаблон.doc"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-nda-шаблонdoc/ndaшаблон.doc"
 transcript_status: "doc_saved_needs_conversion"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-12dae8554a7cec`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-yfNXf-uAAb4-6fH8t/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXlmTlhmLXVBQWI0LTZmSDh0IiwiY2kiOiI4MjZmY2Y5MC0wNjVmLTExZjEtYTI5NS0xNjhmNzQwYzI3ZjYiLCJhbSI6MSwiZXQiOjE3ODI5ODkwNTV9.XWaDQ-WXOlUfjRjJP-ou9fiyotCrZAG4pNq9Y2G1_n8/support/NDA+%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD.doc
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-yfNXf-uAAb4-6fH8t/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXlmTlhmLXVBQWI0LTZmSDh0IiwiY2kiOiI4MjZmY2Y5MC0wNjVmLTExZjEtYTI5NS0xNjhmNzQwYzI3ZjYiLCJhbSI6MSwiZXQiOjE3ODM1ODU1ODB9.9RU8UQCFfdtdJ5hJis5y83GbHjNfFHGrtz6y_82f7Os/support/NDA+%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD.doc
 - content type: doc
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-nda-шаблонdoc/ndaшаблон.doc
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-nda-шаблонdoc/ndaшаблон.doc
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

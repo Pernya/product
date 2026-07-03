@@ -40,10 +40,51 @@ from lecture_pipeline_pro import (  # noqa: E402
 
 DEFAULT_SUMMARY_MANIFEST = DEFAULT_OUTPUT_ROOT / "manifests" / "hse_vault_batch_summary.json"
 DEFAULT_PROGRESS_MANIFEST = DEFAULT_OUTPUT_ROOT / "manifests" / "retry_stt_progress.json"
+DEFAULT_SYNC_STATE = DEFAULT_VAULT_ROOT / "automation" / "state" / "lecture_sync_state.json"
 DEFAULT_COLAB_DIR = DEFAULT_OUTPUT_ROOT / "manifests" / "colab_stt"
 DEFAULT_UPLOAD_READY_DIR = DEFAULT_COLAB_DIR / "upload_ready"
 DEFAULT_DOWNLOADS_NEXT_QUICK = Path.home() / "Downloads" / "colab_next_quick_batch.json"
 NOTEBOOK_PATH = Path(__file__).with_name("lecture_kinescope_retry_colab.ipynb")
+
+
+def normalize_filter_terms(values: Sequence[str] | None) -> list[str]:
+    return [clean_whitespace(value).casefold() for value in values or [] if clean_whitespace(value)]
+
+
+def matches_all_terms(value: Any, terms: Sequence[str]) -> bool:
+    if not terms:
+        return True
+    haystack = clean_whitespace(value).casefold()
+    return all(term in haystack for term in terms)
+
+
+def resolve_existing_note_path(note_path: str, vault_root: Path) -> Path | None:
+    raw_path = clean_whitespace(note_path)
+    if not raw_path:
+        return None
+    path = Path(raw_path)
+    if not path.is_absolute():
+        path = vault_root / path
+    if path.exists():
+        return path
+    names = [path.name]
+    if path.name.startswith("2036-"):
+        names.append(path.name.replace("2036-", "2026-", 1))
+    candidates: list[Path] = []
+    for name in names:
+        if not name:
+            continue
+        candidates.extend(vault_root.rglob(name))
+    candidates = [
+        candidate
+        for candidate in candidates
+        if candidate.is_file()
+        and "automation/quarantine" not in candidate.as_posix()
+        and "/.trash/" not in candidate.as_posix()
+    ]
+    if not candidates:
+        return None
+    return sorted(candidates, key=lambda item: ("/10 Дисциплины/" not in item.as_posix(), len(item.as_posix()), item.as_posix()))[0]
 
 
 def utc_now_iso() -> str:
@@ -272,19 +313,23 @@ def write_queue_markdown(
 def write_next_batch_aliases(output_dir: Path, *, quickstart_summary: dict[str, Any], balanced_summary: dict[str, Any]) -> dict[str, str]:
     out: dict[str, str] = {}
     quick_batches = quickstart_summary.get("batches", [])
+    quick_target = output_dir / "next_quick_batch.json"
     if quick_batches:
         source_path = Path(quick_batches[0]["manifest_path"])
-        target_path = output_dir / "next_quick_batch.json"
         if source_path.exists():
-            target_path.write_text(source_path.read_text(encoding="utf-8"), encoding="utf-8")
-            out["next_quick_batch"] = str(target_path)
+            quick_target.write_text(source_path.read_text(encoding="utf-8"), encoding="utf-8")
+            out["next_quick_batch"] = str(quick_target)
+    else:
+        _unlink_if_exists(quick_target)
     balanced_batches = balanced_summary.get("batches", [])
+    balanced_target = output_dir / "next_balanced_batch.json"
     if balanced_batches:
         source_path = Path(balanced_batches[0]["manifest_path"])
-        target_path = output_dir / "next_balanced_batch.json"
         if source_path.exists():
-            target_path.write_text(source_path.read_text(encoding="utf-8"), encoding="utf-8")
-            out["next_balanced_batch"] = str(target_path)
+            balanced_target.write_text(source_path.read_text(encoding="utf-8"), encoding="utf-8")
+            out["next_balanced_batch"] = str(balanced_target)
+    else:
+        _unlink_if_exists(balanced_target)
     return out
 
 
@@ -320,6 +365,11 @@ def _copy_if_exists(source_path: Path, target_path: Path) -> bool:
     target_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source_path, target_path)
     return True
+
+
+def _unlink_if_exists(path: Path) -> None:
+    with contextlib.suppress(FileNotFoundError):
+        path.unlink()
 
 
 def _write_text(path: Path, content: str) -> None:
@@ -361,6 +411,11 @@ def refresh_upload_ready(
             downloads_copy_ok = True
         except Exception as exc:
             downloads_copy_error = f"{type(exc).__name__}: {exc}"
+    else:
+        _unlink_if_exists(quick_target)
+        _unlink_if_exists(downloads_next_quick.expanduser())
+    if not balanced_source.exists():
+        _unlink_if_exists(balanced_target)
 
     quick_payload = read_json_file(quick_source) if quick_source.exists() else {}
     balanced_payload = read_json_file(balanced_source) if balanced_source.exists() else {}
@@ -526,16 +581,41 @@ def create_export_state(
     limit: int,
     metadata_workers: int,
     target_batch_minutes: int,
+    route_id_contains: Sequence[str] | None = None,
+    course_title_contains: Sequence[str] | None = None,
+    title_contains: Sequence[str] | None = None,
+    note_path_contains: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     config_payload, hse_routes, bmstu_routes = load_route_configs(config_path.resolve(), vault_root.resolve())
     del config_payload
     route_by_id = {route.route_id: route for route in [*hse_routes, *bmstu_routes]}
-    candidates = [
-        note
-        for note in load_retry_candidates(summary_manifest.resolve())
-        if note.get("transcript_status") == "needs-stt-runtime"
-        and current_note_transcript_status(clean_whitespace(note.get("note_path"))) != "extracted"
-    ]
+    route_id_terms = normalize_filter_terms(route_id_contains)
+    course_title_terms = normalize_filter_terms(course_title_contains)
+    title_terms = normalize_filter_terms(title_contains)
+    note_path_terms = normalize_filter_terms(note_path_contains)
+    candidates: list[dict[str, Any]] = []
+    for note in load_retry_candidates(summary_manifest.resolve()):
+        if note.get("transcript_status") != "needs-stt-runtime":
+            continue
+        original_note_path = clean_whitespace(note.get("note_path"))
+        resolved_note_path = resolve_existing_note_path(original_note_path, vault_root.resolve())
+        if resolved_note_path is None:
+            continue
+        note_path = str(resolved_note_path)
+        if current_note_transcript_status(note_path) == "extracted":
+            continue
+        route = route_by_id.get(clean_whitespace(note.get("route_id")))
+        if route is None:
+            continue
+        if not matches_all_terms(route.route_id, route_id_terms):
+            continue
+        if not matches_all_terms(route.course_title, course_title_terms):
+            continue
+        if not matches_all_terms(note.get("title"), title_terms):
+            continue
+        if not matches_all_terms(note_path, note_path_terms):
+            continue
+        candidates.append({**note, "note_path": note_path, "original_note_path": original_note_path})
     if limit > 0:
         candidates = candidates[:limit]
     jobs: list[dict[str, Any]] = []
@@ -557,6 +637,7 @@ def create_export_state(
                 "title": clean_whitespace(note.get("title")),
                 "source": clean_whitespace(note.get("source")),
                 "note_path": note_path,
+                "original_note_path": clean_whitespace(note.get("original_note_path")),
                 "lecture_date": clean_whitespace(note.get("lecture_date")) or infer_lecture_date_from_note_path(note_path),
                 "current_transcript_status": current_note_transcript_status(note_path) or "needs-stt-runtime",
                 "existing_artifact_path": read_note_scalar(note_path, "artifact_path"),
@@ -584,6 +665,12 @@ def create_export_state(
     jobs_manifest = {
         "generated_at": utc_now_iso(),
         "source_summary_manifest": str(summary_manifest.resolve()),
+        "filters": {
+            "route_id_contains": list(route_id_contains or []),
+            "course_title_contains": list(course_title_contains or []),
+            "title_contains": list(title_contains or []),
+            "note_path_contains": list(note_path_contains or []),
+        },
         "jobs_total": len(jobs_sorted),
         "target_batch_minutes": target_batch_minutes,
         "jobs": jobs_sorted,
@@ -594,6 +681,7 @@ def create_export_state(
     batches_summary = {
         "generated_at": utc_now_iso(),
         "source_summary_manifest": str(summary_manifest.resolve()),
+        "filters": jobs_manifest["filters"],
         "target_batch_minutes": target_batch_minutes,
         "batches": [],
     }
@@ -603,6 +691,7 @@ def create_export_state(
         batch_payload = {
             "generated_at": utc_now_iso(),
             "source_summary_manifest": str(summary_manifest.resolve()),
+            "filters": jobs_manifest["filters"],
             "batch_id": batch["batch_id"],
             "duration_minutes": batch["duration_minutes"],
             "jobs": batch["jobs"],
@@ -623,6 +712,7 @@ def create_export_state(
     quickstart_summary = {
         "generated_at": utc_now_iso(),
         "source_summary_manifest": str(summary_manifest.resolve()),
+        "filters": jobs_manifest["filters"],
         "target_batch_minutes": target_batch_minutes,
         "batches": [],
     }
@@ -632,6 +722,7 @@ def create_export_state(
         batch_payload = {
             "generated_at": utc_now_iso(),
             "source_summary_manifest": str(summary_manifest.resolve()),
+            "filters": jobs_manifest["filters"],
             "batch_id": batch["batch_id"],
             "duration_minutes": batch["duration_minutes"],
             "jobs": batch["jobs"],
@@ -656,6 +747,212 @@ def create_export_state(
         "jobs_total": len(jobs_sorted),
         "batches_total": len(batches),
         "quickstart_batches_total": len(quickstart_batches),
+        "filters": jobs_manifest["filters"],
+        "processed_from_video_tail": progress["processed_from_video_tail"],
+        "remaining_video_tail": progress["remaining_video_tail"],
+        "handoff_bundle": str(bundle_path),
+        "queue_path": str(queue_path),
+        **next_aliases,
+    }
+
+
+def create_export_state_from_sync_state(
+    *,
+    sync_state: Path,
+    vault_root: Path,
+    output_dir: Path,
+    limit: int,
+    metadata_workers: int,
+    target_batch_minutes: int,
+    source_id_contains: Sequence[str] | None = None,
+    course_title_contains: Sequence[str] | None = None,
+    title_contains: Sequence[str] | None = None,
+    note_path_contains: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    payload = read_json_file(sync_state.resolve())
+    sources = payload.get("sources", {}) if isinstance(payload, dict) else {}
+    source_id_terms = normalize_filter_terms(source_id_contains)
+    course_title_terms = normalize_filter_terms(course_title_contains)
+    title_terms = normalize_filter_terms(title_contains)
+    note_path_terms = normalize_filter_terms(note_path_contains)
+    candidates: list[dict[str, Any]] = []
+    processed_video_rows: list[dict[str, Any]] = []
+    for source_id, source_state in sources.items():
+        if not matches_all_terms(source_id, source_id_terms):
+            continue
+        source_id_text = clean_whitespace(source_id)
+        items = source_state.get("items", {}) if isinstance(source_state, dict) else {}
+        for item_id, item in items.items():
+            if not isinstance(item, dict):
+                continue
+            title = clean_whitespace(item.get("title"))
+            ref = clean_whitespace(item.get("ref"))
+            note_path_raw = clean_whitespace(item.get("note_path"))
+            transcript_status = clean_whitespace(item.get("transcript_status"))
+            has_text = bool(item.get("has_extracted_text"))
+            if "kinescope.io" not in ref.casefold():
+                continue
+            resolved_note_path = resolve_existing_note_path(note_path_raw, vault_root.resolve())
+            if resolved_note_path is None or not resolved_note_path.is_file():
+                continue
+            note_path = str(resolved_note_path)
+            current_status = current_note_transcript_status(note_path)
+            row = {
+                "sync_source_id": source_id_text,
+                "source_item_id": clean_whitespace(item_id),
+                "title": title,
+                "source": ref,
+                "note_path": note_path,
+                "lecture_date": clean_whitespace(item.get("lecture_date")) or infer_lecture_date_from_note_path(note_path),
+                "current_transcript_status": current_status or transcript_status or "metadata_only",
+            }
+            if current_status == "extracted" or has_text:
+                processed_video_rows.append(row)
+                continue
+            if not matches_all_terms(source_id_text, course_title_terms) and not matches_all_terms(title, course_title_terms):
+                continue
+            if not matches_all_terms(title, title_terms):
+                continue
+            if not matches_all_terms(note_path, note_path_terms):
+                continue
+            candidates.append(
+                {
+                    "job_id": stable_id(f"{source_id_text}|{item_id}|{ref}|{note_path}"),
+                    "route_id": source_id_text,
+                    "sync_source_id": source_id_text,
+                    "source_item_id": clean_whitespace(item_id),
+                    "provider": "lecture-sync",
+                    "course_id": source_id_text,
+                    "course_title": source_id_text,
+                    "domain_name": "",
+                    "domain_slug": "",
+                    "platform": "kinescope",
+                    "title": title,
+                    "source": ref,
+                    "note_path": note_path,
+                    "original_note_path": note_path_raw,
+                    "lecture_date": clean_whitespace(item.get("lecture_date")) or infer_lecture_date_from_note_path(note_path),
+                    "current_transcript_status": current_status or transcript_status or "metadata_only",
+                    "existing_artifact_path": clean_whitespace(item.get("artifact_path")) or read_note_scalar(note_path, "artifact_path"),
+                }
+            )
+    if limit > 0:
+        candidates = candidates[:limit]
+    workers = max(1, metadata_workers)
+    enriched: list[dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = [executor.submit(enrich_kinescope_job, job) for job in candidates]
+        for future in concurrent.futures.as_completed(futures):
+            enriched.append(future.result())
+    jobs_sorted = sorted(
+        enriched,
+        key=lambda item: (
+            float(item.get("duration_seconds") or 0.0) <= 0.0,
+            float(item.get("duration_seconds") or 0.0),
+            item.get("title", ""),
+        ),
+    )
+    for index, job in enumerate(jobs_sorted, start=1):
+        job["priority_rank"] = index
+    batches = build_batches(jobs_sorted, target_batch_minutes=target_batch_minutes)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    filters = {
+        "source_id_contains": list(source_id_contains or []),
+        "course_title_contains": list(course_title_contains or []),
+        "title_contains": list(title_contains or []),
+        "note_path_contains": list(note_path_contains or []),
+    }
+    jobs_manifest = {
+        "generated_at": utc_now_iso(),
+        "source_sync_state": str(sync_state.resolve()),
+        "filters": filters,
+        "jobs_total": len(jobs_sorted),
+        "target_batch_minutes": target_batch_minutes,
+        "jobs": jobs_sorted,
+        "batches": [{"batch_id": batch["batch_id"], "duration_minutes": batch["duration_minutes"], "jobs_count": len(batch["jobs"])} for batch in batches],
+    }
+    atomic_write_json(output_dir / "colab_stt_jobs_remaining.json", jobs_manifest)
+
+    batches_summary = {
+        "generated_at": utc_now_iso(),
+        "source_sync_state": str(sync_state.resolve()),
+        "filters": filters,
+        "target_batch_minutes": target_batch_minutes,
+        "batches": [],
+    }
+    batch_dir = output_dir / "batches"
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    for batch in batches:
+        batch_payload = {
+            "generated_at": utc_now_iso(),
+            "source_sync_state": str(sync_state.resolve()),
+            "filters": filters,
+            "batch_id": batch["batch_id"],
+            "duration_minutes": batch["duration_minutes"],
+            "jobs": batch["jobs"],
+        }
+        atomic_write_json(batch_dir / f"{batch['batch_id']}.json", batch_payload)
+        batches_summary["batches"].append(
+            {
+                "batch_id": batch["batch_id"],
+                "duration_minutes": batch["duration_minutes"],
+                "jobs_count": len(batch["jobs"]),
+                "manifest_path": str(batch_dir / f"{batch['batch_id']}.json"),
+                "titles": [job["title"] for job in batch["jobs"]],
+            }
+        )
+    atomic_write_json(output_dir / "colab_stt_batches.json", batches_summary)
+
+    quickstart_batches = build_quickstart_batches(jobs_sorted, target_batch_minutes=target_batch_minutes)
+    quickstart_summary = {
+        "generated_at": utc_now_iso(),
+        "source_sync_state": str(sync_state.resolve()),
+        "filters": filters,
+        "target_batch_minutes": target_batch_minutes,
+        "batches": [],
+    }
+    quick_dir = output_dir / "quickstart"
+    quick_dir.mkdir(parents=True, exist_ok=True)
+    for batch in quickstart_batches:
+        batch_payload = {
+            "generated_at": utc_now_iso(),
+            "source_sync_state": str(sync_state.resolve()),
+            "filters": filters,
+            "batch_id": batch["batch_id"],
+            "duration_minutes": batch["duration_minutes"],
+            "jobs": batch["jobs"],
+        }
+        atomic_write_json(quick_dir / f"{batch['batch_id']}.json", batch_payload)
+        quickstart_summary["batches"].append(
+            {
+                "batch_id": batch["batch_id"],
+                "duration_minutes": batch["duration_minutes"],
+                "jobs_count": len(batch["jobs"]),
+                "manifest_path": str(quick_dir / f"{batch['batch_id']}.json"),
+                "titles": [job["title"] for job in batch["jobs"]],
+            }
+        )
+    atomic_write_json(output_dir / "colab_stt_quickstart_batches.json", quickstart_summary)
+
+    progress = {
+        "generated_at": utc_now_iso(),
+        "source_sync_state": str(sync_state.resolve()),
+        "processed_from_video_tail": len(processed_video_rows),
+        "remaining_video_tail": len(jobs_sorted),
+        "processed_notes": processed_video_rows,
+        "remaining_notes": jobs_sorted,
+    }
+    atomic_write_json(output_dir / "colab_stt_progress_snapshot.json", progress)
+    queue_path = write_queue_markdown(output_dir, progress=progress, quickstart_summary=quickstart_summary, balanced_summary=batches_summary)
+    next_aliases = write_next_batch_aliases(output_dir, quickstart_summary=quickstart_summary, balanced_summary=batches_summary)
+    bundle_path = build_handoff_bundle(output_dir)
+    return {
+        "output_dir": str(output_dir),
+        "jobs_total": len(jobs_sorted),
+        "batches_total": len(batches),
+        "quickstart_batches_total": len(quickstart_batches),
+        "filters": filters,
         "processed_from_video_tail": progress["processed_from_video_tail"],
         "remaining_video_tail": progress["remaining_video_tail"],
         "handoff_bundle": str(bundle_path),
@@ -673,11 +970,69 @@ def export_jobs(args: argparse.Namespace) -> int:
         limit=args.limit,
         metadata_workers=args.metadata_workers,
         target_batch_minutes=args.target_batch_minutes,
+        route_id_contains=args.route_id_contains,
+        course_title_contains=args.course_title_contains,
+        title_contains=args.title_contains,
+        note_path_contains=args.note_path_contains,
     )
     if not args.no_refresh_upload_ready:
-        summary["upload_ready"] = refresh_upload_ready(output_dir=args.output_dir)
+        summary["upload_ready"] = refresh_upload_ready(
+            output_dir=args.output_dir,
+            upload_ready_dir=args.upload_ready_dir or args.output_dir / "upload_ready",
+            downloads_next_quick=args.downloads_next_quick,
+        )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
+
+
+def export_sync_state_jobs(args: argparse.Namespace) -> int:
+    summary = create_export_state_from_sync_state(
+        sync_state=args.sync_state,
+        vault_root=args.vault_root,
+        output_dir=args.output_dir,
+        limit=args.limit,
+        metadata_workers=args.metadata_workers,
+        target_batch_minutes=args.target_batch_minutes,
+        source_id_contains=args.source_id_contains,
+        course_title_contains=args.course_title_contains,
+        title_contains=args.title_contains,
+        note_path_contains=args.note_path_contains,
+    )
+    if not args.no_refresh_upload_ready:
+        summary["upload_ready"] = refresh_upload_ready(
+            output_dir=args.output_dir,
+            upload_ready_dir=args.upload_ready_dir or args.output_dir / "upload_ready",
+            downloads_next_quick=args.downloads_next_quick,
+        )
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return 0
+
+
+def render_existing_note_with_transcript(note_path: Path, *, status: str, raw_text: str, warnings: list[str]) -> str:
+    existing = note_path.read_text(encoding="utf-8", errors="replace") if note_path.exists() else ""
+    lines = existing.splitlines()
+    updated_lines: list[str] = []
+    replaced_status = False
+    for line in lines:
+        if line.startswith("transcript_status:"):
+            updated_lines.append(f'transcript_status: "{status}"')
+            replaced_status = True
+        else:
+            updated_lines.append(line)
+    if not replaced_status and updated_lines:
+        try:
+            closing = updated_lines.index("---", 1)
+            updated_lines.insert(closing, f'transcript_status: "{status}"')
+        except ValueError:
+            pass
+    head = "\n".join(updated_lines)
+    if "\n# Raw Text" in head:
+        head = head.split("\n# Raw Text", 1)[0].rstrip()
+    body = raw_text.strip() or "> No text extracted."
+    warning_block = ""
+    if warnings:
+        warning_block = "\n\n> [!warning]\n" + "\n".join(f"> - {warning}" for warning in warnings)
+    return f"{head.rstrip()}\n\n# Raw Text\n{body}{warning_block}\n"
 
 
 def import_results(args: argparse.Namespace) -> int:
@@ -699,29 +1054,33 @@ def import_results(args: argparse.Namespace) -> int:
     for job in jobs:
         route_id = clean_whitespace(job.get("route_id"))
         route = route_by_id.get(route_id)
-        note_path = Path(clean_whitespace(job.get("note_path")))
-        if route is None or not note_path:
-            skipped.append({"reason": "route_or_note_missing", "title": clean_whitespace(job.get("title")), "route_id": route_id})
+        note_path_raw = clean_whitespace(job.get("note_path"))
+        if not note_path_raw:
+            skipped.append({"reason": "note_missing", "title": clean_whitespace(job.get("title")), "route_id": route_id})
             continue
+        note_path = Path(note_path_raw)
         status = clean_whitespace(job.get("status")) or clean_whitespace(job.get("transcript_status")) or "failed"
         warnings = [clean_whitespace(item) for item in job.get("warnings", []) if clean_whitespace(item)]
         if status != "extracted" and clean_whitespace(job.get("error")):
             warnings.append(clean_whitespace(job.get("error")))
         raw_text = str(job.get("raw_text", "") or "")
-        artifact_path = read_note_scalar(str(note_path), "artifact_path")
-        content = render_capture_note(
-            vault_root=args.vault_root.resolve(),
-            route=route,
-            title=clean_whitespace(job.get("title")),
-            source=clean_whitespace(job.get("source")),
-            lecture_date=clean_whitespace(job.get("lecture_date")) or infer_lecture_date_from_note_path(str(note_path)),
-            platform=clean_whitespace(job.get("platform")) or "kinescope",
-            artifact_path=artifact_path,
-            transcript_status=status,
-            raw_text=raw_text,
-            warnings=warnings,
-            discovered_children=[],
-        )
+        if route is None:
+            content = render_existing_note_with_transcript(note_path, status=status, raw_text=raw_text, warnings=warnings)
+        else:
+            artifact_path = read_note_scalar(str(note_path), "artifact_path")
+            content = render_capture_note(
+                vault_root=args.vault_root.resolve(),
+                route=route,
+                title=clean_whitespace(job.get("title")),
+                source=clean_whitespace(job.get("source")),
+                lecture_date=clean_whitespace(job.get("lecture_date")) or infer_lecture_date_from_note_path(str(note_path)),
+                platform=clean_whitespace(job.get("platform")) or "kinescope",
+                artifact_path=artifact_path,
+                transcript_status=status,
+                raw_text=raw_text,
+                warnings=warnings,
+                discovered_children=[],
+            )
         persist_note(note_path, content, dry_run=args.dry_run)
         changed.append(
             {
@@ -744,17 +1103,39 @@ def import_results(args: argparse.Namespace) -> int:
         atomic_write_json(args.output_dir / "colab_stt_import_summary.json", summary)
         write_progress_manifest(args.summary_manifest.resolve(), DEFAULT_PROGRESS_MANIFEST)
         if not args.no_refresh_export:
-            summary["refresh_export"] = create_export_state(
-                config_path=args.config,
-                summary_manifest=args.summary_manifest,
-                vault_root=args.vault_root,
-                output_dir=args.output_dir,
-                limit=0,
-                metadata_workers=args.metadata_workers,
-                target_batch_minutes=args.target_batch_minutes,
-            )
+            if args.source_id_contains:
+                summary["refresh_export"] = create_export_state_from_sync_state(
+                    sync_state=args.sync_state,
+                    vault_root=args.vault_root,
+                    output_dir=args.output_dir,
+                    limit=0,
+                    metadata_workers=args.metadata_workers,
+                    target_batch_minutes=args.target_batch_minutes,
+                    source_id_contains=args.source_id_contains,
+                    course_title_contains=args.course_title_contains,
+                    title_contains=args.title_contains,
+                    note_path_contains=args.note_path_contains,
+                )
+            else:
+                summary["refresh_export"] = create_export_state(
+                    config_path=args.config,
+                    summary_manifest=args.summary_manifest,
+                    vault_root=args.vault_root,
+                    output_dir=args.output_dir,
+                    limit=0,
+                    metadata_workers=args.metadata_workers,
+                    target_batch_minutes=args.target_batch_minutes,
+                    route_id_contains=args.route_id_contains,
+                    course_title_contains=args.course_title_contains,
+                    title_contains=args.title_contains,
+                    note_path_contains=args.note_path_contains,
+                )
         if not args.no_refresh_upload_ready:
-            summary["upload_ready"] = refresh_upload_ready(output_dir=args.output_dir)
+            summary["upload_ready"] = refresh_upload_ready(
+                output_dir=args.output_dir,
+                upload_ready_dir=args.upload_ready_dir or args.output_dir / "upload_ready",
+                downloads_next_quick=args.downloads_next_quick,
+            )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 
@@ -781,16 +1162,45 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     export_parser.add_argument("--limit", type=int, default=0)
     export_parser.add_argument("--metadata-workers", type=int, default=6)
     export_parser.add_argument("--target-batch-minutes", type=int, default=240)
+    export_parser.add_argument("--route-id-contains", action="append", default=[])
+    export_parser.add_argument("--course-title-contains", action="append", default=[])
+    export_parser.add_argument("--title-contains", action="append", default=[])
+    export_parser.add_argument("--note-path-contains", action="append", default=[])
+    export_parser.add_argument("--upload-ready-dir", type=Path)
+    export_parser.add_argument("--downloads-next-quick", type=Path, default=DEFAULT_DOWNLOADS_NEXT_QUICK)
     export_parser.add_argument("--no-refresh-upload-ready", action="store_true")
+
+    export_state_parser = sub.add_parser("export-sync-state", help="Export remaining Kinescope jobs from lecture_sync_state.json")
+    export_state_parser.add_argument("--sync-state", type=Path, default=DEFAULT_SYNC_STATE)
+    export_state_parser.add_argument("--vault-root", type=Path, default=DEFAULT_VAULT_ROOT)
+    export_state_parser.add_argument("--output-dir", type=Path, default=DEFAULT_COLAB_DIR / "sync_state")
+    export_state_parser.add_argument("--limit", type=int, default=0)
+    export_state_parser.add_argument("--metadata-workers", type=int, default=6)
+    export_state_parser.add_argument("--target-batch-minutes", type=int, default=240)
+    export_state_parser.add_argument("--source-id-contains", action="append", default=[])
+    export_state_parser.add_argument("--course-title-contains", action="append", default=[])
+    export_state_parser.add_argument("--title-contains", action="append", default=[])
+    export_state_parser.add_argument("--note-path-contains", action="append", default=[])
+    export_state_parser.add_argument("--upload-ready-dir", type=Path)
+    export_state_parser.add_argument("--downloads-next-quick", type=Path, default=DEFAULT_DOWNLOADS_NEXT_QUICK)
+    export_state_parser.add_argument("--no-refresh-upload-ready", action="store_true")
 
     import_parser = sub.add_parser("import", help="Import Colab STT results back into the vault")
     import_parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     import_parser.add_argument("--summary-manifest", type=Path, default=DEFAULT_SUMMARY_MANIFEST)
+    import_parser.add_argument("--sync-state", type=Path, default=DEFAULT_SYNC_STATE)
     import_parser.add_argument("--results-manifest", type=Path, required=True)
     import_parser.add_argument("--vault-root", type=Path, default=DEFAULT_VAULT_ROOT)
     import_parser.add_argument("--output-dir", type=Path, default=DEFAULT_COLAB_DIR)
     import_parser.add_argument("--metadata-workers", type=int, default=6)
     import_parser.add_argument("--target-batch-minutes", type=int, default=240)
+    import_parser.add_argument("--source-id-contains", action="append", default=[])
+    import_parser.add_argument("--route-id-contains", action="append", default=[])
+    import_parser.add_argument("--course-title-contains", action="append", default=[])
+    import_parser.add_argument("--title-contains", action="append", default=[])
+    import_parser.add_argument("--note-path-contains", action="append", default=[])
+    import_parser.add_argument("--upload-ready-dir", type=Path)
+    import_parser.add_argument("--downloads-next-quick", type=Path, default=DEFAULT_DOWNLOADS_NEXT_QUICK)
     import_parser.add_argument("--no-refresh-export", action="store_true")
     import_parser.add_argument("--no-refresh-upload-ready", action="store_true")
     import_parser.add_argument("--dry-run", action="store_true")
@@ -806,6 +1216,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     if args.command == "export":
         return export_jobs(args)
+    if args.command == "export-sync-state":
+        return export_sync_state_jobs(args)
     if args.command == "import":
         return import_results(args)
     if args.command == "refresh-upload-ready":

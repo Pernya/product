@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-07-01T13:06:10Z",
+  "applied": true,
+  "actions_total": 9,
+  "actions": [
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/06/material raw - здесь-будет-отображаться-ведомость-преподавателя.md",
+      "target": "automation/quarantine/lecture-maintenance/20260701T130610Z/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/06/material raw - здесь-будет-отображаться-ведомость-преподавателя.md",
+      "reason": "lecture-sync service/noise note"
+    },
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Маркетинг и запуск цифровых продуктов/04 Источники/Capture Drafts/2026/05/material raw - пуд_маркетинг-и-запуск-цифровых-продуктовpdf.md",
+      "target": "automation/quarantine/lecture-maintenance/20260701T130610Z/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Маркетинг и запуск цифровых продуктов/04 Источники/Capture Drafts/2026/05/material raw - пуд_маркетинг-и-запуск-цифровых-продуктовpdf.md",
+      "reason": "lecture-sync service/noise note"
+    },
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/04 Источники/Capture Drafts/2026/05/material raw - ведомость-преподавателя-ведомость.md",
+      "target": "automation/quarantine/lecture-maintenance/20260701T130610Z/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/04 Источники/Capture Drafts/2026/05/material raw - ведомость-преподавателя-ведомость.md",
+      "reason": "lecture-sync service/noise note"
+    },
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/04 Источники/Capture Drafts/2026/06/material raw - пуд.md",
+      "target": "automation/quarantine/lecture-maintenance/20260701T130610Z/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/04 Источники/Capture Drafts/2026/06/material raw - пуд.md",
+      "reason": "lecture-sync service/noise note"
+    },
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/04 Источники/Capture Drafts/2026/06/material raw - ведомость.md",
+      "target": "automation/quarantine/lecture-maintenance/20260701T130610Z/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/04 Источники/Capture Drafts/2026/06/material raw - ведомость.md",
+      "reason": "lecture-sync service/noise note"
+    },
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/06/material raw - ведомость-заполняет-преподаватель.md",
+      "target": "automation/quarantine/lecture-maintenance/20260701T130610Z/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/06/material raw - ведомость-заполняет-преподаватель.md",
+      "reason": "lecture-sync service/noise note"
+    },
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/06/material raw - пуд.md",
+      "target": "automation/quarantine/lecture-maintenance/20260701T130610Z/Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/2026/06/material raw - пуд.md",
+      "reason": "lecture-sync service/noise note"
+    },
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2036/02/2036-02-07 - material raw - записи-лекций-лекции-3-4.md",
+      "target": "automation/quarantine/lecture-maintenance/20260701T130610Z/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2036/02/2036-02-07 - material raw - записи-лекций-лекции-3-4.md",
+      "reason": "legacy 2036 duplicate; corrected target already exists"
+    },
+    {
+      "action": "move",
+      "source": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Продуктовая аналитика/04 Источники/Capture Drafts/2036/02/2036-02-07 - material raw - записи-лекций-лекции-3-4.md",
+      "target": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Продуктовая аналитика/04 Источники/Capture Drafts/2026/02/2026-02-07 - material raw - записи-лекций-лекции-3-4.md",
+      "reason": "legacy 2036 date corrected from note frontmatter"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-6826ec738493bc"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-кейс-2_-ключ_команда_лунаpdf/кейс2_ключ_команда_луна.pdf"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-кейс-2_-ключ_команда_лунаpdf/кейс2_ключ_команда_луна.pdf"
 transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-6826ec738493bc`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-hxYjK-Y2iTh-mC9pz/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWh4WWpLLVkyaVRoLW1DOXB6IiwiY2kiOiJkMzhmNWE0Ni1kYjI5LTExZjAtOTQ2MC1lYTE3NDQzNDJjMmIiLCJhbSI6MSwiZXQiOjE3ODI5ODkwMjN9.hQiEy9hh26GFmtnPx8U4eHUMwrtmdeCu1E9wDQLmxeQ/support/%D0%9A%D0%B5%D0%B9%D1%81+2_+%D0%BA%D0%BB%D1%8E%D1%87_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0_%D0%BB%D1%83%D0%BD%D0%B0.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-hxYjK-Y2iTh-mC9pz/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWh4WWpLLVkyaVRoLW1DOXB6IiwiY2kiOiJkMzhmNWE0Ni1kYjI5LTExZjAtOTQ2MC1lYTE3NDQzNDJjMmIiLCJhbSI6MSwiZXQiOjE3ODM1ODU1Njd9.wvEp7NhbCV_Tpban_yctB-qIeEkxKqUWhu9q6j8SlQA/support/%D0%9A%D0%B5%D0%B9%D1%81+2_+%D0%BA%D0%BB%D1%8E%D1%87_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0_%D0%BB%D1%83%D0%BD%D0%B0.pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-кейс-2_-ключ_команда_лунаpdf/кейс2_ключ_команда_луна.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-кейс-2_-ключ_команда_лунаpdf/кейс2_ключ_команда_луна.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

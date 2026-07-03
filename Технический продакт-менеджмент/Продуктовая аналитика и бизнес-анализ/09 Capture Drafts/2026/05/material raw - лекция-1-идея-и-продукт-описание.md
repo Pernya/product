@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-innovation-leadership-e7b61d8f22393f"
 source_url: "https://hse.ispringlearn.ru/content/info/442001"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/06/лекция-1-идея-и-продукт-описание/index.html"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/07/лекция-1-идея-и-продукт-описание/index.html"
 transcript_status: "html_empty"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|Инновационное лидерство]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-innovation-leadership-e7b61d8f22393f`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/71271f98-05ba-11f1-9e6e-faa48bd0caff/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWQyektDLWtCbWlWLTZ5b0c3IiwiY2kiOiI3MTI3MWY5OC0wNWJhLTExZjEtOWU2ZS1mYWE0OGJkMGNhZmYiLCJhbSI6MSwiZXQiOjE3ODI5ODkxNTZ9.r2lm3FIO8GOk1P2F76yHdZq7PQ06mYKlY8N6cZrVuH4/index.html
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/71271f98-05ba-11f1-9e6e-faa48bd0caff/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWQyektDLWtCbWlWLTZ5b0c3IiwiY2kiOiI3MTI3MWY5OC0wNWJhLTExZjEtOWU2ZS1mYWE0OGJkMGNhZmYiLCJhbSI6MSwiZXQiOjE3ODM1ODU2NDF9.K2VMxO-ZO3WaecATbH9teOJxaqScPASqz9X1Q70zyIs/index.html
 - content type: longread
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/06/лекция-1-идея-и-продукт-описание/index.html
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-innovation-leadership/2026/07/лекция-1-идея-и-продукт-описание/index.html
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/72 Инновационное лидерство, культура стартапа и корпоративный рост|Инновационное лидерство]]

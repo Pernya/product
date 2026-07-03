@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-69355f09eeddf2"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-шаблон_договор-об-отчуждении-исключительного-права-на-б/шаблон_договороботчужденииисключительногоправанабазуданных.docx"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-шаблон_договор-об-отчуждении-исключительного-права-на-б/шаблон_договороботчужденииисключительногоправанабазуданных.docx"
 transcript_status: "docx_text_extracted"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-69355f09eeddf2`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-HEYG1-68hYn-GMA9r/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUhFWUcxLTY4aFluLUdNQTlyIiwiY2kiOiI4MjZlM2IzYS0wNjVmLTExZjEtOGExMC1lNjQ5NjdjMzNmYzYiLCJhbSI6MSwiZXQiOjE3ODI5ODkwNTN9.BVVfti9KscPUSM4c7Nawahi78sZycJz3uedSDJUFDo0/support/%D0%A8%D0%90%D0%91%D0%9B%D0%9E%D0%9D_%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80+%D0%BE%D0%B1+%D0%BE%D1%82%D1%87%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8+%D0%B8%D1%81%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BF%D1%80%D0%B0%D0%B2%D0%B0+%D0%BD%D0%B0+%D0%B1%D0%B0%D0%B7%D1%83+%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.docx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-HEYG1-68hYn-GMA9r/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUhFWUcxLTY4aFluLUdNQTlyIiwiY2kiOiI4MjZlM2IzYS0wNjVmLTExZjEtOGExMC1lNjQ5NjdjMzNmYzYiLCJhbSI6MSwiZXQiOjE3ODM1ODU1Nzh9.5XGmodT0zuuKF41sxVjrizCTclN-7qmY3Q0jMA-i-8c/support/%D0%A8%D0%90%D0%91%D0%9B%D0%9E%D0%9D_%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80+%D0%BE%D0%B1+%D0%BE%D1%82%D1%87%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8+%D0%B8%D1%81%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BF%D1%80%D0%B0%D0%B2%D0%B0+%D0%BD%D0%B0+%D0%B1%D0%B0%D0%B7%D1%83+%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.docx
 - content type: doc
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/дополнительные-материалы-шаблон_договор-об-отчуждении-исключительного-права-на-б/шаблон_договороботчужденииисключительногоправанабазуданных.docx
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/дополнительные-материалы-шаблон_договор-об-отчуждении-исключительного-права-на-б/шаблон_договороботчужденииисключительногоправанабазуданных.docx
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

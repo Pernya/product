@@ -8,8 +8,7 @@ deadline_at: ''
 hard_deadline: false
 energy_mode: sprint
 stall_profile: perfection80
-next_action: Открыть [[11.6 Корреляция, регрессия и метрики модели]] и дописать один
-  конкретный блок вместо расширения scope.
+next_action: Открыть [[11.6 Корреляция, регрессия и метрики модели]] и дописать один конкретный блок вместо расширения scope.
 finish_checklist:
 - Открыть note и снять, какой именно кусок остаётся незакрытым.
 - Дописать один законченный смысловой блок, а не «почти всё».
@@ -22,8 +21,9 @@ source_ref: '[[11.6 Корреляция, регрессия и метрики �
 source_url: ''
 route_id: ''
 task_type: roadmap
+workbench_note_path: ''
 task_id: ap-b233e85af8a4
-updated_at: '2026-05-22T20:56:47+03:00'
+updated_at: '2026-07-02T11:42:51+03:00'
 date_created: '2026-05-21'
 tags:
 - technical-product-management

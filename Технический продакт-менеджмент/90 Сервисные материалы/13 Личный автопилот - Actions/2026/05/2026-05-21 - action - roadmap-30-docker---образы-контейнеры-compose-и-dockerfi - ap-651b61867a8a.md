@@ -8,10 +8,7 @@ deadline_at: ''
 hard_deadline: false
 energy_mode: sprint
 stall_profile: perfection80
-next_action: Открыть [[Технический продакт-менеджмент/Инженерная база и основы разработки
-  ПО/04 Контейнеры и платформы/30 Docker - образы, контейнеры, Compose и Dockerfile|30
-  Docker - образы, контейнеры, Compose и Dockerfile]] и дописать один конкретный блок
-  вместо расширения scope.
+next_action: Открыть [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/04 Контейнеры и платформы/30 Docker - образы, контейнеры, Compose и Dockerfile|30 Docker - образы, контейнеры, Compose и Dockerfile]] и дописать один конкретный блок вместо расширения scope.
 finish_checklist:
 - Открыть note и снять, какой именно кусок остаётся незакрытым.
 - Дописать один законченный смысловой блок, а не «почти всё».
@@ -20,14 +17,13 @@ finish_checklist:
 last_progress_at: ''
 calendar_event_id: ''
 telegram_message_key: ''
-source_ref: '[[Технический продакт-менеджмент/Инженерная база и основы разработки
-  ПО/04 Контейнеры и платформы/30 Docker - образы, контейнеры, Compose и Dockerfile|30
-  Docker - образы, контейнеры, Compose и Dockerfile]]'
+source_ref: '[[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/04 Контейнеры и платформы/30 Docker - образы, контейнеры, Compose и Dockerfile|30 Docker - образы, контейнеры, Compose и Dockerfile]]'
 source_url: ''
 route_id: ''
 task_type: roadmap
+workbench_note_path: ''
 task_id: ap-651b61867a8a
-updated_at: '2026-05-22T20:56:47+03:00'
+updated_at: '2026-07-02T11:42:51+03:00'
 date_created: '2026-05-21'
 tags:
 - technical-product-management

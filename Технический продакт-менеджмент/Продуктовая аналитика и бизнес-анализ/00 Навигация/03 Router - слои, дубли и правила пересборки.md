@@ -29,6 +29,7 @@ tags:
 
 | Если нужно | Открывать | Не начинать с |
 |---|---|---|
+| Работать сегодня и получить output | [[00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]] | весь раздел целиком |
 | Понять тему с нуля | [[00 Карта темы]] -> [[02 Канонический маршрут - продуктовая аналитика, бизнес-анализ и МУЦП]] | `10 Дисциплины`, `_source`, `09 Capture Drafts` |
 | Быстро пройти продуктовую аналитику без дублей | [[02 Канонический маршрут - продуктовая аналитика, бизнес-анализ и МУЦП]] | отдельные `81.*` |
 | Ответить по дисциплине МУЦП | [[81 ВШЭ - Модели управления цифровым продуктом]] -> `81.*` | core notes без курса |
@@ -81,4 +82,4 @@ tags:
 - [x] Выполнить non-destructive cleanup свежих humanized/intake capture notes: `9` notes переведены в `status: integrated`, `processed: true`; создан [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/13 Capture layer cleanup registry|13 Capture layer cleanup registry]]. ✅ 2026-06-29
 - [x] Разобрать `340` raw capture notes на `text-bearing`, `metadata_only`, `duplicate source-card`, `needs OCR/STT`: [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/14 Capture Drafts batch classification - 2026-06-29|classification manifest]], [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/15 Metadata-only capture manifest - 2026-06-29|metadata-only manifest]]. ✅ 2026-06-29
 - [x] Извлечь уникальные тезисы из всех текущих `text_bearing` capture notes в course bridges. ✅ 2026-06-29
-- [ ] Отдельно поставить `66` `needs_stt_or_transcript` и `27` `needs_ocr` в STT/OCR queue.
+- [x] Отдельно поставить `66` `needs_stt_or_transcript` и `27` `needs_ocr` в STT/OCR queue: [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/16 STT-OCR queue - product analytics capture backlog|16 STT-OCR queue - product analytics capture backlog]]. ✅ 2026-06-29

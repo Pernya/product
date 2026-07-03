@@ -13,7 +13,7 @@ lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-technobroker-d1c1ad649c1759"
 source_url: "https://hse.ispringlearn.ru/content/info/441938"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/презентации-презентация-лекция-1/презентациялекция1.pdf"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/презентации-презентация-лекция-1/презентациялекция1.pdf"
 transcript_status: "pdf_text_extracted_python"
 integration_targets:
   - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]"
@@ -34,10 +34,10 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-technobroker-d1c1ad649c1759`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-30Y7Q-jzp3t-UHw6p/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTMwWTdRLWp6cDN0LVVIdzZwIiwiY2kiOiJjMmIxNjhhZS1kYjI5LTExZjAtYTk1OS1kZTIyYjMyYWY5MTIiLCJhbSI6MSwiZXQiOjE3ODI5ODg5ODB9.bedDhiWb73FndyGOMhzfN29OPt__adNZcFQd1ZkFPlw/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1..pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-30Y7Q-jzp3t-UHw6p/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTMwWTdRLWp6cDN0LVVIdzZwIiwiY2kiOiJjMmIxNjhhZS1kYjI5LTExZjAtYTk1OS1kZTIyYjMyYWY5MTIiLCJhbSI6MSwiZXQiOjE3ODM1ODU1NDh9.-3AcVtyVBK8isvUixcumkulkkElsClTZ3W_92LSzp_w/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1..pdf
 - content type: pdf
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/06/презентации-презентация-лекция-1/презентациялекция1.pdf
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-technobroker/2026/07/презентации-презентация-лекция-1/презентациялекция1.pdf
 
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/08 Стратегия, бизнес-модели и go-to-market/73 Техноброкер - валидация боли, трекшн, финмодель и инвестподготовка|Техноброкер]]

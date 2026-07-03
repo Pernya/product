@@ -17,6 +17,9 @@ tags:
 > [!summary]
 > UCP flashcards не должны жить одной общей колодой. Правильная схема - доменные decks рядом с canonical notes и course hubs. Этот registry фиксирует, что уже сгенерировано после dedup, и куда добавлять новые вопросы.
 
+> [!important] Missed questions
+> Ошибки после пробных тестов сначала фиксировать в [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/03 UCP missed questions inbox - пробные тесты и ошибки|03 UCP missed questions inbox]], затем переносить только в правильный доменный deck.
+
 ## Source-of-truth decks
 
 | Дисциплина UCP | Deck | Тип | Cards |
@@ -36,6 +39,7 @@ Known total in UCP-oriented review decks: `804` cards.
 ## Dedup policy
 
 - Не создавать `UCP all-in-one flashcards.md`: это вернет дубли и сломает доменную навигацию.
+- Все missed questions проходят через [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/03 UCP missed questions inbox - пробные тесты и ошибки|03 UCP missed questions inbox]].
 - Новые САП-вопросы добавлять только в EA-domain decks.
 - Новые Low Code / Разработка ПО вопросы добавлять только в engineering-domain decks.
 - Новые МУЦП / ЦБМ вопросы добавлять только в course-layer `03 Повторение`.
@@ -56,5 +60,5 @@ Known total in UCP-oriented review decks: `804` cards.
 
 ## Следующий проход
 
-- [ ] После реального теста добавлять только missed questions с пометкой `source: missed-question`.
+- [x] После реального теста добавлять только missed questions с пометкой `source: missed-question`; inbox создан: [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/03 UCP missed questions inbox - пробные тесты и ошибки|03 UCP missed questions inbox]].
 - [ ] Раз в неделю прогонять дубли между UCP banks и canonical `95 Термины` по точному совпадению вопроса.

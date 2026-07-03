@@ -1,6 +1,5 @@
 ---
-title: 'HSE: Маркетинг и запуск цифровых продуктов — Промежуточная аттестация - Проектное
-  задание'
+title: 'HSE: Маркетинг и запуск цифровых продуктов — Промежуточная аттестация - Проектное задание'
 kind: action
 status: backlog
 origin: hse-assignment
@@ -18,13 +17,13 @@ finish_checklist:
 last_progress_at: ''
 calendar_event_id: ''
 telegram_message_key: ''
-source_ref: '[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00
-  Навигация/00 Карта темы|Карта темы product analytics]]'
+source_ref: '[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00 Навигация/00 Карта темы|Карта темы product analytics]]'
 source_url: https://docs.google.com/spreadsheets/d/1zgpGI3TN4ZtfXQhDmvanDr8ICjUdPoS_h8gQoDRXdDo/edit?gid=0#gid=0
 route_id: hse-413904-marketing-launch
 task_type: link
+workbench_note_path: ''
 task_id: ap-8f68dd4ae949
-updated_at: '2026-05-22T20:56:47+03:00'
+updated_at: '2026-07-02T11:42:51+03:00'
 date_created: '2026-05-21'
 tags:
 - technical-product-management

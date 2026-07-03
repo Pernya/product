@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-07-02T08:39:26Z",
+  "applied": true,
+  "actions_total": 1,
+  "actions": [
+    {
+      "action": "quarantine",
+      "source": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2036/02/2036-02-07 - material raw - записи-лекций-лекции-3-4.md",
+      "target": "automation/quarantine/lecture-maintenance/20260702T083926Z/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2036/02/2036-02-07 - material raw - записи-лекций-лекции-3-4.md",
+      "reason": "legacy 2036 duplicate; corrected target already exists"
+    }
+  ]
+}

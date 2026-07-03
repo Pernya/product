@@ -8,8 +8,11 @@ from personal_autopilot import (
     SessionItem,
     AssignmentItem,
     build_hse_candidates,
+    build_daily_block,
+    build_output_factory_candidates,
     build_roadmap_candidates,
     classify_stall_profile,
+    ensure_output_workbench_note,
     make_task_id,
     merge_candidates,
     load_telegram_signal_candidates,
@@ -18,6 +21,7 @@ from personal_autopilot import (
     parse_roadmap_items,
     parse_user_command,
     replace_marker_block,
+    score_open_action_priority,
     select_committed,
 )
 
@@ -55,7 +59,7 @@ def test_parse_hse_board_assignments(tmp_path: Path) -> None:
 #### Ближайшие занятия
 | when | summary | session |
 | --- | --- | --- |
-| 2026-05-25 18:05 | Лекция | [session](https://example.com/session) |
+| 2099-05-25 18:05 | Лекция | [session](https://example.com/session) |
 
 #### Официальные задания
 - `Домашнее задание - Задание 1-2` (homework) - [source](https://example.com/homework)
@@ -140,6 +144,28 @@ def test_select_committed_suppresses_review_under_deadline() -> None:
     assert any(item.origin == "review" for item in suppressed)
 
 
+def test_merge_candidates_prefers_fresh_output_factory_context() -> None:
+    carry = Candidate(
+        task_id="ap-output",
+        title="Output carry",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=98,
+        context=["existing_status: committed"],
+    )
+    fresh = Candidate(
+        task_id="ap-output",
+        title="Output fresh",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=94,
+        context=["practice_note: [[Practice]]"],
+    )
+    merged = merge_candidates([carry], [fresh])
+    assert merged["ap-output"].title == "Output fresh"
+    assert merged["ap-output"].context == ["practice_note: [[Practice]]"]
+
+
 def test_replace_marker_block_is_idempotent() -> None:
     text = "# Note\n\nhello\n"
     first = replace_marker_block(text, "## Autopilot\n- a\n")
@@ -191,3 +217,91 @@ def test_load_telegram_signal_candidates(tmp_path: Path, monkeypatch) -> None:
     assert len(candidates) == 1
     assert candidates[0].origin == "telegram-signal"
     assert candidates[0].hard_deadline is True
+
+
+def test_score_open_action_priority_demotes_expired_stale_action() -> None:
+    priority, hard_deadline, context = score_open_action_priority(
+        status="committed",
+        last_progress_at="",
+        deadline_at="2000-01-01T10:00:00+03:00",
+        hard_deadline=True,
+        date_created="2000-01-01",
+    )
+    assert priority <= 42
+    assert hard_deadline is False
+    assert any("expired_deadline_days" in item for item in context)
+
+
+def test_score_open_action_priority_demotes_month_old_progress() -> None:
+    priority, hard_deadline, context = score_open_action_priority(
+        status="in-progress",
+        last_progress_at="2000-01-01T10:00:00+03:00",
+        deadline_at="",
+        hard_deadline=False,
+        date_created="2000-01-01",
+    )
+    assert priority <= 42
+    assert hard_deadline is False
+    assert any("stale_progress_days" in item for item in context)
+
+
+def test_build_output_factory_candidates(tmp_path: Path, monkeypatch) -> None:
+    import personal_autopilot as pa
+
+    product_root = tmp_path / "product"
+    factory = product_root / "90 Сервисные материалы" / "19 Output artifact factory - product analytics.md"
+    factory.parent.mkdir(parents=True)
+    factory.write_text("# factory\n", encoding="utf-8")
+    monkeypatch.setattr(pa, "VAULT_ROOT", tmp_path)
+    monkeypatch.setattr(pa, "TPM_ROOT", tmp_path / "Технический продакт-менеджмент")
+    monkeypatch.setattr(pa, "PRODUCT_ANALYTICS_ROOT", product_root)
+    monkeypatch.setattr(pa, "OUTPUT_FACTORY_NOTE", factory)
+    candidates = build_output_factory_candidates({"actions": {}})
+    assert len(candidates) == 4
+    assert all(candidate.origin == "output-factory" for candidate in candidates)
+    assert any("metric charter" in item.task_type for item in candidates)
+    assert all("Output Workbench" in item.workbench_note_path for item in candidates)
+    assert all("workbench_note:" in "\n".join(item.context) for item in candidates)
+
+
+def test_ensure_output_workbench_note_creates_fillable_output(tmp_path: Path, monkeypatch) -> None:
+    import personal_autopilot as pa
+
+    product_root = tmp_path / "product"
+    monkeypatch.setattr(pa, "VAULT_ROOT", tmp_path)
+    monkeypatch.setattr(pa, "PRODUCT_ANALYTICS_ROOT", product_root)
+    candidate = Candidate(
+        task_id="ap-output",
+        title="Output: Test metric charter",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=90,
+        source_ref="[[factory]]",
+        next_action="fill charter",
+        finish_checklist=["Есть decision rule", "Есть guardrails"],
+        context=["practice_note: [[Practice]]"],
+        task_type="metric charter",
+        workbench_note_path=str(product_root / "07 Практика" / "Output Workbench" / "2026" / "07" / "output.md"),
+    )
+    action_path = tmp_path / "actions" / "action.md"
+    path = ensure_output_workbench_note(candidate, action_path)
+    assert path is not None
+    text = path.read_text(encoding="utf-8")
+    assert "kind: output" in text
+    assert "## Template" in text
+    assert "OEC / primary metric" in text
+    assert "Есть decision rule" in text
+
+
+def test_build_daily_block_links_output_workbench() -> None:
+    candidate = Candidate(
+        task_id="ap-output",
+        title="Output: Test",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=90,
+        next_action="fill",
+        workbench_note_path="/vault/product/07 Практика/Output Workbench/output.md",
+    )
+    block = build_daily_block([candidate], [], [], "morning")
+    assert "output draft" in block
