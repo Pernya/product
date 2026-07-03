@@ -2,8 +2,8 @@
 title: "Материал - Архитектор данных (Data Architect Pro) - Презентации (преподаватель Мизгирев Л.С.) - Kubernetes Файл - raw capture"
 kind: "capture"
 domain: "cross-domain"
-status: "raw"
-processed: false
+status: "formatted"
+processed: true
 capture_source: "lecture-sync"
 capture_type: "material"
 capture_stage: "raw"
@@ -15,9 +15,15 @@ source_item_id: "bmstu-data-arch-webinars-172062b87c86b8"
 source_url: "https://sdo.bmstu.ru/mod/resource/view.php?id=15045"
 artifact_path: "Технический продакт-менеджмент/Машинное обучение и Data Science/_source/lectures/bmstu-data-arch/2026/07/презентации-преподаватель-мизгирев-лс-kubernetes-файл/7-kubernetes.pdf"
 transcript_status: "pdf_text_extracted_python"
+transcript_quality: "medium"
+integration_status: "partial"
 integration_targets:
   - "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/00 Карта темы|домен ML]]"
   - "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/02 Бауманка - Архитектор данных (Data Architect Pro): карта курса|карта курса]]"
+  - "[[Технический продакт-менеджмент/Машинное обучение и Data Science/90 Сервисные материалы/92 Карта источников|карта источников]]"
+  - "[[Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10 MLOps и жизненный цикл модели|MLOps lifecycle]]"
+  - "[[Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10.3 Kubernetes, deployment и orchestration ML-сервисов|MLOps draft по Kubernetes]]"
+  - "[[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/04 Контейнеры и платформы/31 Kubernetes - манифесты, kubectl и эксплуатация|engineering bridge по Kubernetes]]"
 tags:
   - "technical-product-management"
   - "lecture-capture"
@@ -41,6 +47,10 @@ tags:
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/00 Карта темы|домен ML]]
 - [[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/02 Бауманка - Архитектор данных (Data Architect Pro): карта курса|карта курса]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/90 Сервисные материалы/92 Карта источников|карта источников]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10 MLOps и жизненный цикл модели|MLOps lifecycle]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10.3 Kubernetes, deployment и orchestration ML-сервисов|MLOps draft по Kubernetes]]
+- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/04 Контейнеры и платформы/31 Kubernetes - манифесты, kubectl и эксплуатация|engineering bridge по Kubernetes]]
 
 # Raw Text
 Архитектор данных (Data Architect 
@@ -280,8 +290,79 @@ kubectl apply -f pod-with-pvc.yaml
 do.bmstu.ru
 
 # Что интегрировать в vault
-- темы:
-- термины:
-- задачи и кейсы:
-- формулы и ограничения:
-- ссылки на target notes:
+> [!summary]
+> Материала достаточно, чтобы поднять отдельный MLOps draft рядом с canonical notes: OCR уверенно покрывает базовую архитектуру Kubernetes, главные объекты кластера, сетевой и storage-слой, а пробелы остаются в деталях `Namespaces` и обзорной архитектурной схемы.
+
+## Темы
+- что такое `Kubernetes` и зачем он нужен для автоматизации развертывания, масштабирования и управления контейнеризированными приложениями;
+- базовые свойства платформы: autoscaling, self-healing, упрощение rollout и гибкость по storage/network;
+- архитектура кластера: `Master Node` / control plane и `Worker Nodes`;
+- ключевые сущности: `Pod`, `ReplicaSet`, `Deployment`, `Service`, `Ingress`, `ConfigMap`, `Secret`, `Volume`, `Persistent Volume`, `Namespace`;
+- практический контур эксплуатации: установка кластера, деплой приложения через YAML, проверка подов, масштабирование, публикация сервиса и подключение постоянного хранилища.
+
+## Термины
+- `Kubernetes`;
+- `Master Node`;
+- `Worker Node`;
+- `API Server`;
+- `Scheduler`;
+- `Controller Manager`;
+- `etcd`;
+- `kubelet`;
+- `kube-proxy`;
+- `container runtime`;
+- `Pod`;
+- `ReplicaSet`;
+- `Deployment`;
+- `Service`;
+- `Ingress`;
+- `ConfigMap`;
+- `Secret`;
+- `Volume`;
+- `Persistent Volume (PV)`;
+- `Persistent Volume Claim (PVC)`;
+- `Namespace`;
+- `kubectl`.
+
+## Формулы и ограничения
+- базовая цепочка публикации сервиса: `Ingress -> Service -> Pod`;
+- базовая цепочка rollout и реплик: `Deployment -> ReplicaSet -> Pod`;
+- минимальная управляющая ручка масштабирования из source: `replicas := n` в `deployment.yaml` с последующим `kubectl apply -f deployment.yaml`;
+- storage path из source: `PersistentVolumeClaim -> PersistentVolume -> Pod`;
+- прямых числовых формул, расчётов ресурсов, примеров `requests/limits`, `probes`, `RBAC`, `NetworkPolicy` и `HPA`-метрик в source нет;
+- слайды `Namespaces` и `Архитектура обзорно` в OCR раскрыты слишком кратко, поэтому namespace-policy и детальная кластерная схема остаются частично недоизвлечёнными.
+
+## Задачи и кейсы
+- выбрать способ установки кластера под сценарий: `Minikube` для локальной разработки, `kubeadm` для самостоятельной сборки или managed-решение от облачного провайдера;
+- создать `pod.yaml`, применить его через `kubectl apply -f pod.yaml` и проверить состояние через `kubectl get pods`;
+- масштабировать приложение изменением поля `replicas` в `Deployment`;
+- настроить сетевой доступ через `Service` и внешний HTTP/HTTPS-маршрут через `Ingress`;
+- подключить постоянные данные через `PV/PVC` и манифест `pod-with-pvc.yaml`;
+- использовать `ConfigMap` и `Secret` для отделения конфигурации и чувствительных данных от контейнерного образа.
+
+## Q&A
+- В: Какую проблему Kubernetes решает в этом source?
+  О: Он выступает как платформа для автоматизированного deployment, scaling и управления контейнеризированными приложениями, добавляя self-healing и управляемый runtime.
+- В: В чём различие между `Master Node` и `Worker Node`?
+  О: `Master Node` управляет кластером через `API Server`, `Scheduler`, `Controller Manager` и `etcd`, а `Worker Node` запускает поды через `kubelet`, `kube-proxy` и container runtime.
+- В: Зачем нужны и `Deployment`, и `ReplicaSet`?
+  О: `ReplicaSet` держит нужное число реплик, а `Deployment` даёт декларативный способ обновления приложения и управляет `rollout/rollback`.
+- В: Почему одного `Service` недостаточно, если приложение нужно опубликовать наружу?
+  О: `Service` даёт стабильную внутреннюю точку доступа и балансировку между подами, а `Ingress` управляет внешним HTTP/HTTPS-доступом и маршрутизацией.
+- В: Где хранить конфигурацию и постоянные данные?
+  О: Неконфиденциальную конфигурацию кладут в `ConfigMap`, чувствительные значения в `Secret`, а долговременные данные подключают через `Volume` и связку `PV/PVC`.
+
+## Ссылки на target notes
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10.3 Kubernetes, deployment и orchestration ML-сервисов|10.3 Kubernetes, deployment и orchestration ML-сервисов]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10 MLOps и жизненный цикл модели|10 MLOps и жизненный цикл модели]]
+- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/04 Контейнеры и платформы/31 Kubernetes - манифесты, kubectl и эксплуатация|31 Kubernetes - манифесты, kubectl и эксплуатация]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/00 Карта темы|00 Карта темы]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/02 Бауманка - Архитектор данных (Data Architect Pro): карта курса|02 Бауманка - Архитектор данных (Data Architect Pro): карта курса]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/90 Сервисные материалы/92 Карта источников|92 Карта источников]]
+
+## Что осталось недоразобранным
+- содержательное наполнение слайда `Namespaces`: в OCR сохранился только заголовок, без политики изоляции, naming convention и примеров multi-tenant-кластера;
+- слайд `Архитектура обзорно`: нет детальной схемы связей control plane, worker nodes и сетевого маршрута;
+- в source отсутствуют сами YAML-манифесты, поэтому уровень `field-by-field` для `pod.yaml`, `deployment.yaml`, `service.yaml` и `ingress.yaml` не восстановлен;
+- не раскрыты `requests/limits`, `liveness/readiness/startup probes`, `RBAC`, `NetworkPolicy`, observability и autoscaling по метрикам;
+- связь с `Kubeflow`, model serving и ML-specific orchestration в этой презентации остаётся имплицитной и достраивается через [[10 MLOps и жизненный цикл модели]] и [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/04 Контейнеры и платформы/31 Kubernetes - манифесты, kubectl и эксплуатация|engineering bridge]].
