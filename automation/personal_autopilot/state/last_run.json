@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-02T11:42:52+03:00",
+  "generated_at": "2026-07-03T21:02:34+03:00",
   "dry_run": true,
   "phase": "morning",
   "selected_tasks": [
@@ -36,9 +36,9 @@
   "stale": [],
   "demoted": [],
   "telegram": {
-    "status": "skipped",
-    "reason": "already-sent",
-    "phase": "morning"
+    "status": "dry-run",
+    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-03-morning.md",
+    "chat_id": "7109119832"
   },
   "telegram_commands": [
     {
@@ -59,12 +59,13 @@
     "ap-6b7cbd28c090": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md",
     "ap-bc410f6d0cd8": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - leadership-case-answer - ap-bc410f6d0cd8.md"
   },
+  "output_workbench_index": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/00 Output Workbench - active drafts.md",
   "calendar": {
     "status": "calendar",
     "ics_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/calendar/personal_autopilot.ics",
     "messages": []
   },
   "service_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации.md",
-  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-02.md",
+  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-03.md",
   "weekly_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/weekly/2026-W27.md"
 }

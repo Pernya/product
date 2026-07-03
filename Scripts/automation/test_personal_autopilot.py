@@ -21,8 +21,11 @@ from personal_autopilot import (
     parse_roadmap_items,
     parse_user_command,
     replace_marker_block,
+    render_output_workbench_index,
+    resolve_output_workbench_path,
     score_open_action_priority,
     select_committed,
+    workbench_finish_complete,
 )
 
 
@@ -264,6 +267,27 @@ def test_build_output_factory_candidates(tmp_path: Path, monkeypatch) -> None:
     assert all("workbench_note:" in "\n".join(item.context) for item in candidates)
 
 
+def test_build_output_factory_candidates_reuses_registry_workbench_path(tmp_path: Path, monkeypatch) -> None:
+    import personal_autopilot as pa
+
+    product_root = tmp_path / "product"
+    factory = product_root / "90 Сервисные материалы" / "19 Output artifact factory - product analytics.md"
+    factory.parent.mkdir(parents=True)
+    factory.write_text("# factory\n", encoding="utf-8")
+    existing_path = product_root / "07 Практика" / "Output Workbench" / "2026" / "07" / "existing.md"
+    monkeypatch.setattr(pa, "VAULT_ROOT", tmp_path)
+    monkeypatch.setattr(pa, "TPM_ROOT", tmp_path / "Технический продакт-менеджмент")
+    monkeypatch.setattr(pa, "PRODUCT_ANALYTICS_ROOT", product_root)
+    monkeypatch.setattr(pa, "OUTPUT_FACTORY_NOTE", factory)
+    task_id = make_task_id("output-factory", "metric-charter")
+    registry = {"actions": {task_id: {"workbench_note_path": str(existing_path)}}}
+    resolved = resolve_output_workbench_path(task_id, "metric-charter", registry)
+    candidates = build_output_factory_candidates(registry)
+    metric = next(item for item in candidates if item.task_id == task_id)
+    assert resolved == existing_path
+    assert metric.workbench_note_path == str(existing_path)
+
+
 def test_ensure_output_workbench_note_creates_fillable_output(tmp_path: Path, monkeypatch) -> None:
     import personal_autopilot as pa
 
@@ -305,3 +329,67 @@ def test_build_daily_block_links_output_workbench() -> None:
     )
     block = build_daily_block([candidate], [], [], "morning")
     assert "output draft" in block
+
+
+def test_render_output_workbench_index_contains_draft_and_action_links(tmp_path: Path, monkeypatch) -> None:
+    import personal_autopilot as pa
+
+    monkeypatch.setattr(pa, "VAULT_ROOT", tmp_path)
+    monkeypatch.setattr(pa, "PRODUCT_ANALYTICS_ROOT", tmp_path / "product")
+    draft = tmp_path / "product" / "07 Практика" / "Output Workbench" / "draft.md"
+    action = tmp_path / "actions" / "action.md"
+    draft.parent.mkdir(parents=True)
+    action.parent.mkdir(parents=True)
+    draft.write_text("---\nstatus: draft\n---\n# Draft\n", encoding="utf-8")
+    action.write_text("---\nstatus: committed\n---\n# Action\n", encoding="utf-8")
+    candidate = Candidate(
+        task_id="ap-output",
+        title="Output: Test",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=90,
+        task_type="metric charter",
+        workbench_note_path=str(draft),
+    )
+    text = render_output_workbench_index([candidate], {"ap-output": action}, {"ap-output": draft})
+    assert "Metric charter - HSE product analytics" in text
+    assert "| `draft` |" in text
+    assert "decision, OEC, denominator" in text
+
+
+def test_workbench_finish_complete_requires_checked_checklist(tmp_path: Path) -> None:
+    draft = tmp_path / "draft.md"
+    draft.write_text(
+        """# Draft
+
+## Finish Checklist
+- [x] First item
+- [ ] Second item
+
+## Decision / Next Action
+- Decision:
+""",
+        encoding="utf-8",
+    )
+    complete, issues = workbench_finish_complete(draft)
+    assert complete is False
+    assert any("unchecked_items" in item for item in issues)
+
+
+def test_workbench_finish_complete_accepts_all_checked_items(tmp_path: Path) -> None:
+    draft = tmp_path / "draft.md"
+    draft.write_text(
+        """# Draft
+
+## Finish Checklist
+- [x] First item
+- [X] Second item
+
+## Decision / Next Action
+- Decision:
+""",
+        encoding="utf-8",
+    )
+    complete, issues = workbench_finish_complete(draft)
+    assert complete is True
+    assert issues == []

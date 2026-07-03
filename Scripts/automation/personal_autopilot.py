@@ -737,10 +737,27 @@ def output_workbench_root() -> Path:
     return PRODUCT_ANALYTICS_ROOT / "07 Практика" / "Output Workbench"
 
 
+def output_workbench_index_path() -> Path:
+    return output_workbench_root() / "00 Output Workbench - active drafts.md"
+
+
 def output_workbench_path(task_id: str, key: str) -> Path:
     current = now_local()
     filename = f"{current.strftime('%Y-%m-%d')} - output - {slugify(key, 56)} - {task_id}.md"
     return output_workbench_root() / current.strftime("%Y") / current.strftime("%m") / filename
+
+
+def resolve_output_workbench_path(task_id: str, key: str, registry: dict[str, Any]) -> Path:
+    payload = registry.get("actions", {}).get(task_id, {})
+    path_candidates = [str(payload.get("workbench_note_path", "")).strip()]
+    action_path = str(payload.get("note_path", "")).strip()
+    if action_path:
+        frontmatter = load_action_frontmatter(Path(action_path))
+        path_candidates.append(str(frontmatter.get("workbench_note_path", "")).strip())
+    for value in path_candidates:
+        if value:
+            return Path(value)
+    return output_workbench_path(task_id, key)
 
 
 def candidate_workbench_link(candidate: Candidate, alias: str = "output draft") -> str:
@@ -835,7 +852,7 @@ def build_output_factory_candidates(registry: dict[str, Any]) -> list[Candidate]
             continue
         source_path = Path(spec["source"])
         source_link = vault_wikilink(source_path, str(spec["source_alias"]))
-        workbench_path = output_workbench_path(task_id, str(spec["key"]))
+        workbench_path = resolve_output_workbench_path(task_id, str(spec["key"]), registry)
         workbench_link = vault_wikilink(workbench_path, "fillable output")
         candidates.append(
             Candidate(
@@ -1164,6 +1181,118 @@ def ensure_output_workbench_note(candidate: Candidate, action_path: Path | None)
     }
     write_text_atomic(path, dump_frontmatter(frontmatter) + render_output_workbench_body(candidate, action_path))
     return path
+
+
+def output_minimum_finish(task_type: str) -> str:
+    normalized = task_type.lower()
+    values = {
+        "metric charter": "decision, OEC, denominator, guardrails, decision rule",
+        "product decision memo": "problem statement, evidence, hypothesis, metrics, decision",
+        "business-model readout": "before/after model, data loop, monetization, failure mode",
+        "leadership case answer": "symptom, model, intervention, metric",
+    }
+    return values.get(normalized, "decision, evidence, output, next action")
+
+
+def output_draft_alias(candidate: Candidate) -> str:
+    normalized = candidate.task_type.lower()
+    if normalized == "metric charter":
+        return "Metric charter - HSE product analytics"
+    if normalized == "product decision memo":
+        return "Avito product decision memo"
+    if normalized == "business-model readout":
+        return "Business-model transformation readout"
+    if normalized == "leadership case answer":
+        return "Leadership case answer"
+    return candidate.title
+
+
+def output_draft_status(path: Path | None) -> str:
+    if path is None or not path.exists():
+        return "missing"
+    frontmatter = load_action_frontmatter(path)
+    return str(frontmatter.get("status") or "draft")
+
+
+def markdown_section(text: str, heading: str) -> str:
+    pattern = re.compile(rf"^## {re.escape(heading)}\s*$", re.M)
+    match = pattern.search(text)
+    if not match:
+        return ""
+    start = match.end()
+    next_heading = re.search(r"^##\s+", text[start:], re.M)
+    end = start + next_heading.start() if next_heading else len(text)
+    return text[start:end].strip()
+
+
+def workbench_finish_complete(path: Path) -> tuple[bool, list[str]]:
+    if not path.exists():
+        return False, ["workbench_missing"]
+    text = read_text(path)
+    checklist = markdown_section(text, "Finish Checklist")
+    if not checklist:
+        return False, ["finish_checklist_missing"]
+    unchecked = re.findall(r"^- \[ \] .+$", checklist, flags=re.M)
+    checked = re.findall(r"^- \[[xX]\] .+$", checklist, flags=re.M)
+    issues: list[str] = []
+    if unchecked:
+        issues.append(f"unchecked_items: {len(unchecked)}")
+    if not checked:
+        issues.append("no_checked_items")
+    return not issues, issues
+
+
+def render_output_workbench_index(output_candidates: list[Candidate], action_paths: dict[str, Path], workbench_paths: dict[str, Path]) -> str:
+    frontmatter = {
+        "title": "00 Output Workbench - active drafts",
+        "kind": "index",
+        "domain": "product-analytics",
+        "status": "active",
+        "origin": "personal-autopilot",
+        "updated_at": iso_now(),
+        "tags": ["product-analytics", "output", "workbench", "autopilot"],
+    }
+    lines = [
+        "# 00 Output Workbench - active drafts",
+        "",
+        "> [!summary]",
+        "> Рабочий стол для заполняемых output-черновиков. Здесь не нужно читать весь раздел: открыть один draft, заполнить минимальный результат, закрыть finish checklist.",
+        "",
+        "## Active drafts",
+        "",
+        "| Priority | Draft | Action | Status | Minimum finish |",
+        "|---|---|---|---|---|",
+    ]
+    active = sorted(output_candidates, key=lambda candidate: candidate.priority, reverse=True)
+    if active:
+        for idx, candidate in enumerate(active, 1):
+            draft_path = workbench_paths.get(candidate.task_id) or (Path(candidate.workbench_note_path) if candidate.workbench_note_path else None)
+            action_path = action_paths.get(candidate.task_id)
+            draft_link = vault_wikilink(draft_path, output_draft_alias(candidate)) if draft_path else candidate.title
+            action_link = vault_wikilink(action_path, "action") if action_path else "-"
+            status = output_draft_status(draft_path)
+            lines.append(f"| {idx} | {draft_link} | {action_link} | `{status}` | {output_minimum_finish(candidate.task_type)} |")
+    else:
+        lines.append("| - | no active output drafts | - | - | - |")
+    lines.extend(
+        [
+            "",
+            "## Operating rule",
+            "",
+            "- Не создавать новый draft, пока один из active drafts не заполнен хотя бы до `Decision / Next Action`.",
+            "- Не переносить задачу в `done`, пока в draft не закрыт `Finish Checklist`.",
+            "- Если не хватает данных, писать caveat в `Evidence`, а не уходить в бесконечный поиск источников.",
+            "- Если draft полезен для сдачи, перенести итоговый кусок в соответствующую practice/homework note.",
+            "",
+            "## Links",
+            "",
+            f"- {vault_wikilink(OUTPUT_FACTORY_NOTE, '19 Output artifact factory')}",
+            f"- {vault_wikilink(AUTOPILOT_NOTE, '13 Личный автопилот')}",
+            f"- {vault_wikilink(DAILY_ROOT / (now_local().strftime('%Y-%m-%d') + '.md'), 'today')}",
+            "",
+        ]
+    )
+    return dump_frontmatter(frontmatter) + "\n".join(lines)
 
 
 def build_action_body(candidate: Candidate) -> str:
@@ -2012,6 +2141,12 @@ def handle_command(raw: str) -> dict[str, Any]:
     if not path.exists():
         raise FileNotFoundError(f"Action note missing: {path}")
     frontmatter, body = split_frontmatter(read_text(path))
+    if verb == "done":
+        workbench_path = str(frontmatter.get("workbench_note_path") or "").strip()
+        if workbench_path:
+            complete, issues = workbench_finish_complete(Path(workbench_path))
+            if not complete:
+                raise ValueError(f"Cannot mark done before output workbench checklist is complete: {', '.join(issues)}")
     status_map = {
         "start": "in-progress",
         "done": "done",
@@ -2057,6 +2192,8 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
             workbench_path = ensure_output_workbench_note(candidate, path)
             if workbench_path is not None:
                 workbench_paths[candidate.task_id] = workbench_path
+    output_workbench_index = output_workbench_index_path()
+    write_text_atomic(output_workbench_index, render_output_workbench_index(output_factory_candidates, action_paths, workbench_paths))
     demoted = demote_nonselected_actions(selected_ids, registry)
     stale = stale_open_actions(selected, registry)
     phase = forced_phase or dispatch_phase(now_local())
@@ -2100,6 +2237,7 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
         "telegram_signal_candidates": [task.title for task in telegram_signal_candidates],
         "output_factory_candidates": [task.title for task in output_factory_candidates],
         "output_workbench_notes": {task_id: str(path) for task_id, path in workbench_paths.items()},
+        "output_workbench_index": str(output_workbench_index),
         "calendar": calendar_status,
         "service_note": str(AUTOPILOT_NOTE),
         "daily_note": str(daily_note),
