@@ -2,8 +2,8 @@
 title: "Материал - Архитектор данных (Data Architect Pro) - Презентации (преподаватель Мизгирев Л.С.) - Проектирование баз, хранилищ и озер данных Файл - raw capture"
 kind: "capture"
 domain: "cross-domain"
-status: "raw"
-processed: false
+status: "formatted"
+processed: true
 capture_source: "lecture-sync"
 capture_type: "material"
 capture_stage: "raw"
@@ -15,9 +15,17 @@ source_item_id: "bmstu-data-arch-webinars-41d3b5b54d18d2"
 source_url: "https://sdo.bmstu.ru/mod/resource/view.php?id=15052"
 artifact_path: "Технический продакт-менеджмент/Машинное обучение и Data Science/_source/lectures/bmstu-data-arch/2026/07/презентации-преподаватель-мизгирев-лс-проектирование-баз-хранилищ-и-озер-данных-/13-проектирование-баз-хранилищ-и-озер-данных.pdf"
 transcript_status: "pdf_text_extracted_python"
+transcript_quality: "medium"
+integration_status: "partial"
 integration_targets:
   - "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/00 Карта темы|домен ML]]"
   - "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/02 Бауманка - Архитектор данных (Data Architect Pro): карта курса|карта курса]]"
+  - "[[Технический продакт-менеджмент/Машинное обучение и Data Science/90 Сервисные материалы/92 Карта источников|карта источников]]"
+  - "[[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.2 Хранение данных|EA storage layer]]"
+  - "[[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.2.1 Стратегия хранения - OLTP, cache, object storage, graph, document|EA storage strategy]]"
+  - "[[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.2.3 OLTP, OLAP, MPP, Hadoop, HDFS, Hive и Spark|EA distributed storage and analytics stack]]"
+  - "[[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.5 DWH, MDM и аналитический контур|EA DWH and analytics contour]]"
+  - "[[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.3 Обработка, BI и ML|EA processing, BI and ML]]"
 tags:
   - "technical-product-management"
   - "lecture-capture"
@@ -621,8 +629,70 @@ Spark - Catalyst
 do.bmstu.ru
 
 # Что интегрировать в vault
-- темы:
-- термины:
-- задачи и кейсы:
-- формулы и ограничения:
-- ссылки на target notes:
+> [!summary]
+> Материала достаточно для отдельной advanced note в домене `Архитектура предприятия`: deck собирает базовую цепочку `OLTP/OLAP -> MPP -> Hadoop/HDFS -> Hive -> Spark`. При этом название source шире содержимого: extracted text почти не раскрывает `Kimball/Inmon`, проектирование полноценного `DWH` или governance для `data lake`.
+
+## Темы
+- выбор между `SQL`, `NoSQL` и `MPP SQL` по типу workload, консистентности и масштабу;
+- `OLTP` как транзакционный слой и `OLAP` как слой аналитических агрегатов и drill-down;
+- `Hadoop` как distributed ecosystem для хранения и batch-обработки больших данных;
+- `HDFS`: блоки, `NameNode` / `DataNode`, репликация и ограничения small-files workloads;
+- `MapReduce`: `Map -> Shuffle -> Reduce`, locality of data, `combiner`;
+- `Hive`: `HQL`, таблицы, external tables, partitions, `UDF`, исполнение через `MapReduce`, `Spark` или `Tez`;
+- `Spark`: in-memory distributed compute, `RDD`, `Spark SQL`, интеграция с `Hive`, `MLlib`.
+
+## Термины
+- `SQL`, `NoSQL`, `MPP SQL`;
+- `OLTP`, `OLAP`;
+- `Hadoop`, `HDFS`, `NameNode`, `DataNode`, `replication factor`;
+- `MapReduce`, `map`, `shuffle`, `reduce`, `combiner`;
+- `Hive`, `HQL`, external table, partition, `UDF`;
+- `Spark`, `Driver`, `Executor`, `RDD`, `DAG`, `Spark SQL`.
+
+## Формулы и ограничения
+- выбор редьюсера: `reducer_id = hash(key) mod num_reducer`;
+- типовой `HDFS` block size по source: `128 MB` по умолчанию, но может переопределяться;
+- типовой replication factor в `HDFS`: `3`;
+- `HDFS` плохо подходит для большого количества маленьких файлов и для частых мелких изменений;
+- `Hive` без дисциплины партиционирования часто ведёт к full scan по таблице;
+- `Spark` старается держать вычисления в памяти и часто быстрее `MapReduce`, но deck не утверждает, что он всегда лучше без оговорок по памяти и cluster tuning;
+- title source обещает проектирование баз, хранилищ и озёр данных, но в тексте нет детального разбора `Kimball`, `Inmon`, `Data Vault`, lakehouse/table formats и governance.
+
+## Задачи и кейсы
+- выбрать между `SQL`, `NoSQL` и `MPP` под операционный, semi-structured или massive-analytics workload;
+- разделить `OLTP`-контур и `OLAP`-контур, чтобы не смешивать транзакции и аналитические запросы;
+- оценить пригодность `HDFS` по размеру файлов, pattern обновлений и требованиям к отказоустойчивости;
+- реализовать batch-обработку через `MapReduce`, включая `WordCount` и фильтрацию error-логов;
+- описать `Hive`-таблицу, external ingestion и партиционирование для сокращения scan cost;
+- понять, когда для SQL, batch и `ML`-сценариев выгоднее переходить от `MapReduce` к `Spark`.
+
+## Q&A
+- В: `MPP SQL` — это отдельная модель данных?
+  О: Нет, это архитектура масштабирования и параллельного выполнения SQL на нескольких узлах.
+- В: Чем `OLAP` отличается от `OLTP` в one-liner?
+  О: `OLTP` оптимизирует частые короткие транзакции по текущему состоянию, `OLAP` — агрегаты, многомерный анализ и BI-нагрузку.
+- В: Почему `HDFS` не любят маленькие файлы?
+  О: Метаданные и block-management делают хранение миллионов мелких файлов дорогим и неэффективным.
+- В: Зачем `Hive`, если уже есть `MapReduce`?
+  О: `Hive` даёт SQL-подобный слой поверх `Hadoop` и убирает необходимость писать каждую задачу как низкоуровневый `MapReduce`.
+- В: Когда `Spark` лучше `MapReduce`?
+  О: Когда важны iterative calculations, interactive analysis, `Spark SQL` или `ML`-workloads, а кластер способен держать вычисления в памяти.
+- В: Раскрывает ли source полноценное проектирование `data lake`?
+  О: Только частично: deck объясняет distributed stack, но почти не касается zoning, catalog/governance, table formats и lakehouse-паттернов.
+
+## Ссылки на target notes
+- [[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.2.3 OLTP, OLAP, MPP, Hadoop, HDFS, Hive и Spark|10.2.3 OLTP, OLAP, MPP, Hadoop, HDFS, Hive и Spark]]
+- [[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.2 Хранение данных|10.2 Хранение данных]]
+- [[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.2.1 Стратегия хранения - OLTP, cache, object storage, graph, document|10.2.1 Стратегия хранения - OLTP, cache, object storage, graph, document]]
+- [[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.5 DWH, MDM и аналитический контур|10.5 DWH, MDM и аналитический контур]]
+- [[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/10.3 Обработка, BI и ML|10.3 Обработка, BI и ML]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/90 Сервисные материалы/92 Карта источников|92 Карта источников]]
+- [[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/02 Бауманка - Архитектор данных (Data Architect Pro): карта курса|карта курса Бауманки]]
+
+## Что осталось недоразобранным
+- конкретные `MPP`-платформы и их vendor-specific trade-offs;
+- полноценное проектирование `DWH` / `data lake` слоёв: `raw`, `staging`, `core`, `mart`;
+- форматы хранения и lakehouse-stack: `Parquet`, `ORC`, `Iceberg`, `Delta`, `Hudi`;
+- модели `Kimball`, `Inmon`, `Data Vault` и `Anchor Modeling` source здесь не раскрывает, хотя title может это подразумевать;
+- нет реальных SLA, cost-model, benchmark-сравнений и production anti-patterns;
+- `Spark Streaming` и `MLlib` упомянуты обзорно, без детального operational контура.
