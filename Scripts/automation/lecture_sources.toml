@@ -15,17 +15,19 @@ version = 1
 
 [[source]]
 id = "bmstu-data-arch-webinars"
-enabled = false
+enabled = true
 platform = "bmstu-lms"
 course = "Архитектор данных (Data Architect Pro)"
 domain_candidate = "Машинное обучение и Data Science"
 raw_note_folder = "Технический продакт-менеджмент/Машинное обучение и Data Science/07 Capture Drafts"
 source_folder = "Технический продакт-менеджмент/Машинное обучение и Data Science/_source/lectures/bmstu-data-arch"
 inventory_mode = "html_url"
-inventory_url = "https://example.com/bmstu/webinars"
+inventory_url = "https://sdo.bmstu.ru/course/view.php?id=266"
+inventory_snapshot_path = "Технический продакт-менеджмент/Машинное обучение и Data Science/_source/lectures/bmstu-data-arch/_inventory/course-266.html"
+browser_profile_dir = "Profile 9"
 watch_folders = ["/Users/sanalpernyaev/Downloads/BMSTU/Webinars"]
-include_text_patterns = ["Вебинар", "Лекция", "Lecture", "Webinar", "Запись"]
-include_url_patterns = ["webinar", "lecture", "record", "view"]
+include_text_patterns = ["Вебинар", "Лекция", "Lecture", "Webinar", "Запись", "Презентац", "Файл", "Страница", "Тема", "MTS", "МТС"]
+include_url_patterns = ["webinar", "lecture", "record", "view", "mod/", "resource", "page", "folder", "url", "assign", "course/view.php"]
 exclude_url_patterns = ["logout", "profile", "grade", "forum", "calendar"]
 integration_targets = [
   "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/00 Карта темы|домен ML]]",
