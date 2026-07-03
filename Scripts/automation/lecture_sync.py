@@ -18,10 +18,10 @@ import ssl
 import subprocess
 import tempfile
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from typing import Any
-from urllib.parse import unquote, urlencode, urljoin, urlparse
+from urllib.parse import parse_qs, unquote, urlencode, urljoin, urlparse
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
@@ -73,6 +73,18 @@ SOURCE_RETRY_ATTEMPTS = 3
 SOURCE_RETRY_SLEEP_SECONDS = 3.0
 DOWNLOAD_RETRY_ATTEMPTS = 4
 PDF_MIN_REASONABLE_BYTES = 8_192
+MOODLE_MODULE_TYPES_FOR_DOWNLOAD = {"resource", "url", "folder", "page"}
+CONTENT_TYPE_EXTENSION_HINTS = {
+    "application/pdf": "pdf",
+    "application/vnd.ms-powerpoint": "ppt",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx",
+    "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+    "application/vnd.ms-excel": "xls",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+    "text/plain": "txt",
+    "text/html": "html",
+}
 
 
 @dataclass
@@ -640,6 +652,13 @@ def is_ispring_user_portal_source(source: SourceConfig) -> bool:
     return hostname.endswith("ispringlearn.ru")
 
 
+def is_moodle_course_source(source: SourceConfig) -> bool:
+    if source.inventory_mode != "html_url" or not source.inventory_url:
+        return False
+    parsed = urlparse(source.inventory_url)
+    return parsed.path.rstrip("/").endswith("/course/view.php")
+
+
 def url_origin(url: str) -> str:
     parsed = urlparse(url)
     if not parsed.scheme or not parsed.netloc:
@@ -862,6 +881,158 @@ def collect_ispring_section_modules(payload: Any) -> list[tuple[str, dict[str, A
             continue
         walk_modules(section_title, modules)
     return results
+
+
+def normalize_moodle_section_title(title: str) -> str:
+    value = clean_whitespace(title)
+    value = re.sub(r"\s+\d{3,}$", "", value)
+    return clean_whitespace(value)
+
+
+def build_moodle_module_title(section_title: str, module_title: str) -> str:
+    section = normalize_moodle_section_title(section_title)
+    module = clean_whitespace(module_title)
+    if not section:
+        return module
+    normalized_section = normalize_casefold(section)
+    normalized_module = normalize_casefold(module)
+    if normalized_section in normalized_module:
+        return module
+    if "вебинар" in normalized_section and "вебинар" in normalized_module:
+        return module
+    return f"{section} - {module}"
+
+
+def moodle_module_type_from_ref(ref: str) -> str | None:
+    match = re.search(r"/mod/([^/]+)/view[.]php$", urlparse(ref).path.lower())
+    return match.group(1) if match else None
+
+
+def is_moodle_module_ref(ref: str) -> bool:
+    return moodle_module_type_from_ref(ref) is not None
+
+
+def moodle_item_kind(module_type: str | None, title: str) -> str:
+    normalized = normalize_casefold(title)
+    if module_type in {"mtslink", "webinar"}:
+        return "lecture"
+    if any(token in normalized for token in ("вебинар", "лекци", "семинар", "запись")):
+        return "lecture"
+    return "material"
+
+
+def inventory_dir_for_source(source: SourceConfig) -> Path:
+    if source.inventory_snapshot_path is not None:
+        return source.inventory_snapshot_path.parent
+    return source.source_folder / "_inventory"
+
+
+def persist_moodle_section_snapshot(source: SourceConfig, section_id: str, payload: str) -> None:
+    target = inventory_dir_for_source(source) / "sections" / f"section-{slugify(section_id, limit=32)}.html"
+    ensure_dir(target.parent)
+    if target.exists() and target.read_text(encoding="utf-8", errors="replace") == payload:
+        return
+    target.write_text(payload, encoding="utf-8")
+
+
+def extract_moodle_course_id(course_url: str) -> str:
+    parsed = urlparse(course_url)
+    return (parse_qs(parsed.query).get("id") or [""])[0]
+
+
+def extract_moodle_section_links(course_html: str, course_url: str) -> list[tuple[str, str, str]]:
+    course_id = extract_moodle_course_id(course_url)
+    course_origin = url_origin(course_url)
+    collector = AnchorCollector()
+    collector.feed(course_html)
+    sections: dict[str, tuple[str, str, str]] = {}
+
+    for href, text in collector.anchors:
+        resolved = urljoin(course_url, href).split("#", 1)[0]
+        parsed = urlparse(resolved)
+        if url_origin(resolved) != course_origin:
+            continue
+        if not parsed.path.rstrip("/").endswith("/course/view.php"):
+            continue
+        query = parse_qs(parsed.query)
+        if course_id and (query.get("id") or [""])[0] != course_id:
+            continue
+        section_id = (query.get("section") or [""])[0]
+        if not section_id:
+            continue
+        title = normalize_moodle_section_title(text) or f"section {section_id}"
+        sections[section_id] = (section_id, title, resolved)
+
+    def section_sort_key(entry: tuple[str, str, str]) -> tuple[int, str]:
+        section_id = entry[0]
+        return (int(section_id), section_id) if section_id.isdigit() else (9999, section_id)
+
+    return sorted(sections.values(), key=section_sort_key)
+
+
+def extract_moodle_module_links(section_html: str, section_url: str, section_title: str) -> list[LectureItem]:
+    collector = AnchorCollector()
+    collector.feed(section_html)
+    discovered_at = utc_now()
+    modules: dict[str, LectureItem] = {}
+
+    for href, text in collector.anchors:
+        resolved = urljoin(section_url, href).split("#", 1)[0]
+        module_type = moodle_module_type_from_ref(resolved)
+        if not module_type:
+            continue
+        title = build_moodle_module_title(section_title, text or guess_title_from_ref(resolved))
+        if not title:
+            continue
+        modules[resolved] = LectureItem(
+            item_id=hash_item("moodle", resolved, title),
+            title=title,
+            ref=resolved,
+            ref_kind="url",
+            lecture_date=extract_date(f"{title} {resolved}"),
+            source_url=resolved,
+            artifact_path=None,
+            discovered_at=discovered_at,
+            item_kind=moodle_item_kind(module_type, title),
+            content_type=module_type,
+        )
+    return sorted(modules.values(), key=lambda item: (item.lecture_date or "9999-99-99", item.title.lower()))
+
+
+def discover_from_moodle_course(source: SourceConfig) -> list[LectureItem]:
+    if not source.inventory_url:
+        return []
+
+    course_url = source.inventory_url
+    course_html = read_remote_text(course_url, source)
+    include_text = compile_patterns(source.include_text_patterns)
+    include_url = compile_patterns(source.include_url_patterns)
+    exclude_text = compile_patterns(source.exclude_text_patterns)
+    exclude_url = compile_patterns(source.exclude_url_patterns)
+
+    section_payloads: list[tuple[str, str, str, str]] = [("0", source.course, course_url, course_html)]
+    for section_id, section_title, section_url in extract_moodle_section_links(course_html, course_url):
+        try:
+            section_html = read_remote_text(section_url, source, persist_snapshot=False)
+        except Exception:
+            continue
+        persist_moodle_section_snapshot(source, section_id, section_html)
+        section_payloads.append((section_id, section_title, section_url, section_html))
+
+    items: list[LectureItem] = []
+    for _, section_title, section_url, section_html in section_payloads:
+        for item in extract_moodle_module_links(section_html, section_url, section_title):
+            title_for_filters = clean_whitespace(f"{section_title} {item.title} {item.content_type or ''}")
+            if not matches_item(title_for_filters, item.ref, include_text, include_url, exclude_text, exclude_url):
+                continue
+            items.append(
+                replace(
+                    item,
+                    item_id=hash_item(source.source_id, item.ref, item.title),
+                    source_url=item.source_url or section_url,
+                )
+            )
+    return dedupe_lecture_items(items)
 
 
 def is_probable_html_ref(ref: str) -> bool:
@@ -1331,6 +1502,8 @@ def discover_items(source: SourceConfig) -> list[LectureItem]:
             return []
         if is_ispring_user_portal_source(source):
             return discover_from_ispring_user_portal(source)
+        if is_moodle_course_source(source):
+            return discover_from_moodle_course(source)
         html_text = read_remote_text(source.inventory_url, source)
         return discover_from_html(source, html_text, source.inventory_url)
     if mode == "local_html":
@@ -1387,8 +1560,17 @@ def find_candidate_artifact(source: SourceConfig, item: LectureItem) -> Path | N
     if item.artifact_path and item.artifact_path.exists():
         return item.artifact_path.resolve()
 
-    if item.ref_kind == "url" and source.download_remote and is_downloadable_url(item.ref):
-        return download_remote_artifact(source, item)
+    if item.ref_kind == "url" and source.download_remote:
+        if is_downloadable_url(item.ref):
+            return download_remote_artifact(source, item)
+        try:
+            resolved = resolve_remote_artifact_ref(source, item)
+        except Exception:
+            resolved = None
+        if resolved is not None:
+            resolved_ref, content_type_hint = resolved
+            download_item = replace(item, ref=resolved_ref, content_type=content_type_hint or item.content_type)
+            return download_remote_artifact(source, download_item)
 
     if not source.watch_folders:
         return None
@@ -1426,27 +1608,77 @@ def is_downloadable_url(url: str) -> bool:
     return suffix in SUPPORTED_FILE_EXTENSIONS
 
 
+def content_type_extension_hint(content_type: str) -> str | None:
+    normalized = content_type.split(";", 1)[0].strip().lower()
+    if not normalized:
+        return None
+    return CONTENT_TYPE_EXTENSION_HINTS.get(normalized)
+
+
+def is_probable_download_response(url: str, content_type: str, content_disposition: str) -> bool:
+    if is_downloadable_url(url):
+        return True
+    if "filename=" in content_disposition.lower():
+        return True
+    hint = content_type_extension_hint(content_type)
+    return bool(hint and hint != "html")
+
+
+def extract_downloadable_link_from_html(payload: str, base_url: str) -> str | None:
+    links = extract_links_from_html(payload, base_url)
+    candidates: list[str] = []
+    for ref, _ in links:
+        parsed_path = urlparse(ref).path.lower()
+        if is_downloadable_url(ref) or "/pluginfile.php/" in parsed_path:
+            candidates.append(ref)
+    return candidates[0] if candidates else None
+
+
+def resolve_remote_artifact_ref(source: SourceConfig, item: LectureItem) -> tuple[str, str | None] | None:
+    module_type = item.content_type or moodle_module_type_from_ref(item.ref)
+    if not is_moodle_module_ref(item.ref) or module_type not in MOODLE_MODULE_TYPES_FOR_DOWNLOAD:
+        return None
+
+    request = Request(item.ref, headers=build_request_headers(source, item.ref))
+    with urlopen_with_retries(request, timeout=45) as response:
+        final_url = response.geturl()
+        content_type = response.headers.get("Content-Type", "")
+        content_disposition = response.headers.get("Content-Disposition", "")
+        hint = content_type_extension_hint(content_type)
+        if is_probable_download_response(final_url, content_type, content_disposition):
+            return (final_url, hint)
+
+        charset = response.headers.get_content_charset() or "utf-8"
+        payload = response.read(MAX_REGEX_URL_SCAN_CHARS).decode(charset, errors="replace")
+        nested_download = extract_downloadable_link_from_html(payload, final_url)
+        if nested_download:
+            nested_hint = Path(urlparse(nested_download).path).suffix.lower().lstrip(".") or hint
+            return (nested_download, nested_hint)
+    return None
+
+
 def remote_filename_for_item(item: LectureItem) -> str:
     raw_name = unquote(Path(urlparse(item.ref).path).name)
-    suffix = Path(raw_name).suffix.lower()
+    raw_suffix = Path(raw_name).suffix.lower()
+    suffix = raw_suffix if raw_suffix in SUPPORTED_FILE_EXTENSIONS else ""
     if not suffix:
         suffix_map = {
             "pdf": ".pdf",
-            "docx": ".docx",
             "doc": ".doc",
+            "docx": ".docx",
             "xls": ".xls",
             "xlsx": ".xlsx",
-            "doc": ".docx",
-            "docx": ".docx",
             "ppt": ".ppt",
             "pptm": ".pptm",
             "pptx": ".pptx",
+            "resource": ".bin",
             "presentation": ".html",
             "link": ".html",
         }
         suffix = suffix_map.get((item.content_type or "").lower(), ".bin")
 
-    stem_source = Path(raw_name).stem or item.title or "artifact"
+    stem_source = Path(raw_name).stem if raw_suffix in SUPPORTED_FILE_EXTENSIONS else item.title
+    stem_source = stem_source or item.title or "artifact"
     stem = slugify(stem_source, limit=96)
     return f"{stem}{suffix}"
 
