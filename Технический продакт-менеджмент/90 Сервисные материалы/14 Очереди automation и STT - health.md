@@ -12,11 +12,11 @@ tags:
 # 14 Очереди automation и STT - health
 
 > [!summary]
-> Снимок очередей и launchd на `2026-07-04T20:17:37+03:00`.
+> Снимок очередей и launchd на `2026-07-04T20:27:45+03:00`.
 
 | queue | launchd | degraded | inbox | processing | failed | done |
 | --- | --- | --- | --- | --- | --- | --- |
-| codex-automation-queue | running | yes | 0 | 0 | 75 | 25 |
+| codex-automation-queue | running | yes | 43 | 1 | 75 | 25 |
 | local-stt | running | no | 0 | 0 | 0 | 4 |
 | personal-autopilot | running | no | 0 | 0 | 0 | 0 |
 | telegram-control-plane | running | no | 0 | 0 | 0 | 0 |

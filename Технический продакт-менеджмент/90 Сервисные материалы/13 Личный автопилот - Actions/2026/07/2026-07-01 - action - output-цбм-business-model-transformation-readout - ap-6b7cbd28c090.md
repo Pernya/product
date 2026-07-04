@@ -23,7 +23,7 @@ route_id: product-analytics-output-factory
 task_type: business-model readout
 workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md
 task_id: ap-6b7cbd28c090
-updated_at: '2026-07-04T20:17:26+03:00'
+updated_at: '2026-07-04T20:27:40+03:00'
 date_created: '2026-07-01'
 tags:
 - technical-product-management

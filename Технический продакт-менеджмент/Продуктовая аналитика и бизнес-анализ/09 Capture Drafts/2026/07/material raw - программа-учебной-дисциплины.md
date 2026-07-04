@@ -1,5 +1,5 @@
 ---
-title: "Материал - Управление портфелем проектов - Программа учебной дисциплины - raw capture"
+title: "Материал - UX/UI аналитика цифровых продуктов - Программа учебной дисциплины - raw capture"
 kind: "capture"
 domain: "cross-domain"
 status: "raw"
@@ -8,15 +8,15 @@ capture_source: "lecture-sync"
 capture_type: "material"
 capture_stage: "raw"
 platform: "moodle-hse"
-course: "Управление портфелем проектов"
+course: "UX/UI аналитика цифровых продуктов"
 lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
-source_item_id: "hse-project-portfolio-management-c1e6c241d00ebe"
-source_url: "https://hse.ispringlearn.ru/content/info/358309/from/358126"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-project-portfolio-management/2026/07/программа-учебной-дисциплины/index.html"
+source_item_id: "hse-ux-ui-analytics-e6cda9f49e7b0a"
+source_url: "https://hse.ispringlearn.ru/content/info/411444/from/358126"
+artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics/2026/07/программа-учебной-дисциплины/index.html"
 transcript_status: "html_empty"
 integration_targets:
-  - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Управление портфелем проектов/00 Навигация/77 ВШЭ - Управление портфелем проектов|77 ВШЭ - портфель]]"
+  - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/UX-UI аналитика цифровых продуктов/00 Навигация/78 ВШЭ - UX-UI аналитика цифровых продуктов|78 ВШЭ - UX/UI аналитика]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]"
 tags:
   - "technical-product-management"
@@ -25,22 +25,22 @@ tags:
   - "hse"
   - "product-analytics"
   - "moodle"
-  - "portfolio-management"
+  - "ux-ui-analytics"
 ---
 
 # Контекст
-- курс: Управление портфелем проектов
+- курс: UX/UI аналитика цифровых продуктов
 - платформа: moodle-hse
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
-- source item: `hse-project-portfolio-management-c1e6c241d00ebe`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/b7524652-a351-11f0-a7f0-b226ff806cc8/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVNRb1hWLVBVSG1zLVRCTXZYIiwiY2kiOiJiNzUyNDY1Mi1hMzUxLTExZjAtYTdmMC1iMjI2ZmY4MDZjYzgiLCJhbSI6MSwiZXQiOjE3ODM3OTA1MTF9.EorQrAfR0_plC_7sDeNqZyZOPc_hWB37EM8mKhm1F6A/index.html
+- source item: `hse-ux-ui-analytics-e6cda9f49e7b0a`
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/93eaa0c4-b3db-11f0-bafb-b297118e1110/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXVwUUVnLXdBSlNoLUU0YUdjIiwiY2kiOiI5M2VhYTBjNC1iM2RiLTExZjAtYmFmYi1iMjk3MTE4ZTExMTAiLCJhbSI6MSwiZXQiOjE3ODM3OTA1NTR9.HQLqr2E6xcP87P_-fW9xZJybN7eh74m_sWTd5isqmYE/index.html
 - content type: longread
 - lecture date: -
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-project-portfolio-management/2026/07/программа-учебной-дисциплины/index.html
+- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics/2026/07/программа-учебной-дисциплины/index.html
 
 # Интеграция в vault
-- [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Управление портфелем проектов/00 Навигация/77 ВШЭ - Управление портфелем проектов|77 ВШЭ - портфель]]
+- [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/UX-UI аналитика цифровых продуктов/00 Навигация/78 ВШЭ - UX-UI аналитика цифровых продуктов|78 ВШЭ - UX/UI аналитика]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]
 
 # Raw Text

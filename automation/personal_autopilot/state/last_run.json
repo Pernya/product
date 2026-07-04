@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-04T20:17:37+03:00",
+  "generated_at": "2026-07-04T20:27:45+03:00",
   "dry_run": false,
   "phase": "evening",
   "selected_tasks": [
@@ -42,7 +42,7 @@
     "response": {
       "ok": true,
       "result": {
-        "message_id": 27,
+        "message_id": 28,
         "from": {
           "id": 8794872951,
           "is_bot": true,
@@ -55,7 +55,7 @@
           "username": "wsecapsom",
           "type": "private"
         },
-        "date": 1783185448,
+        "date": 1783186061,
         "text": "Вечерний closeout\n\nMandatory 3:\n- ap-44920703a85e: Output: Product analytics — metric charter по текущему HSE assignment\n  start: Открыть 75.P1 и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.\n- ap-0afba8bb76f1: Output: МУЦП / Avito — product decision memo\n  start: Открыть 81.P3 и сформулировать Avito problem statement без готового решения внутри формулировки.\n- ap-6b7cbd28c090: Output: ЦБМ — business-model transformation readout\n  start: Открыть 67 и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.\n\nReview suppressed:\n- Review: 04 Python-библиотеки для анализа данных и ML\n- Review: 06 Подготовка выборки и качество данных\n- Review: 70 Цифровые бизнес-модели и платформенная стратегия\n\nКоманды:\n/start <task-id>\n/done <task-id>\n/block <task-id>\n/snooze <task-id>\n/drop <task-id>",
         "entities": [
           {
