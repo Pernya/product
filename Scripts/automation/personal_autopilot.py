@@ -66,6 +66,8 @@ RUN_SUMMARY_PATH = STATE_ROOT / "last_run.json"
 CALENDAR_ICS_PATH = CALENDAR_OUTBOX / "personal_autopilot.ics"
 COMMAND_LOG_PATH = LOG_ROOT / "telegram_commands.jsonl"
 TELEGRAM_UPDATES_STATE_PATH = STATE_ROOT / "telegram_updates_state.json"
+REVIEW_SESSIONS_ROOT = SERVICE_ROOT / "18 Telegram review sessions"
+REVIEW_SESSIONS_STATE_PATH = STATE_ROOT / "review_sessions.json"
 
 AUTOPILOT_START = "<!-- autopilot:start -->"
 AUTOPILOT_END = "<!-- autopilot:end -->"
@@ -174,7 +176,7 @@ def utc_timestamp(dt: datetime) -> str:
 
 
 def ensure_runtime_dirs() -> None:
-    for path in (RUNTIME_ROOT, STATE_ROOT, LOG_ROOT, OUTBOX_ROOT, TELEGRAM_OUTBOX, CALENDAR_OUTBOX, HEALTH_ROOT, ACTIONS_ROOT):
+    for path in (RUNTIME_ROOT, STATE_ROOT, LOG_ROOT, OUTBOX_ROOT, TELEGRAM_OUTBOX, CALENDAR_OUTBOX, HEALTH_ROOT, ACTIONS_ROOT, REVIEW_SESSIONS_ROOT):
         path.mkdir(parents=True, exist_ok=True)
 
 
@@ -1650,23 +1652,31 @@ def collect_queue_health() -> list[QueueHealth]:
     return health
 
 
-def send_telegram_message(env: dict[str, str], text: str, phase: str, dry_run: bool) -> dict[str, Any]:
+def send_telegram_message(env: dict[str, str], text: str, phase: str, dry_run: bool, reply_markup: dict[str, Any] | None = None) -> dict[str, Any]:
     TELEGRAM_OUTBOX.mkdir(parents=True, exist_ok=True)
     outbox_path = TELEGRAM_OUTBOX / f"{now_local().strftime('%Y-%m-%d')}-{phase}.md"
     write_text_atomic(outbox_path, text.rstrip() + "\n")
+    markup_path = TELEGRAM_OUTBOX / f"{now_local().strftime('%Y-%m-%d')}-{phase}.reply_markup.json"
+    if reply_markup:
+        write_json(markup_path, reply_markup)
     token = env.get("TELEGRAM_BOT_TOKEN", "")
     chat_id = env.get("AUTOPILOT_TELEGRAM_CHAT_ID") or env.get("TELEGRAM_ALLOWED_USER_ID", "")
     if not token or not chat_id:
         return {"status": "degraded", "reason": "missing-telegram-config", "outbox": str(outbox_path)}
     if dry_run:
-        return {"status": "dry-run", "outbox": str(outbox_path), "chat_id": chat_id}
+        return {"status": "dry-run", "outbox": str(outbox_path), "reply_markup": str(markup_path) if reply_markup else "", "chat_id": chat_id}
     if control_plane_send_message is not None:
-        result = control_plane_send_message(env, text, topic_name="Autopilot", dry_run=dry_run)
+        result = control_plane_send_message(env, text, topic_name="Autopilot", dry_run=dry_run, reply_markup=reply_markup)
         result["outbox"] = str(outbox_path)
+        if reply_markup:
+            result["reply_markup"] = str(markup_path)
         return result
+    payload = {"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"}
+    if reply_markup:
+        payload["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
     response = requests.post(
         f"https://api.telegram.org/bot{token}/sendMessage",
-        data={"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"},
+        data=payload,
         timeout=30,
     )
     payload = response.json() if response.headers.get("content-type", "").startswith("application/json") else {"ok": False, "status_code": response.status_code}
@@ -1683,9 +1693,50 @@ def dispatch_phase(current: datetime) -> str:
     return "evening"
 
 
+def telegram_button(text: str, callback_data: str) -> dict[str, str]:
+    return {"text": text, "callback_data": callback_data[:64]}
+
+
+def build_telegram_reply_markup(tasks: list[Candidate], suppressed: list[Candidate]) -> dict[str, Any]:
+    rows: list[list[dict[str, str]]] = []
+    for idx, task in enumerate(tasks[:3], 1):
+        rows.append(
+            [
+                telegram_button(f"{idx} Start", f"ap:start:{task.task_id}"),
+                telegram_button("Draft", f"ap:open:{task.task_id}"),
+                telegram_button("Done", f"ap:done:{task.task_id}"),
+            ]
+        )
+        rows.append(
+            [
+                telegram_button("Snooze", f"ap:snooze:{task.task_id}"),
+                telegram_button("Block", f"ap:block:{task.task_id}"),
+            ]
+        )
+    review_scope = "due" if suppressed else "pa"
+    rows.append(
+        [
+            telegram_button("Review 5", f"rv:start:{review_scope}:5"),
+            telegram_button("Review 10", f"rv:start:{review_scope}:10"),
+            telegram_button("Leadership 5", "rv:start:leadership:5"),
+        ]
+    )
+    rows.append([telegram_button("Review settings", "rv:settings")])
+    return {"inline_keyboard": rows}
+
+
 def build_telegram_text(tasks: list[Candidate], stale: list[Candidate], suppressed: list[Candidate], phase: str) -> str:
     phase_title = {"morning": "Утренний запуск", "midday": "Полуденная эскалация", "evening": "Вечерний closeout"}.get(phase, phase)
-    lines = [phase_title, "", "Mandatory 3:"]
+    lines = [
+        phase_title,
+        "",
+        "Что это значит:",
+        "- Mandatory 3 — не список для чтения, а 3 результата, которые автопилот считает важнее повторения.",
+        "- Review suppressed — повторение временно отложено, чтобы не вытеснить практический output.",
+        "- Кнопки ниже делают то же, что команды, но без ручного ввода task-id.",
+        "",
+        "Mandatory 3:",
+    ]
     for task in tasks:
         lines.append(f"- {task.task_id}: {task.title}")
         lines.append(f"  start: {task.next_action}")
@@ -1731,7 +1782,8 @@ def maybe_dispatch_telegram(env: dict[str, str], tasks: list[Candidate], stale: 
     if sent_for_phase == signature and not force_dispatch:
         return {"status": "skipped", "reason": "already-sent", "phase": phase}
     text = build_telegram_text(tasks, stale, suppressed, phase)
-    result = send_telegram_message(env, text, phase, dry_run)
+    reply_markup = build_telegram_reply_markup(tasks, suppressed)
+    result = send_telegram_message(env, text, phase, dry_run, reply_markup=reply_markup)
     if result.get("status") in {"sent", "dry-run"}:
         state.setdefault(today, {})[phase] = signature
         write_json(DISPATCH_STATE_PATH, state)
@@ -1822,6 +1874,167 @@ def poll_telegram_commands(env: dict[str, str], dry_run: bool) -> list[dict[str,
             results.append({"status": "failed", "command": text, "error": str(exc)})
     write_json(TELEGRAM_UPDATES_STATE_PATH, {"offset": max_update, "updated_at": iso_now()})
     return results
+
+
+def flashcard_deck_paths(scope: str) -> list[Path]:
+    scope = scope.lower().strip()
+    if scope == "leadership":
+        roots = [TPM_ROOT / "10 Учебные дисциплины UCP" / "Лидерство в корпоративной среде", PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / "Лидерство в корпоративной среде"]
+    elif scope == "pa":
+        roots = [PRODUCT_ANALYTICS_ROOT]
+    else:
+        roots = [TPM_ROOT]
+    paths: list[Path] = []
+    for root in roots:
+        if root.exists():
+            paths.extend(path for path in root.rglob("95 Термины*.md") if path.is_file())
+    return sorted(set(paths))
+
+
+def parse_flashcard_cards(path: Path) -> list[dict[str, str]]:
+    cards: list[dict[str, str]] = []
+    text = read_text(path)
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("|") or line.startswith("#") or "::" not in line:
+            continue
+        term, answer = line.split("::", 1)
+        term = term.strip()
+        answer = answer.strip()
+        if not term or not answer:
+            continue
+        cards.append(
+            {
+                "term": term,
+                "answer": answer,
+                "source": str(path),
+                "source_link": vault_wikilink(path, path.stem),
+            }
+        )
+    return cards
+
+
+def select_flashcards_for_review(scope: str, limit: int) -> list[dict[str, str]]:
+    cards: list[dict[str, str]] = []
+    for path in flashcard_deck_paths(scope):
+        cards.extend(parse_flashcard_cards(path))
+    today = now_local().strftime("%Y-%m-%d")
+    cards.sort(key=lambda card: hashlib.sha1(f"{today}|{scope}|{card['source']}|{card['term']}".encode("utf-8")).hexdigest())
+    return cards[: max(1, min(limit, 20))]
+
+
+def render_review_session_note(session_id: str, scope: str, cards: list[dict[str, str]]) -> str:
+    frontmatter = {
+        "title": f"Telegram review session - {scope} - {now_local().strftime('%Y-%m-%d')}",
+        "kind": "review-session",
+        "status": "active",
+        "origin": "telegram-button",
+        "scope": scope,
+        "session_id": session_id,
+        "cards_total": len(cards),
+        "created_at": iso_now(),
+        "tags": ["technical-product-management", "telegram", "review", "flashcards"],
+    }
+    lines = [
+        f"# Telegram review session - {scope}",
+        "",
+        "> [!summary]",
+        "> Сессия создана кнопкой Telegram. Отвечать надо по памяти; ответы ниже нужны только для проверки после попытки.",
+        "",
+        "## Questions",
+    ]
+    for idx, card in enumerate(cards, 1):
+        lines.append(f"- [ ] {idx}. {card['term']} — ответить без подсказки.")
+    lines.extend(["", "## Answers"])
+    for idx, card in enumerate(cards, 1):
+        lines.append(f"- **{idx}. {card['term']}**: {card['answer']}")
+        lines.append(f"  source: {card['source_link']}")
+    lines.extend(
+        [
+            "",
+            "## Closeout",
+            "- [ ] Все ответы проговорены вслух.",
+            "- [ ] Ошибки выписаны как confusion pairs или missed questions.",
+            "- [ ] Один weak term связан с practice/output note.",
+            "",
+        ]
+    )
+    return dump_frontmatter(frontmatter) + "\n".join(lines)
+
+
+def create_review_session(scope: str, limit: int) -> dict[str, Any]:
+    cards = select_flashcards_for_review(scope, limit)
+    if not cards:
+        return {"status": "empty", "reply_text": f"Нет карточек для review scope `{scope}`."}
+    seed = f"{now_local().strftime('%Y-%m-%d')}|{scope}|{limit}|" + "|".join(card["term"] for card in cards)
+    session_id = "rv-" + hashlib.sha1(seed.encode("utf-8")).hexdigest()[:10]
+    path = REVIEW_SESSIONS_ROOT / now_local().strftime("%Y") / now_local().strftime("%m") / f"{now_local().strftime('%Y-%m-%d')} - review - {scope} - {session_id}.md"
+    if not path.exists():
+        write_text_atomic(path, render_review_session_note(session_id, scope, cards))
+    state = load_json(REVIEW_SESSIONS_STATE_PATH, {})
+    if not isinstance(state, dict):
+        state = {}
+    state[session_id] = {"scope": scope, "limit": limit, "note_path": str(path), "updated_at": iso_now()}
+    write_json(REVIEW_SESSIONS_STATE_PATH, state)
+    question_lines = [f"{idx}. {card['term']}" for idx, card in enumerate(cards, 1)]
+    reply_text = "\n".join(
+        [
+            f"Review session `{session_id}`",
+            f"scope: `{scope}`, cards: `{len(cards)}`",
+            f"note: {path}",
+            "",
+            "Ответь по памяти:",
+            *question_lines,
+            "",
+            "После попытки открой note и проверь Answers.",
+        ]
+    )
+    return {"status": "review-session", "session_id": session_id, "note_path": str(path), "cards_total": len(cards), "reply_text": reply_text}
+
+
+def review_settings_reply() -> str:
+    return "\n".join(
+        [
+            "Review settings v1:",
+            "- `Review 5` берёт короткую сессию по вытесненным/due материалам.",
+            "- `Review 10` даёт более длинный проход.",
+            "- `Leadership 5` форсирует карточки лидерства.",
+            "- Source of truth: Obsidian flashcard notes `95 Термины*.md`.",
+            "- Результат каждой кнопки создаёт `kind: review-session` note.",
+            "",
+            "Следующий слой можно добавить: Again/Good/Easy buttons и интервалы прямо в frontmatter.",
+        ]
+    )
+
+
+def handle_callback(raw: str) -> dict[str, Any]:
+    ensure_runtime_dirs()
+    data = raw.strip()
+    if data.startswith("/callback "):
+        data = data.split(" ", 1)[1].strip()
+    parts = data.split(":")
+    if len(parts) >= 3 and parts[0] == "ap":
+        verb = parts[1]
+        task_id = parts[2]
+        if verb in {"start", "done", "block", "snooze", "drop"}:
+            result = handle_command(f"/{verb} {task_id}")
+            result["reply_text"] = f"{task_id} -> {result['status']}"
+            return result
+        if verb == "open":
+            registry = load_registry()
+            payload = registry.get("actions", {}).get(task_id, {})
+            note_path = str(payload.get("note_path", "")).strip()
+            workbench_path = str(payload.get("workbench_note_path", "")).strip()
+            reply_text = "\n".join([f"{task_id}", f"action: {note_path or '-'}", f"draft: {workbench_path or '-'}"])
+            return {"status": "opened", "task_id": task_id, "note_path": note_path, "workbench_note_path": workbench_path, "reply_text": reply_text}
+    if len(parts) >= 2 and parts[0] == "rv":
+        if parts[1] == "settings":
+            return {"status": "review-settings", "reply_text": review_settings_reply()}
+        if len(parts) == 4 and parts[1] == "start":
+            scope = parts[2]
+            limit = safe_int(parts[3], 5)
+            return create_review_session(scope, limit)
+    raise ValueError(f"Unsupported callback data: {raw}")
 
 
 def load_telegram_signal_candidates() -> list[Candidate]:

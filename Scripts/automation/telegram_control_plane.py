@@ -417,7 +417,7 @@ def topic_thread_id(topic_name: str) -> int:
     return safe_int(payload.get("message_thread_id"), 0)
 
 
-def bot_send_message(env: dict[str, str], text: str, topic_name: str = "Autopilot", dry_run: bool = False) -> dict[str, Any]:
+def bot_send_message(env: dict[str, str], text: str, topic_name: str = "Autopilot", dry_run: bool = False, reply_markup: dict[str, Any] | None = None) -> dict[str, Any]:
     surface = inspect_write_surface(env)
     chat_id = surface.get("chat_id") or preferred_write_chat_id(env)
     if not env.get("TELEGRAM_BOT_TOKEN", "").strip() or not chat_id:
@@ -427,6 +427,8 @@ def bot_send_message(env: dict[str, str], text: str, topic_name: str = "Autopilo
         "text": text,
         "disable_web_page_preview": "true",
     }
+    if reply_markup:
+        payload["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
     if surface.get("status") == "ready" and surface.get("chat_type") == "supergroup":
         thread_id = topic_thread_id(topic_name)
         if thread_id <= 0:
