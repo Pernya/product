@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T01:31:42+03:00",
+  "generated_at": "2026-07-05T02:21:58+03:00",
   "dry_run": false,
   "phase": "evening",
   "selected_tasks": [
@@ -66,9 +66,11 @@
   },
   "output_workbench_index": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/00 Output Workbench - active drafts.md",
   "calendar": {
-    "status": "calendar",
+    "status": "ics-fallback",
     "ics_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/calendar/personal_autopilot.ics",
-    "messages": []
+    "messages": [
+      "989:1030: execution error: Получена ошибка от «Calendar»: Failed to save event [[Autopilot] Output: Product analytics — metric charter по текущему HSE assignment], with error [{\n    NSLocalizedDescription = \"\\U0414\\U0430\\U0442\\U0430 \\U043d\\U0430\\U0447\\U0430\\U043b\\U0430 \\U0434\\U043e\\U043b\\U0436\\U043d\\U0430 \\U0431\\U044b\\U0442\\U044c \\U0440\\U0430\\U043d\\U044c\\U0448\\U0435 \\U0434\\U0430\\U0442\\U044b \\U043e\\U043a\\U043e\\U043d\\U0447\\U0430\\U043d\\U0438\\U044f.\";\n}] (-10025)"
+    ]
   },
   "service_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации.md",
   "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-05.md",
