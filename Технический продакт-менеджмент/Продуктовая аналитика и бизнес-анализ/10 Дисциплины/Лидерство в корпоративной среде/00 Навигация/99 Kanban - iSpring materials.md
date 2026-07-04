@@ -3,7 +3,7 @@ title: "Kanban iSpring materials - Лидерство в корпоративн�
 kind: "kanban"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T18:01:47Z"
+generated_at: "2026-07-04T17:49:14Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "Лидерство в корпоративной среде"
 source_count: 63

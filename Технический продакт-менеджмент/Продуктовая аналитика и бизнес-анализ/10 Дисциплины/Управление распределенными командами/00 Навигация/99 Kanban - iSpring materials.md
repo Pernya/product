@@ -3,7 +3,7 @@ title: "Kanban iSpring materials - Управление распределенн
 kind: "kanban"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T18:01:48Z"
+generated_at: "2026-07-04T17:44:57Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "Управление распределенными командами"
 source_count: 42

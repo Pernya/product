@@ -3,7 +3,7 @@ title: "Карточки iSpring материалов - Модели управ�
 kind: "flashcards"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T18:01:47Z"
+generated_at: "2026-07-04T17:46:33Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "Модели управления цифровым продуктом"
 source_count: 20

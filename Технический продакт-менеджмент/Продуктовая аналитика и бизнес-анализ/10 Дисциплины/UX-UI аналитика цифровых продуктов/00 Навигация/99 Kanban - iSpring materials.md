@@ -3,7 +3,7 @@ title: "Kanban iSpring materials - UX-UI аналитика цифровых п�
 kind: "kanban"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T18:01:46Z"
+generated_at: "2026-07-04T17:41:58Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "UX-UI аналитика цифровых продуктов"
 source_count: 26

@@ -3,7 +3,7 @@ title: "Карточки iSpring материалов - Цифровые биз�
 kind: "flashcards"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T18:01:48Z"
+generated_at: "2026-07-02T08:25:29Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "Цифровые бизнес-модели"
 source_count: 5

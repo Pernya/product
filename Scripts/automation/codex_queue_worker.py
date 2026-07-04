@@ -690,9 +690,14 @@ def process_task_file(path: Path) -> None:
         return
 
     existing_state = load_state(task)
-    if existing_state and existing_state.get("status") in {"done", "failed"}:
-        archive_duplicate(path, task, str(existing_state.get("status")))
+    if existing_state and existing_state.get("status") == "done":
+        archive_duplicate(path, task, "done")
         return
+    if existing_state and existing_state.get("status") == "failed" and not is_lecture_sync_task(task):
+        archive_duplicate(path, task, "failed")
+        return
+    if existing_state and existing_state.get("status") == "failed" and is_lecture_sync_task(task):
+        logging.info("Retrying failed lecture-sync task %s via local normalizer.", task.task_id)
 
     if not acquire_lock(task):
         logging.info("Task %s is already locked; skipping.", task.task_id)

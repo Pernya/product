@@ -3,7 +3,7 @@ title: "Карточки iSpring материалов - Техноброкер"
 kind: "flashcards"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T18:01:48Z"
+generated_at: "2026-07-02T08:26:52Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "Техноброкер"
 source_count: 34

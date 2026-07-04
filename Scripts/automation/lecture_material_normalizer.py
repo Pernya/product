@@ -399,7 +399,7 @@ def unique_by_fingerprint(materials: list[RawMaterial]) -> tuple[list[RawMateria
     return unique, duplicates
 
 
-def render_frontmatter(title: str, kind: str, discipline: str, source_count: int) -> str:
+def render_frontmatter(title: str, kind: str, discipline: str, source_count: int, generated_at: str) -> str:
     return "\n".join(
         [
             "---",
@@ -407,7 +407,7 @@ def render_frontmatter(title: str, kind: str, discipline: str, source_count: int
             f'kind: "{kind}"',
             'status: "draft"',
             'generated_by: "lecture_material_normalizer.py"',
-            f'generated_at: "{utc_now()}"',
+            f'generated_at: "{generated_at}"',
             f'domain: "Продуктовая аналитика и бизнес-анализ"',
             f'course: "{discipline}"',
             f"source_count: {source_count}",
@@ -439,11 +439,11 @@ def kanban_note_path(discipline: str) -> Path:
     return DISCIPLINE_ROOT / discipline / "00 Навигация" / "99 Kanban - iSpring materials.md"
 
 
-def render_concept_note(discipline: str, materials: list[RawMaterial], duplicates: dict[str, list[RawMaterial]]) -> str:
+def render_concept_note(discipline: str, materials: list[RawMaterial], duplicates: dict[str, list[RawMaterial]], generated_at: str) -> str:
     unique = materials
     keywords = keyword_counter(unique)
     lines = [
-        render_frontmatter(f"Авторазбор iSpring материалов - {discipline}", "concept-synthesis", discipline, len(unique)),
+        render_frontmatter(f"Авторазбор iSpring материалов - {discipline}", "concept-synthesis", discipline, len(unique), generated_at),
         GENERATED_MARKER,
         "",
         f"# Авторазбор iSpring материалов - {discipline}",
@@ -501,7 +501,7 @@ def render_concept_note(discipline: str, materials: list[RawMaterial], duplicate
     return "\n".join(lines)
 
 
-def render_practice_note(discipline: str, materials: list[RawMaterial]) -> str:
+def render_practice_note(discipline: str, materials: list[RawMaterial], generated_at: str) -> str:
     extracted_tasks: list[str] = []
     for material in materials:
         for task in extract_tasks(material.raw_text, limit=6):
@@ -515,7 +515,7 @@ def render_practice_note(discipline: str, materials: list[RawMaterial]) -> str:
                 )
 
     lines = [
-        render_frontmatter(f"Автопрактика iSpring материалов - {discipline}", "practice-bank", discipline, len(materials)),
+        render_frontmatter(f"Автопрактика iSpring материалов - {discipline}", "practice-bank", discipline, len(materials), generated_at),
         GENERATED_MARKER,
         "",
         f"# Автопрактика iSpring материалов - {discipline}",
@@ -545,7 +545,7 @@ def render_practice_note(discipline: str, materials: list[RawMaterial]) -> str:
     return "\n".join(lines)
 
 
-def render_cards_note(discipline: str, materials: list[RawMaterial]) -> str:
+def render_cards_note(discipline: str, materials: list[RawMaterial], generated_at: str) -> str:
     cards: list[str] = []
     seen: set[str] = set()
     for material in materials:
@@ -571,7 +571,7 @@ def render_cards_note(discipline: str, materials: list[RawMaterial]) -> str:
             break
 
     lines = [
-        render_frontmatter(f"Карточки iSpring материалов - {discipline}", "flashcards", discipline, len(materials)),
+        render_frontmatter(f"Карточки iSpring материалов - {discipline}", "flashcards", discipline, len(materials), generated_at),
         GENERATED_MARKER,
         "",
         f"# Карточки iSpring материалов - {discipline}",
@@ -586,7 +586,7 @@ def render_cards_note(discipline: str, materials: list[RawMaterial]) -> str:
     return "\n".join(lines)
 
 
-def render_kanban_note(discipline: str, all_materials: list[RawMaterial], unique: list[RawMaterial], duplicates: dict[str, list[RawMaterial]]) -> str:
+def render_kanban_note(discipline: str, all_materials: list[RawMaterial], unique: list[RawMaterial], duplicates: dict[str, list[RawMaterial]], generated_at: str) -> str:
     with_text = [m for m in all_materials if m.raw_text]
     no_text = [m for m in all_materials if not m.raw_text]
     ocr = [m for m in all_materials if "ocr" in (m.status or "").lower()]
@@ -597,7 +597,7 @@ def render_kanban_note(discipline: str, all_materials: list[RawMaterial], unique
         or (m.status or "").lower() == "metadata_only"
     ]
     lines = [
-        render_frontmatter(f"Kanban iSpring materials - {discipline}", "kanban", discipline, len(all_materials)),
+        render_frontmatter(f"Kanban iSpring materials - {discipline}", "kanban", discipline, len(all_materials), generated_at),
         GENERATED_MARKER,
         "",
         f"# Kanban - iSpring materials - {discipline}",
@@ -664,11 +664,13 @@ def normalize_courses(materials: list[RawMaterial], dry_run: bool = False) -> di
         ensure_course_dirs(discipline)
         text_materials = [material for material in course_materials if material.raw_text]
         unique, duplicates = unique_by_fingerprint(text_materials)
+        max_mtime = max((material.path.stat().st_mtime for material in course_materials), default=0)
+        generated_at = datetime.fromtimestamp(max_mtime, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if max_mtime else utc_now()
         outputs = {
-            "concept": (concept_note_path(discipline), render_concept_note(discipline, unique, duplicates)),
-            "practice": (practice_note_path(discipline), render_practice_note(discipline, unique)),
-            "cards": (cards_note_path(discipline), render_cards_note(discipline, unique)),
-            "kanban": (kanban_note_path(discipline), render_kanban_note(discipline, course_materials, unique, duplicates)),
+            "concept": (concept_note_path(discipline), render_concept_note(discipline, unique, duplicates, generated_at)),
+            "practice": (practice_note_path(discipline), render_practice_note(discipline, unique, generated_at)),
+            "cards": (cards_note_path(discipline), render_cards_note(discipline, unique, generated_at)),
+            "kanban": (kanban_note_path(discipline), render_kanban_note(discipline, course_materials, unique, duplicates, generated_at)),
         }
         course_changed: list[str] = []
         for name, (path, text) in outputs.items():

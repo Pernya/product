@@ -3,7 +3,7 @@ title: "Карточки iSpring материалов - Инновационно
 kind: "flashcards"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T18:01:46Z"
+generated_at: "2026-07-02T08:29:26Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "Инновационное лидерство"
 source_count: 4

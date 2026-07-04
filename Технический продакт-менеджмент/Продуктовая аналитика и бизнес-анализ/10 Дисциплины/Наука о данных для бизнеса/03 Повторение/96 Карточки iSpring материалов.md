@@ -3,7 +3,7 @@ title: "Карточки iSpring материалов - Наука о данны
 kind: "flashcards"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T18:01:47Z"
+generated_at: "2026-07-04T17:45:47Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "Наука о данных для бизнеса"
 source_count: 14
