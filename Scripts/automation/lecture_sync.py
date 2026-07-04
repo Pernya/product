@@ -114,6 +114,8 @@ class SourceConfig:
     browser_profile_dir: str | None
     chrome_root: Path | None
     cookie_snapshot_path: Path | None
+    ispring_content_id: str | None
+    ispring_parent_id: str | None
     notes_subdir_by_month: bool
 
 
@@ -365,6 +367,8 @@ def load_registry(path: Path) -> list[SourceConfig]:
                 browser_profile_dir=str(raw.get("browser_profile_dir", "")).strip() or None,
                 chrome_root=resolve_path(str(raw.get("chrome_root", "")).strip()),
                 cookie_snapshot_path=cookie_snapshot_path,
+                ispring_content_id=str(raw.get("ispring_content_id", "")).strip() or None,
+                ispring_parent_id=str(raw.get("ispring_parent_id", "")).strip() or None,
                 notes_subdir_by_month=bool(raw.get("notes_subdir_by_month", True)),
             )
         )
@@ -1390,6 +1394,39 @@ def discover_from_ispring_user_portal(source: SourceConfig) -> list[LectureItem]
     return sorted(items, key=lambda item: item.title.lower())
 
 
+def parse_ispring_content_id_from_url(url: str | None) -> str | None:
+    if not url:
+        return None
+    match = re.search(r"/content/info/([^/?#]+)", urlparse(url).path)
+    return match.group(1) if match else None
+
+
+def discover_from_ispring_learning_path_id(source: SourceConfig) -> list[LectureItem]:
+    content_id = source.ispring_content_id or parse_ispring_content_id_from_url(source.inventory_url)
+    if not content_id:
+        raise SystemExit(f"{source.source_id}: ispring_content_id is required for ispring_learning_path mode.")
+
+    portal_url = source.inventory_url or get_ispring_portal_url(source)
+    if "/app/user-portal/" not in portal_url:
+        portal_url = get_ispring_portal_url(source)
+    portal_html = read_remote_text(portal_url, source)
+    csrf_token = extract_csrf_token(portal_html)
+    if not csrf_token:
+        raise SystemExit(f"{source.source_id}: csrf-token not found in iSpring portal HTML.")
+
+    base_url = url_origin(portal_url)
+    course_path = f"/content/info/{content_id}"
+    if source.ispring_parent_id:
+        course_path = f"{course_path}/from/{source.ispring_parent_id}"
+    course_url = urljoin(base_url, course_path)
+    course_card = {
+        "id": content_id,
+        "title": source.course,
+        "contentType": "learning_path",
+    }
+    return discover_ispring_learning_path_modules(source, base_url, course_url, course_card, csrf_token)
+
+
 def discover_from_html(source: SourceConfig, html_text: str, base_url: str | None) -> list[LectureItem]:
     discovered_links = extract_links_from_html(html_text, base_url)
     include_text = compile_patterns(source.include_text_patterns)
@@ -1506,6 +1543,8 @@ def discover_items(source: SourceConfig) -> list[LectureItem]:
             return discover_from_moodle_course(source)
         html_text = read_remote_text(source.inventory_url, source)
         return discover_from_html(source, html_text, source.inventory_url)
+    if mode == "ispring_learning_path":
+        return discover_from_ispring_learning_path_id(source)
     if mode == "local_html":
         if not source.inventory_path or not source.inventory_path.exists():
             return []

@@ -4,7 +4,7 @@ kind: index
 domain: product-analytics
 status: active
 origin: personal-autopilot
-updated_at: '2026-07-03T21:02:33+03:00'
+updated_at: '2026-07-04T20:11:53+03:00'
 tags:
 - product-analytics
 - output
@@ -29,6 +29,7 @@ tags:
 
 - Не создавать новый draft, пока один из active drafts не заполнен хотя бы до `Decision / Next Action`.
 - Не переносить задачу в `done`, пока в draft не закрыт `Finish Checklist`.
+- `done` требует непустые `Draft Output`, `Decision` и `Next action`; одних галочек недостаточно.
 - Если не хватает данных, писать caveat в `Evidence`, а не уходить в бесконечный поиск источников.
 - Если draft полезен для сдачи, перенести итоговый кусок в соответствующую practice/homework note.
 
@@ -36,4 +37,4 @@ tags:
 
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации|13 Личный автопилот]]
-- [[daily/2026-07-03|today]]
+- [[daily/2026-07-04|today]]

@@ -187,6 +187,188 @@ download_remote = true
 queue_without_text = false
 
 [[source]]
+id = "hse-product-research-basics"
+enabled = true
+platform = "moodle-hse"
+course = "Научно-исследовательский семинар \"Основы проведения продуктовых исследований\""
+domain_candidate = "Продуктовая аналитика и бизнес-анализ"
+raw_note_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-research-basics"
+inventory_mode = "ispring_learning_path"
+inventory_url = "https://hse.ispringlearn.ru/app/user-portal/learning-track/358126"
+inventory_snapshot_path = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-research-basics/_inventory/learning-track-358126.html"
+ispring_content_id = "358315"
+ispring_parent_id = "358126"
+browser_profile_dir = "Profile 9"
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Занятие", "Запись", "Записи", "Презентац", "Материал", "Дополнительные материалы", "PDF", "DOC", "XLS", "Задание", "Домаш", "ПУД", "Программа"]
+include_url_patterns = ["kinescope", "lecture", "record", "seminar", "module", "content", "view", "material", "presentation", "assignment", "proxy", "support"]
+exclude_text_patterns = ["ведомост", "заполняет преподаватель"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Основы проведения продуктовых исследований/00 Навигация/76 ВШЭ - Основы проведения продуктовых исследований|76 ВШЭ - исследования]]",
+  "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
+]
+tags = ["hse", "product-analytics", "moodle", "product-research"]
+download_remote = true
+queue_without_text = false
+
+[[source]]
+id = "hse-project-portfolio-management"
+enabled = true
+platform = "moodle-hse"
+course = "Управление портфелем проектов"
+domain_candidate = "Продуктовая аналитика и бизнес-анализ"
+raw_note_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-project-portfolio-management"
+inventory_mode = "ispring_learning_path"
+inventory_url = "https://hse.ispringlearn.ru/app/user-portal/learning-track/358126"
+inventory_snapshot_path = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-project-portfolio-management/_inventory/learning-track-358126.html"
+ispring_content_id = "358309"
+ispring_parent_id = "358126"
+browser_profile_dir = "Profile 9"
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Занятие", "Запись", "Записи", "Презентац", "Материал", "Дополнительные материалы", "PDF", "DOC", "XLS", "Задание", "Домаш", "ПУД", "Программа"]
+include_url_patterns = ["kinescope", "lecture", "record", "seminar", "module", "content", "view", "material", "presentation", "assignment", "proxy", "support"]
+exclude_text_patterns = ["ведомост", "заполняет преподаватель"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Управление портфелем проектов/00 Навигация/77 ВШЭ - Управление портфелем проектов|77 ВШЭ - портфель]]",
+  "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
+]
+tags = ["hse", "product-analytics", "moodle", "portfolio-management"]
+download_remote = true
+queue_without_text = false
+
+[[source]]
+id = "hse-ux-ui-analytics"
+enabled = true
+platform = "moodle-hse"
+course = "UX/UI аналитика цифровых продуктов"
+domain_candidate = "Продуктовая аналитика и бизнес-анализ"
+raw_note_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics"
+inventory_mode = "ispring_learning_path"
+inventory_url = "https://hse.ispringlearn.ru/app/user-portal/learning-track/358126"
+inventory_snapshot_path = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics/_inventory/learning-track-358126.html"
+ispring_content_id = "411444"
+ispring_parent_id = "358126"
+browser_profile_dir = "Profile 9"
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Занятие", "Запись", "Записи", "Презентац", "Материал", "Дополнительные материалы", "PDF", "DOC", "XLS", "Задание", "Домаш", "ПУД", "Программа"]
+include_url_patterns = ["kinescope", "lecture", "record", "seminar", "module", "content", "view", "material", "presentation", "assignment", "proxy", "support"]
+exclude_text_patterns = ["ведомост", "заполняет преподаватель"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/UX-UI аналитика цифровых продуктов/00 Навигация/78 ВШЭ - UX-UI аналитика цифровых продуктов|78 ВШЭ - UX/UI аналитика]]",
+  "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
+]
+tags = ["hse", "product-analytics", "moodle", "ux-ui-analytics"]
+download_remote = true
+queue_without_text = false
+
+[[source]]
+id = "hse-data-science-for-business"
+enabled = true
+platform = "moodle-hse"
+course = "Наука о данных для бизнеса"
+domain_candidate = "Продуктовая аналитика и бизнес-анализ"
+raw_note_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business"
+inventory_mode = "ispring_learning_path"
+inventory_url = "https://hse.ispringlearn.ru/app/user-portal/learning-track/358126"
+inventory_snapshot_path = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/_inventory/learning-track-358126.html"
+ispring_content_id = "358303"
+ispring_parent_id = "358126"
+browser_profile_dir = "Profile 9"
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Занятие", "Запись", "Записи", "Презентац", "Материал", "Дополнительные материалы", "PDF", "DOC", "XLS", "Задание", "Домаш", "ПУД", "Программа"]
+include_url_patterns = ["kinescope", "lecture", "record", "seminar", "module", "content", "view", "material", "presentation", "assignment", "proxy", "support"]
+exclude_text_patterns = ["ведомост", "заполняет преподаватель"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Наука о данных для бизнеса/00 Навигация/79 ВШЭ - Наука о данных для бизнеса|79 ВШЭ - DS для бизнеса]]",
+  "[[Технический продакт-менеджмент/Машинное обучение и Data Science/00 Навигация/00 Карта темы|ML/DS карта темы]]",
+]
+tags = ["hse", "product-analytics", "moodle", "data-science-for-business"]
+download_remote = true
+queue_without_text = false
+
+[[source]]
+id = "hse-distributed-teams"
+enabled = true
+platform = "moodle-hse"
+course = "Проектный семинар \"Управление распределенными командами\""
+domain_candidate = "Продуктовая аналитика и бизнес-анализ"
+raw_note_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-distributed-teams"
+inventory_mode = "ispring_learning_path"
+inventory_url = "https://hse.ispringlearn.ru/app/user-portal/learning-track/358126"
+inventory_snapshot_path = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-distributed-teams/_inventory/learning-track-358126.html"
+ispring_content_id = "358318"
+ispring_parent_id = "358126"
+browser_profile_dir = "Profile 9"
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Занятие", "Запись", "Записи", "Презентац", "Материал", "Дополнительные материалы", "PDF", "DOC", "XLS", "Задание", "Домаш", "ПУД", "Программа"]
+include_url_patterns = ["kinescope", "lecture", "record", "seminar", "module", "content", "view", "material", "presentation", "assignment", "proxy", "support"]
+exclude_text_patterns = ["ведомост", "заполняет преподаватель"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Управление распределенными командами/00 Навигация/80 ВШЭ - Управление распределенными командами|80 ВШЭ - распределенные команды]]",
+  "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
+]
+tags = ["hse", "product-analytics", "moodle", "distributed-teams"]
+download_remote = true
+queue_without_text = false
+
+[[source]]
+id = "hse-digital-product-management-models"
+enabled = true
+platform = "moodle-hse"
+course = "Научно-исследовательский семинар \"Модели управления цифровым продуктом\""
+domain_candidate = "Продуктовая аналитика и бизнес-анализ"
+raw_note_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-product-management-models"
+inventory_mode = "ispring_learning_path"
+inventory_url = "https://hse.ispringlearn.ru/app/user-portal/learning-track/358126"
+inventory_snapshot_path = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-product-management-models/_inventory/learning-track-358126.html"
+ispring_content_id = "358312"
+ispring_parent_id = "358126"
+browser_profile_dir = "Profile 9"
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Занятие", "Запись", "Записи", "Презентац", "Материал", "Дополнительные материалы", "PDF", "DOC", "XLS", "Задание", "Домаш", "ПУД", "Программа"]
+include_url_patterns = ["kinescope", "lecture", "record", "seminar", "module", "content", "view", "material", "presentation", "assignment", "proxy", "support"]
+exclude_text_patterns = ["ведомост", "заполняет преподаватель"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Модели управления цифровым продуктом/00 Навигация/81 ВШЭ - Модели управления цифровым продуктом|81 ВШЭ - МУЦП]]",
+  "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
+]
+tags = ["hse", "product-analytics", "moodle", "digital-product-management"]
+download_remote = true
+queue_without_text = false
+
+[[source]]
+id = "hse-corporate-leadership"
+enabled = true
+platform = "moodle-hse"
+course = "Лидерство в корпоративной среде"
+domain_candidate = "Продуктовая аналитика и бизнес-анализ"
+raw_note_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+source_folder = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership"
+inventory_mode = "ispring_learning_path"
+inventory_url = "https://hse.ispringlearn.ru/app/user-portal/learning-track/358126"
+inventory_snapshot_path = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/_inventory/learning-track-358126.html"
+ispring_content_id = "358300"
+ispring_parent_id = "358126"
+browser_profile_dir = "Profile 9"
+include_text_patterns = ["Лекция", "Lecture", "Seminar", "Семинар", "Занятие", "Запись", "Записи", "Презентац", "Материал", "Дополнительные материалы", "PDF", "DOC", "XLS", "Задание", "Домаш", "ПУД", "Программа", "Оценки", "Критерии"]
+include_url_patterns = ["kinescope", "lecture", "record", "seminar", "module", "content", "view", "material", "presentation", "assignment", "proxy", "support"]
+exclude_text_patterns = ["ведомост", "заполняет преподаватель"]
+exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
+integration_targets = [
+  "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Лидерство в корпоративной среде/00 Навигация/82 ВШЭ - Лидерство в корпоративной среде|82 ВШЭ - лидерство]]",
+  "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
+]
+tags = ["hse", "product-analytics", "moodle", "corporate-leadership"]
+download_remote = true
+queue_without_text = false
+
+[[source]]
 id = "mts-link-manual-drop"
 enabled = false
 platform = "mts-link"

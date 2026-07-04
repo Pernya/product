@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-03T21:02:34+03:00",
+  "generated_at": "2026-07-04T20:11:54+03:00",
   "dry_run": true,
   "phase": "morning",
   "selected_tasks": [
@@ -37,7 +37,7 @@
   "demoted": [],
   "telegram": {
     "status": "dry-run",
-    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-03-morning.md",
+    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-04-morning.md",
     "chat_id": "7109119832"
   },
   "telegram_commands": [
@@ -66,6 +66,6 @@
     "messages": []
   },
   "service_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации.md",
-  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-03.md",
+  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-04.md",
   "weekly_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/weekly/2026-W27.md"
 }

@@ -186,7 +186,7 @@ What it does:
 - creates fillable `kind: output` workbench drafts for product-analytics output action notes
 - reuses existing output draft paths from registry/action frontmatter, so daily runs do not duplicate the same workbench
 - regenerates `00 Output Workbench - active drafts` from the current action/draft state
-- rejects `/done` for output-backed action notes until the linked workbench `Finish Checklist` is checked
+- rejects `/done` for output-backed action notes until the linked workbench has checked `Finish Checklist` plus non-empty `Draft Output`, `Decision`, and `Next action`
 - writes the central service note and enriches daily/weekly notes
 - sends Telegram enforcement pings and polls bot commands back in
 - tries Apple Calendar first and falls back to `ICS` if Calendar is unavailable

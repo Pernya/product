@@ -1,0 +1,574 @@
+{
+  "ok": true,
+  "data": {
+    "sections": [
+      {
+        "id": "43b1f44e-b3db-11f0-bd57-9e1fe02987f1",
+        "title": "",
+        "description": "",
+        "modules": [
+          {
+            "id": "93eaa0c4-b3db-11f0-bafb-b297118e1110",
+            "title": "Программа учебной дисциплины ",
+            "description": "описание, литература, система оценивания",
+            "disabled": false,
+            "displayType": "Лонгрид",
+            "type": "longread",
+            "required": true,
+            "statusData": {
+              "status": "inProgress",
+              "progress": 60,
+              "statusDescription": "(60,09% просмотрено)"
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": true
+      },
+      {
+        "id": "f4005c12-b4d7-11f0-a593-726b81972e39",
+        "title": "Записи занятий",
+        "description": "",
+        "modules": [
+          {
+            "id": "3ea328fc-b8c6-11f0-88d0-d278692063d3",
+            "title": "Лекция 1",
+            "description": "Введение\r\n1.11.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "6f2cea64-b70c-11f0-b4a2-1ab45bcd925a",
+            "title": "Лекция 2",
+            "description": "Продуктовые гипотезы: откуда брать идеи\r\n1.11.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "c2a3323a-bf03-11f0-815e-c2184c325cd3",
+            "title": "Лекция 3",
+            "description": "Продуктовая аналитика: как оценить успех запуска, АБ-тесты\r\n7.11.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "283009b4-c082-11f0-8805-422c3e37d445",
+            "title": "Лекции 4-5 с приглашенным спикером",
+            "description": "Основы UX-дизайна. Приглашенный спикер Анна Григорьева\r\n10.11.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "092c298a-c6b3-11f0-8cba-f25226d2ed5d",
+            "title": "Лекции 6-7",
+            "description": "Качественные и количественные методы исследования\r\n17.11.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "cc6886ca-ceb3-11f0-b233-9e5fd6f43f95",
+            "title": "Лекция 8",
+            "description": "29.11.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "db0e19d6-c9fb-11f0-912d-320f2d6e91b6",
+        "title": "Семинары",
+        "description": "",
+        "modules": [
+          {
+            "id": "a349ac66-c9e9-11f0-bed6-1ef198b49386",
+            "title": "Семинар 1 (1 группа)",
+            "description": "24.11.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "87f21f90-cf6e-11f0-9656-9e5ce6697047",
+            "title": "Семинар 1 (2 группа)",
+            "description": "24.11.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "4070477c-cf6f-11f0-ae02-26b8f937ba06",
+            "title": "Семинар 2 (1 группа)",
+            "description": "01.12.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "52d01ece-cf6f-11f0-b7f6-7e891103ab9a",
+            "title": "Семинар 2 (2 группа)",
+            "description": "01.12.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "780a8842-d4dc-11f0-8ea8-4e3fafc739b2",
+            "title": "Семинар 3 (1 группа)",
+            "description": "08.12.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "9db75ef0-d4df-11f0-b331-46fd1a845004",
+            "title": "Семинар 3 (2 группа)",
+            "description": "08.12.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "bce6c7d8-d986-11f0-9787-96d96e76cd4f",
+            "title": "Семинар 4 (1 группа)",
+            "description": "13.12.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "8ce4c468-d986-11f0-b5d5-0af7416128e8",
+            "title": "Семинар 4 (2 группа)",
+            "description": "13.12.25",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "f999ac6e-b4d7-11f0-bf4d-4ec97cd683e5",
+        "title": "Презентации",
+        "description": "",
+        "modules": [
+          {
+            "id": "177556b0-b718-11f0-b13a-5e6c653970fd",
+            "title": "Презентация UX_UI Аналитика. Лекция 1 - Введение.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "8ced4404-b70c-11f0-b8d9-76f648f85634",
+            "title": "Презентация  UX_UI Аналитика Лекция 2 - Идеи и гипотезы.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "6040e05a-bfae-11f0-ade3-3a9ed132084c",
+            "title": "Презентация UX_UI Аналитика Лекция 3 - Продуктовая аналитика АБ-тесты.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "9f7f5ae8-d99f-11f0-9a9a-baefd97c6f12",
+            "title": "Презентация Лекция 8 - UX_UI Аналитика - Психология и UX.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "9f7d5c3e-d99f-11f0-a30c-baefd97c6f12",
+            "title": "Презентация Лекция 7 - UX_UI Аналитика - Гайд (Интервью и UX-тесты).pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "9f7b7bd0-d99f-11f0-8821-0af7416128e8",
+            "title": "Презентация Лекция 6 - UX_UI Аналитика - Качественные и количественные методы исследования.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "9f719d0e-d99f-11f0-a648-cebded08e3ff",
+            "title": "Презентация Лекция 4 и 5 - UX_UI Аналитика - Основы UX дизайна.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "cd6bbca4-d99e-11f0-b4a3-7ab78f6c8503",
+            "title": "Презентация UX_UI Аналитика - Семинар 2 - JTBD и интерпретация пользовательских интервью.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "fd77f11e-d986-11f0-8aa8-0a6b8c290d30",
+            "title": "Презентация UX_UI Аналитика - Семинар 4 - Проверка продуктовых гипотез и дизаин АB-тестов.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "dc1970f6-ba4b-11f0-acc9-120d5a3b57ed",
+        "title": "Задания ",
+        "description": "",
+        "modules": [
+          {
+            "id": "6c941386-01c6-11f1-9db1-66e64c0e46b1",
+            "title": "Домашнее задание №1",
+            "description": "ДЕДЛАЙН: направьте ссылку до 6 декабря 2025 года, 23:59. Не забудьте предоставить доступ по ссылке.",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "81b375c2-01c6-11f1-8381-e6ecdf07c64a",
+            "title": "Домашнее задание №2",
+            "description": "Дедлайн: 6.12.2025 в 18:00.",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "ffd496fc-b4d7-11f0-945d-1e9ec45879b9",
+        "title": "Промежуточная аттестация ",
+        "description": "",
+        "modules": [],
+        "isBuiltin": false
+      }
+    ]
+  }
+}

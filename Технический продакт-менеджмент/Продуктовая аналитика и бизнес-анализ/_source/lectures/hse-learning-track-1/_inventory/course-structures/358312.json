@@ -1,0 +1,1183 @@
+{
+  "ok": true,
+  "data": {
+    "sections": [
+      {
+        "id": "57b76544-6234-11f0-a25d-06ec03ff36dc",
+        "title": "",
+        "description": "",
+        "modules": [
+          {
+            "id": "ea2a3424-6b1b-11f1-9829-365db82f3a81",
+            "title": "ПУД",
+            "description": "",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": true
+      },
+      {
+        "id": "31f247b4-cb63-11f0-bab0-7265c3b52c61",
+        "title": "Записи занятий 3 модуля",
+        "description": "",
+        "modules": [
+          {
+            "id": "51d82b7e-f50d-11f0-abbb-dec4681b665c",
+            "title": "Занятие 1 Группа 1",
+            "description": "17.01.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "f7458c56-f50c-11f0-9c6a-4efac0da7aa6",
+            "title": "Занятие 1 Группа 2",
+            "description": "17.01.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "9d17bd78-fa9b-11f0-ab7e-92cf284f81cd",
+            "title": "Занятие 1. Группа 1",
+            "description": "24.01.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "bdd81fb8-fa9a-11f0-b2d5-8ac1a5521abb",
+            "title": "Занятие 2. Группа 2",
+            "description": "24.01.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "6f49af62-fdae-11f0-a861-d2728dac0953",
+            "title": "Занятие 3. Группа 1.",
+            "description": "29.01.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "58ac9d9c-000f-11f1-ab1f-6a9e35a50682",
+            "title": "Занятие 3. Группа 2.",
+            "description": "30.01.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "2c2fca92-0720-11f1-93c9-aa98f0c05d1c",
+            "title": "Занятие 4. Группа 1",
+            "description": "10.02.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "80e2e0d4-0b07-11f1-944e-3a317fc662cf",
+            "title": "Занятие 4. Группа 2",
+            "description": "13.02.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "851861aa-121f-11f1-901e-0ef47799c8b4",
+            "title": "Занятие 5. Группа 1",
+            "description": "24.02.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "55b88fda-1610-11f1-94fa-461d53f72a54",
+            "title": "Занятие 5. Группа 2",
+            "description": "28.02.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "67258ec4-1c57-11f1-8999-ca6b995ac931",
+            "title": "Занятие 6. Группа 1.",
+            "description": "07.03.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "8256c74e-1c66-11f1-b31b-ca6b995ac931",
+            "title": "Занятие 6. Группа 2.",
+            "description": "07.03.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "514db096-1c56-11f1-a395-423b219afd2a",
+            "title": "Занятие 6. Группа 3",
+            "description": "07.03.26",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "7be27c74-333a-11f1-a02a-0a8ec1d4d342",
+        "title": "Записи занятий 4 модуля",
+        "description": "",
+        "modules": [
+          {
+            "id": "a5cf8946-333a-11f1-99e8-66dff8056ae5",
+            "title": "Занятие 7. Группа 1.",
+            "description": "07.04.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "76356202-34af-11f1-801b-22ad3db29997",
+            "title": "Занятие 7. Группа 2.",
+            "description": "09.04.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "62466602-3e1d-11f1-8444-72f748808af2",
+            "title": "Занятие 8. Группа 1.",
+            "description": "21.04.2026 (перенос с 16.04.2026)",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "5f14f0b4-3c99-11f1-8eec-521237c8301f",
+            "title": "Занятие 8. Группа 2.",
+            "description": "18.04.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "cb895c10-3fca-11f1-85c0-2e1006569b04",
+            "title": "Занятие 9. Группа 1.",
+            "description": "23.04.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "53a64702-4219-11f1-a4d0-82a1d664a3b4",
+            "title": "Занятие 9. Группа 2.",
+            "description": "25.04.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "bab879d4-5041-11f1-a7a0-a640d6db93c9",
+            "title": "Занятие 10. Группа 1.",
+            "description": "14.05.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "d4d795fe-529c-11f1-a898-a61567a15cda",
+            "title": "Занятие 10. Группа 2.",
+            "description": "16.05.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "16b854b2-55c8-11f1-a8bc-8a9168e0c44b",
+            "title": "Занятие 11. Группа 1",
+            "description": "21.05.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "3933cea2-5b6a-11f1-b76d-fee0d01b3440",
+            "title": "Занятие 11. Группа 2.",
+            "description": "28.05.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "d99a5020-64be-11f1-9175-36f93213b84e",
+            "title": "Занятие 12. Группа 1.",
+            "description": "04.06.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "completed",
+              "progress": 100,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "bfaafd58-6339-11f1-a36c-8e7939d1462a",
+            "title": "Занятие 12. Группа 2",
+            "description": "06.06.2026",
+            "disabled": false,
+            "displayType": "Ссылка",
+            "type": "link",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "c882b702-fa9a-11f0-99e9-92ef2780fde2",
+        "title": "Презентации",
+        "description": "",
+        "modules": [
+          {
+            "id": "a21b7adc-faa3-11f0-b530-92cf284f81cd",
+            "title": "Презентация. Семинар 1. Теоретические модели управления цифровыми продуктами.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "d95f0396-fa9a-11f0-81ec-925dd705ec6b",
+            "title": "Презентация. Семинар 2. Формулирование продуктовой проблемы, основы product discovery",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "74aae6b0-fdae-11f0-9123-36b11e5cf75d",
+            "title": "Презентация. Семинар 3. Модель Jobs To Be Done (JTBD) в управлении цифровыми продуктами",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "ff52123c-071f-11f1-b7ac-2a1f190dbdbe",
+            "title": "Презентация. Семинар 4. Качественные и количественные методы исследований в управлении цифровыми продуктами",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "5fda69b6-1610-11f1-8770-9af91a10971b",
+            "title": "Презентация. Семинар 5. Интерпретация результатов исследований и аналитические выводы",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "2c0bf88c-1c57-11f1-9e9b-0667f831f980",
+            "title": "Презентация. Семинар 6. Формирование продуктовых гипотез на основе данных.",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "b9ab77ae-333a-11f1-b87c-02122a87070b",
+            "title": "Презентация. Семинар 7. Стратегия и жизненный цикл цифрового продукта.",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "7ba5ec42-3c99-11f1-a495-ca48a1936813",
+            "title": "Презентация. Семинар 8. Стратегия и жизненный цикл цифрового продукта.",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "d1b7bd5c-3fca-11f1-8ca9-26b748ca1b19",
+            "title": "Презентация. Семинар 8.1. Бизнес-модель и юнит-экономика.",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "d57340c4-5041-11f1-85eb-8ee7f11e38ce",
+            "title": "Презентация. Семинар 9. Приоритизация бэклога new.",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "2d83b696-55c8-11f1-b184-8a9168e0c44b",
+            "title": "Презентация. Семинар 11.Экспериментальные методы v2.",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "d9f9a5dc-60d3-11f1-b56a-2ab1bcb0cef5",
+            "title": "Семинар 12_тема 11_Принятие решении в неопределенности.pdf",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ PDF",
+            "type": "pdf",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "58c5c85a-fdd8-11f0-bf00-36d293c91ffd",
+        "title": "Домашние задания",
+        "description": "",
+        "modules": [
+          {
+            "id": "74a03ef2-01ca-11f1-97cd-428f7c30fc78",
+            "title": "Задание по семинару 2",
+            "description": "",
+            "disabled": false,
+            "displayType": "Задание",
+            "type": "homework",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "8c088702-01ca-11f1-abdc-da4373338e59",
+            "title": "Задание по семинару 3",
+            "description": "ДЕДЛАЙН 13.02",
+            "disabled": false,
+            "displayType": "Задание",
+            "type": "homework",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "afeb90ea-3e21-11f1-a7de-b29fe011e79f",
+            "title": "Задание к семинару 8",
+            "description": "ДЕДЛАЙН 13.05",
+            "disabled": false,
+            "displayType": "Задание",
+            "type": "homework",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "ead12442-5d9b-11f1-a5e3-968e1f3758b5",
+            "title": "Задание к семинару 10",
+            "description": "Выполняется по желанию\r\nДедлайн - 18.06",
+            "disabled": false,
+            "displayType": "Задание",
+            "type": "homework",
+            "required": true,
+            "statusData": {
+              "status": "waitChecking",
+              "progress": 0,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "cf3f8e08-fa9a-11f0-bdcf-ea7403042251",
+        "title": "Дополнительные материалы",
+        "description": "",
+        "modules": [
+          {
+            "id": "ea7a658a-fa9a-11f0-aec4-1241a4129a61",
+            "title": "Кейс 1 Face ID.docx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "ea72a25a-fa9a-11f0-b7c0-56c1cae3a78b",
+            "title": "Кейс 2 Клипы.docx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "ebbd08ca-121f-11f1-aff4-ba419f5cfa70",
+            "title": "Кейс 1. Падение retention в EdTech.docx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "ebcd08f6-121f-11f1-8e4f-e29a5c7d2a8c",
+            "title": "Кейс 2. Низкое удержание функции автосбережений.docx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "82fefcae-1610-11f1-b28c-3283f95d3450",
+            "title": "Кеис 5_1. Падение retention в EdTech",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "82f19352-1610-11f1-a47d-2a1cd8dd27c1",
+            "title": "Кеис 5_2.Низкое удержание функции автосбережений",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "82e38dd4-1610-11f1-adfd-02cbb3e00530",
+            "title": "Кеис 5_3.Падение конверсии после обновления фильтров",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "4a027118-1c57-11f1-b980-22c57cf010e8",
+            "title": "Кеис 6_2.docx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "49d9ce5c-1c57-11f1-83a9-423b219afd2a",
+            "title": "Кеис 6_1.docx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "d6f4191a-333a-11f1-85b0-fe6c891b98df",
+            "title": "Кеис 7_2.docx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "d6ef8d82-333a-11f1-9189-fe6c891b98df",
+            "title": "Кеис 7_1.docx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Документ Word",
+            "type": "doc",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "1ca24e54-5042-11f1-b1ad-a640d6db93c9",
+            "title": "Семинар 9 - Шаблон приоритизации.xlsx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Таблица Excel",
+            "type": "xls",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          },
+          {
+            "id": "f3721e2a-5f68-11f1-94e2-02c66b81f3fa",
+            "title": "Семинар 11. Кейсы для AB.xlsx",
+            "description": "",
+            "disabled": false,
+            "displayType": "Таблица Excel",
+            "type": "xls",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      },
+      {
+        "id": "7d1f7456-0e65-11f1-ad1b-deb100ff7dd8",
+        "title": "Ведомость",
+        "description": "",
+        "modules": [
+          {
+            "id": "778e0534-0e65-11f1-949a-c20a00c0b812",
+            "title": "Заполняется преподавателем",
+            "description": "",
+            "disabled": false,
+            "displayType": "Задание",
+            "type": "homework",
+            "required": true,
+            "statusData": {
+              "status": "notStarted",
+              "progress": null,
+              "statusDescription": ""
+            },
+            "contentTip": "",
+            "proctoringPopupShowCustomText": false,
+            "proctoringType": "PROCTOR_EDU",
+            "durationMilli": 0,
+            "durationType": "NOT_SELECTED",
+            "proctoringPolicyAccepted": false
+          }
+        ],
+        "isBuiltin": false
+      }
+    ]
+  }
+}

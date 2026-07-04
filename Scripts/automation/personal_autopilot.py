@@ -1225,6 +1225,28 @@ def markdown_section(text: str, heading: str) -> str:
     return text[start:end].strip()
 
 
+def meaningful_section_lines(section: str) -> list[str]:
+    ignored = {"", "-", "- ", "- Decision:", "- Next action:", "Decision:", "Next action:"}
+    lines: list[str] = []
+    for raw_line in section.splitlines():
+        line = raw_line.strip()
+        if line in ignored:
+            continue
+        if re.fullmatch(r"- \[[ xX]\] .+", line):
+            continue
+        lines.append(line)
+    return lines
+
+
+def required_label_has_value(section: str, label: str) -> bool:
+    pattern = re.compile(rf"^\s*-?\s*{re.escape(label)}:[ \t]*(?P<value>[^\n]*)$", re.I | re.M)
+    match = pattern.search(section)
+    if not match:
+        return False
+    value = match.group("value").strip()
+    return bool(value and value not in {"-", "—", "...", "todo", "tbd"})
+
+
 def workbench_finish_complete(path: Path) -> tuple[bool, list[str]]:
     if not path.exists():
         return False, ["workbench_missing"]
@@ -1239,6 +1261,14 @@ def workbench_finish_complete(path: Path) -> tuple[bool, list[str]]:
         issues.append(f"unchecked_items: {len(unchecked)}")
     if not checked:
         issues.append("no_checked_items")
+    draft_output = markdown_section(text, "Draft Output")
+    if not meaningful_section_lines(draft_output):
+        issues.append("draft_output_missing")
+    decision_section = markdown_section(text, "Decision / Next Action")
+    if not required_label_has_value(decision_section, "Decision"):
+        issues.append("decision_missing")
+    if not required_label_has_value(decision_section, "Next action"):
+        issues.append("next_action_missing")
     return not issues, issues
 
 
@@ -1281,6 +1311,7 @@ def render_output_workbench_index(output_candidates: list[Candidate], action_pat
             "",
             "- Не создавать новый draft, пока один из active drafts не заполнен хотя бы до `Decision / Next Action`.",
             "- Не переносить задачу в `done`, пока в draft не закрыт `Finish Checklist`.",
+            "- `done` требует непустые `Draft Output`, `Decision` и `Next action`; одних галочек недостаточно.",
             "- Если не хватает данных, писать caveat в `Evidence`, а не уходить в бесконечный поиск источников.",
             "- Если draft полезен для сдачи, перенести итоговый кусок в соответствующую practice/homework note.",
             "",
@@ -1843,11 +1874,14 @@ def try_upsert_calendar_event(event: dict[str, str], dry_run: bool) -> tuple[boo
     start_literal = start.strftime("%m/%d/%Y %H:%M:%S")
     end_literal = end.strftime("%m/%d/%Y %H:%M:%S")
     description = f"calendar_event_id: {event['calendar_event_id']}"
+    event_id = event["calendar_event_id"].replace('"', '\\"')
+    event_title = event["title"].replace('"', '\\"')
+    event_description = description.replace('"', '\\"')
     script = textwrap.dedent(
         f"""
-        set eventId to "{event['calendar_event_id']}"
-        set eventTitle to "{event['title'].replace('"', '\\"')}"
-        set eventDescription to "{description.replace('"', '\\"')}"
+        set eventId to "{event_id}"
+        set eventTitle to "{event_title}"
+        set eventDescription to "{event_description}"
         set startDate to date "{start_literal}"
         set endDate to date "{end_literal}"
         tell application "Calendar"

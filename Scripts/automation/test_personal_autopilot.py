@@ -381,15 +381,44 @@ def test_workbench_finish_complete_accepts_all_checked_items(tmp_path: Path) -> 
     draft.write_text(
         """# Draft
 
+## Draft Output
+- Minimal finished output.
+
 ## Finish Checklist
 - [x] First item
 - [X] Second item
 
 ## Decision / Next Action
-- Decision:
+- Decision: Ship draft.
+- Next action: Move summary to homework note.
 """,
         encoding="utf-8",
     )
     complete, issues = workbench_finish_complete(draft)
     assert complete is True
     assert issues == []
+
+
+def test_workbench_finish_complete_rejects_placeholder_output_even_with_checked_items(tmp_path: Path) -> None:
+    draft = tmp_path / "draft.md"
+    draft.write_text(
+        """# Draft
+
+## Draft Output
+- 
+
+## Finish Checklist
+- [x] First item
+- [x] Second item
+
+## Decision / Next Action
+- Decision:
+- Next action:
+""",
+        encoding="utf-8",
+    )
+    complete, issues = workbench_finish_complete(draft)
+    assert complete is False
+    assert "draft_output_missing" in issues
+    assert "decision_missing" in issues
+    assert "next_action_missing" in issues
