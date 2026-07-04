@@ -23,7 +23,7 @@ route_id: product-analytics-output-factory
 task_type: metric charter
 workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md
 task_id: ap-44920703a85e
-updated_at: '2026-07-04T21:38:31+03:00'
+updated_at: '2026-07-04T21:48:37+03:00'
 date_created: '2026-07-01'
 tags:
 - technical-product-management
