@@ -12,19 +12,28 @@ tags:
 # 16 Telegram control plane - health
 
 > [!summary]
-> Последний прогон: `2026-07-04T20:47:07+03:00`. Этот слой отвечает за thread-aware bot write surface и read-only Telegram user session.
+> Последний прогон: `2026-07-04T20:58:48+03:00`. Этот слой отвечает за thread-aware bot write surface и read-only Telegram user session.
 
 ## Write surface
 - chat_id: `-1003844098030`
 - chat_type: `supergroup`
 - title: `Education`
-- status: `degraded`
-- reason: `supergroup-topics-disabled`
+- status: `ready`
+- reason: `-`
 
 ## Fixed topics
-- topic mapping пока пуст.
-- ожидаемые темы: `Autopilot`, `Capture`, `Group Intel`, `HSE`, `Review`, `Повторение`, `Продуктовая аналитика`, `МУЦП и Avito`, `Цифровые бизнес-модели`, `Лидерство`, `Техноброкер`, `Задания и дедлайны`
-- для fixed topics нужен `forum supergroup` с включёнными `Topics`, а не личный чат и не обычная supergroup.
+- `Autopilot` -> `6`
+- `Capture` -> `7`
+- `Group Intel` -> `8`
+- `HSE` -> `9`
+- `Review` -> `12`
+- `Задания и дедлайны` -> `27`
+- `Лидерство` -> `22`
+- `МУЦП и Avito` -> `18`
+- `Повторение` -> `16`
+- `Продуктовая аналитика` -> `17`
+- `Техноброкер` -> `26`
+- `Цифровые бизнес-модели` -> `20`
 
 ## Read scopes
 - `education-intel` | chat_mode=`whole_chat` | ingest_mode=`digest` | enabled=`true`
@@ -36,7 +45,6 @@ tags:
 - `education-intel` -> new_messages=`0` latest_digest=`-`
 
 ## Setup blockers
-- write-surface уже supergroup, но в ней выключены `Topics`. Включите темы в настройках группы или укажите id другой forum-группы.
 - для read-only user session ещё не заданы `TG_API_ID` и `TG_API_HASH`.
 
 ## Что бот может

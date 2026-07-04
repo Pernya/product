@@ -57,6 +57,6 @@ python3 Scripts/automation/telegram_control_plane.py status
 ```
 
 ## Текущий статус
-- write_surface: `supergroup` `-1003844098030` -> `supergroup-topics-disabled`
+- write_surface: `supergroup` `-1003844098030` -> `ok`
 - reader: `degraded` -> `missing-mtproto-api-credentials`
 
