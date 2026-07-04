@@ -4,7 +4,7 @@ kind: index
 domain: product-analytics
 status: active
 origin: personal-autopilot
-updated_at: '2026-07-04T23:49:55+03:00'
+updated_at: '2026-07-05T00:00:07+03:00'
 tags:
 - product-analytics
 - output
@@ -37,4 +37,4 @@ tags:
 
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации|13 Личный автопилот]]
-- [[daily/2026-07-04|today]]
+- [[daily/2026-07-05|today]]
