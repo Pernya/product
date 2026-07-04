@@ -15,11 +15,12 @@ tags:
 > Здесь лежит короткий setup path, чтобы вывести Telegram control plane из `degraded` в полноценный режим с fixed topics и read-only user session.
 
 ## 1. Сделать нормальный write-surface для fixed topics
-- Создайте отдельный `private supergroup` в Telegram.
-- Включите в нём `Topics`.
+- Используйте отдельную Telegram-группу типа `supergroup`.
+- Включите в ней `Topics / Темы`.
 - Добавьте туда `@pernyaevPMBot` админом.
 - Дайте боту право `Manage Topics`.
 - После этого сохраните id чата в `.env` как `AUTOPILOT_TELEGRAM_FORUM_CHAT_ID`.
+- Если id уже указывает на группу, но статус `supergroup-topics-disabled`, проблема не в коде: в этой группе не включён forum/topic mode.
 
 Команда для проверки:
 ```bash
@@ -56,6 +57,6 @@ python3 Scripts/automation/telegram_control_plane.py status
 ```
 
 ## Текущий статус
-- write_surface: `private` `7109119832` -> `private-chat-has-no-topics`
+- write_surface: `supergroup` `-1003844098030` -> `supergroup-topics-disabled`
 - reader: `degraded` -> `missing-mtproto-api-credentials`
 

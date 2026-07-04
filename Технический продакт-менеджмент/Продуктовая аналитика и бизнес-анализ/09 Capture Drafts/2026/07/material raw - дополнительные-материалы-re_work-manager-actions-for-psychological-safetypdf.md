@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-60173ba94ea062`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-0VHmE-XNwBR-v7cQU/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTBWSG1FLVhOd0JSLXY3Y1FVIiwiY2kiOiI1M2I0NDNiOC0zMzM1LTExZjEtYWRmZS1iNmVkYmI3MWQ5M2YiLCJhbSI6MSwiZXQiOjE3ODM3OTExMTV9.A2yd6U26AOwmXD6Xgh2m0bnUrosEgiSsb3d1RwZWRSA/support/%5Bre_Work%5D+Manager+Actions+for+Psychological+Safety.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-0VHmE-XNwBR-v7cQU/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTBWSG1FLVhOd0JSLXY3Y1FVIiwiY2kiOiI1M2I0NDNiOC0zMzM1LTExZjEtYWRmZS1iNmVkYmI3MWQ5M2YiLCJhbSI6MSwiZXQiOjE3ODM3OTIwOTR9.jlevXy6TCnir360BRHfZF9O7L92Y-HCa9_dvGNRXzwE/support/%5Bre_Work%5D+Manager+Actions+for+Psychological+Safety.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-re_work-manager-actions-for-psychological-safetypdf/re_workmanageractionsforpsychologicalsafety.pdf

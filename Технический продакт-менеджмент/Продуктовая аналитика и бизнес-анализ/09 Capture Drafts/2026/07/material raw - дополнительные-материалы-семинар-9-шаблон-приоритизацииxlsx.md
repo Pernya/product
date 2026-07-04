@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-digital-product-management-models-6bced02d2744b2`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-KYQoJ-8JDNT-8wQCb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUtZUW9KLThKRE5ULTh3UUNiIiwiY2kiOiIxY2EyNGU1NC01MDQyLTExZjEtYjFhZC1hNjQwZDZkYjkzYzkiLCJhbSI6MSwiZXQiOjE3ODM3OTEwMDF9.EJQDVLVcV-bOUSGTDlqOu3pfgi94d4_Xt5xVyP61f50/support/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+9+-+%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD+%D0%BF%D1%80%D0%B8%D0%BE%D1%80%D0%B8%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8.xlsx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-KYQoJ-8JDNT-8wQCb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUtZUW9KLThKRE5ULTh3UUNiIiwiY2kiOiIxY2EyNGU1NC01MDQyLTExZjEtYjFhZC1hNjQwZDZkYjkzYzkiLCJhbSI6MSwiZXQiOjE3ODM3OTE5OTB9.s2KRrnyx8yCfQ7MOfuaADnTxX0VyuM0myyDSdfjdCQM/support/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80+9+-+%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD+%D0%BF%D1%80%D0%B8%D0%BE%D1%80%D0%B8%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8.xlsx
 - content type: xls
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-product-management-models/2026/07/дополнительные-материалы-семинар-9-шаблон-приоритизацииxlsx/семинар9-шаблонприоритизации.xlsx

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-2fcb18b686cfb3`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-ScbsD-a2Jve-qUwLp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVNjYnNELWEySnZlLXFVd0xwIiwiY2kiOiJlYjkwZTE1MC0zZmM5LTExZjEtYTYxYy0yZTEwMDY1NjliMDQiLCJhbSI6MSwiZXQiOjE3ODM3OTEwOTZ9.4ot0_gxAJhbron_-gIpIDryzzj7KlfGu-nh2atmWpKU/support/%D0%9A%D0%95%D0%99%D0%A1+%D0%A1%D0%95%D0%9C%D0%98%D0%9D%D0%90%D0%A0+2.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-ScbsD-a2Jve-qUwLp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVNjYnNELWEySnZlLXFVd0xwIiwiY2kiOiJlYjkwZTE1MC0zZmM5LTExZjEtYTYxYy0yZTEwMDY1NjliMDQiLCJhbSI6MSwiZXQiOjE3ODM3OTIwNzF9.R4IQwakX1BbtrVauwMAxfsj_GDDOAIe_Y1iNXRZvlc4/support/%D0%9A%D0%95%D0%99%D0%A1+%D0%A1%D0%95%D0%9C%D0%98%D0%9D%D0%90%D0%A0+2.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/домашние-задания-кейс-семинар-2pdf/кейссеминар2.pdf

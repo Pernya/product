@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-distributed-teams-7c4d163024c5ea`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-guxMv-aN2Vz-oCmmb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWd1eE12LWFOMlZ6LW9DbW1iIiwiY2kiOiIwNTNlNjM5Yy0wMDEwLTExZjEtOTMwMi0zNjU5NDc0MjIwNjkiLCJhbSI6MSwiZXQiOjE3ODM3OTE1MDN9.1cu3uXqtIzt3DyNuMTYLnavSOHGZEj0JhaM4CMhp2GA/presentation.html
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-guxMv-aN2Vz-oCmmb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWd1eE12LWFOMlZ6LW9DbW1iIiwiY2kiOiIwNTNlNjM5Yy0wMDEwLTExZjEtOTMwMi0zNjU5NDc0MjIwNjkiLCJhbSI6MSwiZXQiOjE3ODM3OTE4ODV9.J3oMJSr1vXLQvMtCbF7EIEr_PKP6iOm8XUlAAclnLz8/presentation.html
 - content type: ppt
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-distributed-teams/2026/07/презентации-презентация-занятие-3-информационно-коммуникационное-пространство-ра/presentation.html

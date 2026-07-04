@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-2821ae128c91b5`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-wcFY0-Fs56Y-ebotE/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXdjRlkwLUZzNTZZLWVib3RFIiwiY2kiOiJjYzVhZTAyNi01MjliLTExZjEtOWU4My0wMjNmMzk5NDljNWEiLCJhbSI6MSwiZXQiOjE3ODM3OTExMjB9.C0oPYEPGYrGWHoEDFUvThU7iFJhTE6cf0f3Xqbfqh_M/support/%D0%9A%D1%80%D0%B8%D1%82%D0%B5%D1%80%D0%B8%D0%B8+%D0%98%D0%A0.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-wcFY0-Fs56Y-ebotE/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXdjRlkwLUZzNTZZLWVib3RFIiwiY2kiOiJjYzVhZTAyNi01MjliLTExZjEtOWU4My0wMjNmMzk5NDljNWEiLCJhbSI6MSwiZXQiOjE3ODM3OTIxMDB9.cBy9xhe25SFGp9wNWxpjYVT7cKXvtE8KhJYOZJa5WOk/support/%D0%9A%D1%80%D0%B8%D1%82%D0%B5%D1%80%D0%B8%D0%B8+%D0%98%D0%A0.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-критерии-ирpdf/критерииир.pdf

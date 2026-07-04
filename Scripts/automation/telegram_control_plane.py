@@ -333,6 +333,14 @@ def inspect_write_surface(env: dict[str, str]) -> dict[str, Any]:
         surface["status"] = "degraded"
         surface["reason"] = "private-chat-has-no-topics"
         return surface
+    if chat_type != "supergroup":
+        surface["status"] = "degraded"
+        surface["reason"] = "write-surface-is-not-supergroup"
+        return surface
+    if not surface["is_forum"]:
+        surface["status"] = "degraded"
+        surface["reason"] = "supergroup-topics-disabled"
+        return surface
     admins = bot_api_request(env, "getChatAdministrators", {"chat_id": chat_id}, use_get=True)
     if not admins.get("ok"):
         surface["status"] = "degraded"
@@ -453,7 +461,7 @@ def bot_send_message(env: dict[str, str], text: str, topic_name: str = "Autopilo
             }
         payload["message_thread_id"] = str(thread_id)
     elif surface.get("chat_type") == "private":
-        pass
+        return {"status": "degraded", "reason": "private-chat-has-no-topics", "chat_id": chat_id, "topic_name": topic_name}
     elif surface.get("status") != "ready":
         # Keep current DM fallback working, but do not hide the degraded state.
         if surface.get("chat_type") != "private":
@@ -1034,7 +1042,10 @@ def render_health_note(registry: dict[str, Any], topics_status: dict[str, Any], 
         for name, payload in sorted(topics.items()):
             lines.append(f"- `{name}` -> `{payload.get('message_thread_id', '-')}`")
     else:
-        lines.append("- topic mapping пока пуст. Для fixed topics нужен `forum supergroup`, а не обычный личный чат.")
+        wanted_topics = ", ".join(f"`{item['name']}`" for item in registry["private_topics"] if item.get("enabled", True))
+        lines.append("- topic mapping пока пуст.")
+        lines.append(f"- ожидаемые темы: {wanted_topics}")
+        lines.append("- для fixed topics нужен `forum supergroup` с включёнными `Topics`, а не личный чат и не обычная supergroup.")
     lines.extend(["", "## Read scopes"])
     if registry["read_scopes"]:
         for scope in registry["read_scopes"]:
@@ -1053,6 +1064,8 @@ def render_health_note(registry: dict[str, Any], topics_status: dict[str, Any], 
     lines.extend(["", "## Setup blockers"])
     if write_surface.get("reason") == "private-chat-has-no-topics":
         lines.append("- write-surface всё ещё обычный private chat. Для fixed topics нужен отдельный `forum supergroup` и его id в `AUTOPILOT_TELEGRAM_FORUM_CHAT_ID`.")
+    if write_surface.get("reason") == "supergroup-topics-disabled":
+        lines.append("- write-surface уже supergroup, но в ней выключены `Topics`. Включите темы в настройках группы или укажите id другой forum-группы.")
     if reader_status.get("reason") == "missing-mtproto-api-credentials":
         lines.append("- для read-only user session ещё не заданы `TG_API_ID` и `TG_API_HASH`.")
     if not lines[-1].startswith("-"):
@@ -1061,9 +1074,11 @@ def render_health_note(registry: dict[str, Any], topics_status: dict[str, Any], 
         [
             "",
             "## Что бот может",
-            "- писать только в ваш выделенный write-surface и, если это forum-supergroup, только в фиксированные темы `Autopilot`, `Capture`, `Group Intel`, `HSE`, `Review`",
-            "- принимать команды `/start`, `/done`, `/block`, `/snooze`, `/drop` для action-notes без model-run",
-            "- показывать `/scopes`, `/digest <scope-id>`, `/search <scope-id> <query>` и `/capture <scope-id> <message-ref>` по whitelisted Telegram scopes",
+            "- писать только в выделенный forum write-surface и только в фиксированные темы из registry",
+            "- вести рабочие темы `Продуктовая аналитика`, `МУЦП и Avito`, `Цифровые бизнес-модели`, `Лидерство`, `Техноброкер`, `Задания и дедлайны`",
+            "- вести повторение в теме `Повторение`: карточки показывают предмет, тему, источник и варианты ответа",
+            "- принимать действия по кнопкам `Начать`, `Открыть`, `Готово`, `Отложить`, `Заблокировано` без ручного ввода команд",
+            "- показывать digest/search/capture по whitelisted Telegram scopes",
             "- собирать digest и deadline/assignment-class сигналы из выбранных групп или forum-topics",
             "",
             "## Что бот не должен делать",
@@ -1095,11 +1110,12 @@ def render_setup_note(write_surface: dict[str, Any], reader_status: dict[str, An
         "> Здесь лежит короткий setup path, чтобы вывести Telegram control plane из `degraded` в полноценный режим с fixed topics и read-only user session.",
         "",
         "## 1. Сделать нормальный write-surface для fixed topics",
-        "- Создайте отдельный `private supergroup` в Telegram.",
-        "- Включите в нём `Topics`.",
+        "- Используйте отдельную Telegram-группу типа `supergroup`.",
+        "- Включите в ней `Topics / Темы`.",
         "- Добавьте туда `@pernyaevPMBot` админом.",
         "- Дайте боту право `Manage Topics`.",
         "- После этого сохраните id чата в `.env` как `AUTOPILOT_TELEGRAM_FORUM_CHAT_ID`.",
+        "- Если id уже указывает на группу, но статус `supergroup-topics-disabled`, проблема не в коде: в этой группе не включён forum/topic mode.",
         "",
         "Команда для проверки:",
         "```bash",

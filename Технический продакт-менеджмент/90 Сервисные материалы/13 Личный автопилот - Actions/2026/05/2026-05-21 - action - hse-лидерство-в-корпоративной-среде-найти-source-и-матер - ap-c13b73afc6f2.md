@@ -23,7 +23,7 @@ route_id: hse-leadership-corporate-context
 task_type: calendar-only
 workbench_note_path: ''
 task_id: ap-c13b73afc6f2
-updated_at: '2026-07-04T20:37:47+03:00'
+updated_at: '2026-07-04T20:47:57+03:00'
 date_created: '2026-05-21'
 tags:
 - technical-product-management

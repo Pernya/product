@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-distributed-teams-8e0299129a1882`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-dPjNJ-ayPKz-sS1gV/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWRQak5KLWF5UEt6LXNTMWdWIiwiY2kiOiJlZGZlNGRjYy0xMTU5LTExZjEtOGYyYy1hMjhlNGFkOTgzNTIiLCJhbSI6MSwiZXQiOjE3ODM3OTE1MTB9.HLe_M9CYzM8lm1fqn9lTLjNTSeVI8hMX4BAjtUjqQtE/presentation.html
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-dPjNJ-ayPKz-sS1gV/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWRQak5KLWF5UEt6LXNTMWdWIiwiY2kiOiJlZGZlNGRjYy0xMTU5LTExZjEtOGYyYy1hMjhlNGFkOTgzNTIiLCJhbSI6MSwiZXQiOjE3ODM3OTE4OTB9.wi1X4T6Mj9W4dr741Bh7woX0oVEAiClZEbjNdsm0ekc/presentation.html
 - content type: ppt
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-distributed-teams/2026/07/презентации-презентация-занятия-6-7-безопасная-атмосфера-и-доверие-в-распределен/presentation.html

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-digital-product-management-models-394162ac28c1f8`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-srJmc-xw5nS-gVvQp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXNySm1jLXh3NW5TLWdWdlFwIiwiY2kiOiJlYmJkMDhjYS0xMjFmLTExZjEtYWZmNC1iYTQxOWY1Y2ZhNzAiLCJhbSI6MSwiZXQiOjE3ODM3OTA5ODd9.UL8CTepKrNrlR0HSNpCTQHMeBYq3vkL2Of9bg2_JC9U/support/%D0%9A%D0%B5%D0%B9%D1%81+1.+%D0%9F%D0%B0%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+retention+%D0%B2+EdTech.docx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-srJmc-xw5nS-gVvQp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXNySm1jLXh3NW5TLWdWdlFwIiwiY2kiOiJlYmJkMDhjYS0xMjFmLTExZjEtYWZmNC1iYTQxOWY1Y2ZhNzAiLCJhbSI6MSwiZXQiOjE3ODM3OTE5NzV9.GPqf7tKtr1i9w8_i0xmDk4rzacKDCp5E7YoEOdjAML8/support/%D0%9A%D0%B5%D0%B9%D1%81+1.+%D0%9F%D0%B0%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+retention+%D0%B2+EdTech.docx
 - content type: doc
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-product-management-models/2026/07/дополнительные-материалы-кейс-1-падение-retention-в-edtechdocx/кейс1падениеretentionвedtech.docx

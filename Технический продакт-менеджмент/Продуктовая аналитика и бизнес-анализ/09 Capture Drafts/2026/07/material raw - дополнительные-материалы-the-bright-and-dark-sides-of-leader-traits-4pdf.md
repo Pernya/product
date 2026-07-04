@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-277e12092d9140`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-et9Mv-x7fES-gi0MT/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWV0OU12LXg3ZkVTLWdpME1UIiwiY2kiOiJmODEyZjJlMC0zMzMyLTExZjEtODEyMi1jNjZhZGZhNjkwMTMiLCJhbSI6MSwiZXQiOjE3ODM3OTExMDZ9.HkALVzWUofFW1GZ6fPwuwFQNwFNFSlhWoLmfHWm3EqI/support/The+bright+and+dark+sides+of+leader+traits+%284%29.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-et9Mv-x7fES-gi0MT/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWV0OU12LXg3ZkVTLWdpME1UIiwiY2kiOiJmODEyZjJlMC0zMzMyLTExZjEtODEyMi1jNjZhZGZhNjkwMTMiLCJhbSI6MSwiZXQiOjE3ODM3OTIwODN9.clXc_L1tL8pRajlaw7tWp83VaLHYCciITw5ac6IrJKk/support/The+bright+and+dark+sides+of+leader+traits+%284%29.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-the-bright-and-dark-sides-of-leader-traits-4pdf/thebrightanddarksidesofleadertraits4.pdf

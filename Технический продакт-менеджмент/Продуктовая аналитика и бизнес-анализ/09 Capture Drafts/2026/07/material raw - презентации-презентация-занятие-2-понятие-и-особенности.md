@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-distributed-teams-d6cc99061290a2`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-e6TEY-bbbUL-LpE5H/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWU2VEVZLWJiYlVMLUxwRTVIIiwiY2kiOiJmZTgzOTkyZS1mYWFhLTExZjAtYmYxZC00MjQxOWQxYWVmNTMiLCJhbSI6MSwiZXQiOjE3ODM3OTE1MDJ9.80GRe4xcyUW84SVGvVPg9Y-z4XQC7hIr0JvBNhJ-7LU/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5+2.+%D0%9F%D0%BE%D0%BD%D1%8F%D1%82%D0%B8%D0%B5+%D0%B8+%D0%BE%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8.%C2%A0.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-e6TEY-bbbUL-LpE5H/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWU2VEVZLWJiYlVMLUxwRTVIIiwiY2kiOiJmZTgzOTkyZS1mYWFhLTExZjAtYmYxZC00MjQxOWQxYWVmNTMiLCJhbSI6MSwiZXQiOjE3ODM3OTE4ODF9.5gc6NJlVSxMD-qwPGc-SoraWV1t1NIL5NbNw_G2mLOM/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5+2.+%D0%9F%D0%BE%D0%BD%D1%8F%D1%82%D0%B8%D0%B5+%D0%B8+%D0%BE%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8.%C2%A0.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-distributed-teams/2026/07/презентации-презентация-занятие-2-понятие-и-особенности/презентациязанятие2понятиеиособенности.pdf

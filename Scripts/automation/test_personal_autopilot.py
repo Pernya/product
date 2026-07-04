@@ -8,6 +8,7 @@ from personal_autopilot import (
     SessionItem,
     AssignmentItem,
     build_telegram_reply_markup,
+    build_topic_telegram_text,
     build_review_menu_markup,
     build_hse_candidates,
     build_daily_block,
@@ -29,6 +30,7 @@ from personal_autopilot import (
     resolve_output_workbench_path,
     score_open_action_priority,
     select_committed,
+    telegram_topic_for_task,
     workbench_finish_complete,
 )
 
@@ -203,6 +205,50 @@ def test_telegram_task_markup_uses_russian_buttons() -> None:
     assert "Открыть" in text
     assert "Готово" in text
     assert "ap:start:ap-123abc" in data
+
+
+def test_telegram_topic_for_output_tasks() -> None:
+    metric = Candidate(
+        task_id="ap-metric",
+        title="Output: Product analytics — metric charter",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=90,
+    )
+    avito = Candidate(
+        task_id="ap-avito",
+        title="Output: МУЦП / Avito — product decision memo",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=90,
+    )
+    cbm = Candidate(
+        task_id="ap-cbm",
+        title="Output: ЦБМ — business-model transformation readout",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=90,
+    )
+    assert telegram_topic_for_task(metric) == "Продуктовая аналитика"
+    assert telegram_topic_for_task(avito) == "МУЦП и Avito"
+    assert telegram_topic_for_task(cbm) == "Цифровые бизнес-модели"
+
+
+def test_topic_telegram_text_hides_manual_commands() -> None:
+    task = Candidate(
+        task_id="ap-123abc",
+        title="Output: Product analytics — metric charter",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=90,
+        next_action="Открыть шаблон карты метрики.",
+        finish_checklist=["Заполнить решение", "Заполнить основную метрику", "Заполнить guardrails"],
+    )
+    text = build_topic_telegram_text("Продуктовая аналитика", [task], [], "morning")
+    assert "Тема: Продуктовая аналитика" in text
+    assert "команды руками вводить не нужно" in text
+    assert "/done" not in text
+    assert "ap-123abc" not in text
 
 
 def test_review_menu_markup_routes_to_review_callbacks() -> None:

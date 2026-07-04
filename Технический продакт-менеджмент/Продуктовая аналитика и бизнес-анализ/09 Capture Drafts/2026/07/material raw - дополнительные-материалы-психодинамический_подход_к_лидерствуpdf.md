@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-fdb0a33059651c`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-B2FhJ-41eB7-V9SCp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUIyRmhKLTQxZUI3LVY5U0NwIiwiY2kiOiJlOWEwNTg4Ni02MzRhLTExZjEtOTcxZC01ZWQ4NjViOGNhZDMiLCJhbSI6MSwiZXQiOjE3ODM3OTExMjd9.GdagFrWoZelJ8UL8g9LKzQRPyMn0ZDCZ_ntO-GIjoZg/support/%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BE%D0%B4%D1%85%D0%BE%D0%B4_%D0%BA_%D0%BB%D0%B8%D0%B4%D0%B5%D1%80%D1%81%D1%82%D0%B2%D1%83.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-B2FhJ-41eB7-V9SCp/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUIyRmhKLTQxZUI3LVY5U0NwIiwiY2kiOiJlOWEwNTg4Ni02MzRhLTExZjEtOTcxZC01ZWQ4NjViOGNhZDMiLCJhbSI6MSwiZXQiOjE3ODM3OTIxMDh9.NLmVYrFHgCDU-ra9cJmxFXxWQ8yMpb0On2DUS4urBeM/support/%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BE%D0%B4%D1%85%D0%BE%D0%B4_%D0%BA_%D0%BB%D0%B8%D0%B4%D0%B5%D1%80%D1%81%D1%82%D0%B2%D1%83.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-психодинамический_подход_к_лидерствуpdf/психодинамический_подход_к_лидерству.pdf

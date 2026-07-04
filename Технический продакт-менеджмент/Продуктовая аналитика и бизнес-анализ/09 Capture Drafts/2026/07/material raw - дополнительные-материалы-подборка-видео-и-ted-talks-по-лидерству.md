@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-be63c861a2cd04`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-9HE9i-UfyaS-Bs7rb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTlIRTlpLVVmeWFTLUJzN3JiIiwiY2kiOiJhNTVkNGMxYS02MzRhLTExZjEtYTdmYS1hNjY0YjEwMGNiZTQiLCJhbSI6MSwiZXQiOjE3ODM3OTExMzB9.NpJAbVrZ0ou1V5NW0GiaSavloJyqeJcJ7wpn-0AZz5c/support/%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D0%B0+%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE+%D0%B8+TED+Talks+%D0%BF%D0%BE+%D0%BB%D0%B8%D0%B4%D0%B5%D1%80%D1%81%D1%82%D0%B2%D1%83.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-9HE9i-UfyaS-Bs7rb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTlIRTlpLVVmeWFTLUJzN3JiIiwiY2kiOiJhNTVkNGMxYS02MzRhLTExZjEtYTdmYS1hNjY0YjEwMGNiZTQiLCJhbSI6MSwiZXQiOjE3ODM3OTIxMTF9.uJ277bPwHtJ1uXNh1X0_ackqTOULblNZne3C_XQNdL0/support/%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D0%B0+%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE+%D0%B8+TED+Talks+%D0%BF%D0%BE+%D0%BB%D0%B8%D0%B4%D0%B5%D1%80%D1%81%D1%82%D0%B2%D1%83.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-подборка-видео-и-ted-talks-по-лидерству/подборкавидеоиtedtalksполидерству.pdf

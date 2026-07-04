@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-efba40ba2179ec`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-mC4ph-eLY0K-fQEZL/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW1DNHBoLWVMWTBLLWZRRVpMIiwiY2kiOiI1M2I0YTUxMC0zMzM1LTExZjEtYjM3Zi0zNmRiYTU1MjkyMmYiLCJhbSI6MSwiZXQiOjE3ODM3OTExMTN9.iSmh-QQneykimcfOJJyqW5zxC4Gv0Icvp6f9Ti3mjuI/support/%5Bre_Work%5D+Team+Effectiveness+Discussion+Guide.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-mC4ph-eLY0K-fQEZL/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW1DNHBoLWVMWTBLLWZRRVpMIiwiY2kiOiI1M2I0YTUxMC0zMzM1LTExZjEtYjM3Zi0zNmRiYTU1MjkyMmYiLCJhbSI6MSwiZXQiOjE3ODM3OTIwOTN9.dpCGcd9FPIgZwT0Mgh_kpa-O63Av--SoURa1dbUry_w/support/%5Bre_Work%5D+Team+Effectiveness+Discussion+Guide.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-re_work-team-effectiveness-discussion-guidepdf/re_workteameffectivenessdiscussionguide.pdf

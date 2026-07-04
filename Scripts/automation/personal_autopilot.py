@@ -1660,7 +1660,7 @@ def send_telegram_message(env: dict[str, str], text: str, phase: str, dry_run: b
     if reply_markup:
         write_json(markup_path, reply_markup)
     token = env.get("TELEGRAM_BOT_TOKEN", "")
-    chat_id = env.get("AUTOPILOT_TELEGRAM_CHAT_ID") or env.get("TELEGRAM_ALLOWED_USER_ID", "")
+    chat_id = env.get("AUTOPILOT_TELEGRAM_FORUM_CHAT_ID") or env.get("AUTOPILOT_TELEGRAM_CHAT_ID") or env.get("TELEGRAM_ALLOWED_USER_ID", "")
     if not token or not chat_id:
         return {"status": "degraded", "reason": "missing-telegram-config", "outbox": str(outbox_path)}
     if dry_run:
@@ -1714,6 +1714,51 @@ def build_telegram_reply_markup(tasks: list[Candidate], suppressed: list[Candida
             ]
         )
     return {"inline_keyboard": rows}
+
+
+def telegram_topic_for_task(task: Candidate) -> str:
+    title = task.title.lower()
+    task_type = task.task_type.lower()
+    route_id = task.route_id.lower()
+    domain = task.domain.lower()
+    joined = " ".join([title, task_type, route_id, domain])
+    if task.origin == "review":
+        return "Повторение"
+    if "лидер" in joined or "leadership" in joined:
+        return "Лидерство"
+    if "avito" in joined or "авито" in joined or "муцп" in joined or "модели управления" in joined or "decision memo" in joined:
+        return "МУЦП и Avito"
+    if "цбм" in joined or "цифровые бизнес" in joined or "business-model" in joined or "business model" in joined:
+        return "Цифровые бизнес-модели"
+    if "техноброкер" in joined:
+        return "Техноброкер"
+    if "product analytics" in joined or "продуктовая аналитика" in joined or "metric charter" in joined or "метрик" in joined:
+        return "Продуктовая аналитика"
+    if task.origin == "hse-assignment" or task.hard_deadline:
+        return "Задания и дедлайны"
+    return "Задания и дедлайны"
+
+
+def human_task_title(task: Candidate) -> str:
+    title = task.title
+    replacements = {
+        "Output:": "Результат:",
+        "Product analytics": "Продуктовая аналитика",
+        "metric charter": "карта метрики",
+        "HSE assignment": "задание HSE",
+        "product decision memo": "записка по продуктовому решению",
+        "business-model transformation readout": "разбор трансформации бизнес-модели",
+    }
+    for source, target in replacements.items():
+        title = title.replace(source, target)
+    return title
+
+
+def group_tasks_by_telegram_topic(tasks: list[Candidate]) -> dict[str, list[Candidate]]:
+    groups: dict[str, list[Candidate]] = {}
+    for task in tasks:
+        groups.setdefault(telegram_topic_for_task(task), []).append(task)
+    return groups
 
 
 def build_review_menu_text(suppressed: list[Candidate]) -> str:
@@ -1781,6 +1826,39 @@ def build_telegram_text(tasks: list[Candidate], stale: list[Candidate], suppress
     return "\n".join(lines)
 
 
+def build_topic_telegram_text(topic_name: str, tasks: list[Candidate], stale: list[Candidate], phase: str) -> str:
+    phase_title = {"morning": "Утренний запуск", "midday": "Полуденная проверка", "evening": "Вечернее закрытие"}.get(phase, phase)
+    lines = [
+        phase_title,
+        f"Тема: {topic_name}",
+        "",
+        "Что это значит:",
+        "- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.",
+        "- Нажимай кнопки под сообщением; команды руками вводить не нужно.",
+        "- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.",
+        "",
+        "Что сделать:",
+    ]
+    if not tasks:
+        lines.append("- Сейчас нет обязательных задач в этой теме.")
+    for idx, task in enumerate(tasks, 1):
+        lines.append(f"{idx}. {human_task_title(task)}")
+        if task.next_action:
+            lines.append(f"   Первый шаг: {task.next_action}")
+        if task.finish_checklist:
+            checklist = "; ".join(task.finish_checklist[:3])
+            lines.append(f"   Проверка финиша: {checklist}")
+        if task.deadline_at:
+            lines.append(f"   Срок: {task.deadline_at}")
+    topic_stale = [task for task in stale if telegram_topic_for_task(task) == topic_name]
+    if topic_stale:
+        lines.extend(["", "Зависло / требует решения:"])
+        for task in topic_stale[:3]:
+            lines.append(f"- {human_task_title(task)}")
+    lines.extend(["", "Повторение и карточки вынесены отдельно в тему `Повторение`."])
+    return "\n".join(lines)
+
+
 def load_dispatch_state() -> dict[str, Any]:
     state = load_json(DISPATCH_STATE_PATH, {})
     if not isinstance(state, dict):
@@ -1800,13 +1878,33 @@ def maybe_dispatch_telegram(env: dict[str, str], tasks: list[Candidate], stale: 
     sent_for_phase = state.get(today, {}).get(phase)
     if sent_for_phase == signature and not force_dispatch:
         return {"status": "skipped", "reason": "already-sent", "phase": phase}
-    text = build_telegram_text(tasks, stale, suppressed, phase)
-    reply_markup = build_telegram_reply_markup(tasks, suppressed)
-    result = send_telegram_message(env, text, phase, dry_run, reply_markup=reply_markup)
-    if result.get("status") in {"sent", "dry-run", "dm-fallback"}:
+    topic_groups = group_tasks_by_telegram_topic(tasks)
+    results: dict[str, Any] = {}
+    for topic_name, topic_tasks in topic_groups.items():
+        text = build_topic_telegram_text(topic_name, topic_tasks, stale, phase)
+        reply_markup = build_telegram_reply_markup(topic_tasks, suppressed)
+        topic_phase = f"{phase}-{slugify(topic_name, 20)}"
+        results[topic_name] = send_telegram_message(env, text, topic_phase, dry_run, reply_markup=reply_markup, topic_name=topic_name)
+    statuses = [str(result.get("status", "degraded")) for result in results.values()]
+    if not statuses:
+        result = send_telegram_message(env, build_topic_telegram_text("Задания и дедлайны", [], stale, phase), phase, dry_run, reply_markup=None, topic_name="Задания и дедлайны")
+        statuses = [str(result.get("status", "degraded"))]
+        results["Задания и дедлайны"] = result
+    sent_like = {"sent", "dry-run", "dm-fallback"}
+    if any(status in sent_like for status in statuses):
         state.setdefault(today, {})[phase] = signature
         write_json(DISPATCH_STATE_PATH, state)
-    return result
+    if all(status == "dry-run" for status in statuses):
+        aggregate = "dry-run"
+    elif all(status == "sent" for status in statuses):
+        aggregate = "sent"
+    elif any(status == "sent" for status in statuses):
+        aggregate = "partial"
+    elif any(status == "dm-fallback" for status in statuses):
+        aggregate = "dm-fallback"
+    else:
+        aggregate = "degraded"
+    return {"status": aggregate, "phase": phase, "topics": results}
 
 
 def maybe_dispatch_review_menu(env: dict[str, str], suppressed: list[Candidate], dry_run: bool, force_dispatch: bool) -> dict[str, Any]:
@@ -1865,7 +1963,15 @@ def poll_telegram_commands(env: dict[str, str], dry_run: bool) -> list[dict[str,
     if webhook_url:
         return [{"status": "webhook-mode", "reason": webhook_url}]
     allowed_user = str(env.get("TELEGRAM_ALLOWED_USER_ID", "")).strip()
-    allowed_chat = str(env.get("AUTOPILOT_TELEGRAM_CHAT_ID") or env.get("TELEGRAM_ALLOWED_USER_ID", "")).strip()
+    allowed_chats = {
+        value.strip()
+        for value in (
+            env.get("AUTOPILOT_TELEGRAM_FORUM_CHAT_ID", ""),
+            env.get("AUTOPILOT_TELEGRAM_CHAT_ID", ""),
+            env.get("TELEGRAM_ALLOWED_USER_ID", ""),
+        )
+        if value and value.strip()
+    }
     state = load_json(TELEGRAM_UPDATES_STATE_PATH, {})
     offset = safe_int(state.get("offset"), 0)
     response = requests.get(
@@ -1891,7 +1997,7 @@ def poll_telegram_commands(env: dict[str, str], dry_run: bool) -> list[dict[str,
             message_thread_id = str(message.get("message_thread_id") or "")
             if allowed_user and from_id != allowed_user:
                 continue
-            if allowed_chat and chat_id != allowed_chat:
+            if allowed_chats and chat_id not in allowed_chats:
                 continue
             if dry_run:
                 results.append({"status": "dry-run", "callback_data": data, "chat_id": chat_id})
@@ -1914,7 +2020,7 @@ def poll_telegram_commands(env: dict[str, str], dry_run: bool) -> list[dict[str,
         message_thread_id = str(message.get("message_thread_id") or "")
         if allowed_user and from_id != allowed_user:
             continue
-        if allowed_chat and chat_id != allowed_chat:
+        if allowed_chats and chat_id not in allowed_chats:
             continue
         if not re.match(r"^/(start|done|block|snooze|drop)\s+ap-[A-Za-z0-9]+\s*$", text):
             continue

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-73060d74be4dd0`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-Wsvfn-YYTNh-ZEpxK/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVdzdmZuLVlZVE5oLVpFcHhLIiwiY2kiOiI4MTJlM2RjYy0zMTkwLTExZjEtOWRlNi1kZTBhYjYzMTJlYWQiLCJhbSI6MSwiZXQiOjE3ODM3OTEwNzh9.f-TM7iAYSL-VnFQY0Dp0I5weNgHXEmXShmCopUfmaqg/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1.+%D0%97%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE..pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-Wsvfn-YYTNh-ZEpxK/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVdzdmZuLVlZVE5oLVpFcHhLIiwiY2kiOiI4MTJlM2RjYy0zMTkwLTExZjEtOWRlNi1kZTBhYjYzMTJlYWQiLCJhbSI6MSwiZXQiOjE3ODM3OTIwNDl9.Y3d_S5JXc1dMQ2Ki7SdwwHhd5GAe_psC_48eliyLB9o/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1.+%D0%97%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE..pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/презентации-презентация-лекция-1-знакомство/презентациялекция1знакомство.pdf

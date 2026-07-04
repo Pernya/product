@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-8ea6f479537993`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-8XtLu-BA5Sf-HgLzb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LThYdEx1LUJBNVNmLUhnTHpiIiwiY2kiOiI2Y2ZkYzU5ZS0zZDY1LTExZjEtODE0Yy04NjEwYzc3Y2Y4OWEiLCJhbSI6MSwiZXQiOjE3ODM3OTExMTl9.9-6ucl3yD1vU_EwI2AbFNOL4Y9D_p1ea33Lki4KT-tc/support/2026+State+of+the+Global+Workplace+Report.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-8XtLu-BA5Sf-HgLzb/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LThYdEx1LUJBNVNmLUhnTHpiIiwiY2kiOiI2Y2ZkYzU5ZS0zZDY1LTExZjEtODE0Yy04NjEwYzc3Y2Y4OWEiLCJhbSI6MSwiZXQiOjE3ODM3OTIwOTl9.fI6lMuRxBnuhElBAyUPdsMmUT-hZ8j4Z3DDpmcrIJzQ/support/2026+State+of+the+Global+Workplace+Report.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-2026-state-of-the-global-workplace-reportpdf/2026stateoftheglobalworkplacereport.pdf

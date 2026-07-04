@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-f4cc1c9a6394bf`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-txojo-dRh84-Zcn81/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXR4b2pvLWRSaDg0LVpjbjgxIiwiY2kiOiIwZmYxNDIxNC0zMzMyLTExZjEtOGVlNS00ZWNlYWY1MTU5MzQiLCJhbSI6MSwiZXQiOjE3ODM3OTExMDF9.Q0Ch6RDwvtZUvwTHJcWvH8bqcv3HykNRyzv9vdtCT8Y/support/%D0%A2%D0%B5%D0%BE%D1%80%D0%B8%D0%B8+%D0%BB%D0%B8%D0%B4%D0%B5%D1%80%D1%81%D1%82%D0%B2%D0%B0+%D0%B2+%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%BC%D0%B5%D0%BD%D1%82%D0%B5.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-txojo-dRh84-Zcn81/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXR4b2pvLWRSaDg0LVpjbjgxIiwiY2kiOiIwZmYxNDIxNC0zMzMyLTExZjEtOGVlNS00ZWNlYWY1MTU5MzQiLCJhbSI6MSwiZXQiOjE3ODM3OTIwNzd9.pQp2vsb2mB784guWhUdGsaBAuLXHrCjDpQibPD_vdxk/support/%D0%A2%D0%B5%D0%BE%D1%80%D0%B8%D0%B8+%D0%BB%D0%B8%D0%B4%D0%B5%D1%80%D1%81%D1%82%D0%B2%D0%B0+%D0%B2+%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%BC%D0%B5%D0%BD%D1%82%D0%B5.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-теории-лидерства-в-менеджменте/теориилидерствавменеджменте.pdf

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-corporate-leadership-7fb94902963478`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-wqnQx-jNwZg-Zo658/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXdxblF4LWpOd1pnLVpvNjU4IiwiY2kiOiJkMDU1M2U1OC0zMzMxLTExZjEtYTlmZC04NmEwZTZjODI4M2QiLCJhbSI6MSwiZXQiOjE3ODM3OTExMDB9.JgSKjaZqk6mnd9vRQNVutqqZeeywIpUmOBPvRAmpGT4/support/What_Is_Leadership.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-wqnQx-jNwZg-Zo658/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXdxblF4LWpOd1pnLVpvNjU4IiwiY2kiOiJkMDU1M2U1OC0zMzMxLTExZjEtYTlmZC04NmEwZTZjODI4M2QiLCJhbSI6MSwiZXQiOjE3ODM3OTIwNzZ9.lJcsyHlEQ7mZDFXyyIOFQSf8T_aA2lNmF3xEq7kK5YI/support/What_Is_Leadership.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-corporate-leadership/2026/07/дополнительные-материалы-what_is_leadership/what_is_leadership.pdf

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-distributed-teams-65083ec8749288`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-EqGwB-kiqpZ-WZ1aJ/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUVxR3dCLWtpcXBaLVdaMWFKIiwiY2kiOiJiMWRjZjU0NC0xYzVhLTExZjEtODY4Mi05YTVmMjQxNzZhYjAiLCJhbSI6MSwiZXQiOjE3ODM3OTE1MTJ9.yr46mAr2flrZyJ6u-UyZfnu4g9StXKc-b9ITaNvf4-Q/presentation.html
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-EqGwB-kiqpZ-WZ1aJ/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUVxR3dCLWtpcXBaLVdaMWFKIiwiY2kiOiJiMWRjZjU0NC0xYzVhLTExZjEtODY4Mi05YTVmMjQxNzZhYjAiLCJhbSI6MSwiZXQiOjE3ODM3OTE4OTJ9.zC4yWT3xyehb16XqpzS6O0jNXF7RqjZOIUlfDnKHQ0s/presentation.html
 - content type: ppt
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-distributed-teams/2026/07/презентации-презентация-занятие-8-комплексный-кейс-по-управлению-распределенными/presentation.html

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-digital-product-management-models-1dc3b3dac0ed75`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-YnuXT-egWeJ-N8zSY/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVludVhULWVnV2VKLU44elNZIiwiY2kiOiJlYTcyYTI1YS1mYTlhLTExZjAtYjdjMC01NmMxY2FlM2E3OGIiLCJhbSI6MSwiZXQiOjE3ODM3OTA5ODZ9.QGHHV7fx5XSYO05R1cjzdHwckIQ3nfpFyvdDeN1BDvo/support/%D0%9A%D0%B5%D0%B9%D1%81+2+%D0%9A%D0%BB%D0%B8%D0%BF%D1%8B.docx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-YnuXT-egWeJ-N8zSY/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVludVhULWVnV2VKLU44elNZIiwiY2kiOiJlYTcyYTI1YS1mYTlhLTExZjAtYjdjMC01NmMxY2FlM2E3OGIiLCJhbSI6MSwiZXQiOjE3ODM3OTE5NzB9.sSFVuhxlcoItvNFkTTARD_k2m1rV_a7IH7JLTcUYrDE/support/%D0%9A%D0%B5%D0%B9%D1%81+2+%D0%9A%D0%BB%D0%B8%D0%BF%D1%8B.docx
 - content type: doc
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-digital-product-management-models/2026/07/дополнительные-материалы-кейс-2-клипыdocx/кейс2клипы.docx
