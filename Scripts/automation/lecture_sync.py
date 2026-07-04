@@ -1194,6 +1194,8 @@ def discover_nested_items_from_ref(
     parsed = urlparse(ref)
     if parsed.scheme not in {"http", "https"}:
         return []
+    if is_media_platform_ref(ref):
+        return []
 
     parent_origin = url_origin(parent_item.source_url or ref)
     current_origin = url_origin(ref)
@@ -1331,7 +1333,7 @@ def discover_ispring_learning_path_modules(
                 content_type=content_type,
             )
         )
-        if view_url:
+        if view_url and not is_media_platform_ref(view_url):
             items.extend(
                 discover_nested_items_from_ref(
                     source,
