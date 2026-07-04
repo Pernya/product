@@ -43,6 +43,8 @@ LOCKS_DIR = QUEUE_ROOT / "locks"
 LOGS_DIR = QUEUE_ROOT / "logs"
 PERSONAL_AUTOPILOT_BIN = SCRIPT_DIR / "personal_autopilot.py"
 TELEGRAM_CONTROL_PLANE_BIN = SCRIPT_DIR / "telegram_control_plane.py"
+LECTURE_MATERIAL_NORMALIZER_BIN = SCRIPT_DIR / "lecture_material_normalizer.py"
+LECTURE_SYNC_LOCAL_NORMALIZER = os.getenv("LECTURE_SYNC_LOCAL_NORMALIZER", "1").strip().lower() not in {"0", "false", "no"}
 
 TASK_FILE_RE = re.compile(r"^task-(?P<task_id>.+)\.json$")
 DEFAULT_CODEX_WORKDIR = Path.home() / ".codex" / "workspace_aliases" / "obsidian_vault"
@@ -512,6 +514,43 @@ def run_telegram_control_command(task: TaskEnvelope, command_text: str) -> Codex
     )
 
 
+def is_lecture_sync_task(task: TaskEnvelope) -> bool:
+    return (
+        LECTURE_SYNC_LOCAL_NORMALIZER
+        and task.source == "lecture-sync"
+        and bool(task.payload.get("raw_note_path"))
+        and LECTURE_MATERIAL_NORMALIZER_BIN.exists()
+    )
+
+
+def run_lecture_material_normalizer(task: TaskEnvelope) -> CodexRunResult:
+    started_at = utc_now()
+    cmd = [
+        sys.executable,
+        str(LECTURE_MATERIAL_NORMALIZER_BIN),
+        "--task-file",
+        str(task.path),
+    ]
+    result = subprocess.run(
+        cmd,
+        cwd=CODEX_WORKDIR,
+        capture_output=True,
+        text=True,
+        timeout=600,
+        check=False,
+    )
+    final_message = result.stdout.strip()
+    return CodexRunResult(
+        command=cmd,
+        exit_code=result.returncode,
+        final_message=final_message,
+        stdout=result.stdout,
+        stderr=result.stderr,
+        started_at=started_at,
+        finished_at=utc_now(),
+    )
+
+
 def reply_text_from_result(result: CodexRunResult) -> str:
     try:
         payload = json.loads(result.final_message or "{}")
@@ -683,6 +722,8 @@ def process_task_file(path: Path) -> None:
         elif telegram_control_command:
             result = run_telegram_control_command(task, telegram_control_command)
             reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
+        elif is_lecture_sync_task(task):
+            result = run_lecture_material_normalizer(task)
         else:
             result = run_codex(task)
         result_file = write_result(

@@ -27,11 +27,13 @@ related:
 - discovery новых lecture items из inventory-страницы или локального watch-folder;
 - staging артефактов в доменный `_source`;
 - создание raw lecture note в `07/09/06 Capture Drafts`;
-- постановка `Codex`-задачи в `automation/inbox` для controlled decomposition.
+- постановка `Codex`-задачи в `automation/inbox` для controlled decomposition;
+- локальный deterministic fallback `lecture_material_normalizer.py`: если agent/Codex падает или упирается в лимиты, PDF/DOC/PPT raw text всё равно раскладывается в `01 Концепты`, `02 Практика`, `03 Повторение` и `00 Навигация` без расхода агентных токенов.
 
 ## Ключевые артефакты
 - registry: `Scripts/automation/lecture_sources.toml`
 - sync: `Scripts/automation/lecture_sync.py`
+- local normalizer: `Scripts/automation/lecture_material_normalizer.py`
 - batch backfill: `Scripts/study/lecture_pipeline_batch_vault.py`
 - batch routing: `Scripts/study/lecture_pipeline_batch_config.json`
 - queue worker: `Scripts/automation/codex_queue_worker.py`
@@ -43,6 +45,11 @@ related:
 - доступ можно дать через `cookie_env`, `headers_env` или через локальный Chrome profile (`browser_profile_dir`).
 - если нужно сохранить сырой HTML для разбора и отладки, используйте `inventory_snapshot_path`.
 - для `hse.ispringlearn.ru` простой HTML-разбор недостаточен: `lecture_sync.py` открывает `/app/user-portal/courses`, достаёт `csrf-token`, забирает список курсов из `/api/user_portal/courses` и `/api/user_portal/courses/completed`, а затем для learning-path курсов опускается в `/content/info/<course_id>/get_learning_path_structure` и `/content/get_info`; после этого через `view_content_item_ajax` выбирается лучший конечный ref: `redirect_url` для внешних лекций, `download_url` для файлов и `view_url` для HTML5-презентаций.
+
+### `ispring_learning_path`
+- для дисциплин, которые не видны отдельной карточкой на `/app/user-portal/courses`, а вложены в learning track;
+- source указывает `ispring_content_id` дочерней дисциплины и `ispring_parent_id` родительской траектории;
+- режим напрямую вызывает `/api/content/learning-track/<parent_id>` и затем структуру дочернего learning path, поэтому не теряет PDF/longread/записи, спрятанные на внутренних страницах track.
 
 ### `local_html`
 - для случаев, когда страница закрыта и проще периодически сохранять HTML из авторизованной сессии;
@@ -121,12 +128,18 @@ G --> H
 ```bash
 Scripts/automation/run_lecture_sync.sh status
 Scripts/automation/run_lecture_sync.sh run
+python3 Scripts/automation/lecture_material_normalizer.py --all
 ```
 
 ## Что ещё остаётся ручным
 - первичное подключение cookies или headers для закрытых страниц;
 - OCR для сложных PDF без `pdftotext`;
 - локальный STT runtime, если нужно поднимать полные видео в таймкодированный текст.
+
+## Защита от падений агентов
+- `codex_queue_worker.py` теперь сначала обрабатывает `lecture-sync` задачи через локальный normalizer.
+- Это не заменяет глубокий LLM-разбор, но закрывает первый слой: summary, source map, practice checklist, flashcards и kanban появляются даже при сбоях Codex/MCP.
+- Если нужен ручной глубокий разбор конкретной темы, брать его из generated kanban и запускать отдельной задачей, а не массовым worker-прогоном на 100+ задач.
 
 ## Связанные заметки
 - [[Технический продакт-менеджмент/90 Сервисные материалы/06 Архитектура Automation Queue для n8n и Codex]]
