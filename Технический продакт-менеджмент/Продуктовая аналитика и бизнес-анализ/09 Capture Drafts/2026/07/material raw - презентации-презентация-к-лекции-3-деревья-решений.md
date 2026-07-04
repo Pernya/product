@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-378702a669ef38`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-7UHi2-NuWxJ-ShPUX/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTdVSGkyLU51V3hKLVNoUFVYIiwiY2kiOiJmMWQ5ZjgxMC0wNjZlLTExZjEtOTdjOS1lNjdkNDViZWJhMzkiLCJhbSI6MSwiZXQiOjE3ODM3OTEzODF9.SAduf_xpNQf__bxG6-feD-zNKR0rAz-GbqDpFqS0Zl4/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BA+%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+3.+%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D1%8C%D1%8F+%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B9.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-7UHi2-NuWxJ-ShPUX/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTdVSGkyLU51V3hKLVNoUFVYIiwiY2kiOiJmMWQ5ZjgxMC0wNjZlLTExZjEtOTdjOS1lNjdkNDViZWJhMzkiLCJhbSI6MSwiZXQiOjE3ODM3OTE3NTd9.vlGiyhaafLUoxi1SrzPh0lKqvEq0qacEBFeaI2r0Hjg/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BA+%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+3.+%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D1%8C%D1%8F+%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B9.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/презентации-презентация-к-лекции-3-деревья-решений/презентацияклекции3деревьярешений.pdf

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-project-portfolio-management-78ba7d175e6636`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-BCX77-Hr9Bj-vdjQa/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUJDWDc3LUhyOUJqLXZkalFhIiwiY2kiOiI3NDMzOGIwYy1jNmIyLTExZjAtOTY0NC1kNjhiM2FkYTZhNzgiLCJhbSI6MSwiZXQiOjE3ODM3OTEyNjh9.LdLBGqQyIAfZhsZdtCoQ5K5MRtDAwg1-TBG8pa3Rjz8/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%A3%D0%9F%D0%9F.+%D0%A2%D0%B5%D0%BC%D0%B0+2+-+%D0%9F%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D1%87.1.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-BCX77-Hr9Bj-vdjQa/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUJDWDc3LUhyOUJqLXZkalFhIiwiY2kiOiI3NDMzOGIwYy1jNmIyLTExZjAtOTY0NC1kNjhiM2FkYTZhNzgiLCJhbSI6MSwiZXQiOjE3ODM3OTE2NDh9.eYGpKzev1wlHjmTQBNO3xlbsw1-My5mx4jVhUdZzww8/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%A3%D0%9F%D0%9F.+%D0%A2%D0%B5%D0%BC%D0%B0+2+-+%D0%9F%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D1%87.1.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-project-portfolio-management/2026/07/презентации-презентация-упп-тема-2-планирование-ч1pdf/презентацияупптема2-планированиеч1.pdf

@@ -2434,14 +2434,17 @@ def main(argv: list[str] | None = None) -> int:
             summary = process_source_with_retries(config, state, args.dry_run)
             for key, value in summary.items():
                 totals[key] += value
+            if not args.dry_run:
+                save_state(state_path, state)
             print(
                 f"{config.source_id}: discovered={summary['discovered']} "
                 f"notes_created={summary['notes_created']} notes_updated={summary['notes_updated']} "
-                f"tasks_queued={summary['tasks_queued']}"
+                f"tasks_queued={summary['tasks_queued']}",
+                flush=True,
             )
         except Exception as exc:
             errors += 1
-            print(f"{config.source_id}: error={type(exc).__name__}: {exc}")
+            print(f"{config.source_id}: error={type(exc).__name__}: {exc}", flush=True)
 
     if not args.dry_run:
         save_state(state_path, state)

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-942579f750102d`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-03QcR-yo8Mt-SaMCS/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTAzUWNSLXlvOE10LVNhTUNTIiwiY2kiOiIyY2FhMjVhYy0yMmZiLTExZjEtOGU1MC1hYTJhNGE3Y2QxZWQiLCJhbSI6MSwiZXQiOjE3ODM3OTEzOTl9.1Pzffx3ZF7fP85TDF_sT7Hjs5pvasEOwMCI3StBM0rk/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BA+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%D1%83+6.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-03QcR-yo8Mt-SaMCS/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTAzUWNSLXlvOE10LVNhTUNTIiwiY2kiOiIyY2FhMjVhYy0yMmZiLTExZjEtOGU1MC1hYTJhNGE3Y2QxZWQiLCJhbSI6MSwiZXQiOjE3ODM3OTE3NzV9.-x4c8L5UCNzswGTuzWS-FwUAXRfTgvTCQf_PsQKzA7w/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BA+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%D1%83+6.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/презентации-презентация-к-семинару-6/презентацияксеминару6.pdf

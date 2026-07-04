@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-322522100a0afe`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-eYfNt-V5HZD-NMN7g/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWVZZk50LVY1SFpELU5NTjdnIiwiY2kiOiJlNGYxNTNhYS0xMTY4LTExZjEtOWVkOC03NmJmMWEzOGE0YmMiLCJhbSI6MSwiZXQiOjE3ODM3OTE0MTF9.atlvq9rHZvSUL2pNp_fEk2-h43Sw_Yu0qU3PderfZKA/support/boston_housing.xlsx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-eYfNt-V5HZD-NMN7g/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWVZZk50LVY1SFpELU5NTjdnIiwiY2kiOiJlNGYxNTNhYS0xMTY4LTExZjEtOWVkOC03NmJmMWEzOGE0YmMiLCJhbSI6MSwiZXQiOjE3ODM3OTE3ODd9.F1cKrhn1p2Ae_ql2EMW80ug_ulEyICj4_UPrg96maho/support/boston_housing.xlsx
 - content type: xls
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/дополнительные-материалы-boston_housingxlsx/boston_housing.xlsx

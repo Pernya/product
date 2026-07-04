@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-24e357a38b3008`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-0FptC-zfFtz-9bgYE/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTBGcHRDLXpmRnR6LTliZ1lFIiwiY2kiOiI2YzljMWFiNC1mNTNiLTExZjAtOTBjNy1kNmZjMjIzYzEyNjkiLCJhbSI6MSwiZXQiOjE3ODM3OTEzNzh9.KB2RCHiYRjj9-t3JN1GicIPPipemJi2mxSJnmVbtHEk/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BA+%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+1.+%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B2+Data+Science+2026.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-0FptC-zfFtz-9bgYE/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTBGcHRDLXpmRnR6LTliZ1lFIiwiY2kiOiI2YzljMWFiNC1mNTNiLTExZjAtOTBjNy1kNmZjMjIzYzEyNjkiLCJhbSI6MSwiZXQiOjE3ODM3OTE3NTR9._HeFXj4OWowCkZOtDTuroZfTFMfDzyjSbOhEtEza6zo/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BA+%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+1.+%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B2+Data+Science+2026.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/презентации-презентация-к-лекции-1-введение-в-data-science-2026pdf/презентацияклекции1введениевdatascience2026.pdf

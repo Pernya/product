@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-f92a088970194d`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-ixidr-ef30n-NZb1p/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWl4aWRyLWVmMzBuLU5aYjFwIiwiY2kiOiJmMDBmYTAxMC0yMmQ1LTExZjEtYjY4Ni1hYTJhNGE3Y2QxZWQiLCJhbSI6MSwiZXQiOjE3ODM3OTE0MzJ9.PNLo42Xw4AbVKhtEriZ0jUkYR0KgzDaBbb4nYoeLets/support/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F+%D0%B4%D0%BB%D1%8F+%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2+StartExam.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-ixidr-ef30n-NZb1p/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWl4aWRyLWVmMzBuLU5aYjFwIiwiY2kiOiJmMDBmYTAxMC0yMmQ1LTExZjEtYjY4Ni1hYTJhNGE3Y2QxZWQiLCJhbSI6MSwiZXQiOjE3ODM3OTE4MTN9.-sN5l30mxj7kad0T_gSvYI_Iom5zTC-xpnQSqDk-QrE/support/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F+%D0%B4%D0%BB%D1%8F+%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2+StartExam.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/подготовка-к-экзамену-инструкция-для-участников-startexampdf/инструкциядляучастниковstartexam.pdf

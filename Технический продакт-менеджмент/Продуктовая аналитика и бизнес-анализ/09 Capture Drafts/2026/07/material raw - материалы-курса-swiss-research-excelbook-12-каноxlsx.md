@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-product-research-basics-cdf06aba4bc576`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-xzHPY-xT4oR-bh1dM/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXh6SFBZLXhUNG9SLWJoMWRNIiwiY2kiOiI1ZjUzNjk0ZS1hZGJlLTExZjAtYTkwZi1iNjRkMzRhZTljODMiLCJhbSI6MSwiZXQiOjE3ODM3OTEyMzl9.Ux7MXbBtlhpk51lXDAmLEO82eoIDUTPCuEGkM9Pz9l4/support/Swiss+Research+Excelbook+1.2+%D0%9A%D0%B0%D0%BD%D0%BE.xlsx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-xzHPY-xT4oR-bh1dM/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXh6SFBZLXhUNG9SLWJoMWRNIiwiY2kiOiI1ZjUzNjk0ZS1hZGJlLTExZjAtYTkwZi1iNjRkMzRhZTljODMiLCJhbSI6MSwiZXQiOjE3ODM3OTE2MTN9.1mZI3h87P3IMmfAW4RW75cdqeWBbju1c4ocANhoIP4A/support/Swiss+Research+Excelbook+1.2+%D0%9A%D0%B0%D0%BD%D0%BE.xlsx
 - content type: xls
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-research-basics/2026/07/материалы-курса-swiss-research-excelbook-12-каноxlsx/swissresearchexcelbook12кано.xlsx

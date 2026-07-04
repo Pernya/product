@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-product-research-basics-61b9c6cbe7073a`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-9DDhD-nZu5V-84txX/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTlERGhELW5adTVWLTg0dHhYIiwiY2kiOiJkZGE5YzYzMC1hZGI5LTExZjAtYTcwZC0yYWQ1NmY3MGQ4OWYiLCJhbSI6MSwiZXQiOjE3ODM3OTEyMzN9.2Yk5CbPBEmTq4Vz_-0W__uehJpPvx6pZZcmfYBtTw9A/support/%D0%9E%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE+%D0%B4%D0%BB%D1%8F+%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F+model-udovletvorennosti-potrebitelya-n-kano-kak-osnova-razvitiya-kontseptsii-.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-9DDhD-nZu5V-84txX/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTlERGhELW5adTVWLTg0dHhYIiwiY2kiOiJkZGE5YzYzMC1hZGI5LTExZjAtYTcwZC0yYWQ1NmY3MGQ4OWYiLCJhbSI6MSwiZXQiOjE3ODM3OTE2MDl9.liAwUpIVwq39Gj_xl6cW_g4VXlHInf2Z7RmCg4tsLgk/support/%D0%9E%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE+%D0%B4%D0%BB%D1%8F+%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F+model-udovletvorennosti-potrebitelya-n-kano-kak-osnova-razvitiya-kontseptsii-.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-research-basics/2026/07/материалы-курса-обязательно-для-чтения-model-udovletvorennosti-potrebitelya-n-ka/обязательнодлячтенияmodel-udovletvorennosti-potrebitelya-n-kano-kak-osnova-razvitiya-kontseptsii.pdf

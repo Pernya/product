@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-c7db3def589a7b`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/e4c71350-1f7c-11f1-9ee9-5e011133f086/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVlHOHJvLXFnWUFQLVZYV3lSIiwiY2kiOiJlNGM3MTM1MC0xZjdjLTExZjEtOWVlOS01ZTAxMTEzM2YwODYiLCJhbSI6MSwiZXQiOjE3ODM3OTEzOTd9.Om9LVEYLBJcuIuL5qaSVBUwthlWpADumqLBki5_z63I/index.html
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/e4c71350-1f7c-11f1-9ee9-5e011133f086/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LVlHOHJvLXFnWUFQLVZYV3lSIiwiY2kiOiJlNGM3MTM1MC0xZjdjLTExZjEtOWVlOS01ZTAxMTEzM2YwODYiLCJhbSI6MSwiZXQiOjE3ODM3OTE3NzN9.5zyxAobfdZ0NbnfYevn9awIP0NJ79s2EhJpGOFnaCdw/index.html
 - content type: longread
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/презентации-работа-с-llm-моделями/index.html

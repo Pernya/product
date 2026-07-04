@@ -451,3 +451,61 @@ def test_workbench_finish_complete_rejects_placeholder_output_even_with_checked_
     assert "draft_output_missing" in issues
     assert "decision_missing" in issues
     assert "next_action_missing" in issues
+
+
+def test_parse_flashcard_cards_includes_subject_topic_and_source(tmp_path: Path, monkeypatch) -> None:
+    import personal_autopilot as pa
+
+    monkeypatch.setattr(pa, "VAULT_ROOT", tmp_path)
+    deck = tmp_path / "product" / "95 Термины - Метрики.md"
+    deck.parent.mkdir(parents=True)
+    deck.write_text(
+        """---
+title: "95 Термины - Метрики"
+module: "Продуктовая аналитика"
+domain: "product-analytics"
+---
+# Deck
+
+Retention::Возвращаемость пользователей во времени.
+""",
+        encoding="utf-8",
+    )
+    cards = parse_flashcard_cards(deck)
+    assert cards[0]["term"] == "Retention"
+    assert cards[0]["subject"] == "Продуктовая аналитика"
+    assert cards[0]["topic"] == "Метрики"
+    assert "95 Термины - Метрики" in cards[0]["source_link"]
+
+
+def test_create_review_session_writes_obsidian_note(tmp_path: Path, monkeypatch) -> None:
+    import personal_autopilot as pa
+
+    product_root = tmp_path / "product"
+    deck_dir = product_root / "90 Сервисные материалы" / "95 Flashcards"
+    deck_dir.mkdir(parents=True)
+    deck = deck_dir / "95 Термины - Метрики.md"
+    deck.write_text(
+        """---
+title: "95 Термины - Метрики"
+module: "Продуктовая аналитика"
+domain: "product-analytics"
+---
+Retention::Возвращаемость пользователей во времени.
+Activation::Получение пользователем первой ценности.
+Guardrail::Ограничительная метрика, которую нельзя ухудшить.
+""",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(pa, "VAULT_ROOT", tmp_path)
+    monkeypatch.setattr(pa, "TPM_ROOT", tmp_path / "tpm")
+    monkeypatch.setattr(pa, "PRODUCT_ANALYTICS_ROOT", product_root)
+    monkeypatch.setattr(pa, "REVIEW_SESSIONS_ROOT", tmp_path / "review-sessions")
+    monkeypatch.setattr(pa, "REVIEW_SESSIONS_STATE_PATH", tmp_path / "review-state.json")
+    result = create_review_session("pa", 2, send_first_card=False)
+    assert result["status"] == "review-session"
+    note = Path(result["note_path"])
+    text = note.read_text(encoding="utf-8")
+    assert "kind: review-session" in text
+    assert "## Questions" in text
+    assert "## Answers" in text

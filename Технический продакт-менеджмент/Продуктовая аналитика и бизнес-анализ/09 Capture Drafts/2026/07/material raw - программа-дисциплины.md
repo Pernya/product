@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-product-research-basics-ea155c56b1a281`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/73531d72-71ed-11f0-add7-c266853aa9d3/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUFyUVRYLVlzWUJiLU11VmFWIiwiY2kiOiI3MzUzMWQ3Mi03MWVkLTExZjAtYWRkNy1jMjY2ODUzYWE5ZDMiLCJhbSI6MSwiZXQiOjE3ODM3OTEyMjJ9.ppaOXJqqteIR7dHgRr6k_AMsEyMJSS19bJgj8KRRRcU/index.html
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/73531d72-71ed-11f0-add7-c266853aa9d3/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUFyUVRYLVlzWUJiLU11VmFWIiwiY2kiOiI3MzUzMWQ3Mi03MWVkLTExZjAtYWRkNy1jMjY2ODUzYWE5ZDMiLCJhbSI6MSwiZXQiOjE3ODM3OTE2MDB9.CTOh3Ajxi-7DEeVwDpUS5K31O8b4OBGaHLw9rTNA6-U/index.html
 - content type: longread
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-research-basics/2026/07/программа-дисциплины/index.html

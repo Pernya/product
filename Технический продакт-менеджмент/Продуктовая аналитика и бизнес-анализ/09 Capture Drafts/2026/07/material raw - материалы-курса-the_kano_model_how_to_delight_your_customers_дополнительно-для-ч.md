@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-product-research-basics-0be3c8134a7107`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-hcnLN-yGMne-DvjAR/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWhjbkxOLXlHTW5lLUR2akFSIiwiY2kiOiJjYjlmMjIxOC1hZGJhLTExZjAtYWQwYi1lZTM1NDcxMjA5NzMiLCJhbSI6MSwiZXQiOjE3ODM3OTEyNDF9.TUx647-Myt8QX8eT2MHsPefCjAYTN-4aQ7QyBnXOp3U/support/The_Kano_Model_How_to_Delight_Your_Customers_%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE+%D0%B4%D0%BB%D1%8F+%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-hcnLN-yGMne-DvjAR/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWhjbkxOLXlHTW5lLUR2akFSIiwiY2kiOiJjYjlmMjIxOC1hZGJhLTExZjAtYWQwYi1lZTM1NDcxMjA5NzMiLCJhbSI6MSwiZXQiOjE3ODM3OTE2MTV9.ZIcnBFl_B8YOv4Z8bsczHM51k0PRA3PVPbddnSLSmvc/support/The_Kano_Model_How_to_Delight_Your_Customers_%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE+%D0%B4%D0%BB%D1%8F+%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-research-basics/2026/07/материалы-курса-the_kano_model_how_to_delight_your_customers_дополнительно-для-ч/the_kano_model_how_to_delight_your_customers_дополнительнодлячтения.pdf

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-0c5801038fa0ee`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/fbe187b5-22d5-11f1-9ee9-5e011133f086/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXMwUWRjLTNBOXlBLXhGM0M0IiwiY2kiOiJmYmUxODdiNS0yMmQ1LTExZjEtOWVlOS01ZTAxMTEzM2YwODYiLCJhbSI6MSwiZXQiOjE3ODM3OTE0MzN9.ofhJyLXrmI8c4cROG394u1oWVlHwY0zsZCxLiZkxDoY/index.html
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/fbe187b5-22d5-11f1-9ee9-5e011133f086/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXMwUWRjLTNBOXlBLXhGM0M0IiwiY2kiOiJmYmUxODdiNS0yMmQ1LTExZjEtOWVlOS01ZTAxMTEzM2YwODYiLCJhbSI6MSwiZXQiOjE3ODM3OTE4MTd9.oG7-e14vJV7Swr8fszEjXnQR64KpMmX1a4w3Rcbcezc/index.html
 - content type: longread
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/подготовка-к-экзамену-формат-экзамена/index.html

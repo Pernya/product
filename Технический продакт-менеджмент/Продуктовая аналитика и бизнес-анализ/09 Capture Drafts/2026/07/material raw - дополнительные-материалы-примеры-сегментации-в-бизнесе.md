@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-a36e070b82651a`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/328ea2bf-146b-11f1-86d4-1e1658e1e38a/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW1OMmh1LTdRNW9BLVJIcHMxIiwiY2kiOiIzMjhlYTJiZi0xNDZiLTExZjEtODZkNC0xZTE2NThlMWUzOGEiLCJhbSI6MSwiZXQiOjE3ODM3OTE0MTJ9.OKEjtU7e1vLt-G6T0Rch7r6CZRUegW2_BxvNW97A7ZQ/index.html
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/328ea2bf-146b-11f1-86d4-1e1658e1e38a/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW1OMmh1LTdRNW9BLVJIcHMxIiwiY2kiOiIzMjhlYTJiZi0xNDZiLTExZjEtODZkNC0xZTE2NThlMWUzOGEiLCJhbSI6MSwiZXQiOjE3ODM3OTE3OTB9.z6B2KkkwHYWgs3KDfgV-ZPMV7_n6DMuunhgCvzFDRIw/index.html
 - content type: longread
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/дополнительные-материалы-примеры-сегментации-в-бизнесе/index.html

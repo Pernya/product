@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-ux-ui-analytics-c3576ba5c0e39b`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-qncYq-xJhXi-CzBXH/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXFuY1lxLXhKaFhpLUN6QlhIIiwiY2kiOiI2Yzk0MTM4Ni0wMWM2LTExZjEtOWRiMS02NmU2NGMwZTQ2YjEiLCJhbSI6MSwiZXQiOjE3ODM3OTEzMzV9.hpwoOmjcOyLNvl0tvfd_TwcZAgynvWdvJnA7gqVbsqg/support/%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%E2%84%961.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-qncYq-xJhXi-CzBXH/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXFuY1lxLXhKaFhpLUN6QlhIIiwiY2kiOiI2Yzk0MTM4Ni0wMWM2LTExZjEtOWRiMS02NmU2NGMwZTQ2YjEiLCJhbSI6MSwiZXQiOjE3ODM3OTE3MDZ9.pWXD_AynHzyjlu1gAqoCBVsrLTUpGFfLVj_-aERdNfM/support/%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%E2%84%961.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics/2026/07/задания-домашнее-задание-1/домашнеезадание1.pdf
