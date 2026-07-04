@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-ux-ui-analytics-e6cda9f49e7b0a`
-- source ref: https://hse.ispringlearn.ru/proxy/longread/2/93eaa0c4-b3db-11f0-bafb-b297118e1110/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXVwUUVnLXdBSlNoLUU0YUdjIiwiY2kiOiI5M2VhYTBjNC1iM2RiLTExZjAtYmFmYi1iMjk3MTE4ZTExMTAiLCJhbSI6MSwiZXQiOjE3ODM3OTA1NTR9.HQLqr2E6xcP87P_-fW9xZJybN7eh74m_sWTd5isqmYE/index.html
+- source ref: https://hse.ispringlearn.ru/proxy/longread/2/93eaa0c4-b3db-11f0-bafb-b297118e1110/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXVwUUVnLXdBSlNoLUU0YUdjIiwiY2kiOiI5M2VhYTBjNC1iM2RiLTExZjAtYmFmYi1iMjk3MTE4ZTExMTAiLCJhbSI6MSwiZXQiOjE3ODM3OTEyODV9.DKymrenRerMMzoqke3-WngI0QGvsyI93i_XFHzsypUo/index.html
 - content type: longread
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics/2026/07/программа-учебной-дисциплины/index.html

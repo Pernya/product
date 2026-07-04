@@ -3,7 +3,7 @@ title: "Материал - Научно-исследовательский се�
 kind: "capture"
 domain: "cross-domain"
 status: "raw"
-processed: true
+processed: false
 capture_source: "lecture-sync"
 capture_type: "material"
 capture_stage: "raw"
@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-product-research-basics-fb7f1519e70e7d`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-mppyG-ix1at-PQdz6/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW1wcHlHLWl4MWF0LVBRZHo2IiwiY2kiOiJjMzM0NjM3Mi1hZGJhLTExZjAtYWVmNy04NjU3ZmJiMDFjODciLCJhbSI6MSwiZXQiOjE3ODM3OTA0ODl9.BuDdsbEYykhYhUbIe72tbi_PYj5HI9Sp9UgrMg1Vb-A/support/Illuminating+the+Kano+Model+with+the+case+study+TEMJournalMay2023_614_622_+%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE+%D0%B4%D0%BB%D1%8F+%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F..pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-mppyG-ix1at-PQdz6/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LW1wcHlHLWl4MWF0LVBRZHo2IiwiY2kiOiJjMzM0NjM3Mi1hZGJhLTExZjAtYWVmNy04NjU3ZmJiMDFjODciLCJhbSI6MSwiZXQiOjE3ODM3OTEyMzV9.t0rMCFuunlM2Eugy36aNQ4nPzmsnYW2AH7x9UP1bZkE/support/Illuminating+the+Kano+Model+with+the+case+study+TEMJournalMay2023_614_622_+%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE+%D0%B4%D0%BB%D1%8F+%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F..pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-product-research-basics/2026/07/материалы-курса-illuminating-the-kano-model-with-the-case-study-temjournalmay202/illuminatingthekanomodelwiththecasestudytemjournalmay2023_614_622_дополнительнодлячтения.pdf
@@ -42,92 +42,6 @@ tags:
 # Интеграция в vault
 - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Основы проведения продуктовых исследований/00 Навигация/76 ВШЭ - Основы проведения продуктовых исследований|76 ВШЭ - исследования]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]
-
-# Нормализованный разбор
-
-## Коротко
-Статья не столько объясняет саму модель Kano, сколько показывает операционный слой её применения: как из парных ответов `functional / dysfunctional` получить классификацию атрибутов, вычислить `better / worse`, оценить силу категории и увидеть, где традиционный способ агрегации даёт ложный `indifferent`.
-
-## Темы
-- модель Kano как способ связать степень выполнения атрибута с удовлетворённостью;
-- дизайн Kano-опроса: парные вопросы по каждому атрибуту и обязательная демография;
-- таблица оценки `A / O / M / I / R / Q` и переход от отдельных ответов к итоговой категории;
-- расчёт `better`, `worse`, `category strength`, `total strength`;
-- spreadsheet workflow для ручной обработки анкет;
-- ограничения метода: ties, смешанные сегменты, маленькая выборка, некачественные ответы респондентов.
-
-## Термины
-- `Attractive (A)` — неожиданный атрибут, который повышает удовлетворённость, но не вызывает сильного недовольства при отсутствии.
-- `One-dimensional (O)` — линейный атрибут: чем лучше выполнен, тем выше удовлетворённость.
-- `Must-be (M)` — базовое ожидание; наличие почти не радует, отсутствие резко ухудшает опыт.
-- `Indifferent (I)` — атрибут, который для пользователя почти не влияет на оценку.
-- `Reverse (R)` — атрибут, наличие которого снижает удовлетворённость.
-- `Questionable (Q)` — противоречивый или сомнительный ответ, который не стоит интерпретировать как нормальный сигнал.
-- `Functional question` — вопрос о реакции пользователя, если атрибут есть.
-- `Dysfunctional question` — вопрос о реакции пользователя, если атрибута нет.
-- `Better / SI / SII` — индекс роста удовлетворённости при наличии атрибута.
-- `Worse / DSI / DDI` — индекс падения удовлетворённости при отсутствии атрибута.
-- `Category strength` — разница между долями двух самых частых категорий.
-- `Total strength` — доля ответов, попавших в `A + O + M`, то есть общая ценность атрибута вне indifferent/reverse noise.
-
-## Формулы и правила
-$$
-Better = \frac{A + O}{A + O + M + I}
-$$
-
-$$
-Worse = \frac{M + O}{A + O + M + I}
-$$
-
-Некоторые авторы ставят для `Worse` отрицательный знак, чтобы индекс жил в диапазоне `0 ... -1`.
-
-$$
-Total\ strength = \frac{A + O + M}{A + O + M + I + R}
-$$
-
-- `Category strength = % top-1 category - % top-2 category`.
-- Традиционное правило финальной категории: выбрать самую частую категорию.
-- Альтернативное правило из статьи: если `A + O + M > I + Q + R`, выбирать максимум внутри `A/O/M`; иначе максимум внутри `I/Q/R`. Это снижает риск, когда полезный атрибут получает итоговый `I` только потому, что голоса за `A`, `O` и `M` раскололись.
-
-## Кейс статьи
-- Объект: настольная лампа.
-- Источник атрибутов: сайты крупных магазинов.
-- Выбрано 9 атрибутов: lamp shade, on/off switch, light bulb, linen lamp shade, USB charging ports, LED bulb, power cord, extra-long power cord, faux silk lamp shade.
-- Выборка: 25 ответов из соцсети; демография ограничена возрастом.
-- Важная оговорка автора: опрос нужен для демонстрации анализа, а не как достаточно репрезентативная база для реальной разработки лампы.
-
-## Что показали результаты
-- `Must-be`: `on/off switch`, `light bulb`.
-- `Attractive`: `LED bulb`.
-- `Indifferent`: `power cord`, `extra-long power cord`, `faux silk lamp shade`.
-- `USB charging ports` дали tie между `Attractive` и `Indifferent`.
-- `Lamp shade` в традиционном способе вышел как `Indifferent`, но по альтернативному правилу превратился в tie `Must-be + Attractive`.
-- `Power cord` показал методологическую проблему: многие респонденты считали его обязательным, но итоговая агрегация всё равно дала `Indifferent`.
-
-## Задачи и практическая польза
-- Собрать список атрибутов до опроса через interviews, complaints, market scan или VoC.
-- Сконструировать для каждого атрибута пару `functional / dysfunctional` вопросов.
-- Собрать таблицу оценивания в spreadsheet и проставить `A/O/M/I/R/Q` по каждому респонденту.
-- Сравнить традиционную и альтернативную категоризацию.
-- Отдельно смотреть на низкий `category strength`: это маркер смешанных сегментов, маленькой выборки или неудачной формулировки атрибута.
-- Сегментировать результаты по демографии, а не смешивать всё в один итог.
-- Отлавливать "ленивых" респондентов, которые отвечают `indifferent` почти на всё.
-
-## Q&A
-**Q: Зачем в Kano нужны два вопроса на один атрибут?**  
-**A:** Потому что удовлетворённость нелинейна: реакция на наличие атрибута и на его отсутствие может быть принципиально разной.
-
-**Q: Почему атрибут может получить итоговый `Indifferent`, хотя многие считают его обязательным?**  
-**A:** Потому что традиционный метод берёт только самую частую одиночную категорию, а полезные сигналы могут расколоться между `A`, `O` и `M`.
-
-**Q: Что показывает `category strength`?**  
-**A:** Насколько уверенно одна категория выигрывает у второй; низкое значение означает слабую дифференциацию и риск смешанных сегментов.
-
-**Q: Когда Kano-опрос вреден?**  
-**A:** Когда атрибуты сформулированы слишком расплывчато, выборка нерелевантна, а команда пытается строить продуктовые решения на маленьком демонстрационном sample.
-
-**Q: Какой главный operational insight статьи?**  
-**A:** Сама анкета — только полдела; ценность появляется на этапе нормализации ответов, формул и правил принятия итоговой категории.
 
 # Raw Text
 TEM Journal. Volume 12, Issue 2, pages 614-622, ISSN 2217-8309, DOI: 10.18421/TEM122-04, M ay 2023. 
@@ -889,29 +803,7 @@ and Participation, 31(3), 1-3.
 
 # Что интегрировать в vault
 - темы:
-  - Kano как исследовательский метод для классификации продуктовых атрибутов по типу удовлетворённости.
-  - Spreadsheet-анализ Kano-опроса и проверка устойчивости итоговой категории.
 - термины:
-  - `functional / dysfunctional question`, `A/O/M/I/R/Q`, `better`, `worse`, `category strength`, `total strength`.
 - задачи и кейсы:
-  - кейс настольной лампы на 9 атрибутов и 25 ответов;
-  - задача сравнить традиционную и альтернативную финальную категоризацию;
-  - задача выявлять tie, mixed segments и careless respondents.
 - формулы и ограничения:
-  - `Better = (A + O) / (A + O + M + I)`;
-  - `Worse = (M + O) / (A + O + M + I)`;
-  - `Total strength = (A + O + M) / (A + O + M + I + R)`;
-  - ограничения: OCR не восстановил содержимое таблиц и scatter plot полностью, выборка маленькая и нерепрезентативная.
 - ссылки на target notes:
-  - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Основы проведения продуктовых исследований/01 Концепты/76.2 Kano survey analysis - paired questions, better-worse и category strength|76.2 Kano survey analysis]]
-  - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Основы проведения продуктовых исследований/00 Навигация/76 ВШЭ - Основы проведения продуктовых исследований|76 ВШЭ - исследования]]
-  - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/04 Приоритизация и roadmap/23 Системные фреймворки приоритизации|23 Системные фреймворки приоритизации]]
-
-## Осталось недоразобранным
-- OCR дал только упоминания `Table 2-8` и `Figure 2`, но не восстановил их содержимое в пригодном для точного переноса виде.
-- Не извлечена отдельная возрастная сегментация ответов: статья лишь сообщает, что возраст собирался как демография.
-- Не сверстан отдельный reference note по библиографии статьи.
-- В этом course cluster ещё не сведены вместе соседние Kano-источники:
-  - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/07/material raw - материалы-курса-the_kano_model_how_to_delight_your_customers_дополнительно-для-ч|The Kano Model: How to Delight Your Customers]]
-  - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/07/material raw - материалы-курса-обязательно-для-чтения-model-udovletvorennosti-potrebitelya-n-ka|Model удовлетворённости потребителя Н. Kano]]
-  - [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/07/material raw - материалы-курса-обязательно-для-чтения-применение-метода-кано-для-оценки-удовлет|Применение метода Кано для оценки удовлетворённости]]

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-project-portfolio-management-d0d14a6da4820e`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-5v7HU-eh3s9-LNZve/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTV2N0hVLWVoM3M5LUxOWnZlIiwiY2kiOiI2ZmQxMzhiMi1kNzJkLTExZjAtYWM5My0yNmM3NDZkOWEzYjIiLCJhbSI6MSwiZXQiOjE3ODM3OTA1MzZ9.A4J9WQLvSaKyc9rvZXNEp5jeRYoEpfA6YJxo0p1fz0c/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%A3%D0%9F%D0%9F.+%D0%A2%D0%B5%D0%BC%D0%B0+5+-+%D0%A0%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-5v7HU-eh3s9-LNZve/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTV2N0hVLWVoM3M5LUxOWnZlIiwiY2kiOiI2ZmQxMzhiMi1kNzJkLTExZjAtYWM5My0yNmM3NDZkOWEzYjIiLCJhbSI6MSwiZXQiOjE3ODM3OTEyNzR9.YcKKb7wj6SuXK4pBEU9s4LINIHdv3t8KjyS2sfC2AeA/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%A3%D0%9F%D0%9F.+%D0%A2%D0%B5%D0%BC%D0%B0+5+-+%D0%A0%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-project-portfolio-management/2026/07/презентации-презентация-упп-тема-5-реализацияpdf/презентацияупптема5-реализация.pdf

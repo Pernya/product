@@ -1,0 +1,30 @@
+{
+  "inline_keyboard": [
+    [
+      {
+        "text": "Коротко: 5 карточек",
+        "callback_data": "rv:start:due:5"
+      },
+      {
+        "text": "Нормально: 10 карточек",
+        "callback_data": "rv:start:due:10"
+      }
+    ],
+    [
+      {
+        "text": "Продуктовая аналитика",
+        "callback_data": "rv:start:pa:5"
+      },
+      {
+        "text": "Лидерство",
+        "callback_data": "rv:start:leadership:5"
+      }
+    ],
+    [
+      {
+        "text": "Настройки повторения",
+        "callback_data": "rv:settings"
+      }
+    ]
+  ]
+}

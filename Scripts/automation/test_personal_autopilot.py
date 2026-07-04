@@ -7,16 +7,20 @@ from personal_autopilot import (
     DisciplineItem,
     SessionItem,
     AssignmentItem,
+    build_telegram_reply_markup,
+    build_review_menu_markup,
     build_hse_candidates,
     build_daily_block,
     build_output_factory_candidates,
     build_roadmap_candidates,
     classify_stall_profile,
+    create_review_session,
     ensure_output_workbench_note,
     make_task_id,
     merge_candidates,
     load_telegram_signal_candidates,
     normalize_assignment_checklist,
+    parse_flashcard_cards,
     parse_hse_board,
     parse_roadmap_items,
     parse_user_command,
@@ -182,6 +186,31 @@ def test_parse_user_command() -> None:
     verb, task_id = parse_user_command("/done ap-123abc")
     assert verb == "done"
     assert task_id == "ap-123abc"
+
+
+def test_telegram_task_markup_uses_russian_buttons() -> None:
+    task = Candidate(
+        task_id="ap-123abc",
+        title="Output task",
+        origin="output-factory",
+        domain="product-analytics",
+        priority=90,
+    )
+    markup = build_telegram_reply_markup([task], [])
+    text = " ".join(button["text"] for row in markup["inline_keyboard"] for button in row)
+    data = [button["callback_data"] for row in markup["inline_keyboard"] for button in row]
+    assert "Начать" in text
+    assert "Открыть" in text
+    assert "Готово" in text
+    assert "ap:start:ap-123abc" in data
+
+
+def test_review_menu_markup_routes_to_review_callbacks() -> None:
+    markup = build_review_menu_markup([])
+    buttons = [button for row in markup["inline_keyboard"] for button in row]
+    assert any(button["text"] == "Коротко: 5 карточек" for button in buttons)
+    assert any(button["callback_data"] == "rv:start:pa:5" for button in buttons)
+    assert any(button["text"] == "Настройки повторения" for button in buttons)
 
 
 def test_normalize_assignment_checklist_adds_defaults() -> None:

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-04T20:27:45+03:00",
+  "generated_at": "2026-07-04T20:37:53+03:00",
   "dry_run": false,
   "phase": "evening",
   "selected_tasks": [
@@ -42,7 +42,7 @@
     "response": {
       "ok": true,
       "result": {
-        "message_id": 28,
+        "message_id": 29,
         "from": {
           "id": 8794872951,
           "is_bot": true,
@@ -55,35 +55,111 @@
           "username": "wsecapsom",
           "type": "private"
         },
-        "date": 1783186061,
-        "text": "Вечерний closeout\n\nMandatory 3:\n- ap-44920703a85e: Output: Product analytics — metric charter по текущему HSE assignment\n  start: Открыть 75.P1 и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.\n- ap-0afba8bb76f1: Output: МУЦП / Avito — product decision memo\n  start: Открыть 81.P3 и сформулировать Avito problem statement без готового решения внутри формулировки.\n- ap-6b7cbd28c090: Output: ЦБМ — business-model transformation readout\n  start: Открыть 67 и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.\n\nReview suppressed:\n- Review: 04 Python-библиотеки для анализа данных и ML\n- Review: 06 Подготовка выборки и качество данных\n- Review: 70 Цифровые бизнес-модели и платформенная стратегия\n\nКоманды:\n/start <task-id>\n/done <task-id>\n/block <task-id>\n/snooze <task-id>\n/drop <task-id>",
+        "date": 1783186670,
+        "text": "Вечерний closeout\n\nЧто это значит:\n- Mandatory 3 — не список для чтения, а 3 результата, которые автопилот считает важнее повторения.\n- Review suppressed — повторение временно отложено, чтобы не вытеснить практический output.\n- Кнопки ниже делают то же, что команды, но без ручного ввода task-id.\n\nMandatory 3:\n- ap-44920703a85e: Output: Product analytics — metric charter по текущему HSE assignment\n  start: Открыть 75.P1 и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.\n- ap-0afba8bb76f1: Output: МУЦП / Avito — product decision memo\n  start: Открыть 81.P3 и сформулировать Avito problem statement без готового решения внутри формулировки.\n- ap-6b7cbd28c090: Output: ЦБМ — business-model transformation readout\n  start: Открыть 67 и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.\n\nReview suppressed:\n- Review: 04 Python-библиотеки для анализа данных и ML\n- Review: 06 Подготовка выборки и качество данных\n- Review: 70 Цифровые бизнес-модели и платформенная стратегия\n\nКоманды:\n/start <task-id>\n/done <task-id>\n/block <task-id>\n/snooze <task-id>\n/drop <task-id>",
         "entities": [
           {
-            "offset": 766,
+            "offset": 1045,
             "length": 6,
             "type": "bot_command"
           },
           {
-            "offset": 783,
+            "offset": 1062,
             "length": 5,
             "type": "bot_command"
           },
           {
-            "offset": 799,
+            "offset": 1078,
             "length": 6,
             "type": "bot_command"
           },
           {
-            "offset": 816,
+            "offset": 1095,
             "length": 7,
             "type": "bot_command"
           },
           {
-            "offset": 834,
+            "offset": 1113,
             "length": 5,
             "type": "bot_command"
           }
-        ]
+        ],
+        "reply_markup": {
+          "inline_keyboard": [
+            [
+              {
+                "text": "1 Начать",
+                "callback_data": "ap:start:ap-44920703a85e"
+              },
+              {
+                "text": "Открыть",
+                "callback_data": "ap:open:ap-44920703a85e"
+              },
+              {
+                "text": "Готово",
+                "callback_data": "ap:done:ap-44920703a85e"
+              }
+            ],
+            [
+              {
+                "text": "Отложить",
+                "callback_data": "ap:snooze:ap-44920703a85e"
+              },
+              {
+                "text": "Заблокировано",
+                "callback_data": "ap:block:ap-44920703a85e"
+              }
+            ],
+            [
+              {
+                "text": "2 Начать",
+                "callback_data": "ap:start:ap-0afba8bb76f1"
+              },
+              {
+                "text": "Открыть",
+                "callback_data": "ap:open:ap-0afba8bb76f1"
+              },
+              {
+                "text": "Готово",
+                "callback_data": "ap:done:ap-0afba8bb76f1"
+              }
+            ],
+            [
+              {
+                "text": "Отложить",
+                "callback_data": "ap:snooze:ap-0afba8bb76f1"
+              },
+              {
+                "text": "Заблокировано",
+                "callback_data": "ap:block:ap-0afba8bb76f1"
+              }
+            ],
+            [
+              {
+                "text": "3 Начать",
+                "callback_data": "ap:start:ap-6b7cbd28c090"
+              },
+              {
+                "text": "Открыть",
+                "callback_data": "ap:open:ap-6b7cbd28c090"
+              },
+              {
+                "text": "Готово",
+                "callback_data": "ap:done:ap-6b7cbd28c090"
+              }
+            ],
+            [
+              {
+                "text": "Отложить",
+                "callback_data": "ap:snooze:ap-6b7cbd28c090"
+              },
+              {
+                "text": "Заблокировано",
+                "callback_data": "ap:block:ap-6b7cbd28c090"
+              }
+            ]
+          ]
+        }
       }
     },
     "write_surface": {
@@ -94,7 +170,73 @@
       "status": "degraded",
       "reason": "private-chat-has-no-topics"
     },
-    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-04-evening.md"
+    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-04-autopilot-evening.md",
+    "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-04-autopilot-evening.reply_markup.json"
+  },
+  "telegram_review_menu": {
+    "status": "dm-fallback",
+    "chat_id": "7109119832",
+    "topic_name": "Повторение",
+    "response": {
+      "ok": true,
+      "result": {
+        "message_id": 30,
+        "from": {
+          "id": 8794872951,
+          "is_bot": true,
+          "first_name": "PernyaevSanal",
+          "username": "pernyaevPMBot"
+        },
+        "chat": {
+          "id": 7109119832,
+          "first_name": "Sanal",
+          "username": "wsecapsom",
+          "type": "private"
+        },
+        "date": 1783186670,
+        "text": "Меню повторения\n\nКак пользоваться:\n- Нажми короткую сессию, если мало сил.\n- Нажми длинную сессию, если готов нормально повторять.\n- Каждая карточка покажет предмет, тему, источник и варианты ответа.\n- Ответы и слабые места сохраняются в Obsidian.\n\nСегодня автопилот отложил повторение из-за практических задач:\n- 04 Python-библиотеки для анализа данных и ML\n- 06 Подготовка выборки и качество данных\n- 70 Цифровые бизнес-модели и платформенная стратегия",
+        "reply_markup": {
+          "inline_keyboard": [
+            [
+              {
+                "text": "Коротко: 5 карточек",
+                "callback_data": "rv:start:due:5"
+              },
+              {
+                "text": "Нормально: 10 карточек",
+                "callback_data": "rv:start:due:10"
+              }
+            ],
+            [
+              {
+                "text": "Продуктовая аналитика",
+                "callback_data": "rv:start:pa:5"
+              },
+              {
+                "text": "Лидерство",
+                "callback_data": "rv:start:leadership:5"
+              }
+            ],
+            [
+              {
+                "text": "Настройки повторения",
+                "callback_data": "rv:settings"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "write_surface": {
+      "chat_id": "7109119832",
+      "chat_type": "private",
+      "title": "wsecapsom",
+      "is_forum": false,
+      "status": "degraded",
+      "reason": "private-chat-has-no-topics"
+    },
+    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-04-повторение-review-menu.md",
+    "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-04-повторение-review-menu.reply_markup.json"
   },
   "telegram_commands": [
     {

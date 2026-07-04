@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-distributed-teams-09bc3e2849096b`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-kj8R6-PZH8d-HuZmu/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWtqOFI2LVBaSDhkLUh1Wm11IiwiY2kiOiI5MDQ1NmM1YS1mNTEyLTExZjAtOWUyMC01MjRhNzdlMDhhNTYiLCJhbSI6MSwiZXQiOjE3ODM3OTA4MjR9.ofllFECRUi3WuVLfSDmjlAev0tur91RIyC753GXXmRk/presentation.html
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-kj8R6-PZH8d-HuZmu/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWtqOFI2LVBaSDhkLUh1Wm11IiwiY2kiOiI5MDQ1NmM1YS1mNTEyLTExZjAtOWUyMC01MjRhNzdlMDhhNTYiLCJhbSI6MSwiZXQiOjE3ODM3OTE1MDB9.2FUvTM2DvQvoyt2ReUGfA6lDmyORlZt9-shu3cl6eGo/presentation.html
 - content type: ppt
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-distributed-teams/2026/07/презентации-презентация-занятие-1интро/presentation.html

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-distributed-teams-149fa9df3e2ebb`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-NEn7m-JTPCK-UyUXw/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LU5FbjdtLUpUUENLLVV5VVh3IiwiY2kiOiIzODNiMmZkNC0wYjA4LTExZjEtYWI5ZS1lMjE3ZWVkNTEyZWQiLCJhbSI6MSwiZXQiOjE3ODM3OTA4MzN9.Zo-13PCJv-OWTeaTL6v4Q-d5-DNDPAXu-bvulnhlBz0/presentation.html
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/html5-content/10123069-NEn7m-JTPCK-UyUXw/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LU5FbjdtLUpUUENLLVV5VVh3IiwiY2kiOiIzODNiMmZkNC0wYjA4LTExZjEtYWI5ZS1lMjE3ZWVkNTEyZWQiLCJhbSI6MSwiZXQiOjE3ODM3OTE1MDl9.4MvBR0DO__u22uCVPqhoOhCVMrXfZZvDSwGgBOcvMOY/presentation.html
 - content type: ppt
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-distributed-teams/2026/07/презентации-презентация-занятие-5-оценка-эффективности-работы-распределенной-ком/presentation.html

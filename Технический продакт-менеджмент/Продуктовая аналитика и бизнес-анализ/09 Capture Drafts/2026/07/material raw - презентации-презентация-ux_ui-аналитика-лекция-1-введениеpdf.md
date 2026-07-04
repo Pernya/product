@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-ux-ui-analytics-b4e3c227f95319`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-NSwaG-MkzCU-Xjoq0/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LU5Td2FHLU1rekNVLVhqb3EwIiwiY2kiOiIxNzc1NTZiMC1iNzE4LTExZjAtYjEzYS01ZTZjNjUzOTcwZmQiLCJhbSI6MSwiZXQiOjE3ODM3OTA1ODV9.QVMqPO9xGTHCxYo0NPqOE0OAe0UQ2BZjjd_Jx_z_bJs/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+UX_UI+%D0%90%D0%BD%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1+-+%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-NSwaG-MkzCU-Xjoq0/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LU5Td2FHLU1rekNVLVhqb3EwIiwiY2kiOiIxNzc1NTZiMC1iNzE4LTExZjAtYjEzYS01ZTZjNjUzOTcwZmQiLCJhbSI6MSwiZXQiOjE3ODM3OTEzMTh9.myFVTV12k9Dg0bWBMSa6Rsi21DDCCZSmBcSU5romef4/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+UX_UI+%D0%90%D0%BD%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0.+%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+1+-+%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics/2026/07/презентации-презентация-ux_ui-аналитика-лекция-1-введениеpdf/презентацияux_uiаналитикалекция1-введение.pdf

@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-859b6d6861561c`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GjWPU-kZMV3-5GCnw/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUdqV1BVLWtaTVYzLTVHQ253IiwiY2kiOiIwZTVlNmE2ZS0yMmQ3LTExZjEtOGZlMi02ZWM5MmRhMDU4NGUiLCJhbSI6MSwiZXQiOjE3ODM3OTA3NTF9.-zMUHh3SuQexN2p9WC_Uk0IPXBs67shLTScLUawm2ZA/support/%D0%A1%D0%B0%D0%BC%D0%BE%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0_%D0%BA_%D1%8D%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%83_2026.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GjWPU-kZMV3-5GCnw/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUdqV1BVLWtaTVYzLTVHQ253IiwiY2kiOiIwZTVlNmE2ZS0yMmQ3LTExZjEtOGZlMi02ZWM5MmRhMDU4NGUiLCJhbSI6MSwiZXQiOjE3ODM3OTE0MzV9.rHPd5g4jxoUvKMii5dzFkM2c16ZajrRkjoQ2jcwFsek/support/%D0%A1%D0%B0%D0%BC%D0%BE%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0_%D0%BA_%D1%8D%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%83_2026.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/подготовка-к-экзамену-самоподготовка_к_экзамену_2026pdf/самоподготовка_к_экзамену_2026.pdf

@@ -351,6 +351,21 @@ def extract_autopilot_command(prompt: str) -> str | None:
     return None
 
 
+def extract_autopilot_callback(prompt: str) -> str | None:
+    callback_re = re.compile(r"^(?:/callback\s+)?(ap:(?:start|done|block|snooze|drop|open):ap-[A-Za-z0-9]+|rv:(?:settings|start:[A-Za-z0-9_-]+:(?:5|10|20)|ans:rv-[A-Za-z0-9]+:\d+:[АБВ]|show:rv-[A-Za-z0-9]+:\d+|miss:rv-[A-Za-z0-9]+:\d+|later:rv-[A-Za-z0-9]+:\d+))$")
+    lines = [line.strip() for line in prompt.splitlines() if line.strip()]
+    for idx, line in enumerate(lines):
+        if line == "raw_text:" and idx + 1 < len(lines):
+            candidate = lines[idx + 1]
+            match = callback_re.match(candidate)
+            if match:
+                return match.group(1)
+        match = callback_re.match(line)
+        if match:
+            return match.group(1)
+    return None
+
+
 def extract_telegram_control_command(prompt: str) -> str | None:
     command_re = re.compile(r"^/(scopes|digest\s+[A-Za-z0-9._-]+|search\s+[A-Za-z0-9._-]+\s+.+|capture\s+[A-Za-z0-9._-]+\s+\S+)\s*$", re.I)
     lines = [line.strip() for line in prompt.splitlines() if line.strip()]
@@ -420,6 +435,34 @@ def run_autopilot_command(task: TaskEnvelope, command_text: str) -> CodexRunResu
         str(PERSONAL_AUTOPILOT_BIN),
         "handle-command",
         command_text,
+    ]
+    result = subprocess.run(
+        cmd,
+        cwd=CODEX_WORKDIR,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    final_message = result.stdout.strip()
+    return CodexRunResult(
+        command=cmd,
+        exit_code=result.returncode,
+        final_message=final_message,
+        stdout=result.stdout,
+        stderr=result.stderr,
+        started_at=started_at,
+        finished_at=utc_now(),
+    )
+
+
+def run_autopilot_callback(task: TaskEnvelope, callback_data: str) -> CodexRunResult:
+    started_at = utc_now()
+    cmd = [
+        sys.executable,
+        str(PERSONAL_AUTOPILOT_BIN),
+        "handle-callback",
+        callback_data,
     ]
     result = subprocess.run(
         cmd,
@@ -628,9 +671,13 @@ def process_task_file(path: Path) -> None:
         processing_path = move_task_file(path, PROCESSING_DIR, task)
         task = TaskEnvelope(**{**task.__dict__, "path": processing_path})
 
+        autopilot_callback = extract_autopilot_callback(task.prompt) if command_from_allowed_chat(task) else None
         autopilot_command = extract_autopilot_command(task.prompt) if command_from_allowed_chat(task) else None
         telegram_control_command = extract_telegram_control_command(task.prompt) if command_from_allowed_chat(task) else None
-        if autopilot_command:
+        if autopilot_callback:
+            result = run_autopilot_callback(task, autopilot_callback)
+            reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
+        elif autopilot_command:
             result = run_autopilot_command(task, autopilot_command)
             reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
         elif telegram_control_command:

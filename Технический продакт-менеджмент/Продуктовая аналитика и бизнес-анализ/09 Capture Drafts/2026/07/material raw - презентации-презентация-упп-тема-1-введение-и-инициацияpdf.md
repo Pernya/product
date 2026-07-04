@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-project-portfolio-management-3d4a1dde31ec61`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-cfYx6-cSJoy-DkNgr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWNmWXg2LWNTSm95LURrTmdyIiwiY2kiOiJhYzA0ZGQzOC1jMTMwLTExZjAtYWY4MS0zZWE5ZTdkYjg0ZmQiLCJhbSI6MSwiZXQiOjE3ODM3OTA1MzF9.6QrC7kqkIKCfyGJEdtzJBO8HiQC6xRU8NyUnMoBIero/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%A3%D0%9F%D0%9F.+%D0%A2%D0%B5%D0%BC%D0%B0+1+-+%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B8+%D0%98%D0%BD%D0%B8%D1%86%D0%B8%D0%B0%D1%86%D0%B8%D1%8F.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-cfYx6-cSJoy-DkNgr/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWNmWXg2LWNTSm95LURrTmdyIiwiY2kiOiJhYzA0ZGQzOC1jMTMwLTExZjAtYWY4MS0zZWE5ZTdkYjg0ZmQiLCJhbSI6MSwiZXQiOjE3ODM3OTEyNjd9.XywrI7BydD-24nSIO7SYMrhdUJormj8qaUCtfNzdRQ0/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%A3%D0%9F%D0%9F.+%D0%A2%D0%B5%D0%BC%D0%B0+1+-+%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B8+%D0%98%D0%BD%D0%B8%D1%86%D0%B8%D0%B0%D1%86%D0%B8%D1%8F.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-project-portfolio-management/2026/07/презентации-презентация-упп-тема-1-введение-и-инициацияpdf/презентацияупптема1-введениеиинициация.pdf

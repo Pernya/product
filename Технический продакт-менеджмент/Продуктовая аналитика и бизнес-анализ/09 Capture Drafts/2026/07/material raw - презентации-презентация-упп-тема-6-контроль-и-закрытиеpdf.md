@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-project-portfolio-management-ea2a481905c8a7`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-4rubA-kruRS-RMBR9/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTRydWJBLWtydVJTLVJNQlI5IiwiY2kiOiJmMTFhYTYwZS1kZmY5LTExZjAtYjk4Yi1kYWFiMDZlODRlYzkiLCJhbSI6MSwiZXQiOjE3ODM3OTA1Mzh9.aQu2m29z1etHpj4D3WdByQ0JnSapwapULuabKl2HeSE/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%A3%D0%9F%D0%9F.+%D0%A2%D0%B5%D0%BC%D0%B0+6+-+%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C+%D0%B8+%D0%97%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-4rubA-kruRS-RMBR9/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LTRydWJBLWtydVJTLVJNQlI5IiwiY2kiOiJmMTFhYTYwZS1kZmY5LTExZjAtYjk4Yi1kYWFiMDZlODRlYzkiLCJhbSI6MSwiZXQiOjE3ODM3OTEyNzV9.dMX8LnwMOI3ylhCXSqcRGjzwZJX-xhSpqSz2qC1OseI/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%A3%D0%9F%D0%9F.+%D0%A2%D0%B5%D0%BC%D0%B0+6+-+%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C+%D0%B8+%D0%97%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-project-portfolio-management/2026/07/презентации-презентация-упп-тема-6-контроль-и-закрытиеpdf/презентацияупптема6-контрольизакрытие.pdf

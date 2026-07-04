@@ -14,6 +14,20 @@ telegram_private_topics:
   enabled: true
 - name: Review
   enabled: true
+- name: Повторение
+  enabled: true
+- name: Продуктовая аналитика
+  enabled: true
+- name: МУЦП и Avito
+  enabled: true
+- name: Цифровые бизнес-модели
+  enabled: true
+- name: Лидерство
+  enabled: true
+- name: Техноброкер
+  enabled: true
+- name: Задания и дедлайны
+  enabled: true
 telegram_read_scopes:
 - scope_id: education-intel
   chat_id: '-1003844098030'

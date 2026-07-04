@@ -20,7 +20,8 @@
       ],
       "parameters": {
         "updates": [
-          "message"
+          "message",
+          "callback_query"
         ],
         "additionalFields": {}
       }
@@ -37,7 +38,7 @@
       "parameters": {
         "mode": "runOnceForEachItem",
         "language": "javaScript",
-        "jsCode": "const msg = $json.message ?? {};\nconst chat = msg.chat ?? {};\nconst from = msg.from ?? {};\nconst text = (msg.text ?? msg.caption ?? '').trim();\nconst chatType = chat.type ?? 'unknown';\nconst scope = chatType === 'private' ? 'dm' : 'supergroup';\nconst threadTitle = msg.forum_topic_created?.name ?? msg.forum_topic_edited?.name ?? '';\n\nreturn {\n  json: {\n    telegram_message_id: String(msg.message_id ?? ''),\n    telegram_chat_id: String(chat.id ?? ''),\n    telegram_chat_type: String(chatType),\n    telegram_chat_title: String(chat.title ?? chat.username ?? chat.first_name ?? ''),\n    telegram_user_id: String(from.id ?? ''),\n    telegram_username: from.username ?? '',\n    telegram_scope: scope,\n    telegram_message_thread_id: String(msg.message_thread_id ?? ''),\n    telegram_is_topic_message: Boolean(msg.is_topic_message),\n    telegram_reply_to_message_id: String((msg.reply_to_message ?? {}).message_id ?? ''),\n    telegram_thread_title: String(threadTitle),\n    raw_text: text,\n    message_date: msg.date ?? Math.floor(Date.now() / 1000)\n  }\n};"
+        "jsCode": "const cb = $json.callback_query ?? null;\nconst msg = cb?.message ?? $json.message ?? {};\nconst chat = msg.chat ?? {};\nconst from = cb?.from ?? msg.from ?? {};\nconst callbackData = String(cb?.data ?? '').trim();\nconst text = callbackData ? `/callback ${callbackData}` : (msg.text ?? msg.caption ?? '').trim();\nconst chatType = chat.type ?? 'unknown';\nconst scope = chatType === 'private' ? 'dm' : 'supergroup';\nconst threadTitle = msg.forum_topic_created?.name ?? msg.forum_topic_edited?.name ?? '';\n\nreturn {\n  json: {\n    telegram_update_type: callbackData ? 'callback_query' : 'message',\n    telegram_callback_query_id: String(cb?.id ?? ''),\n    telegram_callback_data: callbackData,\n    telegram_message_id: String(msg.message_id ?? ''),\n    telegram_chat_id: String(chat.id ?? ''),\n    telegram_chat_type: String(chatType),\n    telegram_chat_title: String(chat.title ?? chat.username ?? chat.first_name ?? ''),\n    telegram_user_id: String(from.id ?? ''),\n    telegram_username: from.username ?? '',\n    telegram_scope: scope,\n    telegram_message_thread_id: String(msg.message_thread_id ?? ''),\n    telegram_is_topic_message: Boolean(msg.is_topic_message),\n    telegram_reply_to_message_id: String((msg.reply_to_message ?? {}).message_id ?? ''),\n    telegram_thread_title: String(threadTitle),\n    raw_text: text,\n    message_date: msg.date ?? Math.floor(Date.now() / 1000)\n  }\n};"
       }
     },
     {

@@ -46,7 +46,20 @@ TOPICS_INVENTORY_PATH = STATE_ROOT / "topics_inventory.json"
 
 LOCAL_TZ = ZoneInfo(os.getenv("AUTOPILOT_TIMEZONE", "Europe/Moscow"))
 LAUNCHD_LABEL = "com.pernya.telegram-control-plane"
-DEFAULT_PRIVATE_TOPICS = ["Autopilot", "Capture", "Group Intel", "HSE", "Review"]
+DEFAULT_PRIVATE_TOPICS = [
+    "Autopilot",
+    "Capture",
+    "Group Intel",
+    "HSE",
+    "Review",
+    "Повторение",
+    "Продуктовая аналитика",
+    "МУЦП и Avito",
+    "Цифровые бизнес-модели",
+    "Лидерство",
+    "Техноброкер",
+    "Задания и дедлайны",
+]
 READ_COMMAND_RE = re.compile(r"^\s*/(?P<verb>digest|search|capture|scopes)\b(?P<rest>.*)$", re.I)
 
 

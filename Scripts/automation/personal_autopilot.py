@@ -1652,11 +1652,11 @@ def collect_queue_health() -> list[QueueHealth]:
     return health
 
 
-def send_telegram_message(env: dict[str, str], text: str, phase: str, dry_run: bool, reply_markup: dict[str, Any] | None = None) -> dict[str, Any]:
+def send_telegram_message(env: dict[str, str], text: str, phase: str, dry_run: bool, reply_markup: dict[str, Any] | None = None, topic_name: str = "Autopilot") -> dict[str, Any]:
     TELEGRAM_OUTBOX.mkdir(parents=True, exist_ok=True)
-    outbox_path = TELEGRAM_OUTBOX / f"{now_local().strftime('%Y-%m-%d')}-{phase}.md"
+    outbox_path = TELEGRAM_OUTBOX / f"{now_local().strftime('%Y-%m-%d')}-{slugify(topic_name, 24)}-{phase}.md"
     write_text_atomic(outbox_path, text.rstrip() + "\n")
-    markup_path = TELEGRAM_OUTBOX / f"{now_local().strftime('%Y-%m-%d')}-{phase}.reply_markup.json"
+    markup_path = TELEGRAM_OUTBOX / f"{now_local().strftime('%Y-%m-%d')}-{slugify(topic_name, 24)}-{phase}.reply_markup.json"
     if reply_markup:
         write_json(markup_path, reply_markup)
     token = env.get("TELEGRAM_BOT_TOKEN", "")
@@ -1666,7 +1666,7 @@ def send_telegram_message(env: dict[str, str], text: str, phase: str, dry_run: b
     if dry_run:
         return {"status": "dry-run", "outbox": str(outbox_path), "reply_markup": str(markup_path) if reply_markup else "", "chat_id": chat_id}
     if control_plane_send_message is not None:
-        result = control_plane_send_message(env, text, topic_name="Autopilot", dry_run=dry_run, reply_markup=reply_markup)
+        result = control_plane_send_message(env, text, topic_name=topic_name, dry_run=dry_run, reply_markup=reply_markup)
         result["outbox"] = str(outbox_path)
         if reply_markup:
             result["reply_markup"] = str(markup_path)
@@ -1702,27 +1702,46 @@ def build_telegram_reply_markup(tasks: list[Candidate], suppressed: list[Candida
     for idx, task in enumerate(tasks[:3], 1):
         rows.append(
             [
-                telegram_button(f"{idx} Start", f"ap:start:{task.task_id}"),
-                telegram_button("Draft", f"ap:open:{task.task_id}"),
-                telegram_button("Done", f"ap:done:{task.task_id}"),
+                telegram_button(f"{idx} Начать", f"ap:start:{task.task_id}"),
+                telegram_button("Открыть", f"ap:open:{task.task_id}"),
+                telegram_button("Готово", f"ap:done:{task.task_id}"),
             ]
         )
         rows.append(
             [
-                telegram_button("Snooze", f"ap:snooze:{task.task_id}"),
-                telegram_button("Block", f"ap:block:{task.task_id}"),
+                telegram_button("Отложить", f"ap:snooze:{task.task_id}"),
+                telegram_button("Заблокировано", f"ap:block:{task.task_id}"),
             ]
         )
-    review_scope = "due" if suppressed else "pa"
-    rows.append(
-        [
-            telegram_button("Review 5", f"rv:start:{review_scope}:5"),
-            telegram_button("Review 10", f"rv:start:{review_scope}:10"),
-            telegram_button("Leadership 5", "rv:start:leadership:5"),
-        ]
-    )
-    rows.append([telegram_button("Review settings", "rv:settings")])
     return {"inline_keyboard": rows}
+
+
+def build_review_menu_text(suppressed: list[Candidate]) -> str:
+    lines = [
+        "Меню повторения",
+        "",
+        "Как пользоваться:",
+        "- Нажми короткую сессию, если мало сил.",
+        "- Нажми длинную сессию, если готов нормально повторять.",
+        "- Каждая карточка покажет предмет, тему, источник и варианты ответа.",
+        "- Ответы и слабые места сохраняются в Obsidian.",
+    ]
+    if suppressed:
+        lines.extend(["", "Сегодня автопилот отложил повторение из-за практических задач:"])
+        for task in suppressed[:3]:
+            lines.append(f"- {task.title.replace('Review: ', '')}")
+    return "\n".join(lines)
+
+
+def build_review_menu_markup(suppressed: list[Candidate]) -> dict[str, Any]:
+    scope = "due" if suppressed else "pa"
+    return {
+        "inline_keyboard": [
+            [telegram_button("Коротко: 5 карточек", f"rv:start:{scope}:5"), telegram_button("Нормально: 10 карточек", f"rv:start:{scope}:10")],
+            [telegram_button("Продуктовая аналитика", "rv:start:pa:5"), telegram_button("Лидерство", "rv:start:leadership:5")],
+            [telegram_button("Настройки повторения", "rv:settings")],
+        ]
+    }
 
 
 def build_telegram_text(tasks: list[Candidate], stale: list[Candidate], suppressed: list[Candidate], phase: str) -> str:
@@ -1784,8 +1803,24 @@ def maybe_dispatch_telegram(env: dict[str, str], tasks: list[Candidate], stale: 
     text = build_telegram_text(tasks, stale, suppressed, phase)
     reply_markup = build_telegram_reply_markup(tasks, suppressed)
     result = send_telegram_message(env, text, phase, dry_run, reply_markup=reply_markup)
-    if result.get("status") in {"sent", "dry-run"}:
+    if result.get("status") in {"sent", "dry-run", "dm-fallback"}:
         state.setdefault(today, {})[phase] = signature
+        write_json(DISPATCH_STATE_PATH, state)
+    return result
+
+
+def maybe_dispatch_review_menu(env: dict[str, str], suppressed: list[Candidate], dry_run: bool, force_dispatch: bool) -> dict[str, Any]:
+    state = load_dispatch_state()
+    today = now_local().strftime("%Y-%m-%d")
+    signature = hashlib.sha1(("review-menu|" + "|".join(task.task_id for task in suppressed[:5])).encode("utf-8")).hexdigest()
+    sent_for_day = state.get(today, {}).get("review-menu")
+    if sent_for_day == signature and not force_dispatch:
+        return {"status": "skipped", "reason": "already-sent", "topic_name": "Повторение"}
+    text = build_review_menu_text(suppressed)
+    reply_markup = build_review_menu_markup(suppressed)
+    result = send_telegram_message(env, text, phase="review-menu", dry_run=dry_run, reply_markup=reply_markup, topic_name="Повторение")
+    if result.get("status") in {"sent", "dry-run", "dm-fallback"}:
+        state.setdefault(today, {})["review-menu"] = signature
         write_json(DISPATCH_STATE_PATH, state)
     return result
 
@@ -1846,6 +1881,29 @@ def poll_telegram_commands(env: dict[str, str], dry_run: bool) -> list[dict[str,
     for item in payload.get("result", []):
         update_id = safe_int(item.get("update_id"), offset)
         max_update = max(max_update, update_id + 1)
+        callback_query = item.get("callback_query") or {}
+        if callback_query:
+            data = str(callback_query.get("data") or "").strip()
+            message = callback_query.get("message") or {}
+            from_id = str((callback_query.get("from") or {}).get("id") or "")
+            chat_id = str((message.get("chat") or {}).get("id") or "")
+            message_id = str(message.get("message_id") or "")
+            message_thread_id = str(message.get("message_thread_id") or "")
+            if allowed_user and from_id != allowed_user:
+                continue
+            if allowed_chat and chat_id != allowed_chat:
+                continue
+            if dry_run:
+                results.append({"status": "dry-run", "callback_data": data, "chat_id": chat_id})
+                continue
+            try:
+                command_result = handle_callback(data)
+                send_telegram_reply(env, chat_id, str(command_result.get("reply_text") or command_result), reply_to_message_id=message_id, message_thread_id=message_thread_id)
+                results.append({"status": "applied", "callback_data": data, "result": command_result})
+            except Exception as exc:  # noqa: BLE001
+                send_telegram_reply(env, chat_id, f"Действие не выполнено: {exc}", reply_to_message_id=message_id, message_thread_id=message_thread_id)
+                results.append({"status": "failed", "callback_data": data, "error": str(exc)})
+            continue
         message = item.get("message") or item.get("edited_message") or {}
         text = str(message.get("text") or "").strip()
         if not text.startswith("/"):
@@ -1894,6 +1952,9 @@ def flashcard_deck_paths(scope: str) -> list[Path]:
 def parse_flashcard_cards(path: Path) -> list[dict[str, str]]:
     cards: list[dict[str, str]] = []
     text = read_text(path)
+    frontmatter, _ = split_frontmatter(text)
+    subject = str(frontmatter.get("module") or frontmatter.get("domain") or path.parent.parent.name).strip()
+    topic = str(frontmatter.get("title") or path.stem).replace("95 Термины - ", "").strip()
     for raw_line in text.splitlines():
         line = raw_line.strip()
         if not line or line.startswith("|") or line.startswith("#") or "::" not in line:
@@ -1909,6 +1970,8 @@ def parse_flashcard_cards(path: Path) -> list[dict[str, str]]:
                 "answer": answer,
                 "source": str(path),
                 "source_link": vault_wikilink(path, path.stem),
+                "subject": subject,
+                "topic": topic,
             }
         )
     return cards
@@ -1921,6 +1984,77 @@ def select_flashcards_for_review(scope: str, limit: int) -> list[dict[str, str]]
     today = now_local().strftime("%Y-%m-%d")
     cards.sort(key=lambda card: hashlib.sha1(f"{today}|{scope}|{card['source']}|{card['term']}".encode("utf-8")).hexdigest())
     return cards[: max(1, min(limit, 20))]
+
+
+def build_review_choices(cards: list[dict[str, str]], index: int, session_id: str) -> list[dict[str, str]]:
+    if not cards:
+        return []
+    current = cards[index]
+    distractors = [card for idx, card in enumerate(cards) if idx != index and card["answer"] != current["answer"]]
+    if len(distractors) < 2:
+        pool: list[dict[str, str]] = []
+        for path in flashcard_deck_paths("pa"):
+            pool.extend(parse_flashcard_cards(path))
+        distractors.extend(card for card in pool if card["answer"] != current["answer"])
+    selected = distractors[:2]
+    options = [{"label": "А", "answer": current["answer"], "correct": "true"}]
+    labels = ["Б", "В"]
+    for label, card in zip(labels, selected):
+        options.append({"label": label, "answer": card["answer"], "correct": "false"})
+    options.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|{option['answer']}".encode("utf-8")).hexdigest())
+    return [{"label": label, "answer": option["answer"], "correct": option["correct"]} for label, option in zip(["А", "Б", "В"], options)]
+
+
+def review_session_card_payload(session: dict[str, Any], index: int) -> tuple[str, dict[str, Any], str]:
+    cards = session.get("cards", [])
+    if not isinstance(cards, list) or not cards:
+        return "В этой сессии нет карточек.", {"inline_keyboard": []}, ""
+    index = max(0, min(index, len(cards) - 1))
+    card = cards[index]
+    session_id = str(session.get("session_id", "rv"))
+    choices = build_review_choices(cards, index, session_id)
+    correct_label = next((choice["label"] for choice in choices if choice["correct"] == "true"), "А")
+    text_lines = [
+        f"Карточка {index + 1}/{len(cards)}",
+        "",
+        f"Предмет: {card.get('subject', '-')}",
+        f"Тема: {card.get('topic', '-')}",
+        f"Источник: {card.get('source_link', '-')}",
+        "",
+        f"Вопрос: что означает «{card.get('term', '-')}»?",
+        "",
+        "Варианты:",
+    ]
+    for choice in choices:
+        text_lines.append(f"{choice['label']}. {choice['answer']}")
+    rows = [
+        [telegram_button(choice["label"], f"rv:ans:{session_id}:{index}:{choice['label']}") for choice in choices],
+        [
+            telegram_button("Показать ответ", f"rv:show:{session_id}:{index}"),
+            telegram_button("Не знаю", f"rv:miss:{session_id}:{index}"),
+            telegram_button("Позже", f"rv:later:{session_id}:{index}"),
+        ],
+    ]
+    return "\n".join(text_lines), {"inline_keyboard": rows}, correct_label
+
+
+def send_review_card(session_id: str, index: int, dry_run: bool = False) -> dict[str, Any]:
+    state = load_json(REVIEW_SESSIONS_STATE_PATH, {})
+    session = state.get(session_id, {}) if isinstance(state, dict) else {}
+    text, reply_markup, correct_label = review_session_card_payload(session, index)
+    if isinstance(session, dict):
+        cards = session.get("cards", [])
+        if isinstance(cards, list) and 0 <= index < len(cards):
+            cards[index]["correct_label"] = correct_label
+            session["cards"] = cards
+            session["current_index"] = index
+            session["updated_at"] = iso_now()
+            state[session_id] = session
+            write_json(REVIEW_SESSIONS_STATE_PATH, state)
+    result = send_telegram_message(load_env(), text, phase=f"card-{session_id}-{index + 1}", dry_run=dry_run, reply_markup=reply_markup, topic_name="Повторение")
+    result["session_id"] = session_id
+    result["card_index"] = index
+    return result
 
 
 def render_review_session_note(session_id: str, scope: str, cards: list[dict[str, str]]) -> str:
@@ -1962,7 +2096,7 @@ def render_review_session_note(session_id: str, scope: str, cards: list[dict[str
     return dump_frontmatter(frontmatter) + "\n".join(lines)
 
 
-def create_review_session(scope: str, limit: int) -> dict[str, Any]:
+def create_review_session(scope: str, limit: int, send_first_card: bool = True) -> dict[str, Any]:
     cards = select_flashcards_for_review(scope, limit)
     if not cards:
         return {"status": "empty", "reply_text": f"Нет карточек для review scope `{scope}`."}
@@ -1974,22 +2108,19 @@ def create_review_session(scope: str, limit: int) -> dict[str, Any]:
     state = load_json(REVIEW_SESSIONS_STATE_PATH, {})
     if not isinstance(state, dict):
         state = {}
-    state[session_id] = {"scope": scope, "limit": limit, "note_path": str(path), "updated_at": iso_now()}
+    state[session_id] = {"session_id": session_id, "scope": scope, "limit": limit, "note_path": str(path), "cards": cards, "current_index": 0, "answers": [], "updated_at": iso_now()}
     write_json(REVIEW_SESSIONS_STATE_PATH, state)
-    question_lines = [f"{idx}. {card['term']}" for idx, card in enumerate(cards, 1)]
+    card_status = send_review_card(session_id, 0, dry_run=False) if send_first_card else {"status": "not-sent"}
     reply_text = "\n".join(
         [
             f"Review session `{session_id}`",
             f"scope: `{scope}`, cards: `{len(cards)}`",
             f"note: {path}",
             "",
-            "Ответь по памяти:",
-            *question_lines,
-            "",
-            "После попытки открой note и проверь Answers.",
+            "Первая карточка отправлена в тему `Повторение`.",
         ]
     )
-    return {"status": "review-session", "session_id": session_id, "note_path": str(path), "cards_total": len(cards), "reply_text": reply_text}
+    return {"status": "review-session", "session_id": session_id, "note_path": str(path), "cards_total": len(cards), "card_status": card_status, "reply_text": reply_text}
 
 
 def review_settings_reply() -> str:
@@ -2034,6 +2165,53 @@ def handle_callback(raw: str) -> dict[str, Any]:
             scope = parts[2]
             limit = safe_int(parts[3], 5)
             return create_review_session(scope, limit)
+        if len(parts) == 5 and parts[1] == "ans":
+            session_id = parts[2]
+            index = safe_int(parts[3], 0)
+            selected = parts[4]
+            state = load_json(REVIEW_SESSIONS_STATE_PATH, {})
+            session = state.get(session_id, {}) if isinstance(state, dict) else {}
+            cards = session.get("cards", []) if isinstance(session, dict) else []
+            if not isinstance(cards, list) or not (0 <= index < len(cards)):
+                raise ValueError(f"Unknown review card: {session_id}:{index}")
+            card = cards[index]
+            correct_label = str(card.get("correct_label") or "")
+            is_correct = selected == correct_label
+            answer_entry = {"ts": iso_now(), "index": index, "term": card.get("term", ""), "selected": selected, "correct": is_correct}
+            session.setdefault("answers", []).append(answer_entry)
+            state[session_id] = session
+            write_json(REVIEW_SESSIONS_STATE_PATH, state)
+            next_result = send_review_card(session_id, index + 1, dry_run=False) if index + 1 < len(cards) else {"status": "finished"}
+            reply = [
+                "Верно." if is_correct else f"Неверно. Правильный вариант: {correct_label or '-'}",
+                f"Термин: {card.get('term', '-')}",
+                f"Ответ: {card.get('answer', '-')}",
+            ]
+            if next_result.get("status") == "finished":
+                reply.append("Сессия закончена. Открой note и выпиши слабые места.")
+            else:
+                reply.append("Следующая карточка отправлена в тему `Повторение`.")
+            return {"status": "review-answer", "session_id": session_id, "correct": is_correct, "next": next_result, "reply_text": "\n".join(reply)}
+        if len(parts) == 4 and parts[1] in {"show", "miss", "later"}:
+            session_id = parts[2]
+            index = safe_int(parts[3], 0)
+            state = load_json(REVIEW_SESSIONS_STATE_PATH, {})
+            session = state.get(session_id, {}) if isinstance(state, dict) else {}
+            cards = session.get("cards", []) if isinstance(session, dict) else []
+            if not isinstance(cards, list) or not (0 <= index < len(cards)):
+                raise ValueError(f"Unknown review card: {session_id}:{index}")
+            card = cards[index]
+            action_label = {"show": "Показан ответ", "miss": "Отмечено как не знаю", "later": "Отложено"}[parts[1]]
+            session.setdefault("answers", []).append({"ts": iso_now(), "index": index, "term": card.get("term", ""), "selected": parts[1], "correct": False})
+            state[session_id] = session
+            write_json(REVIEW_SESSIONS_STATE_PATH, state)
+            if parts[1] in {"miss", "later"} and index + 1 < len(cards):
+                send_review_card(session_id, index + 1, dry_run=False)
+            return {
+                "status": f"review-{parts[1]}",
+                "session_id": session_id,
+                "reply_text": f"{action_label}\nТермин: {card.get('term', '-')}\nОтвет: {card.get('answer', '-')}",
+            }
     raise ValueError(f"Unsupported callback data: {raw}")
 
 
@@ -2446,6 +2624,7 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
     phase = forced_phase or dispatch_phase(now_local())
     command_results = poll_telegram_commands(env, dry_run=dry_run)
     telegram_status = maybe_dispatch_telegram(env, selected, stale, suppressed_reviews, phase, dry_run=dry_run, force_dispatch=force_dispatch)
+    review_menu_status = maybe_dispatch_review_menu(env, suppressed_reviews, dry_run=dry_run, force_dispatch=force_dispatch)
     calendar_status = sync_calendar(selected, scheduled, dry_run=dry_run)
     queue_health = collect_queue_health()
     write_text_atomic(AUTOPILOT_NOTE, render_service_note(selected, action_paths, stale, suppressed_reviews, queue_health, telegram_status, calendar_status, command_results, telegram_signal_candidates))
@@ -2480,6 +2659,7 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
         "stale": [task.title for task in stale],
         "demoted": demoted,
         "telegram": telegram_status,
+        "telegram_review_menu": review_menu_status,
         "telegram_commands": command_results,
         "telegram_signal_candidates": [task.title for task in telegram_signal_candidates],
         "output_factory_candidates": [task.title for task in output_factory_candidates],
@@ -2511,6 +2691,9 @@ def build_parser() -> argparse.ArgumentParser:
     cmd_parser = subparsers.add_parser("handle-command", help="Handle a Telegram-style command.")
     cmd_parser.add_argument("command_text")
 
+    callback_parser = subparsers.add_parser("handle-callback", help="Handle a Telegram inline-button callback payload.")
+    callback_parser.add_argument("callback_data")
+
     subparsers.add_parser("status", help="Show last run summary.")
     return parser
 
@@ -2524,6 +2707,9 @@ def main() -> int:
             return 0
         if args.command == "handle-command":
             print_json(handle_command(args.command_text))
+            return 0
+        if args.command == "handle-callback":
+            print_json(handle_callback(args.callback_data))
             return 0
         if args.command == "status":
             print_json(load_json(RUN_SUMMARY_PATH, {}))

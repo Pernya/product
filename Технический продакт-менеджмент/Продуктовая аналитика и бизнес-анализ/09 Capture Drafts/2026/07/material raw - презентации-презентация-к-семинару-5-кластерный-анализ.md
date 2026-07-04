@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-3daa86835f033c`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-jSAYk-XYTcZ-PZFkT/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWpTQVlrLVhZVGNaLVBaRmtUIiwiY2kiOiJlNjY1NjI3Ni0xNDZhLTExZjEtODJlZC0wMmNiYjNlMDA1MzAiLCJhbSI6MSwiZXQiOjE3ODM3OTA3MDN9.IvMgOOUWwH4X50ey_OFYxq0L9Ex8KMon_x4-rr96KRY/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BA+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%D1%83+5.+%D0%9A%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%BD%D1%8B%D0%B9+%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7.pdf
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-jSAYk-XYTcZ-PZFkT/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LWpTQVlrLVhZVGNaLVBaRmtUIiwiY2kiOiJlNjY1NjI3Ni0xNDZhLTExZjEtODJlZC0wMmNiYjNlMDA1MzAiLCJhbSI6MSwiZXQiOjE3ODM3OTEzODZ9.HlfFOQfCLCu0J8lsZ0246qp74EvHI5GjWcrFjbRyApc/support/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F+%D0%BA+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%D1%83+5.+%D0%9A%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%BD%D1%8B%D0%B9+%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7.pdf
 - content type: pdf
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/презентации-презентация-к-семинару-5-кластерный-анализ/презентацияксеминару5кластерныйанализ.pdf

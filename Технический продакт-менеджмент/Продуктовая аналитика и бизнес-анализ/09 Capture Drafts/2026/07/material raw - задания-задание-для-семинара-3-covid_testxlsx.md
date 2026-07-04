@@ -34,7 +34,7 @@ tags:
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
 - source item: `hse-data-science-for-business-64ee19e190cad5`
-- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-xdvr9-xUgiv-BUWrc/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXhkdnI5LXhVZ2l2LUJVV3JjIiwiY2kiOiJjNDdlY2UyNC0wNTk1LTExZjEtYmQxMC1iMjg0NThhY2IyYmUiLCJhbSI6MSwiZXQiOjE3ODM3OTA3MzZ9._7rc7apc0aEwwtpU1X7DKA_oDOxdsyrqzgKr9KtN2GY/support/%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B4%D0%BB%D1%8F+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%D0%B0+3%3A+covid_test.xlsx
+- source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-xdvr9-xUgiv-BUWrc/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LXhkdnI5LXhVZ2l2LUJVV3JjIiwiY2kiOiJjNDdlY2UyNC0wNTk1LTExZjEtYmQxMC1iMjg0NThhY2IyYmUiLCJhbSI6MSwiZXQiOjE3ODM3OTE0MTl9.zOKwplEAlHP3EDGUJoX1eO0gHSZf23rsol60zD6drJU/support/%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B4%D0%BB%D1%8F+%D1%81%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%D0%B0+3%3A+covid_test.xlsx
 - content type: xls
 - lecture date: -
 - artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-data-science-for-business/2026/07/задания-задание-для-семинара-3-covid_testxlsx/заданиедлясеминара3covid_test.xlsx
