@@ -1,5 +1,5 @@
 ---
-title: "Материал - Научно-исследовательский семинар \"Модели управления цифровым продуктом\" - ПУД - raw capture"
+title: "Материал - Лидерство в корпоративной среде - ПУД - raw capture"
 kind: "capture"
 domain: "cross-domain"
 status: "raw"
@@ -8,15 +8,15 @@ capture_source: "lecture-sync"
 capture_type: "material"
 capture_stage: "raw"
 platform: "moodle-hse"
-course: "Научно-исследовательский семинар \"Модели управления цифровым продуктом\""
+course: "Лидерство в корпоративной среде"
 lecture_date: ""
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
-source_item_id: "hse-digital-product-management-models-92d27510e0a73d"
-source_url: "https://hse.ispringlearn.ru/content/info/358312/from/358126"
+source_item_id: "hse-corporate-leadership-9e454efce1456d"
+source_url: "https://hse.ispringlearn.ru/content/info/358300/from/358126"
 artifact_path: ""
 transcript_status: "metadata_only"
 integration_targets:
-  - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Модели управления цифровым продуктом/00 Навигация/81 ВШЭ - Модели управления цифровым продуктом|81 ВШЭ - МУЦП]]"
+  - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Лидерство в корпоративной среде/00 Навигация/82 ВШЭ - Лидерство в корпоративной среде|82 ВШЭ - лидерство]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]"
 tags:
   - "technical-product-management"
@@ -25,22 +25,22 @@ tags:
   - "hse"
   - "product-analytics"
   - "moodle"
-  - "digital-product-management"
+  - "corporate-leadership"
 ---
 
 # Контекст
-- курс: Научно-исследовательский семинар "Модели управления цифровым продуктом"
+- курс: Лидерство в корпоративной среде
 - платформа: moodle-hse
 - domain candidate: Продуктовая аналитика и бизнес-анализ
 - item kind: material
-- source item: `hse-digital-product-management-models-92d27510e0a73d`
-- source ref: https://dp.hse.ru/#/summary?implementationId=16281520816
+- source item: `hse-corporate-leadership-9e454efce1456d`
+- source ref: https://dp.hse.ru/#/summary?implementationId=16281517464
 - content type: link
 - lecture date: -
 - artifact path: -
 
 # Интеграция в vault
-- [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Модели управления цифровым продуктом/00 Навигация/81 ВШЭ - Модели управления цифровым продуктом|81 ВШЭ - МУЦП]]
+- [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Лидерство в корпоративной среде/00 Навигация/82 ВШЭ - Лидерство в корпоративной среде|82 ВШЭ - лидерство]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]
 
 # Raw Text
