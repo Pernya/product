@@ -56,6 +56,8 @@ related:
   - Локально `Scripts/study/lecture_colab_stt_sync.py import --results-manifest ...` переписывает raw notes в vault и обновляет прогресс video-tail.
 - Для быстрого прогресса сначала используйте `quickstart`-manifest-ы: они отсортированы от коротких записей к более длинным.
 - Для новых iSpring nested routes использовать не только `export`, но и `export-sync-state`: этот режим берет Kinescope directly из `automation/state/lecture_sync_state.json`, включая `metadata_only` записи, которые ещё не попадали в старый batch summary.
+- Для локального CPU не использовать `next_quick_batch.json` напрямую. Сначала готовить ограниченный local-manifest: `Scripts/automation/.venv/bin/python Scripts/study/lecture_local_stt_queue.py prepare-local-batch --max-duration-minutes 30 --max-jobs 1 --batch-id local-auto-next --update-micro-alias`. Если статус `no_eligible_jobs`, длинный хвост уходит в Colab/GPU.
+- `lecture_local_stt_queue.py cycle` теперь безопасен для n8n: без explicit `--batch-manifest` он сначала вызывает local selector и не ставит задачу, если коротких материалов нет.
 - Текущий durable backlog и команды продолжения зафиксированы в [[Технический продакт-менеджмент/90 Сервисные материалы/23 HSE STT backlog - sync-state handoff|23 HSE STT backlog - sync-state handoff]].
 
 ## Канонический пайплайн

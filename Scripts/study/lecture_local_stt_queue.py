@@ -42,6 +42,7 @@ DEFAULT_OUTBOX_DIR = DEFAULT_LOCAL_STT_DIR / "outbox"
 DEFAULT_IMPORTED_DIR = DEFAULT_LOCAL_STT_DIR / "imported"
 DEFAULT_REQUESTS_DIR = DEFAULT_VAULT_ROOT / "automation" / "local_stt_requests"
 DEFAULT_DOWNLOAD_ROOT = DEFAULT_OUTPUT_ROOT / "downloads" / "local_stt"
+DEFAULT_LOCAL_BATCH_MANIFEST = DEFAULT_COLAB_DIR / "next_local_batch.json"
 MEDIA_EXTENSIONS = {
     ".mp3",
     ".m4a",
@@ -186,6 +187,21 @@ def enqueue_batch(args: argparse.Namespace) -> int:
     batch_path = resolve_batch_manifest(args.batch_manifest)
     batch_payload = read_json(batch_path)
     batch_id = clean_whitespace(batch_payload.get("batch_id")) or "batch"
+    jobs = list(batch_payload.get("jobs", []))
+    if not jobs:
+        print(
+            json.dumps(
+                {
+                    "queued": False,
+                    "reason": "empty_batch",
+                    "batch_id": batch_id,
+                    "batch_manifest": str(batch_path),
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 0
     fingerprint = task_fingerprint(batch_payload)
     task_id = f"local-stt-{batch_id}-{fingerprint[:12]}"
     existing = find_existing_task(args.queue_dir, task_id)
@@ -213,7 +229,7 @@ def enqueue_batch(args: argparse.Namespace) -> int:
             "language": args.language,
             "device": args.device,
             "compute_type": args.compute_type,
-            "jobs": list(batch_payload.get("jobs", [])),
+            "jobs": jobs,
         },
     }
     target = dirs["inbox"] / task_filename(task_id)
@@ -232,6 +248,82 @@ def enqueue_batch(args: argparse.Namespace) -> int:
         "language": args.language,
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return 0
+
+
+def prepare_local_batch(args: argparse.Namespace) -> int:
+    manifest_path = args.remaining_manifest.expanduser().resolve()
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Remaining jobs manifest not found: {manifest_path}")
+    payload = read_json(manifest_path)
+    jobs = list(payload.get("jobs", [])) if isinstance(payload, dict) else []
+    min_duration = max(0.0, float(args.min_duration_minutes))
+    max_duration = max(0.0, float(args.max_duration_minutes))
+
+    def duration(job: dict[str, Any]) -> float:
+        return float(job.get("duration_minutes") or 0.0)
+
+    eligible = [job for job in jobs if min_duration <= duration(job) <= max_duration]
+    eligible_sorted = sorted(
+        eligible,
+        key=lambda job: (
+            duration(job) <= 0.0,
+            duration(job),
+            int(job.get("priority_rank") or 0),
+            clean_whitespace(job.get("title")),
+        ),
+    )
+    selected = eligible_sorted[: max(1, args.max_jobs)]
+    status_value = "ready" if selected else "no_eligible_jobs"
+    batch_id = clean_whitespace(args.batch_id) or f"local-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+    batch_payload = {
+        "generated_at": utc_now_iso(),
+        "source": "local-stt-selector",
+        "status": status_value,
+        "batch_id": batch_id,
+        "selection": {
+            "remaining_manifest": str(manifest_path),
+            "min_duration_minutes": min_duration,
+            "max_duration_minutes": max_duration,
+            "max_jobs": max(1, args.max_jobs),
+            "eligible_jobs_total": len(eligible_sorted),
+            "remaining_jobs_total": len(jobs),
+        },
+        "duration_minutes": round(sum(duration(job) for job in selected), 1),
+        "jobs": selected,
+    }
+    output_path = args.output.expanduser().resolve()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(output_path, batch_payload)
+    micro_alias_path = None
+    if args.update_micro_alias:
+        micro_alias_path = DEFAULT_COLAB_DIR / "next_micro_batch.json"
+        atomic_write_json(micro_alias_path, batch_payload)
+    print(
+        json.dumps(
+            {
+                "status": status_value,
+                "output": str(output_path),
+                "micro_alias": str(micro_alias_path) if micro_alias_path else "",
+                "batch_id": batch_id,
+                "jobs_total": len(selected),
+                "duration_minutes": batch_payload["duration_minutes"],
+                "eligible_jobs_total": len(eligible_sorted),
+                "remaining_jobs_total": len(jobs),
+                "jobs": [
+                    {
+                        "route_id": clean_whitespace(job.get("route_id") or job.get("sync_source_id")),
+                        "title": clean_whitespace(job.get("title")),
+                        "duration_minutes": duration(job),
+                        "priority_rank": job.get("priority_rank"),
+                    }
+                    for job in selected
+                ],
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     return 0
 
 
@@ -558,7 +650,23 @@ def status(args: argparse.Namespace) -> int:
 
 
 def cycle(args: argparse.Namespace) -> int:
-    batch_manifest = args.batch_manifest or (args.colab_output_dir / ("next_balanced_batch.json" if args.batch_type == "balanced" else "next_quick_batch.json"))
+    if args.batch_manifest:
+        batch_manifest = args.batch_manifest
+    elif args.batch_type == "balanced":
+        batch_manifest = args.colab_output_dir / "next_balanced_batch.json"
+    else:
+        prepare_local_batch(
+            argparse.Namespace(
+                remaining_manifest=args.colab_output_dir / "colab_stt_jobs_remaining.json",
+                output=DEFAULT_LOCAL_BATCH_MANIFEST,
+                batch_id="local-auto-next",
+                min_duration_minutes=0.0,
+                max_duration_minutes=float(getattr(args, "local_max_duration_minutes", 30.0)),
+                max_jobs=int(getattr(args, "local_max_jobs", 1)),
+                update_micro_alias=True,
+            )
+        )
+        batch_manifest = DEFAULT_LOCAL_BATCH_MANIFEST
     enqueue_args = argparse.Namespace(
         queue_dir=args.queue_dir,
         outbox_dir=args.outbox_dir,
@@ -625,6 +733,8 @@ def enqueue_request(args: argparse.Namespace) -> int:
         "device": args.device,
         "compute_type": args.compute_type,
         "max_tasks": args.max_tasks,
+        "local_max_duration_minutes": args.local_max_duration_minutes,
+        "local_max_jobs": args.local_max_jobs,
     }
     target = dirs["requests_inbox"] / request_filename(request_id)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=dirs["requests_inbox"], delete=False) as handle:
@@ -669,6 +779,8 @@ def consume_one_request(path: Path, args: argparse.Namespace) -> dict[str, Any]:
             batch_type=batch_type if batch_type in {"quick", "balanced"} else "quick",
             source=clean_whitespace(payload.get("source")) or "n8n",
             max_tasks=int(payload.get("max_tasks") or args.max_tasks),
+            local_max_duration_minutes=float(payload.get("local_max_duration_minutes") or args.local_max_duration_minutes),
+            local_max_jobs=int(payload.get("local_max_jobs") or args.local_max_jobs),
             poll_interval_seconds=5,
             max_idle_loops=1,
         )
@@ -728,6 +840,15 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
+    prepare_parser = sub.add_parser("prepare-local-batch", help="Prepare a duration-limited local STT batch from remaining jobs")
+    prepare_parser.add_argument("--remaining-manifest", type=Path, default=DEFAULT_COLAB_DIR / "colab_stt_jobs_remaining.json")
+    prepare_parser.add_argument("--output", type=Path, default=DEFAULT_LOCAL_BATCH_MANIFEST)
+    prepare_parser.add_argument("--batch-id", default="")
+    prepare_parser.add_argument("--min-duration-minutes", type=float, default=0.0)
+    prepare_parser.add_argument("--max-duration-minutes", type=float, default=30.0)
+    prepare_parser.add_argument("--max-jobs", type=int, default=1)
+    prepare_parser.add_argument("--update-micro-alias", action="store_true")
+
     enqueue_parser = sub.add_parser("enqueue", help="Queue a local STT batch manifest")
     enqueue_parser.add_argument("--batch-manifest", type=Path, default=DEFAULT_COLAB_DIR / "next_quick_batch.json")
     enqueue_parser.add_argument("--source", default="manual")
@@ -739,6 +860,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     request_parser.add_argument("--batch-type", choices=("quick", "balanced"), default="quick")
     request_parser.add_argument("--source", default="n8n")
     request_parser.add_argument("--max-tasks", type=int, default=1)
+    request_parser.add_argument("--local-max-duration-minutes", type=float, default=30.0)
+    request_parser.add_argument("--local-max-jobs", type=int, default=1)
     request_parser.add_argument("--force", action="store_true")
 
     worker_parser = sub.add_parser("run-worker", help="Process local STT queue")
@@ -754,6 +877,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     consume_parser.add_argument("--once", action="store_true")
     consume_parser.add_argument("--max-requests", type=int, default=1)
     consume_parser.add_argument("--max-tasks", type=int, default=1)
+    consume_parser.add_argument("--local-max-duration-minutes", type=float, default=30.0)
+    consume_parser.add_argument("--local-max-jobs", type=int, default=1)
     consume_parser.add_argument("--poll-interval-seconds", type=int, default=30)
     consume_parser.add_argument("--max-idle-loops", type=int, default=0)
 
@@ -762,6 +887,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     cycle_parser.add_argument("--batch-type", choices=("quick", "balanced"), default="quick")
     cycle_parser.add_argument("--source", default="auto")
     cycle_parser.add_argument("--max-tasks", type=int, default=1)
+    cycle_parser.add_argument("--local-max-duration-minutes", type=float, default=30.0)
+    cycle_parser.add_argument("--local-max-jobs", type=int, default=1)
     cycle_parser.add_argument("--poll-interval-seconds", type=int, default=5)
     cycle_parser.add_argument("--max-idle-loops", type=int, default=1)
 
@@ -770,6 +897,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.command == "prepare-local-batch":
+        return prepare_local_batch(args)
     if args.command == "enqueue":
         return enqueue_batch(args)
     if args.command == "enqueue-request":

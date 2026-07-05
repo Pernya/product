@@ -35,6 +35,7 @@ related:
 | Local smoke jobs | `3` |
 | Local smoke duration | `83.6 min` |
 | Local active batch | none |
+| Next local batch | `no_eligible_jobs` under `30 min` |
 
 ## Backlog по route
 | Route | Jobs | Minutes |
@@ -60,7 +61,10 @@ related:
 - Jobs: `hse-technobroker`, `hse-technobroker`, `hse-corporate-leadership`
 
 ## Local smoke-test batch
-- Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_micro_batch.json`
+- Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_local_batch.json`
+- Micro alias: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_micro_batch.json`
+- Selector status: `no_eligible_jobs` for `<=30 min`; next available quick jobs are `44.1`, `64.3`, `71.1 min`.
+- Safe `cycle` behavior: без explicit `--batch-manifest` команда сначала строит `next_local_batch.json`; если он пустой, queue не пополняется.
 - Queue tasks: `local-stt-micro-01-35315bd25f28`, `local-stt-micro-02-e5cbb8e113d4`, `local-stt-micro-03-584584a330ab`
 - Result `micro-01`: `extracted`, `12084` chars, imported into UX/UI raw note.
 - Result `micro-02`: `extracted`, `13856` chars, imported into MУЦП raw note.
@@ -77,7 +81,14 @@ python3 Scripts/study/lecture_colab_stt_sync.py export-sync-state \
 ```
 
 ```bash
+Scripts/automation/.venv/bin/python Scripts/study/lecture_local_stt_queue.py prepare-local-batch \
+  --max-duration-minutes 30 \
+  --max-jobs 1 \
+  --batch-id local-auto-next \
+  --update-micro-alias
+
 Scripts/automation/.venv/bin/python Scripts/study/lecture_local_stt_queue.py status
+Scripts/automation/.venv/bin/python Scripts/study/lecture_local_stt_queue.py cycle --max-tasks 1 --max-idle-loops 1
 Scripts/automation/run_local_stt_worker.sh --once --max-tasks 1
 Scripts/automation/.venv/bin/python Scripts/study/lecture_local_stt_queue.py import-outbox
 ```
