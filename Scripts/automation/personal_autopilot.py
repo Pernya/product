@@ -1773,6 +1773,16 @@ def telegram_button(text: str, callback_data: str) -> dict[str, str]:
     return {"text": text, "callback_data": callback_data[:64]}
 
 
+def configured_ucp_webapp_button() -> list[dict[str, Any]]:
+    env = load_env()
+    url = (env.get("UCP_WEBAPP_URL") or env.get("TELEGRAM_WEBAPP_URL") or "").strip()
+    if not url:
+        return []
+    if env.get("UCP_WEBAPP_USE_WEB_APP_BUTTON", "").strip() == "1":
+        return [{"text": "Открыть базу знаний", "web_app": {"url": url}}]
+    return [{"text": "Открыть базу знаний", "url": url}]
+
+
 def build_telegram_reply_markup(tasks: list[Candidate], suppressed: list[Candidate]) -> dict[str, Any]:
     rows: list[list[dict[str, str]]] = []
     for idx, task in enumerate(tasks[:3], 1):
@@ -1858,8 +1868,12 @@ def build_review_menu_text(suppressed: list[Candidate]) -> str:
 
 
 def build_review_menu_markup(suppressed: list[Candidate]) -> dict[str, Any]:
-    return {
-        "inline_keyboard": [
+    rows: list[list[dict[str, Any]]] = []
+    webapp_button = configured_ucp_webapp_button()
+    if webapp_button:
+        rows.append(webapp_button)
+    rows.extend(
+        [
             [telegram_button("Продуктовая аналитика", "rv:start:pa:5"), telegram_button("МУЦП", "rv:start:mucp:5")],
             [telegram_button("Цифровые бизнес-модели", "rv:start:dbm:5"), telegram_button("Лидерство", "rv:start:leadership:5")],
             [telegram_button("Техноброкер", "rv:start:technobroker:5"), telegram_button("Маркетинг", "rv:start:marketing:5")],
@@ -1867,7 +1881,8 @@ def build_review_menu_markup(suppressed: list[Candidate]) -> dict[str, Any]:
             [telegram_button("10 карточек: продуктовая аналитика", "rv:start:pa:10")],
             [telegram_button("Настройки повторения", "rv:settings")],
         ]
-    }
+    )
+    return {"inline_keyboard": rows}
 
 
 def build_telegram_text(tasks: list[Candidate], stale: list[Candidate], suppressed: list[Candidate], phase: str) -> str:

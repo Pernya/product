@@ -1,0 +1,1603 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import textwrap
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+VAULT_ROOT = Path(os.getenv("OBSIDIAN_VAULT", str(SCRIPT_DIR.parents[1]))).resolve()
+TPM_ROOT = VAULT_ROOT / "Технический продакт-менеджмент"
+SOURCE_ROOT = TPM_ROOT / "_source" / "ucp-site"
+DEFAULT_OUTPUT_ROOT = VAULT_ROOT / "Scripts" / "webapp" / "ucp-miniapp"
+LOCAL_TZ = ZoneInfo(os.getenv("AUTOPILOT_TIMEZONE", "Europe/Moscow"))
+
+sys.path.insert(0, str(SCRIPT_DIR))
+import personal_autopilot as pa  # noqa: E402
+
+
+DISCIPLINES: list[dict[str, str]] = [
+    {
+        "slug": "sap",
+        "short": "САП",
+        "title": "Совершенствование архитектуры предприятия",
+        "description": "Архитектурные практики, модели, TOGAF, ArchiMate и управление трансформацией предприятия.",
+        "base_glob": "downloads__sap__baza-znaniy-sap.md",
+        "rag_glob": "downloads__sap__rag-dannye-sap.md",
+        "color": "#b8792f",
+    },
+    {
+        "slug": "mucp",
+        "short": "МУЦП",
+        "title": "Модели управления цифровым продуктом",
+        "description": "Продуктовые модели, discovery, JTBD, метрики, гипотезы, backlog и принятие решений.",
+        "base_glob": "downloads__mucp__baza-znaniy-mucp.md",
+        "rag_glob": "downloads__mucp__rag-dannye-i-formuly-mucp.md",
+        "color": "#2f7d6f",
+    },
+    {
+        "slug": "lowcode",
+        "short": "Low Code",
+        "title": "Low-code разработка",
+        "description": "Платформы, n8n, интеграции, RAG и production-ready автоматизация без лишнего кода.",
+        "base_glob": "downloads__lowcode__baza-znaniy-low-code.md",
+        "rag_glob": "downloads__lowcode__baza-znaniy-low-code-rag.md",
+        "color": "#5c6d2d",
+    },
+    {
+        "slug": "dev",
+        "short": "Dev",
+        "title": "Разработка ПО",
+        "description": "Инженерные практики, SDLC, архитектура, API, тестирование, DevOps и эксплуатация.",
+        "base_glob": "downloads__dev__baza-znaniy-razrabotka-po.md",
+        "rag_glob": "downloads__dev__voprosy-i-otvety-razrabotka-po.md",
+        "color": "#335e91",
+    },
+    {
+        "slug": "cbm",
+        "short": "ЦБМ",
+        "title": "Цифровые бизнес-модели",
+        "description": "Платформы, экосистемы, AI-модели, подписки, маркетплейсы и цифровая трансформация.",
+        "base_glob": "downloads__cbm__baza-znaniy-cbm.md",
+        "rag_glob": "downloads__cbm__rag-dannye-cbm.md",
+        "color": "#8b4d57",
+    },
+    {
+        "slug": "leadership",
+        "short": "Лидерство",
+        "title": "Лидерство в корпоративной среде",
+        "description": "Лидерство, власть, доверие, психологическая безопасность, EI, dark side и IT-команды.",
+        "base_glob": "downloads__leadership__baza-znaniy-liderstvo.md",
+        "rag_glob": "downloads__leadership__rag-dannye-liderstvo.md",
+        "color": "#6d4e8e",
+    },
+]
+
+
+def now_local() -> datetime:
+    return datetime.now(LOCAL_TZ)
+
+
+def read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def write_text_atomic(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        handle.write(content)
+        temp_path = Path(handle.name)
+    temp_path.replace(path)
+
+
+def write_json(path: Path, payload: Any) -> None:
+    write_text_atomic(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+
+def newest_source(filename: str) -> Path | None:
+    matches = sorted(SOURCE_ROOT.glob(f"*/{filename}"), key=lambda path: path.parent.name)
+    return matches[-1] if matches else None
+
+
+def strip_frontmatter(text: str) -> str:
+    if not text.startswith("---\n"):
+        return text
+    end = text.find("\n---\n", 4)
+    if end == -1:
+        return text
+    return text[end + 5 :]
+
+
+def slugify(value: str, limit: int = 80) -> str:
+    normalized = re.sub(r"[^\w\s-]+", " ", value, flags=re.UNICODE)
+    normalized = re.sub(r"\s+", "-", normalized, flags=re.UNICODE).strip("-_ ").lower()
+    return (normalized[:limit] or "item").strip("-")
+
+
+def clean_inline(text: str) -> str:
+    text = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", r"\2", text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"[*_#>]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def excerpt(markdown: str, max_len: int = 180) -> str:
+    lines: list[str] = []
+    for raw in markdown.splitlines():
+        line = clean_inline(raw)
+        if not line or line.startswith("|") or line == "---":
+            continue
+        lines.append(line)
+        if sum(len(item) for item in lines) >= max_len:
+            break
+    text = " ".join(lines)
+    if len(text) > max_len:
+        return text[: max_len - 1].rstrip() + "…"
+    return text
+
+
+def parse_markdown_document(text: str) -> dict[str, Any]:
+    text = strip_frontmatter(text).strip()
+    lines = text.splitlines()
+    title = "Материал"
+    if lines and lines[0].startswith("# "):
+        title = lines[0][2:].strip()
+        lines = lines[1:]
+
+    h2_positions: list[tuple[int, str]] = []
+    for idx, line in enumerate(lines):
+        match = re.match(r"^##\s+(.+?)\s*$", line)
+        if match:
+            h2_positions.append((idx, match.group(1).strip()))
+
+    intro_lines = lines[: h2_positions[0][0]] if h2_positions else lines[:]
+    sections: list[dict[str, Any]] = []
+    for number, (start, heading) in enumerate(h2_positions, 1):
+        end = h2_positions[number][0] if number < len(h2_positions) else len(lines)
+        body_lines = lines[start + 1 : end]
+        body = "\n".join(body_lines).strip()
+        subsections = [match.group(1).strip() for line in body_lines if (match := re.match(r"^###\s+(.+?)\s*$", line))]
+        section_id = f"s{number}"
+        sections.append(
+            {
+                "id": section_id,
+                "number": number,
+                "title": heading,
+                "summary": excerpt(body),
+                "subsections": subsections[:24],
+                "markdown": body,
+                "plain": clean_inline(body)[:12_000],
+            }
+        )
+    if not sections:
+        body = "\n".join(lines).strip()
+        sections.append(
+            {
+                "id": "s1",
+                "number": 1,
+                "title": title,
+                "summary": excerpt(body),
+                "subsections": [],
+                "markdown": body,
+                "plain": clean_inline(body)[:12_000],
+            }
+        )
+    return {
+        "title": title,
+        "intro": "\n".join(intro_lines).strip(),
+        "intro_plain": clean_inline("\n".join(intro_lines))[:6_000],
+        "sections": sections,
+        "section_count": len(sections),
+    }
+
+
+def discipline_for_card(path: Path) -> str | None:
+    text = str(path)
+    stem = path.stem.lower()
+    if "Архитектура предприятия" in text:
+        return "sap"
+    if "Модели управления цифровым продуктом" in text:
+        return "mucp"
+    if "Цифровые бизнес-модели" in text:
+        return "cbm"
+    if "Лидерство в корпоративной среде" in text:
+        return "leadership"
+    if "Low Code" in text or "low code" in stem or "low-code" in stem:
+        return "lowcode"
+    if "Инженерная база и основы разработки ПО" in text:
+        return "dev"
+    if "Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/95 Flashcards" in text:
+        return "mucp"
+    return None
+
+
+def card_kind(path: Path) -> str:
+    name = path.name.lower()
+    if "экзамен" in name or "test bank" in name or "вопрос" in name:
+        return "exam"
+    return "term"
+
+
+def export_cards_for_disciplines() -> dict[str, list[dict[str, Any]]]:
+    grouped: dict[str, list[dict[str, Any]]] = {item["slug"]: [] for item in DISCIPLINES}
+    card_paths = sorted(path for path in TPM_ROOT.rglob("95*.md") if path.is_file())
+    for path in card_paths:
+        slug = discipline_for_card(path)
+        if not slug:
+            continue
+        for card in pa.parse_flashcard_cards(path):
+            grouped[slug].append({**card, "kind": card_kind(path), "source_path": str(path.relative_to(VAULT_ROOT))})
+
+    exported: dict[str, list[dict[str, Any]]] = {}
+    for slug, cards in grouped.items():
+        cards.sort(key=lambda card: hashlib.sha1(f"{slug}|{card['source']}|{card['term']}".encode("utf-8")).hexdigest())
+        exported_cards: list[dict[str, Any]] = []
+        for index, card in enumerate(cards):
+            target = pa.choose_cloze_target(card)
+            cloze = pa.cloze_text(str(card.get("answer") or ""), target)
+            choices = pa.build_review_choices(cards, index, f"web-{slug}", target)
+            exported_cards.append(
+                {
+                    "id": hashlib.sha1(f"{slug}|{card['source']}|{card['term']}".encode("utf-8")).hexdigest()[:12],
+                    "discipline": slug,
+                    "kind": card.get("kind", "term"),
+                    "subject": card.get("subject", ""),
+                    "topic": card.get("topic", ""),
+                    "term": card.get("term", ""),
+                    "answer": card.get("answer", ""),
+                    "source": card.get("source_link", ""),
+                    "source_path": card.get("source_path", ""),
+                    "cloze_target": target,
+                    "cloze": cloze,
+                    "choices": choices,
+                }
+            )
+        exported[slug] = exported_cards
+    return exported
+
+
+def copy_download(source: Path | None, output_root: Path, slug: str, kind: str) -> str:
+    if source is None:
+        return ""
+    target = output_root / "downloads" / slug / f"{kind}.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, target)
+    return f"downloads/{slug}/{kind}.md"
+
+
+def build_content(output_root: Path) -> dict[str, Any]:
+    cards_by_slug = export_cards_for_disciplines()
+    disciplines: list[dict[str, Any]] = []
+    for item in DISCIPLINES:
+        base_path = newest_source(item["base_glob"])
+        rag_path = newest_source(item["rag_glob"])
+        document = parse_markdown_document(read_text(base_path)) if base_path else parse_markdown_document("")
+        base_download = copy_download(base_path, output_root, item["slug"], "base")
+        rag_download = copy_download(rag_path, output_root, item["slug"], "rag")
+        cards = cards_by_slug.get(item["slug"], [])
+        disciplines.append(
+            {
+                **item,
+                "source_path": str(base_path.relative_to(VAULT_ROOT)) if base_path else "",
+                "source_snapshot": base_path.parent.name if base_path else "",
+                "rag_path": str(rag_path.relative_to(VAULT_ROOT)) if rag_path else "",
+                "downloads": {"base": base_download, "rag": rag_download},
+                "document": document,
+                "cards": cards,
+                "stats": {
+                    "sections": document["section_count"],
+                    "cards": len(cards),
+                    "exam_cards": sum(1 for card in cards if card.get("kind") == "exam"),
+                    "term_cards": sum(1 for card in cards if card.get("kind") == "term"),
+                },
+            }
+        )
+    return {
+        "generated_at": now_local().isoformat(timespec="seconds"),
+        "title": "База знаний UCP · Obsidian WebApp",
+        "mode": "read-only",
+        "source": "Obsidian vault + local UCP source snapshots",
+        "disciplines": disciplines,
+    }
+
+
+INDEX_HTML = """<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>База знаний UCP · Obsidian</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="loading">Загружаю базу знаний…</div>
+  </div>
+  <script src="assets/app.js" type="module"></script>
+</body>
+</html>
+"""
+
+
+APP_CSS = r"""
+:root {
+  --paper: #f4efe4;
+  --paper-strong: #fffaf0;
+  --ink: #171511;
+  --muted: #6f675d;
+  --line: rgba(23, 21, 17, .13);
+  --line-strong: rgba(23, 21, 17, .22);
+  --accent: #8f4d28;
+  --accent-soft: rgba(143, 77, 40, .14);
+  --coal: #221d18;
+  --green: #2f7d6f;
+  --danger: #9d3c36;
+  --radius: 24px;
+  --shadow: 0 28px 80px rgba(41, 31, 21, .14);
+  font-family: "IBM Plex Sans", "PT Sans", "Avenir Next", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(197, 124, 67, .22), transparent 32rem),
+    radial-gradient(circle at 86% 0%, rgba(55, 99, 123, .18), transparent 28rem),
+    linear-gradient(135deg, #f7f2e8 0%, #ede2d0 48%, #f6f0e6 100%);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .42;
+  background-image:
+    linear-gradient(rgba(37, 30, 22, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 30, 22, .045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+
+a { color: inherit; }
+button, input { font: inherit; }
+button { border: 0; }
+.app-shell { min-height: 100svh; }
+.loading {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 304px minmax(0, 1fr);
+  gap: 0;
+  min-height: 100svh;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100svh;
+  padding: 22px;
+  border-right: 1px solid var(--line);
+  background: rgba(244, 239, 228, .74);
+  backdrop-filter: blur(18px);
+  overflow-y: auto;
+}
+
+.brand {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.brand h1 {
+  margin: 0;
+  max-width: 10ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(35px, 5vw, 56px);
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+.readonly {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 250, 240, .58);
+  font-size: 12px;
+}
+.readonly::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.global-search {
+  position: relative;
+  margin: 18px 0;
+}
+.global-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px 0 42px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  outline: 0;
+  color: var(--ink);
+  background: rgba(255, 250, 240, .72);
+}
+.global-search span {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.discipline-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+.discipline-tab {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 58px;
+  padding: 10px;
+  border-radius: 18px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .18s ease, background .18s ease;
+}
+.discipline-tab:hover { transform: translateX(2px); background: rgba(255, 250, 240, .55); }
+.discipline-tab.active { background: var(--coal); color: #fff7ea; box-shadow: var(--shadow); }
+.discipline-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+}
+.discipline-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 760;
+  line-height: 1.15;
+}
+.discipline-meta {
+  display: block;
+  margin-top: 4px;
+  color: currentColor;
+  opacity: .62;
+  font-size: 12px;
+}
+.count-pill {
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: currentColor;
+  background: rgba(255, 255, 255, .16);
+  font-size: 11px;
+}
+
+.main {
+  min-width: 0;
+  padding: 28px clamp(18px, 4vw, 58px) 70px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+  gap: 36px;
+  align-items: end;
+  min-height: 360px;
+  padding: clamp(28px, 5vw, 58px);
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  background:
+    linear-gradient(135deg, rgba(34, 29, 24, .96), rgba(45, 36, 28, .84)),
+    radial-gradient(circle at 80% 10%, rgba(210, 137, 71, .5), transparent 34rem);
+  color: #fff7ea;
+  box-shadow: var(--shadow);
+}
+.hero::after {
+  content: "2026";
+  position: absolute;
+  right: -18px;
+  bottom: -48px;
+  color: rgba(255, 247, 234, .08);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(128px, 20vw, 250px);
+  letter-spacing: -.08em;
+  line-height: .75;
+}
+.hero h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 11ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(54px, 9vw, 118px);
+  line-height: .86;
+  letter-spacing: -.075em;
+}
+.hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: 18px 0 0;
+  color: rgba(255, 247, 234, .78);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.45;
+}
+.hero-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 247, 234, .18);
+  border-radius: 24px;
+  background: rgba(255, 247, 234, .08);
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.stat {
+  padding: 13px;
+  border-radius: 16px;
+  background: rgba(255, 247, 234, .08);
+}
+.stat strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1;
+}
+.stat span {
+  display: block;
+  margin-top: 6px;
+  color: rgba(255, 247, 234, .68);
+  font-size: 11px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: end;
+  margin: 34px 0 16px;
+}
+.section-head h3 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -.03em;
+}
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.course-card {
+  min-height: 258px;
+  display: grid;
+  align-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: rgba(255, 250, 240, .72);
+  cursor: pointer;
+  box-shadow: 0 16px 46px rgba(47, 38, 28, .08);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.course-card:hover {
+  transform: translateY(-4px);
+  background: var(--paper-strong);
+  box-shadow: var(--shadow);
+}
+.course-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.course-code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 58px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 15px;
+  color: #fff;
+  font-weight: 900;
+}
+.course-card h4 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: 26px;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.course-card p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.42;
+}
+.course-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mini-pill {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  background: rgba(255, 250, 240, .7);
+}
+
+.discipline-view {
+  animation: enter .34s ease both;
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.course-hero {
+  display: grid;
+  gap: 18px;
+  padding: clamp(26px, 4vw, 46px);
+  border: 1px solid var(--line);
+  border-radius: 34px;
+  background: rgba(255, 250, 240, .7);
+  box-shadow: 0 18px 54px rgba(47, 38, 28, .09);
+}
+.course-hero h2 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 8vw, 86px);
+  line-height: .9;
+  letter-spacing: -.07em;
+}
+.course-hero p { max-width: 780px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.course-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.action-link, .tab-button, .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: rgba(255, 250, 240, .8);
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary-button {
+  border-color: transparent;
+  color: #fff7ea;
+  background: var(--coal);
+}
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  gap: 9px;
+  padding: 16px 0;
+  background: linear-gradient(to bottom, rgba(244, 239, 228, .96), rgba(244, 239, 228, .72));
+  backdrop-filter: blur(16px);
+}
+.tab-button.active {
+  color: #fff7ea;
+  background: var(--coal);
+}
+
+.read-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.toc {
+  position: sticky;
+  top: 78px;
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 250, 240, .62);
+}
+.toc a {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+.toc a:hover { background: rgba(34, 29, 24, .06); color: var(--ink); }
+.toc-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.section-card {
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: rgba(255, 250, 240, .74);
+  overflow: clip;
+}
+.section-card > summary {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.section-card > summary::-webkit-details-marker { display: none; }
+.section-card h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -.03em;
+}
+.section-card .summary {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.section-body {
+  padding: 0 22px 24px 76px;
+  color: #252018;
+  line-height: 1.62;
+}
+.section-body h3, .section-body h4 { margin: 1.2em 0 .45em; line-height: 1.15; letter-spacing: -.02em; }
+.section-body p { margin: .72em 0; }
+.section-body ul, .section-body ol { padding-left: 1.25em; }
+.section-body li { margin: .35em 0; }
+.section-body blockquote {
+  margin: 1em 0;
+  padding: .7em 1em;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+.section-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.section-body th, .section-body td {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+.section-body code {
+  padding: .16em .38em;
+  border-radius: 8px;
+  background: rgba(34, 29, 24, .08);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+}
+.review-card, .side-panel {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: rgba(255, 250, 240, .77);
+  box-shadow: 0 18px 52px rgba(47, 38, 28, .08);
+}
+.review-card {
+  min-height: 540px;
+  padding: clamp(22px, 4vw, 38px);
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+.review-card h3 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: .94;
+  letter-spacing: -.07em;
+}
+.card-source {
+  color: var(--muted);
+  line-height: 1.45;
+}
+.cloze {
+  padding: 22px;
+  border-radius: 22px;
+  color: #fff7ea;
+  background: var(--coal);
+  font-size: clamp(18px, 3vw, 26px);
+  line-height: 1.35;
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.choice {
+  min-height: 58px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: left;
+  color: var(--ink);
+  background: rgba(255, 250, 240, .9);
+  cursor: pointer;
+}
+.choice.correct { border-color: rgba(47, 125, 111, .46); background: rgba(47, 125, 111, .16); }
+.choice.wrong { border-color: rgba(157, 60, 54, .44); background: rgba(157, 60, 54, .12); }
+.answer-panel {
+  display: none;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 250, 240, .8);
+}
+.answer-panel.visible { display: block; }
+.answer-panel strong { display: block; margin-bottom: 8px; }
+.side-panel {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.progress-bar {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(34, 29, 24, .1);
+  overflow: hidden;
+}
+.progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+
+.search-results {
+  display: grid;
+  gap: 10px;
+}
+.search-hit {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 250, 240, .72);
+  cursor: pointer;
+}
+.search-hit strong { display: block; margin-bottom: 4px; }
+.empty {
+  padding: 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 24px;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .rail {
+    position: sticky;
+    z-index: 20;
+    height: auto;
+    max-height: none;
+    padding: 14px 14px 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { grid-template-columns: 1fr auto; align-items: center; margin-bottom: 10px; }
+  .brand h1 { font-size: 31px; max-width: 12ch; }
+  .readonly { align-self: start; }
+  .global-search { margin: 10px 0; }
+  .discipline-list {
+    grid-auto-flow: column;
+    grid-auto-columns: 230px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .main { padding: 18px 14px 50px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; border-radius: 28px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .read-layout, .review-grid { grid-template-columns: 1fr; }
+  .toc { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-body { padding: 0 18px 20px; }
+}
+
+@media (max-width: 560px) {
+  .hero h2, .course-hero h2 { font-size: 48px; }
+  .hero { padding: 24px; }
+  .stat-grid, .choice-grid, .toc { grid-template-columns: 1fr; }
+  .section-card > summary { grid-template-columns: 36px 1fr; }
+  .section-card > summary .mini-pill { display: none; }
+}
+"""
+
+
+APP_JS = r"""
+const app = document.querySelector("#app");
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  document.documentElement.classList.add("telegram-webapp");
+}
+
+const state = {
+  data: null,
+  discipline: null,
+  tab: "home",
+  query: "",
+  cardIndex: 0,
+  answered: null,
+  showAnswer: false,
+  cardKind: "all",
+};
+
+const progressKey = (slug) => `ucp-miniapp-progress:${slug}`;
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function inlineMd(value) {
+  let text = escapeHtml(value);
+  text = text.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2");
+  text = text.replace(/\[\[([^\]]+)\]\]/g, "$1");
+  text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  return text;
+}
+
+function renderMarkdown(markdown) {
+  const lines = String(markdown || "").split(/\r?\n/);
+  const out = [];
+  let list = null;
+  let table = [];
+
+  const closeList = () => {
+    if (list) {
+      out.push(`</${list}>`);
+      list = null;
+    }
+  };
+  const closeTable = () => {
+    if (!table.length) return;
+    const rows = table.filter((row) => !/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(row));
+    if (rows.length) {
+      out.push("<table>");
+      rows.forEach((row, idx) => {
+        const cells = row.replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+        const tag = idx === 0 ? "th" : "td";
+        out.push(`<tr>${cells.map((cell) => `<${tag}>${inlineMd(cell)}</${tag}>`).join("")}</tr>`);
+      });
+      out.push("</table>");
+    }
+    table = [];
+  };
+
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (/^\s*\|.+\|\s*$/.test(line)) {
+      closeList();
+      table.push(line);
+      continue;
+    }
+    closeTable();
+    if (!line.trim()) {
+      closeList();
+      continue;
+    }
+    const heading = line.match(/^(#{3,5})\s+(.+)$/);
+    if (heading) {
+      closeList();
+      const level = Math.min(4, heading[1].length);
+      out.push(`<h${level}>${inlineMd(heading[2])}</h${level}>`);
+      continue;
+    }
+    if (/^>\s?/.test(line)) {
+      closeList();
+      out.push(`<blockquote>${inlineMd(line.replace(/^>\s?/, ""))}</blockquote>`);
+      continue;
+    }
+    const unordered = line.match(/^\s*[-*]\s+(.+)$/);
+    if (unordered) {
+      if (list !== "ul") {
+        closeList();
+        out.push("<ul>");
+        list = "ul";
+      }
+      out.push(`<li>${inlineMd(unordered[1])}</li>`);
+      continue;
+    }
+    const ordered = line.match(/^\s*\d+\.\s+(.+)$/);
+    if (ordered) {
+      if (list !== "ol") {
+        closeList();
+        out.push("<ol>");
+        list = "ol";
+      }
+      out.push(`<li>${inlineMd(ordered[1])}</li>`);
+      continue;
+    }
+    closeList();
+    out.push(`<p>${inlineMd(line)}</p>`);
+  }
+  closeList();
+  closeTable();
+  return out.join("\n");
+}
+
+function setHash(slug, tab = "read") {
+  if (!slug) {
+    history.replaceState(null, "", "#/");
+    return;
+  }
+  history.replaceState(null, "", `#/d/${slug}/${tab}`);
+}
+
+function parseHash() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  if (parts[0] === "d") {
+    state.discipline = parts[1] || state.data.disciplines[0].slug;
+    state.tab = parts[2] || "read";
+  } else {
+    state.discipline = null;
+    state.tab = "home";
+  }
+}
+
+function stats() {
+  const disciplines = state.data.disciplines;
+  return {
+    disciplines: disciplines.length,
+    sections: disciplines.reduce((sum, item) => sum + item.stats.sections, 0),
+    cards: disciplines.reduce((sum, item) => sum + item.stats.cards, 0),
+  };
+}
+
+function currentDiscipline() {
+  return state.data.disciplines.find((item) => item.slug === state.discipline) || state.data.disciplines[0];
+}
+
+function shell(inner) {
+  const disciplines = state.data.disciplines;
+  app.innerHTML = `
+    <div class="layout">
+      <aside class="rail">
+        <div class="brand">
+          <div>
+            <div class="eyebrow">Obsidian · UCP</div>
+            <h1>База знаний</h1>
+          </div>
+          <div class="readonly">только чтение</div>
+        </div>
+        <label class="global-search">
+          <span>⌕</span>
+          <input id="globalSearch" value="${escapeHtml(state.query)}" placeholder="Поиск: метрика, доверие, TOGAF…" autocomplete="off">
+        </label>
+        <nav class="discipline-list" aria-label="Дисциплины">
+          ${disciplines.map((item) => `
+            <button class="discipline-tab ${item.slug === state.discipline ? "active" : ""}" data-open="${item.slug}">
+              <span class="discipline-mark" style="background:${item.color}">${escapeHtml(item.short)}</span>
+              <span>
+                <span class="discipline-title">${escapeHtml(item.title)}</span>
+                <span class="discipline-meta">${item.stats.sections} разделов · ${item.stats.cards} карточек</span>
+              </span>
+              <span class="count-pill">${item.stats.exam_cards}</span>
+            </button>
+          `).join("")}
+        </nav>
+      </aside>
+      <main class="main">${inner}</main>
+    </div>
+  `;
+  bindShell();
+}
+
+function bindShell() {
+  document.querySelectorAll("[data-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.discipline = button.dataset.open;
+      state.tab = "read";
+      state.cardIndex = Number(localStorage.getItem(progressKey(state.discipline)) || 0);
+      state.answered = null;
+      state.showAnswer = false;
+      setHash(state.discipline, "read");
+      render();
+    });
+  });
+  const input = document.querySelector("#globalSearch");
+  input?.addEventListener("input", (event) => {
+    state.query = event.target.value;
+    render();
+  });
+}
+
+function renderHome() {
+  const total = stats();
+  shell(`
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Учебный webapp для Telegram</div>
+        <h2>2026</h2>
+        <p>Чтение, поиск и повторение по UCP-дисциплинам из твоего Obsidian. Интерфейс не меняет vault: он только читает экспорт и хранит прогресс карточек локально в браузере.</p>
+      </div>
+      <div class="hero-panel">
+        <div class="stat-grid">
+          <div class="stat"><strong>${total.disciplines}</strong><span>дисциплин</span></div>
+          <div class="stat"><strong>${total.sections}</strong><span>разделов</span></div>
+          <div class="stat"><strong>${total.cards}</strong><span>карточек</span></div>
+        </div>
+        <button class="primary-button" data-open="${state.data.disciplines[0].slug}">Открыть первую дисциплину</button>
+      </div>
+    </section>
+    ${state.query ? renderSearchResults() : `
+      <div class="section-head">
+        <div>
+          <h3>Дисциплины</h3>
+          <div class="muted">Структура повторяет референс: веб-чтение, мобильное повторение, экспорт markdown.</div>
+        </div>
+      </div>
+      <section class="card-grid">
+        ${state.data.disciplines.map(renderCourseCard).join("")}
+      </section>
+    `}
+  `);
+}
+
+function renderCourseCard(item) {
+  return `
+    <article class="course-card" data-open="${item.slug}">
+      <div>
+        <div class="course-top">
+          <span class="course-code" style="background:${item.color}">${escapeHtml(item.short)}</span>
+          <span class="mini-pill">${item.stats.cards} карточек</span>
+        </div>
+        <h4>${escapeHtml(item.title)}</h4>
+        <p>${escapeHtml(item.description)}</p>
+      </div>
+      <div class="course-bottom">
+        <span class="mini-pill">${item.stats.sections} разделов</span>
+        <span class="mini-pill">${item.stats.exam_cards} экзамен</span>
+        <span class="mini-pill">read-only</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderSearchResults() {
+  const q = state.query.trim().toLowerCase();
+  if (!q) return "";
+  const hits = [];
+  for (const discipline of state.data.disciplines) {
+    for (const section of discipline.document.sections) {
+      const hay = `${discipline.title} ${section.title} ${section.plain}`.toLowerCase();
+      if (hay.includes(q)) hits.push({ discipline, section, type: "раздел" });
+      if (hits.length >= 24) break;
+    }
+    for (const card of discipline.cards) {
+      const hay = `${card.term} ${card.answer} ${card.topic}`.toLowerCase();
+      if (hay.includes(q)) hits.push({ discipline, card, type: "карточка" });
+      if (hits.length >= 24) break;
+    }
+    if (hits.length >= 24) break;
+  }
+  return `
+    <div class="section-head">
+      <div>
+        <h3>Поиск</h3>
+        <div class="muted">Найдено: ${hits.length}. Нажми результат, чтобы открыть дисциплину.</div>
+      </div>
+    </div>
+    <section class="search-results">
+      ${hits.length ? hits.map((hit) => `
+        <article class="search-hit" data-open="${hit.discipline.slug}">
+          <strong>${escapeHtml(hit.discipline.short)} · ${escapeHtml(hit.type)}</strong>
+          <div>${escapeHtml(hit.section?.title || hit.card?.term || "")}</div>
+          <div class="muted">${escapeHtml(hit.section?.summary || hit.card?.topic || "")}</div>
+        </article>
+      `).join("") : `<div class="empty">Ничего не найдено. Попробуй другое слово.</div>`}
+    </section>
+  `;
+}
+
+function renderDiscipline() {
+  const item = currentDiscipline();
+  const tab = state.tab;
+  const inner = `
+    <section class="discipline-view">
+      <div class="course-hero" style="--accent:${item.color}">
+        <div class="eyebrow">${escapeHtml(item.short)} · ${escapeHtml(item.source_snapshot || "vault")}</div>
+        <h2>${escapeHtml(item.title)}</h2>
+        <p>${escapeHtml(item.description)}</p>
+        <div class="course-actions">
+          <a class="action-link" href="${item.downloads.base}" download>Скачать базу .md</a>
+          ${item.downloads.rag ? `<a class="action-link" href="${item.downloads.rag}" download>Скачать RAG .md</a>` : ""}
+          <span class="mini-pill">${item.stats.sections} разделов</span>
+          <span class="mini-pill">${item.stats.cards} карточек</span>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-button ${tab === "read" ? "active" : ""}" data-tab="read">Читать</button>
+        <button class="tab-button ${tab === "cards" ? "active" : ""}" data-tab="cards">Карточки</button>
+        <button class="tab-button ${tab === "export" ? "active" : ""}" data-tab="export">Экспорт</button>
+      </div>
+      ${tab === "cards" ? renderCards(item) : tab === "export" ? renderExport(item) : renderRead(item)}
+    </section>
+  `;
+  shell(inner);
+  document.querySelectorAll("[data-tab]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.tab = button.dataset.tab;
+      setHash(state.discipline, state.tab);
+      render();
+    });
+  });
+  bindCards(item);
+}
+
+function renderRead(item) {
+  const sections = state.query.trim()
+    ? item.document.sections.filter((section) => `${section.title} ${section.plain}`.toLowerCase().includes(state.query.trim().toLowerCase()))
+    : item.document.sections;
+  return `
+    <div class="read-layout">
+      <aside class="toc">
+        ${item.document.sections.map((section) => `
+          <a href="#${section.id}">
+            <span class="toc-num">${section.number}</span>
+            <span>${escapeHtml(section.title)}</span>
+          </a>
+        `).join("")}
+      </aside>
+      <div>
+        ${item.document.intro ? `<details class="section-card" open><summary><span class="toc-num">0</span><span><h3>Контекст курса</h3><div class="summary">Вводный блок из markdown-экспорта.</div></span><span class="mini-pill">intro</span></summary><div class="section-body">${renderMarkdown(item.document.intro)}</div></details>` : ""}
+        ${sections.map((section, idx) => `
+          <details class="section-card" id="${section.id}" ${idx < 4 ? "open" : ""}>
+            <summary>
+              <span class="toc-num" style="background:${item.color}">${section.number}</span>
+              <span>
+                <h3>${escapeHtml(section.title)}</h3>
+                <div class="summary">${escapeHtml(section.summary)}</div>
+              </span>
+              <span class="mini-pill">${section.subsections.length} подпунктов</span>
+            </summary>
+            <div class="section-body">${renderMarkdown(section.markdown)}</div>
+          </details>
+        `).join("") || `<div class="empty">По этому запросу разделов нет.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function cardsFor(item) {
+  let cards = item.cards || [];
+  if (state.cardKind !== "all") cards = cards.filter((card) => card.kind === state.cardKind);
+  return cards;
+}
+
+function renderCards(item) {
+  const cards = cardsFor(item);
+  const index = Math.max(0, Math.min(state.cardIndex, cards.length - 1));
+  const card = cards[index];
+  if (!card) return `<div class="empty">Для этой дисциплины пока нет карточек.</div>`;
+  const pct = Math.round(((index + 1) / cards.length) * 100);
+  return `
+    <div class="review-grid">
+      <article class="review-card">
+        <div class="eyebrow">Карточка ${index + 1} из ${cards.length}</div>
+        <h3>${escapeHtml(card.term)}</h3>
+        <div class="card-source">
+          Дисциплина: ${escapeHtml(item.title)}<br>
+          Раздел: ${escapeHtml(card.topic || "без раздела")}<br>
+          Источник: ${escapeHtml(card.source_path || card.source || "Obsidian")}
+        </div>
+        <div class="cloze">${inlineMd(card.cloze)}</div>
+        <div class="choice-grid">
+          ${(card.choices || []).map((choice) => `
+            <button class="choice ${state.answered === choice.label ? (choice.correct === "true" ? "correct" : "wrong") : ""}" data-answer="${choice.label}">
+              <strong>${choice.label}.</strong> ${escapeHtml(choice.answer)}
+            </button>
+          `).join("")}
+        </div>
+        <div class="answer-panel ${(state.showAnswer || state.answered) ? "visible" : ""}">
+          <strong>Правильный ответ: ${escapeHtml(card.cloze_target)}</strong>
+          <div>${inlineMd(card.answer)}</div>
+        </div>
+        <div class="course-actions">
+          <button class="primary-button" data-next-card>Следующая</button>
+          <button class="action-link" data-show-answer>Показать ответ</button>
+          <button class="action-link" data-reset-cards>Сначала</button>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div>
+          <div class="eyebrow">Прогресс</div>
+          <p class="muted">Прогресс хранится только в этом браузере. Vault не меняется.</p>
+          <div class="progress-bar"><span style="width:${pct}%"></span></div>
+          <p><strong>${pct}%</strong> текущей подборки</p>
+        </div>
+        <div class="course-actions">
+          <button class="tab-button ${state.cardKind === "all" ? "active" : ""}" data-card-kind="all">Все</button>
+          <button class="tab-button ${state.cardKind === "term" ? "active" : ""}" data-card-kind="term">Термины</button>
+          <button class="tab-button ${state.cardKind === "exam" ? "active" : ""}" data-card-kind="exam">Экзамен</button>
+        </div>
+        <div class="muted">
+          Формат: в объяснении скрыто ключевое слово. Варианты собраны из ближайшего контекста источника, чтобы не было случайной каши.
+        </div>
+      </aside>
+    </div>
+  `;
+}
+
+function bindCards(item) {
+  if (state.tab !== "cards") return;
+  document.querySelectorAll("[data-answer]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.answered = button.dataset.answer;
+      state.showAnswer = true;
+      render();
+    });
+  });
+  document.querySelector("[data-show-answer]")?.addEventListener("click", () => {
+    state.showAnswer = true;
+    render();
+  });
+  document.querySelector("[data-next-card]")?.addEventListener("click", () => {
+    const cards = cardsFor(item);
+    state.cardIndex = cards.length ? (state.cardIndex + 1) % cards.length : 0;
+    state.answered = null;
+    state.showAnswer = false;
+    localStorage.setItem(progressKey(item.slug), String(state.cardIndex));
+    render();
+  });
+  document.querySelector("[data-reset-cards]")?.addEventListener("click", () => {
+    state.cardIndex = 0;
+    state.answered = null;
+    state.showAnswer = false;
+    localStorage.setItem(progressKey(item.slug), "0");
+    render();
+  });
+  document.querySelectorAll("[data-card-kind]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.cardKind = button.dataset.cardKind;
+      state.cardIndex = 0;
+      state.answered = null;
+      state.showAnswer = false;
+      render();
+    });
+  });
+}
+
+function renderExport(item) {
+  return `
+    <section class="card-grid">
+      <article class="course-card">
+        <div>
+          <div class="course-code" style="background:${item.color}">MD</div>
+          <h4>База знаний</h4>
+          <p>Основной markdown-экспорт для чтения и переноса.</p>
+        </div>
+        <a class="primary-button" href="${item.downloads.base}" download>Скачать</a>
+      </article>
+      <article class="course-card">
+        <div>
+          <div class="course-code" style="background:${item.color}">RAG</div>
+          <h4>RAG-версия</h4>
+          <p>Линейный формат для поиска, ИИ-помощника и контекстной загрузки.</p>
+        </div>
+        ${item.downloads.rag ? `<a class="primary-button" href="${item.downloads.rag}" download>Скачать</a>` : `<span class="empty">Нет файла</span>`}
+      </article>
+      <article class="course-card">
+        <div>
+          <div class="course-code" style="background:${item.color}">JSON</div>
+          <h4>Данные webapp</h4>
+          <p>Read-only snapshot: разделы, карточки, ссылки на источники.</p>
+        </div>
+        <a class="primary-button" href="data/content.json" download>Скачать</a>
+      </article>
+    </section>
+  `;
+}
+
+function render() {
+  if (!state.data) return;
+  if (state.query && !state.discipline) {
+    renderHome();
+    return;
+  }
+  if (!state.discipline || state.tab === "home") {
+    renderHome();
+  } else {
+    renderDiscipline();
+  }
+}
+
+async function boot() {
+  const response = await fetch("data/content.json", { cache: "no-store" });
+  state.data = await response.json();
+  parseHash();
+  if (state.discipline) {
+    state.cardIndex = Number(localStorage.getItem(progressKey(state.discipline)) || 0);
+  }
+  render();
+  window.addEventListener("hashchange", () => {
+    parseHash();
+    render();
+  });
+}
+
+boot().catch((error) => {
+  app.innerHTML = `<div class="loading">Не удалось загрузить webapp: ${escapeHtml(error.message)}</div>`;
+});
+"""
+
+
+README = """# UCP Telegram WebApp
+
+Статический read-only webapp для открытия базы знаний UCP из Telegram.
+
+## Обновить экспорт
+
+```bash
+python3 Scripts/automation/ucp_webapp_export.py --output Scripts/webapp/ucp-miniapp
+```
+
+## Локальная проверка
+
+```bash
+python3 -m http.server 4173 --directory Scripts/webapp/ucp-miniapp
+open http://127.0.0.1:4173
+```
+
+## Telegram
+
+Telegram WebApp-кнопка требует публичный `https://` URL. После деплоя укажите его в `Scripts/automation/.env`:
+
+```env
+UCP_WEBAPP_URL=https://your-domain.example
+```
+
+После этого меню повторения сможет показывать кнопку открытия webapp.
+
+## Безопасность
+
+Этот слой только читает статический экспорт. Он не имеет API для записи в Obsidian. Если публикуете в интернет, защищайте доступ на уровне хостинга/reverse proxy; клиентская парольная форма не считается настоящей защитой.
+"""
+
+
+VERCEL_JSON = {
+    "cleanUrls": True,
+    "trailingSlash": False,
+    "headers": [
+        {
+            "source": "/(.*)",
+            "headers": [
+                {"key": "X-Robots-Tag", "value": "noindex, nofollow"},
+                {"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"},
+            ],
+        }
+    ],
+}
+
+
+def write_static_app(output_root: Path, content: dict[str, Any]) -> dict[str, Any]:
+    output_root.mkdir(parents=True, exist_ok=True)
+    (output_root / "assets").mkdir(parents=True, exist_ok=True)
+    (output_root / "data").mkdir(parents=True, exist_ok=True)
+    write_text_atomic(output_root / "index.html", INDEX_HTML)
+    write_text_atomic(output_root / "assets" / "app.css", APP_CSS)
+    write_text_atomic(output_root / "assets" / "app.js", APP_JS)
+    write_json(output_root / "data" / "content.json", content)
+    write_text_atomic(output_root / "README.md", README)
+    write_json(output_root / "vercel.json", VERCEL_JSON)
+    report = {
+        "generated_at": content["generated_at"],
+        "output_root": str(output_root),
+        "disciplines": len(content["disciplines"]),
+        "sections": sum(item["stats"]["sections"] for item in content["disciplines"]),
+        "cards": sum(item["stats"]["cards"] for item in content["disciplines"]),
+        "downloads": sum(1 for item in content["disciplines"] for value in item["downloads"].values() if value),
+    }
+    write_json(output_root / "build-report.json", report)
+    return report
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Export UCP Obsidian notes into a read-only Telegram WebApp.")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_ROOT)
+    return parser
+
+
+def main() -> int:
+    args = build_parser().parse_args()
+    output_root = args.output.expanduser().resolve()
+    content = build_content(output_root)
+    report = write_static_app(output_root, content)
+    json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
+    sys.stdout.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
