@@ -3,7 +3,7 @@ title: "23 HSE STT backlog - sync-state handoff"
 kind: "service"
 domain: "cross-domain"
 status: "active"
-generated_at: "2026-07-05T11:49:29+03:00"
+generated_at: "2026-07-05T14:04:30+03:00"
 tags:
   - technical-product-management
   - hse
@@ -24,22 +24,22 @@ related:
 ## Текущее состояние
 | Метрика | Значение |
 | --- | ---: |
-| Processed Kinescope jobs | `1` |
-| Remaining Kinescope jobs | `180` |
+| Processed Kinescope jobs | `2` |
+| Remaining Kinescope jobs | `179` |
 | Balanced batches | `122` |
 | Quickstart batches | `146` |
 | Current quick batch | `quick-01` |
-| Current quick jobs | `4` |
-| Current quick duration | `172.5 min` |
-| Local smoke batch | `micro-01` |
-| Local smoke jobs | `1` |
-| Local smoke duration | `19.5 min` |
+| Current quick jobs | `3` |
+| Current quick duration | `151.4 min` |
+| Local smoke batches | `micro-01`, `micro-02` |
+| Local smoke jobs | `2` |
+| Local smoke duration | `40.6 min` |
 
 ## Backlog по route
 | Route | Jobs | Minutes |
 | --- | ---: | ---: |
 | `hse-distributed-teams` | 26 | 3410.5 |
-| `hse-digital-product-management-models` | 24 | 1985.1 |
+| `hse-digital-product-management-models` | 23 | 1964.0 |
 | `hse-corporate-leadership` | 20 | 2271.9 |
 | `hse-data-science-for-business` | 20 | 1959.8 |
 | `hse-software-engineering` | 16 | 1707.8 |
@@ -56,13 +56,14 @@ related:
 - Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_quick_batch.json`
 - Upload copy: `~/Downloads/colab_next_quick_batch.json`
 - Upload bundle: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/upload_ready/colab_next_batch_upload_bundle.zip`
-- Jobs: `hse-digital-product-management-models`, `hse-corporate-leadership`, `hse-technobroker`, `hse-technobroker`
+- Jobs: `hse-corporate-leadership`, `hse-technobroker`, `hse-technobroker`
 
 ## Local smoke-test batch
 - Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_micro_batch.json`
-- Queue task: `local-stt-micro-01-35315bd25f28`
-- Result: `extracted`, `12084` chars, imported into raw note.
-- Queue path: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-01-35315bd25f28.json`
+- Queue tasks: `local-stt-micro-01-35315bd25f28`, `local-stt-micro-02-e5cbb8e113d4`
+- Result `micro-01`: `extracted`, `12084` chars, imported into UX/UI raw note.
+- Result `micro-02`: `extracted`, `13856` chars, imported into MУЦП raw note.
+- Queue paths: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-01-35315bd25f28.json`, `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-02-e5cbb8e113d4.json`
 - Runtime: `faster_whisper=true`, `yt_dlp=true`, `ffmpeg=true` через `Scripts/automation/.venv`
 
 ## Команды продолжения
@@ -86,7 +87,7 @@ python3 Scripts/study/lecture_colab_stt_sync.py import \
 ```
 
 ## Правило приоритизации
-- Сначала прогонять `micro-01`, чтобы проверить локальный download/STT/import без длинной блокировки.
-- Затем брать `quick-01`, если нужен быстрый прогресс across routes.
+- Для локального STT брать следующий короткий элемент из `next_quick_batch.json` как `micro-03+`, чтобы закрывать tail без длинной блокировки.
+- Для Colab брать `quick-01`, если нужен быстрый прогресс across routes.
 - Для глубокого закрытия дисциплины фильтровать export по `--source-id-contains hse-<route>`, но помнить, что текущая реализация фильтра — AND, не OR.
 - После каждого import запускать `lecture_material_normalizer.py --all`, чтобы новые transcripts сразу попадали в concept/practice/cards/kanban layer.

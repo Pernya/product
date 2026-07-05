@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T10:55:24+00:00",
+  "generated_at": "2026-07-05T11:03:53+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -32,7 +32,7 @@
       "duration_minutes": 85.8,
       "remote_title": "Разработка программного обеспечения. Семинар 2 гр. 2026-04-28 18:04:05",
       "warnings": [],
-      "priority_rank": 37
+      "priority_rank": 36
     },
     {
       "job_id": "a922fd3201a7",
@@ -56,7 +56,7 @@
       "duration_minutes": 86.0,
       "remote_title": "UX Ui Л1 1.11.25",
       "warnings": [],
-      "priority_rank": 38
+      "priority_rank": 37
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T10:55:24+00:00",
+  "generated_at": "2026-07-05T11:03:53+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -8,32 +8,8 @@
     "note_path_contains": []
   },
   "batch_id": "quick-01",
-  "duration_minutes": 172.5,
+  "duration_minutes": 151.4,
   "jobs": [
-    {
-      "job_id": "87c2b24fc01b",
-      "route_id": "hse-digital-product-management-models",
-      "sync_source_id": "hse-digital-product-management-models",
-      "source_item_id": "hse-digital-product-management-models-004ab482fbf3c7",
-      "provider": "lecture-sync",
-      "course_id": "hse-digital-product-management-models",
-      "course_title": "hse-digital-product-management-models",
-      "domain_name": "",
-      "domain_slug": "",
-      "platform": "kinescope",
-      "title": "Записи занятий 3 модуля - Занятие 6. Группа 2.",
-      "source": "https://kinescope.io/gr5SQhK3y89mcyAiSrtD7z",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-07 - material raw - записи-занятий-3-модуля-занятие-6-группа-2.md",
-      "original_note_path": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/03/2026-03-07 - material raw - записи-занятий-3-модуля-занятие-6-группа-2.md",
-      "lecture_date": "2026-03-07",
-      "current_transcript_status": "metadata_only",
-      "existing_artifact_path": "",
-      "duration_seconds": 1265.992,
-      "duration_minutes": 21.1,
-      "remote_title": "Модели упр ЦП Семинар 2 гр 07.03.2026",
-      "warnings": [],
-      "priority_rank": 1
-    },
     {
       "job_id": "1447954f9acd",
       "route_id": "hse-corporate-leadership",
@@ -56,7 +32,7 @@
       "duration_minutes": 43.0,
       "remote_title": "Лидерство в корпоративной среде. Консультация",
       "warnings": [],
-      "priority_rank": 2
+      "priority_rank": 1
     },
     {
       "job_id": "82e0f7994747",
@@ -80,7 +56,7 @@
       "duration_minutes": 44.1,
       "remote_title": "Запись_кастдев_эксперт_Корчинская",
       "warnings": [],
-      "priority_rank": 3
+      "priority_rank": 2
     },
     {
       "job_id": "75a9b2fbd174",
@@ -104,7 +80,7 @@
       "duration_minutes": 64.3,
       "remote_title": "Техноброкер. Семинар 2",
       "warnings": [],
-      "priority_rank": 4
+      "priority_rank": 3
     }
   ]
 }

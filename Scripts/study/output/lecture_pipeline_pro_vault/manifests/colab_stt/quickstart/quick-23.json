@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T10:55:24+00:00",
+  "generated_at": "2026-07-05T11:03:53+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -32,7 +32,7 @@
       "duration_minutes": 87.0,
       "remote_title": "Модели упр ЦП Семинар 2. Группа 1.",
       "warnings": [],
-      "priority_rank": 47
+      "priority_rank": 46
     },
     {
       "job_id": "5c38f6a7d253",
@@ -56,7 +56,7 @@
       "duration_minutes": 87.4,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 2. 23.04.2026 2026-04-23 18:04:10",
       "warnings": [],
-      "priority_rank": 48
+      "priority_rank": 47
     }
   ]
 }

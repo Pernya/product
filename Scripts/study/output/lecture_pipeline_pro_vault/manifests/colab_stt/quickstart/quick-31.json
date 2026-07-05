@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T10:55:24+00:00",
+  "generated_at": "2026-07-05T11:03:53+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -32,7 +32,7 @@
       "duration_minutes": 89.5,
       "remote_title": "Наука о данных для бизнеса. Семинар 1гр 18.03.2026",
       "warnings": [],
-      "priority_rank": 63
+      "priority_rank": 62
     },
     {
       "job_id": "bd06c0831144",
@@ -56,7 +56,7 @@
       "duration_minutes": 89.6,
       "remote_title": "Наука о данных для бизнеса. Лекции. 07.02.26",
       "warnings": [],
-      "priority_rank": 64
+      "priority_rank": 63
     }
   ]
 }

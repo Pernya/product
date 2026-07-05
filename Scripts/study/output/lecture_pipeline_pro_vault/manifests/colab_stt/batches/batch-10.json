@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T10:55:24+00:00",
+  "generated_at": "2026-07-05T11:03:53+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -32,7 +32,7 @@
       "duration_minutes": 189.8,
       "remote_title": "Цифровые бизнес-модели Лекция. 02.04.2026",
       "warnings": [],
-      "priority_rank": 171
+      "priority_rank": 170
     }
   ]
 }

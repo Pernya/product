@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T10:55:24+00:00",
+  "generated_at": "2026-07-05T11:03:53+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -32,7 +32,7 @@
       "duration_minutes": 72.6,
       "remote_title": "Маркетинг и запуск ЦП Лекция 17.12.25 -перенос с 1.11-",
       "warnings": [],
-      "priority_rank": 7
+      "priority_rank": 6
     },
     {
       "job_id": "ec43969484bd",
@@ -56,7 +56,7 @@
       "duration_minutes": 72.6,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 1. 07.04.2026",
       "warnings": [],
-      "priority_rank": 8
+      "priority_rank": 7
     }
   ]
 }

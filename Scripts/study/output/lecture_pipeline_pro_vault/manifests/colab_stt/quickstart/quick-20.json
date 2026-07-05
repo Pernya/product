@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T10:55:24+00:00",
+  "generated_at": "2026-07-05T11:03:53+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -32,7 +32,7 @@
       "duration_minutes": 86.2,
       "remote_title": "Модели упр ЦП Семинар 2 гр 13.02.2026",
       "warnings": [],
-      "priority_rank": 41
+      "priority_rank": 40
     },
     {
       "job_id": "4a1bfb814f42",
@@ -56,7 +56,7 @@
       "duration_minutes": 86.3,
       "remote_title": "Управление распр командами 4гр 29.01.26",
       "warnings": [],
-      "priority_rank": 42
+      "priority_rank": 41
     }
   ]
 }
