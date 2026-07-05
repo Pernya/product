@@ -25,7 +25,9 @@ if sys_path_added not in sys.path:
 from lecture_colab_stt_sync import (  # noqa: E402
     DEFAULT_COLAB_DIR,
     DEFAULT_SUMMARY_MANIFEST,
+    DEFAULT_SYNC_STATE,
     create_export_state,
+    create_export_state_from_sync_state,
     import_results,
     refresh_upload_ready,
     utc_now_iso,
@@ -498,15 +500,25 @@ def import_outbox(args: argparse.Namespace) -> int:
     refresh_summary: dict[str, Any] | None = None
     export_summary: dict[str, Any] | None = None
     if imported and not args.dry_run:
-        export_summary = create_export_state(
-            config_path=args.config,
-            summary_manifest=args.summary_manifest,
-            vault_root=args.vault_root,
-            output_dir=args.colab_output_dir,
-            limit=0,
-            metadata_workers=args.metadata_workers,
-            target_batch_minutes=args.target_batch_minutes,
-        )
+        if not args.legacy_summary_refresh and args.sync_state.exists():
+            export_summary = create_export_state_from_sync_state(
+                sync_state=args.sync_state,
+                vault_root=args.vault_root,
+                output_dir=args.colab_output_dir,
+                limit=0,
+                metadata_workers=args.metadata_workers,
+                target_batch_minutes=args.target_batch_minutes,
+            )
+        else:
+            export_summary = create_export_state(
+                config_path=args.config,
+                summary_manifest=args.summary_manifest,
+                vault_root=args.vault_root,
+                output_dir=args.colab_output_dir,
+                limit=0,
+                metadata_workers=args.metadata_workers,
+                target_batch_minutes=args.target_batch_minutes,
+            )
         refresh_summary = refresh_upload_ready(output_dir=args.colab_output_dir)
     print(
         json.dumps(
@@ -637,6 +649,7 @@ def consume_one_request(path: Path, args: argparse.Namespace) -> dict[str, Any]:
         cycle_args = argparse.Namespace(
             config=args.config,
             summary_manifest=args.summary_manifest,
+            sync_state=args.sync_state,
             vault_root=args.vault_root,
             colab_output_dir=args.colab_output_dir,
             queue_dir=args.queue_dir,
@@ -651,6 +664,7 @@ def consume_one_request(path: Path, args: argparse.Namespace) -> dict[str, Any]:
             device=clean_whitespace(payload.get("device")) or args.device,
             compute_type=clean_whitespace(payload.get("compute_type")) or args.compute_type,
             dry_run=args.dry_run,
+            legacy_summary_refresh=args.legacy_summary_refresh,
             batch_manifest=Path(batch_manifest).expanduser() if batch_manifest else None,
             batch_type=batch_type if batch_type in {"quick", "balanced"} else "quick",
             source=clean_whitespace(payload.get("source")) or "n8n",
@@ -695,6 +709,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Local STT queue for lecture video tails")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     parser.add_argument("--summary-manifest", type=Path, default=DEFAULT_SUMMARY_MANIFEST)
+    parser.add_argument("--sync-state", type=Path, default=DEFAULT_SYNC_STATE)
     parser.add_argument("--vault-root", type=Path, default=DEFAULT_VAULT_ROOT)
     parser.add_argument("--colab-output-dir", type=Path, default=DEFAULT_COLAB_DIR)
     parser.add_argument("--queue-dir", type=Path, default=DEFAULT_QUEUE_DIR)
@@ -709,6 +724,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--compute-type", default="int8")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--legacy-summary-refresh", action="store_true")
 
     sub = parser.add_subparsers(dest="command", required=True)
 
