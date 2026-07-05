@@ -4,7 +4,7 @@ kind: index
 domain: product-analytics
 status: active
 origin: personal-autopilot
-updated_at: '2026-07-05T19:10:34+03:00'
+updated_at: '2026-07-05T19:20:41+03:00'
 tags:
 - product-analytics
 - output
