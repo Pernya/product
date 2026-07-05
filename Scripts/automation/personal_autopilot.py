@@ -2326,6 +2326,8 @@ def option_matches_target_shape(option: str, target: str) -> bool:
     if is_review_acronym(target):
         if not is_review_acronym(option):
             return False
+        if review_token_script(option) != review_token_script(target):
+            return False
         if not re.search(r"\d", target) and re.search(r"\d", option):
             return False
         if len(option) > max(6, len(target) + 2):
@@ -2341,7 +2343,13 @@ def option_matches_target_shape(option: str, target: str) -> bool:
 def same_source_option_pool(card: dict[str, Any], cards: list[dict[str, Any]], target: str) -> list[str]:
     target_lower = target.lower()
     same_source = str(card.get("source") or "")
-    chunks = [review_context_text(card)]
+    chunks: list[str] = []
+    if is_review_acronym(target) and same_source:
+        source_path = Path(same_source)
+        if source_path.exists() and source_path.is_file():
+            chunks.append(read_text(source_path))
+    else:
+        chunks.append(review_context_text(card))
     for other in cards:
         if str(other.get("source") or "") == same_source:
             chunks.append(str(other.get("term") or ""))
@@ -2362,22 +2370,87 @@ def same_source_option_pool(card: dict[str, Any], cards: list[dict[str, Any]], t
     return pool
 
 
+def option_pool_from_text(text: str, target: str) -> list[str]:
+    target_lower = target.lower()
+    pool: list[str] = []
+    seen: set[str] = {target_lower}
+    for raw_token in review_tokens(text):
+        token = normalize_review_token(raw_token)
+        lower = token.lower()
+        if lower in seen:
+            continue
+        if target_lower in lower or lower in target_lower:
+            continue
+        if not option_matches_target_shape(token, target):
+            continue
+        pool.append(token)
+        seen.add(lower)
+    return pool
+
+
+def nearby_source_text(card: dict[str, Any], radius: int = 10) -> str:
+    source = str(card.get("source") or "").strip()
+    term = str(card.get("term") or "").strip()
+    if not source or not term:
+        return ""
+    path = Path(source)
+    if not path.exists() or not path.is_file():
+        return ""
+    lines = read_text(path).splitlines()
+    term_lower = term.lower()
+    match_index = -1
+    for idx, line in enumerate(lines):
+        if "::" not in line:
+            continue
+        left = line.split("::", 1)[0].strip().lower()
+        if left == term_lower:
+            match_index = idx
+            break
+    if match_index < 0:
+        return ""
+    start = max(0, match_index - radius)
+    end = min(len(lines), match_index + radius + 1)
+    return "\n".join(lines[start:end])
+
+
+def append_unique_options(target: list[str], candidates: list[str], seen: set[str]) -> None:
+    for candidate in candidates:
+        lower = candidate.lower()
+        if lower in seen:
+            continue
+        target.append(candidate)
+        seen.add(lower)
+
+
 def build_review_choices(cards: list[dict[str, Any]], index: int, session_id: str, target: str) -> list[dict[str, str]]:
     if not cards:
         return []
     current = cards[index]
-    pool = same_source_option_pool(current, cards, target)
+    pool: list[str] = []
+    seen: set[str] = {target.lower()}
+    local_pool = option_pool_from_text(str(current.get("answer") or ""), target)
+    local_pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|local|{target}|{option}".encode("utf-8")).hexdigest())
+    append_unique_options(pool, local_pool, seen)
+    nearby_pool = option_pool_from_text(nearby_source_text(current), target)
+    nearby_pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|nearby|{target}|{option}".encode("utf-8")).hexdigest())
+    append_unique_options(pool, nearby_pool, seen)
+    source_pool = same_source_option_pool(current, cards, target)
+    source_pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|source|{target}|{option}".encode("utf-8")).hexdigest())
+    append_unique_options(pool, source_pool, seen)
     if len(pool) < 3:
+        broad_pool: list[str] = []
         for other in cards:
             for raw_token in review_tokens(f"{other.get('term', '')} {other.get('answer', '')}"):
                 token = normalize_review_token(raw_token)
-                if token.lower() not in {item.lower() for item in pool} and option_matches_target_shape(token, target):
-                    pool.append(token)
+                if option_matches_target_shape(token, target):
+                    broad_pool.append(token)
+        broad_pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|broad|{target}|{option}".encode("utf-8")).hexdigest())
+        append_unique_options(pool, broad_pool, seen)
     fallback = ["метрика", "гипотеза", "когорта", "сегмент", "ценность", "барьер", "риск", "эксперимент"]
     for token in fallback:
-        if token.lower() != target.lower() and option_matches_target_shape(token, target) and token.lower() not in {item.lower() for item in pool}:
+        if token.lower() != target.lower() and option_matches_target_shape(token, target) and token.lower() not in seen:
             pool.append(token)
-    pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|{target}|{option}".encode("utf-8")).hexdigest())
+            seen.add(token.lower())
     options = [{"answer": target, "correct": "true"}] + [{"answer": item, "correct": "false"} for item in pool[:3]]
     options.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|choice|{option['answer']}".encode("utf-8")).hexdigest())
     return [
