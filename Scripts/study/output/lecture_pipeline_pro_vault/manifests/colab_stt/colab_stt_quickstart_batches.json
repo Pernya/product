@@ -1,258 +1,1360 @@
 {
-  "generated_at": "2026-07-05T10:55:00+00:00",
-  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "generated_at": "2026-07-05T10:55:24+00:00",
+  "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
-    "route_id_contains": [],
+    "source_id_contains": [],
     "course_title_contains": [],
     "title_contains": [],
     "note_path_contains": []
   },
-  "target_batch_minutes": 240,
+  "target_batch_minutes": 180,
   "batches": [
     {
       "batch_id": "quick-01",
-      "duration_minutes": 181.1,
-      "jobs_count": 2,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-01.json",
+      "duration_minutes": 172.5,
+      "jobs_count": 4,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-01.json",
       "titles": [
-        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар 2. Гр 2",
-        "HSE - Цифровые бизнес-модели - Записи семинаров - Семинар Гр.2"
+        "Записи занятий 3 модуля - Занятие 6. Группа 2.",
+        "Записи семинаров - Консультация",
+        "Записи лекций - Приглашенный эксперт Корчинская",
+        "Записи семинаров - Семинар 2"
       ]
     },
     {
       "batch_id": "quick-02",
-      "duration_minutes": 184.8,
+      "duration_minutes": 142.3,
       "jobs_count": 2,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-02.json",
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-02.json",
       "titles": [
-        "HSE - Техноброкер - Записи семинаров - Семинар 4",
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 3 (1 группа)"
+        "Записи лекций - Лекция 5",
+        "Записи семинаров - Семинар 1. Группа 4"
       ]
     },
     {
       "batch_id": "quick-03",
-      "duration_minutes": 191.1,
+      "duration_minutes": 145.2,
       "jobs_count": 2,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-03.json",
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-03.json",
       "titles": [
-        "HSE - Основы разработки программного обеспечения - Записи семинаров - Семинар 2. Группа 1",
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 2 (1 группа)"
+        "Записи занятий - Лекция 6",
+        "Записи семинаров - Семинар 1. Группа 1."
       ]
     },
     {
       "batch_id": "quick-04",
-      "duration_minutes": 110.6,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-04.json",
+      "duration_minutes": 147.2,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-04.json",
       "titles": [
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (1 группа)"
+        "Записи занятий 4 модуля - Занятие 12. Группа 2",
+        "Записи семинаров - Семинар 3. Гр 2"
       ]
     },
     {
       "batch_id": "quick-05",
-      "duration_minutes": 137.7,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-05.json",
+      "duration_minutes": 149.8,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-05.json",
       "titles": [
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 2"
+        "Записи занятий 3 модуля - Занятие 1 Группа 2",
+        "Записи лекций - Лекция 8."
       ]
     },
     {
       "batch_id": "quick-06",
-      "duration_minutes": 143.2,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-06.json",
+      "duration_minutes": 151.8,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-06.json",
       "titles": [
-        "HSE - Продуктовая аналитика - Записи лекций - Лекции 3-4"
+        "Записи занятий 3 модуля - Занятие 6. Группа 1.",
+        "Записи семинаров - Семинар 3. Группа 3."
       ]
     },
     {
       "batch_id": "quick-07",
-      "duration_minutes": 146.7,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-07.json",
+      "duration_minutes": 152.7,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-07.json",
       "titles": [
-        "HSE - Техноброкер - Записи лекций - Лекция 4"
+        "Записи занятий - Занятие 3. Группа 3.",
+        "Записи занятий 3 модуля - Занятие 3. Группа 2."
       ]
     },
     {
       "batch_id": "quick-08",
-      "duration_minutes": 155.2,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-08.json",
+      "duration_minutes": 156.1,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-08.json",
       "titles": [
-        "HSE - Техноброкер - Записи лекций - Лекция 3"
+        "Записи занятий 3 модуля - Занятие 5. Группа 1",
+        "Записи занятий 3 модуля - Занятие 1 Группа 1"
       ]
     },
     {
       "batch_id": "quick-09",
-      "duration_minutes": 163.7,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-09.json",
+      "duration_minutes": 159.9,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-09.json",
       "titles": [
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 3"
+        "Записи семинаров - Семинар 1. Группа 2.",
+        "Записи лекций - Лекция 2"
       ]
     },
     {
       "batch_id": "quick-10",
-      "duration_minutes": 165.6,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-10.json",
+      "duration_minutes": 162.1,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-10.json",
       "titles": [
-        "HSE - Техноброкер - Записи лекций - Лекция 2"
+        "Записи семинаров - Семинар 1. Группа 3.",
+        "Записи занятий - Занятие 1. Группа 1"
       ]
     },
     {
       "batch_id": "quick-11",
-      "duration_minutes": 168.5,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-11.json",
+      "duration_minutes": 163.3,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-11.json",
       "titles": [
-        "HSE - Инновационное лидерство - Лекция 4. Типы стратегий корпоративного роста - Запись лекции 4"
+        "Семинары - Семинар 3 (1 группа)",
+        "Записи семинаров - Семинар 3. Группа 2."
       ]
     },
     {
       "batch_id": "quick-12",
-      "duration_minutes": 168.7,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-12.json",
+      "duration_minutes": 165.5,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-12.json",
       "titles": [
-        "HSE - Инновационное лидерство - Лекция 1. Идея и продукт - Запись лекции 1"
+        "Записи занятий 4 модуля - Занятие 9. Группа 1.",
+        "Записи семинаров - Семинар 1. Группа 3."
       ]
     },
     {
       "batch_id": "quick-13",
-      "duration_minutes": 171.5,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-13.json",
+      "duration_minutes": 167.2,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-13.json",
       "titles": [
-        "HSE - Инновационное лидерство - Лекция 2. Культура и команда стартапа - Запись лекции 2. Культура и команда стартапа"
+        "Записи семинаров - Семинар 3",
+        "Записи занятий 3 модуля - Занятие 5. Группа 2"
       ]
     },
     {
       "batch_id": "quick-14",
-      "duration_minutes": 175.3,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-14.json",
+      "duration_minutes": 167.8,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-14.json",
       "titles": [
-        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 1"
+        "Записи семинаров - Семинар 3. Группа 2.",
+        "Записи занятий 3 модуля - Занятие 2. Группа 2"
       ]
     },
     {
       "batch_id": "quick-15",
-      "duration_minutes": 176.0,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-15.json",
+      "duration_minutes": 168.3,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-15.json",
       "titles": [
-        "HSE - Продуктовая аналитика - Записи лекций - Лекции 1-2"
+        "Записи лекций - Лекция 1",
+        "Семинары - Семинар 1 (1 группа)"
       ]
     },
     {
       "batch_id": "quick-16",
-      "duration_minutes": 179.7,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-16.json",
+      "duration_minutes": 169.7,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-16.json",
       "titles": [
-        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 2. Группа 2"
+        "Семинары - Семинар 4 (2 группа)",
+        "Записи семинаров - Семинар 1. Группа 2."
       ]
     },
     {
       "batch_id": "quick-17",
-      "duration_minutes": 182.3,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-17.json",
+      "duration_minutes": 170.7,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-17.json",
       "titles": [
-        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 2"
+        "Записи занятий - Лекция 2",
+        "Семинары - Семинар 4 (1 группа)"
       ]
     },
     {
       "batch_id": "quick-18",
-      "duration_minutes": 183.1,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-18.json",
+      "duration_minutes": 171.9,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-18.json",
       "titles": [
-        "HSE - Продуктовая аналитика - Записи лекций - Лекции 5-6"
+        "Записи семинаров - Семинар 2. Группа 2.",
+        "Записи занятий - Лекция 1"
       ]
     },
     {
       "batch_id": "quick-19",
-      "duration_minutes": 184.2,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-19.json",
+      "duration_minutes": 172.1,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-19.json",
       "titles": [
-        "HSE - Продуктовая аналитика - Записи семинаров - Семинар 1. Группа 1"
+        "Записи лекций - Лекция 2",
+        "Записи занятий - Занятие 1. Группа 4."
       ]
     },
     {
       "batch_id": "quick-20",
-      "duration_minutes": 184.3,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-20.json",
+      "duration_minutes": 172.4,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-20.json",
       "titles": [
-        "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 3-4"
+        "Записи занятий 3 модуля - Занятие 4. Группа 2",
+        "Записи занятий - Занятие 3. Группа 4"
       ]
     },
     {
       "batch_id": "quick-21",
-      "duration_minutes": 188.9,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-21.json",
+      "duration_minutes": 172.7,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-21.json",
       "titles": [
-        "HSE - Инновационное лидерство - Лекция 3. Инструменты построения культуры - Запись лекции 3"
+        "Записи занятий - Лекция 5",
+        "Записи занятий - Лекция 8"
       ]
     },
     {
       "batch_id": "quick-22",
-      "duration_minutes": 189.8,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-22.json",
+      "duration_minutes": 173.7,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-22.json",
       "titles": [
-        "HSE - Цифровые бизнес-модели - Записи лекций - Лекции 1-2"
+        "Записи занятий 4 модуля - Занятие 11. Группа 1",
+        "Записи занятий 4 модуля - Занятие 8. Группа 1."
       ]
     },
     {
       "batch_id": "quick-23",
-      "duration_minutes": 193.2,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-23.json",
+      "duration_minutes": 174.4,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-23.json",
       "titles": [
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 1"
+        "Записи занятий 3 модуля - Занятие 1. Группа 1",
+        "Записи семинаров - Семинар 2. Группа 2"
       ]
     },
     {
       "batch_id": "quick-24",
-      "duration_minutes": 194.2,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-24.json",
+      "duration_minutes": 175.1,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-24.json",
       "titles": [
-        "HSE - Инновационное лидерство - Лекция 6. Инвестиции и бизнес анализ - Запись лекции"
+        "Записи семинаров - Семинар 3. Гр 1",
+        "Записи семинаров - Семинар 2. Группа 3."
       ]
     },
     {
       "batch_id": "quick-25",
-      "duration_minutes": 200.9,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-25.json",
+      "duration_minutes": 175.8,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-25.json",
       "titles": [
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (2 группа)"
+        "Записи семинаров - Семинар 2. Группа 1.",
+        "Записи лекций - Лекция 7."
       ]
     },
     {
       "batch_id": "quick-26",
-      "duration_minutes": 222.1,
-      "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-26.json",
+      "duration_minutes": 176.2,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-26.json",
       "titles": [
-        "HSE - Инновационное лидерство - Лекция 5. Внешняя среда - Запись лекции"
+        "Семинары - Семинар 2 (2 группа)",
+        "Записи семинаров - Семинар 2. Гр.1"
       ]
     },
     {
       "batch_id": "quick-27",
+      "duration_minutes": 176.7,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-27.json",
+      "titles": [
+        "Записи занятий 4 модуля - Занятие 10. Группа 2.",
+        "Записи занятий - Занятие 5. Группа 4"
+      ]
+    },
+    {
+      "batch_id": "quick-28",
+      "duration_minutes": 177.4,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-28.json",
+      "titles": [
+        "Записи лекций - Лекция 1",
+        "Записи занятий - Занятие 5. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-29",
+      "duration_minutes": 177.8,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-29.json",
+      "titles": [
+        "Записи семинаров - Семинар 1. Гр 1.",
+        "Записи семинаров - Семинар 3. Группа 3."
+      ]
+    },
+    {
+      "batch_id": "quick-30",
+      "duration_minutes": 179.0,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-30.json",
+      "titles": [
+        "Семинары - Семинар 1 (2 группа)",
+        "Семинары - Семинар 3 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-31",
+      "duration_minutes": 179.2,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-31.json",
+      "titles": [
+        "Записи семинаров - Семинар 6. Группа 1",
+        "Записи лекций - Лекция 3"
+      ]
+    },
+    {
+      "batch_id": "quick-32",
+      "duration_minutes": 179.9,
+      "jobs_count": 2,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-32.json",
+      "titles": [
+        "Записи семинаров - Семинар 3. Группа 3",
+        "Записи занятий 4 модуля - Занятие 10. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-33",
+      "duration_minutes": 90.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-33.json",
+      "titles": [
+        "Записи занятий 4 модуля - Занятие 7. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-34",
+      "duration_minutes": 90.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-34.json",
+      "titles": [
+        "Записи семинаров - Семинар 5. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "quick-35",
+      "duration_minutes": 90.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-35.json",
+      "titles": [
+        "Записи семинаров - Семинар 1. Гр 2."
+      ]
+    },
+    {
+      "batch_id": "quick-36",
+      "duration_minutes": 90.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-36.json",
+      "titles": [
+        "Записи занятий 3 модуля - Занятие 3. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-37",
+      "duration_minutes": 90.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-37.json",
+      "titles": [
+        "Записи лекций - Лекция 6"
+      ]
+    },
+    {
+      "batch_id": "quick-38",
+      "duration_minutes": 90.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-38.json",
+      "titles": [
+        "Записи занятий - Занятие 1. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-39",
+      "duration_minutes": 90.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-39.json",
+      "titles": [
+        "Записи семинаров - Семинар 2. Гр.2"
+      ]
+    },
+    {
+      "batch_id": "quick-40",
+      "duration_minutes": 91.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-40.json",
+      "titles": [
+        "Записи семинаров - Семинар 5. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-41",
+      "duration_minutes": 91.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-41.json",
+      "titles": [
+        "Записи занятий 4 модуля - Занятие 12. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-42",
+      "duration_minutes": 91.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-42.json",
+      "titles": [
+        "Записи семинаров - Семинар 4"
+      ]
+    },
+    {
+      "batch_id": "quick-43",
+      "duration_minutes": 91.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-43.json",
+      "titles": [
+        "Записи семинаров - Семинар 4. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-44",
+      "duration_minutes": 91.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-44.json",
+      "titles": [
+        "Записи занятий 4 модуля - Занятие 7. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-45",
+      "duration_minutes": 91.4,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-45.json",
+      "titles": [
+        "Записи семинаров - Семинар 5. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "quick-46",
+      "duration_minutes": 91.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-46.json",
+      "titles": [
+        "Записи семинаров - Семинар 4. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "quick-47",
+      "duration_minutes": 91.6,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-47.json",
+      "titles": [
+        "Записи занятий 4 модуля - Занятие 11. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-48",
+      "duration_minutes": 91.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-48.json",
+      "titles": [
+        "Записи занятий 4 модуля - Занятие 9. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-49",
+      "duration_minutes": 91.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-49.json",
+      "titles": [
+        "Записи семинаров - Семинар 4. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "quick-50",
+      "duration_minutes": 91.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-50.json",
+      "titles": [
+        "Записи лекций - Лекция 6"
+      ]
+    },
+    {
+      "batch_id": "quick-51",
+      "duration_minutes": 92.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-51.json",
+      "titles": [
+        "Записи семинаров - Семинар 3. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "quick-52",
+      "duration_minutes": 92.1,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-52.json",
+      "titles": [
+        "Записи занятий 4 модуля - Занятие 8. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-53",
+      "duration_minutes": 93.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-53.json",
+      "titles": [
+        "Записи семинаров - Семинар 2. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-54",
+      "duration_minutes": 93.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-54.json",
+      "titles": [
+        "Записи семинаров - Семинар 3 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-55",
+      "duration_minutes": 93.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-55.json",
+      "titles": [
+        "Записи занятий - Занятие 3. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "quick-56",
+      "duration_minutes": 93.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-56.json",
+      "titles": [
+        "Записи лекций - Лекция 2"
+      ]
+    },
+    {
+      "batch_id": "quick-57",
+      "duration_minutes": 93.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-57.json",
+      "titles": [
+        "Записи семинаров - Семинар 4. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "quick-58",
+      "duration_minutes": 93.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-58.json",
+      "titles": [
+        "Записи семинаров - Семинар 2. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-59",
+      "duration_minutes": 94.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-59.json",
+      "titles": [
+        "Записи семинаров - Семинар 2.Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-60",
+      "duration_minutes": 94.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-60.json",
+      "titles": [
+        "Записи занятий - Занятие 3. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-61",
+      "duration_minutes": 94.6,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-61.json",
+      "titles": [
+        "Записи лекций - Лекция 5"
+      ]
+    },
+    {
+      "batch_id": "quick-62",
+      "duration_minutes": 95.4,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-62.json",
+      "titles": [
+        "Записи занятий - Занятие 1. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "quick-63",
+      "duration_minutes": 95.6,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-63.json",
+      "titles": [
+        "Записи занятий 3 модуля - Занятие 4. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-64",
+      "duration_minutes": 96.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-64.json",
+      "titles": [
+        "Записи семинаров - Семинар 2. 3 группа"
+      ]
+    },
+    {
+      "batch_id": "quick-65",
+      "duration_minutes": 96.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-65.json",
+      "titles": [
+        "Записи семинаров - Семинар 3. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "quick-66",
+      "duration_minutes": 97.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-66.json",
+      "titles": [
+        "Записи семинаров - Семинар 2 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-67",
+      "duration_minutes": 97.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-67.json",
+      "titles": [
+        "Записи семинаров - Семинар 1. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "quick-68",
+      "duration_minutes": 97.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-68.json",
+      "titles": [
+        "Записи семинаров - Семинар 3. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-69",
+      "duration_minutes": 98.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-69.json",
+      "titles": [
+        "Записи семинаров - Семинар 1. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-70",
+      "duration_minutes": 98.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-70.json",
+      "titles": [
+        "Записи занятий - Занятие 2. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-71",
+      "duration_minutes": 98.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-71.json",
+      "titles": [
+        "Записи занятий - Занятие 2. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-72",
+      "duration_minutes": 99.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-72.json",
+      "titles": [
+        "Записи лекций - Лекция 4"
+      ]
+    },
+    {
+      "batch_id": "quick-73",
+      "duration_minutes": 100.1,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-73.json",
+      "titles": [
+        "Записи семинаров - Семинар 3. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-74",
+      "duration_minutes": 100.4,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-74.json",
+      "titles": [
+        "Записи семинаров - Семинар 6. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-75",
+      "duration_minutes": 101.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-75.json",
+      "titles": [
+        "Записи занятий - Занятие 5.Группа 2"
+      ]
+    },
+    {
+      "batch_id": "quick-76",
+      "duration_minutes": 104.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-76.json",
+      "titles": [
+        "Записи семинаров - Семинар 1. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-77",
+      "duration_minutes": 107.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-77.json",
+      "titles": [
+        "Записи - Занятие 7 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-78",
+      "duration_minutes": 108.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-78.json",
+      "titles": [
+        "Записи занятий - Занятие 2. Группа 4."
+      ]
+    },
+    {
+      "batch_id": "quick-79",
+      "duration_minutes": 110.6,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-79.json",
+      "titles": [
+        "Записи семинаров - Семинар 1 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-80",
+      "duration_minutes": 111.6,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-80.json",
+      "titles": [
+        "Записи семинаров - Семинар 2. Группа 3."
+      ]
+    },
+    {
+      "batch_id": "quick-81",
+      "duration_minutes": 111.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-81.json",
+      "titles": [
+        "Записи занятий - Занятие 2. Группа 3."
+      ]
+    },
+    {
+      "batch_id": "quick-82",
+      "duration_minutes": 119.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-82.json",
+      "titles": [
+        "Записи занятий - Лекция 3"
+      ]
+    },
+    {
+      "batch_id": "quick-83",
+      "duration_minutes": 121.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-83.json",
+      "titles": [
+        "Записи лекций - Лекция 1"
+      ]
+    },
+    {
+      "batch_id": "quick-84",
+      "duration_minutes": 126.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-84.json",
+      "titles": [
+        "Записи - Занятие 4 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-85",
+      "duration_minutes": 126.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-85.json",
+      "titles": [
+        "Записи - Занятие 5 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-86",
+      "duration_minutes": 128.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-86.json",
+      "titles": [
+        "Записи - Занятие 6 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-87",
+      "duration_minutes": 129.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-87.json",
+      "titles": [
+        "Записи - Занятие 5 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-88",
+      "duration_minutes": 130.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-88.json",
+      "titles": [
+        "Записи и материалы курса - Семинар №2"
+      ]
+    },
+    {
+      "batch_id": "quick-89",
+      "duration_minutes": 130.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-89.json",
+      "titles": [
+        "Записи - Занятие 1 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-90",
+      "duration_minutes": 135.1,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-90.json",
+      "titles": [
+        "Записи - Занятие 4 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-91",
+      "duration_minutes": 136.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-91.json",
+      "titles": [
+        "Записи и материалы курса - Семинар №4"
+      ]
+    },
+    {
+      "batch_id": "quick-92",
+      "duration_minutes": 137.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-92.json",
+      "titles": [
+        "Записи занятий - Лекция 2"
+      ]
+    },
+    {
+      "batch_id": "quick-93",
+      "duration_minutes": 143.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-93.json",
+      "titles": [
+        "Записи лекций - Лекции 3-4"
+      ]
+    },
+    {
+      "batch_id": "quick-94",
+      "duration_minutes": 144.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-94.json",
+      "titles": [
+        "Записи занятий - Лекции 4-5 с приглашенным спикером"
+      ]
+    },
+    {
+      "batch_id": "quick-95",
+      "duration_minutes": 146.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-95.json",
+      "titles": [
+        "Записи - Занятие 6 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-96",
+      "duration_minutes": 146.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-96.json",
+      "titles": [
+        "Записи лекций - Лекция 4"
+      ]
+    },
+    {
+      "batch_id": "quick-97",
+      "duration_minutes": 152.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-97.json",
+      "titles": [
+        "Записи лекций - Дополнительное занятие"
+      ]
+    },
+    {
+      "batch_id": "quick-98",
+      "duration_minutes": 155.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-98.json",
+      "titles": [
+        "Записи лекций - Лекция 3"
+      ]
+    },
+    {
+      "batch_id": "quick-99",
+      "duration_minutes": 155.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-99.json",
+      "titles": [
+        "Записи - Занятие 2 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-100",
+      "duration_minutes": 159.6,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-100.json",
+      "titles": [
+        "Записи лекций - Лекции 7 и 8"
+      ]
+    },
+    {
+      "batch_id": "quick-101",
+      "duration_minutes": 159.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-101.json",
+      "titles": [
+        "Записи и материалы курса - Семинар №1"
+      ]
+    },
+    {
+      "batch_id": "quick-102",
+      "duration_minutes": 160.1,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-102.json",
+      "titles": [
+        "Записи - Занятие 2 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-103",
+      "duration_minutes": 160.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-103.json",
+      "titles": [
+        "Записи - Занятие 3 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-104",
+      "duration_minutes": 160.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-104.json",
+      "titles": [
+        "Записи занятий - Лекции 6-7"
+      ]
+    },
+    {
+      "batch_id": "quick-105",
+      "duration_minutes": 163.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-105.json",
+      "titles": [
+        "Записи занятий - Лекция 3"
+      ]
+    },
+    {
+      "batch_id": "quick-106",
+      "duration_minutes": 164.1,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-106.json",
+      "titles": [
+        "Записи - Занятие 3 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-107",
+      "duration_minutes": 165.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-107.json",
+      "titles": [
+        "Записи лекций - Лекции 5 и 6"
+      ]
+    },
+    {
+      "batch_id": "quick-108",
+      "duration_minutes": 165.6,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-108.json",
+      "titles": [
+        "Записи лекций - Лекция 2"
+      ]
+    },
+    {
+      "batch_id": "quick-109",
+      "duration_minutes": 168.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-109.json",
+      "titles": [
+        "Лекция 4. Типы стратегий корпоративного роста - Запись лекции 4"
+      ]
+    },
+    {
+      "batch_id": "quick-110",
+      "duration_minutes": 168.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-110.json",
+      "titles": [
+        "Лекция 1. Идея и продукт - Запись лекции 1"
+      ]
+    },
+    {
+      "batch_id": "quick-111",
+      "duration_minutes": 169.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-111.json",
+      "titles": [
+        "Записи - Занятие 1 (1 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-112",
+      "duration_minutes": 171.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-112.json",
+      "titles": [
+        "Лекция 2. Культура и команда стартапа - Запись лекции 2. Культура и команда стартапа"
+      ]
+    },
+    {
+      "batch_id": "quick-113",
+      "duration_minutes": 171.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-113.json",
+      "titles": [
+        "Записи лекций - Лекция 1"
+      ]
+    },
+    {
+      "batch_id": "quick-114",
+      "duration_minutes": 171.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-114.json",
+      "titles": [
+        "Записи и материалы курса - Семинар №3"
+      ]
+    },
+    {
+      "batch_id": "quick-115",
+      "duration_minutes": 172.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-115.json",
+      "titles": [
+        "Записи семинаров - Семинар 5. Группа 3."
+      ]
+    },
+    {
+      "batch_id": "quick-116",
+      "duration_minutes": 173.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-116.json",
+      "titles": [
+        "Записи семинаров - Семинар 4. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-117",
+      "duration_minutes": 175.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-117.json",
+      "titles": [
+        "Записи семинаров - Семинар 2. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-118",
+      "duration_minutes": 176.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-118.json",
+      "titles": [
+        "Записи лекций - Лекции 1-2"
+      ]
+    },
+    {
+      "batch_id": "quick-119",
+      "duration_minutes": 176.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-119.json",
+      "titles": [
+        "Записи семинаров - Семинар 5. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-120",
+      "duration_minutes": 178.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-120.json",
+      "titles": [
+        "Записи занятий - Занятие 4. Группа 4"
+      ]
+    },
+    {
+      "batch_id": "quick-121",
+      "duration_minutes": 178.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-121.json",
+      "titles": [
+        "Записи лекций - Лекции 3 и 4"
+      ]
+    },
+    {
+      "batch_id": "quick-122",
+      "duration_minutes": 179.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-122.json",
+      "titles": [
+        "Записи занятий - Занятие 8. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-123",
+      "duration_minutes": 179.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-123.json",
+      "titles": [
+        "Записи занятий - Занятие 4. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-124",
+      "duration_minutes": 179.1,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-124.json",
+      "titles": [
+        "Записи занятий - Занятие 4. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-125",
+      "duration_minutes": 179.4,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-125.json",
+      "titles": [
+        "Записи занятий - Занятие 8. Группа 4."
+      ]
+    },
+    {
+      "batch_id": "quick-126",
+      "duration_minutes": 179.6,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-126.json",
+      "titles": [
+        "Записи занятий - Занятие 6. Группа 4"
+      ]
+    },
+    {
+      "batch_id": "quick-127",
+      "duration_minutes": 179.7,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-127.json",
+      "titles": [
+        "Записи семинаров - Семинар 2. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "quick-128",
+      "duration_minutes": 182.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-128.json",
+      "titles": [
+        "Записи семинаров - Семинар 1. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "quick-129",
+      "duration_minutes": 182.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-129.json",
+      "titles": [
+        "Записи занятий - Занятие 8. Группа 2."
+      ]
+    },
+    {
+      "batch_id": "quick-130",
+      "duration_minutes": 183.1,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-130.json",
+      "titles": [
+        "Записи лекций - Лекции 5-6"
+      ]
+    },
+    {
+      "batch_id": "quick-131",
+      "duration_minutes": 184.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-131.json",
+      "titles": [
+        "Записи семинаров - Семинар 1. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-132",
+      "duration_minutes": 184.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-132.json",
+      "titles": [
+        "Записи лекций - Лекции 3-4"
+      ]
+    },
+    {
+      "batch_id": "quick-133",
+      "duration_minutes": 185.3,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-133.json",
+      "titles": [
+        "Записи занятий - Занятие 6. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-134",
+      "duration_minutes": 186.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-134.json",
+      "titles": [
+        "Записи занятий - Занятие 6. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "quick-135",
+      "duration_minutes": 188.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-135.json",
+      "titles": [
+        "Записи семинаров - Семинар 4. Группа 1"
+      ]
+    },
+    {
+      "batch_id": "quick-136",
+      "duration_minutes": 188.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-136.json",
+      "titles": [
+        "Лекция 3. Инструменты построения культуры - Запись лекции 3"
+      ]
+    },
+    {
+      "batch_id": "quick-137",
+      "duration_minutes": 189.8,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-137.json",
+      "titles": [
+        "Записи лекций - Лекции 1-2."
+      ]
+    },
+    {
+      "batch_id": "quick-138",
+      "duration_minutes": 190.0,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-138.json",
+      "titles": [
+        "Записи занятий - Занятие 6. Группа 2"
+      ]
+    },
+    {
+      "batch_id": "quick-139",
+      "duration_minutes": 190.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-139.json",
+      "titles": [
+        "Записи занятий - Занятие 4. Группа 3"
+      ]
+    },
+    {
+      "batch_id": "quick-140",
+      "duration_minutes": 193.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-140.json",
+      "titles": [
+        "Записи занятий - Лекция 1"
+      ]
+    },
+    {
+      "batch_id": "quick-141",
+      "duration_minutes": 193.5,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-141.json",
+      "titles": [
+        "Записи лекций - Лекция 3"
+      ]
+    },
+    {
+      "batch_id": "quick-142",
+      "duration_minutes": 194.2,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-142.json",
+      "titles": [
+        "Лекция 6. Инвестиции и бизнес анализ - Запись лекции"
+      ]
+    },
+    {
+      "batch_id": "quick-143",
+      "duration_minutes": 200.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-143.json",
+      "titles": [
+        "Записи семинаров - Семинар 5. Группа 1."
+      ]
+    },
+    {
+      "batch_id": "quick-144",
+      "duration_minutes": 200.9,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-144.json",
+      "titles": [
+        "Записи семинаров - Семинар 1 (2 группа)"
+      ]
+    },
+    {
+      "batch_id": "quick-145",
+      "duration_minutes": 222.1,
+      "jobs_count": 1,
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-145.json",
+      "titles": [
+        "Лекция 5. Внешняя среда - Запись лекции"
+      ]
+    },
+    {
+      "batch_id": "quick-146",
       "duration_minutes": 236.8,
       "jobs_count": 1,
-      "manifest_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-27.json",
+      "manifest_path": "Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/quickstart/quick-146.json",
       "titles": [
-        "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 2 (2 группа)"
+        "Записи семинаров - Семинар 2 (2 группа)"
       ]
     }
   ]

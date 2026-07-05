@@ -24,12 +24,13 @@ related:
 ## Текущее состояние
 | Метрика | Значение |
 | --- | ---: |
-| Remaining Kinescope jobs | `181` |
+| Processed Kinescope jobs | `1` |
+| Remaining Kinescope jobs | `180` |
 | Balanced batches | `122` |
-| Quickstart batches | `147` |
+| Quickstart batches | `146` |
 | Current quick batch | `quick-01` |
 | Current quick jobs | `4` |
-| Current quick duration | `127.7 min` |
+| Current quick duration | `172.5 min` |
 | Local smoke batch | `micro-01` |
 | Local smoke jobs | `1` |
 | Local smoke duration | `19.5 min` |
@@ -42,7 +43,7 @@ related:
 | `hse-corporate-leadership` | 20 | 2271.9 |
 | `hse-data-science-for-business` | 20 | 1959.8 |
 | `hse-software-engineering` | 16 | 1707.8 |
-| `hse-ux-ui-analytics` | 14 | 1305.1 |
+| `hse-ux-ui-analytics` | 13 | 1285.6 |
 | `hse-project-portfolio-management` | 13 | 1838.7 |
 | `hse-digital-business-models` | 12 | 1242.5 |
 | `hse-marketing-launch` | 10 | 1392.7 |
@@ -55,12 +56,13 @@ related:
 - Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_quick_batch.json`
 - Upload copy: `~/Downloads/colab_next_quick_batch.json`
 - Upload bundle: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/upload_ready/colab_next_batch_upload_bundle.zip`
-- Jobs: `hse-ux-ui-analytics`, `hse-digital-product-management-models`, `hse-corporate-leadership`, `hse-technobroker`
+- Jobs: `hse-digital-product-management-models`, `hse-corporate-leadership`, `hse-technobroker`, `hse-technobroker`
 
 ## Local smoke-test batch
 - Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_micro_batch.json`
 - Queue task: `local-stt-micro-01-35315bd25f28`
-- Queue path: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/inbox/task-local-stt-micro-01-35315bd25f28.json`
+- Result: `extracted`, `12084` chars, imported into raw note.
+- Queue path: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-01-35315bd25f28.json`
 - Runtime: `faster_whisper=true`, `yt_dlp=true`, `ffmpeg=true` через `Scripts/automation/.venv`
 
 ## Команды продолжения

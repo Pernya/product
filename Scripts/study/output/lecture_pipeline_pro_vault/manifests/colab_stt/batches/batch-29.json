@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T08:47:44+00:00",
+  "generated_at": "2026-07-05T10:55:24+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -32,7 +32,7 @@
       "duration_minutes": 176.0,
       "remote_title": "Продуктовая аналитика. Лекция. 24.01.2026",
       "warnings": [],
-      "priority_rank": 153
+      "priority_rank": 152
     }
   ]
 }

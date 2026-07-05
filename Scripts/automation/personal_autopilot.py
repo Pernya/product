@@ -3207,7 +3207,9 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
     review_menu_status = maybe_dispatch_review_menu(env, suppressed_reviews, dry_run=dry_run, force_dispatch=force_dispatch)
     calendar_status = sync_calendar(selected, scheduled, dry_run=dry_run)
     queue_health = collect_queue_health()
-    write_text_atomic(AUTOPILOT_NOTE, render_service_note(selected, action_paths, stale, suppressed_reviews, queue_health, telegram_status, calendar_status, command_results, telegram_signal_candidates))
+    review_card_audit = audit_review_cards(limit=10)
+    write_json(REVIEW_CARD_AUDIT_PATH, review_card_audit)
+    write_text_atomic(AUTOPILOT_NOTE, render_service_note(selected, action_paths, stale, suppressed_reviews, queue_health, telegram_status, calendar_status, command_results, telegram_signal_candidates, review_card_audit))
     write_text_atomic(QUEUE_HEALTH_NOTE, render_queue_health_note(queue_health))
 
     daily_note = ensure_daily_note(now_local())
@@ -3242,6 +3244,11 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
         "telegram_review_menu": review_menu_status,
         "telegram_commands": command_results,
         "telegram_signal_candidates": [task.title for task in telegram_signal_candidates],
+        "review_card_audit": {
+            "status": review_card_audit.get("status"),
+            "issues_total": review_card_audit.get("issues_total"),
+            "report": str(REVIEW_CARD_AUDIT_PATH),
+        },
         "output_factory_candidates": [task.title for task in output_factory_candidates],
         "output_workbench_notes": {task_id: str(path) for task_id, path in workbench_paths.items()},
         "output_workbench_index": str(output_workbench_index),

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T13:47:19+03:00",
+  "generated_at": "2026-07-05T13:57:26+03:00",
   "dry_run": false,
   "phase": "midday",
   "selected_tasks": [
@@ -52,6 +52,11 @@
     }
   ],
   "telegram_signal_candidates": [],
+  "review_card_audit": {
+    "status": "ok",
+    "issues_total": 0,
+    "report": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/state/review_card_audit.json"
+  },
   "output_factory_candidates": [
     "Output: Product analytics — metric charter по текущему HSE assignment",
     "Output: МУЦП / Avito — product decision memo",

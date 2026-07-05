@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T08:47:44+00:00",
+  "generated_at": "2026-07-05T10:55:24+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -8,32 +8,8 @@
     "note_path_contains": []
   },
   "batch_id": "quick-28",
-  "duration_minutes": 177.2,
+  "duration_minutes": 177.4,
   "jobs": [
-    {
-      "job_id": "1c9dc0585321",
-      "route_id": "hse-distributed-teams",
-      "sync_source_id": "hse-distributed-teams",
-      "source_item_id": "hse-distributed-teams-1e0597d7550522",
-      "provider": "lecture-sync",
-      "course_id": "hse-distributed-teams",
-      "course_title": "hse-distributed-teams",
-      "domain_name": "",
-      "domain_slug": "",
-      "platform": "kinescope",
-      "title": "Записи занятий - Занятие 5. Группа 4",
-      "source": "https://kinescope.io/n79KnhLYbUTXG1ULWas5Dv",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-12 - material raw - записи-занятий-занятие-5-группа-4.md",
-      "original_note_path": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-12 - material raw - записи-занятий-занятие-5-группа-4.md",
-      "lecture_date": "2026-02-12",
-      "current_transcript_status": "metadata_only",
-      "existing_artifact_path": "",
-      "duration_seconds": 5313.116,
-      "duration_minutes": 88.6,
-      "remote_title": "Управление распр командами 4гр 12.02.2026",
-      "warnings": [],
-      "priority_rank": 57
-    },
     {
       "job_id": "343ec3269f9b",
       "route_id": "hse-software-engineering",
@@ -55,6 +31,30 @@
       "duration_seconds": 5318.613,
       "duration_minutes": 88.6,
       "remote_title": "Разработка программного обеспечения Лекция. 06.04.2026",
+      "warnings": [],
+      "priority_rank": 57
+    },
+    {
+      "job_id": "ebc936b4fa6d",
+      "route_id": "hse-distributed-teams",
+      "sync_source_id": "hse-distributed-teams",
+      "source_item_id": "hse-distributed-teams-dab01e9221b3f1",
+      "provider": "lecture-sync",
+      "course_id": "hse-distributed-teams",
+      "course_title": "hse-distributed-teams",
+      "domain_name": "",
+      "domain_slug": "",
+      "platform": "kinescope",
+      "title": "Записи занятий - Занятие 5. Группа 1",
+      "source": "https://kinescope.io/uQqfPke4dCeSTS67kZmS8J",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-10 - material raw - записи-занятий-занятие-5-группа-1.md",
+      "original_note_path": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/02/2026-02-10 - material raw - записи-занятий-занятие-5-группа-1.md",
+      "lecture_date": "2026-02-10",
+      "current_transcript_status": "metadata_only",
+      "existing_artifact_path": "",
+      "duration_seconds": 5324.7,
+      "duration_minutes": 88.7,
+      "remote_title": "Управление распр командами 1гр 10.02.2026",
       "warnings": [],
       "priority_rank": 58
     }

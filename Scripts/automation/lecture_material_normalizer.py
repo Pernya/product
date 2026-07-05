@@ -615,7 +615,13 @@ def render_kanban_note(discipline: str, all_materials: list[RawMaterial], unique
     for material in unique[:80]:
         lines.append(f"- [x] {wikilink(material.path, material.title[:76])} - `{material.status or 'unknown'}`")
     lines.extend(["", "## Needs OCR/STT"])
-    tail = ocr + media + no_text
+    tail = []
+    seen_tail_paths: set[Path] = set()
+    for material in [*ocr, *media, *no_text]:
+        if material.path in seen_tail_paths:
+            continue
+        tail.append(material)
+        seen_tail_paths.add(material.path)
     if tail:
         for material in tail[:80]:
             lines.append(f"- [ ] {wikilink(material.path, material.title[:76])} - `{material.status or 'unknown'}`")

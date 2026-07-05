@@ -3,10 +3,10 @@ title: "Карточки iSpring материалов - UX-UI аналитика
 kind: "flashcards"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T17:41:58Z"
+generated_at: "2026-07-05T10:54:55Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "UX-UI аналитика цифровых продуктов"
-source_count: 10
+source_count: 11
 tags:
   - "technical-product-management"
   - "lecture-capture"
