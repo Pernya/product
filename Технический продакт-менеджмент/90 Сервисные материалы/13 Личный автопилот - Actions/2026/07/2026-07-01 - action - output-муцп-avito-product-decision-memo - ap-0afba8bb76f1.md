@@ -23,7 +23,7 @@ route_id: product-analytics-output-factory
 task_type: product decision memo
 workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md
 task_id: ap-0afba8bb76f1
-updated_at: '2026-07-05T13:06:44+03:00'
+updated_at: '2026-07-05T13:16:50+03:00'
 date_created: '2026-07-01'
 tags:
 - technical-product-management
