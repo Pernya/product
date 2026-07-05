@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T12:36:24+03:00",
+  "generated_at": "2026-07-05T12:46:32+03:00",
   "dry_run": false,
   "phase": "midday",
   "selected_tasks": [
@@ -48,7 +48,7 @@
   "telegram_commands": [
     {
       "status": "webhook-mode",
-      "reason": "https://n8n.pernyaev.ru/webhook/9be4c94b-1f50-4d75-ab90-96014ab0c3d4/webhook"
+      "reason": "https://n8n.pernyaev.ru/webhook/qQJxWHrRBQnvw3ol/telegram%20trigger/webhook"
     }
   ],
   "telegram_signal_candidates": [],

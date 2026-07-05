@@ -1,7 +1,7 @@
 ---
 title: 'Output: ЦБМ — business-model transformation readout'
 kind: action
-status: committed
+status: in-progress
 origin: output-factory
 domain: product-analytics
 deadline_at: ''
@@ -14,7 +14,7 @@ finish_checklist:
 - Есть data feedback loop, а не только цифровой канал.
 - Есть monetization logic и failure mode.
 - 'Есть решение: scale, iterate, partner, kill или narrow segment.'
-last_progress_at: ''
+last_progress_at: '2026-07-05T12:47:44+03:00'
 calendar_event_id: autopilot-ap-6b7cbd28c090
 telegram_message_key: ''
 source_ref: '[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]'
@@ -23,7 +23,7 @@ route_id: product-analytics-output-factory
 task_type: business-model readout
 workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md
 task_id: ap-6b7cbd28c090
-updated_at: '2026-07-05T12:36:20+03:00'
+updated_at: '2026-07-05T12:47:44+03:00'
 date_created: '2026-07-01'
 tags:
 - technical-product-management
