@@ -1,29 +1,38 @@
 {
-  "generated_at": "2026-05-25T03:37:42+00:00",
-  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "generated_at": "2026-07-05T08:47:44+00:00",
+  "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
+  "filters": {
+    "source_id_contains": [],
+    "course_title_contains": [],
+    "title_contains": [],
+    "note_path_contains": []
+  },
   "batch_id": "batch-03",
   "duration_minutes": 200.9,
   "jobs": [
     {
-      "job_id": "facfcc0324fc",
-      "route_id": "hse-413904-marketing-launch",
-      "provider": "hse",
-      "course_id": "413904",
-      "course_title": "Маркетинг и запуск цифровых продуктов",
-      "domain_name": "Продуктовая аналитика и бизнес-анализ",
-      "domain_slug": "product-analytics",
+      "job_id": "88e9a0e096af",
+      "route_id": "hse-marketing-launch",
+      "sync_source_id": "hse-marketing-launch",
+      "source_item_id": "hse-marketing-launch-e587c9f297ea68",
+      "provider": "lecture-sync",
+      "course_id": "hse-marketing-launch",
+      "course_title": "hse-marketing-launch",
+      "domain_name": "",
+      "domain_slug": "",
       "platform": "kinescope",
-      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (2 группа)",
+      "title": "Записи семинаров - Семинар 1 (2 группа)",
       "source": "https://kinescope.io/2rWarpjNtfLg78icoMAqsp",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-15 - HSE - Маркетинг и запуск цифровых продуктов - Записи семинаров - Семинар 1 (2 группа) - 3bb7ba00bed9.md",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-15 - material raw - записи-семинаров-семинар-1-2-группа.md",
+      "original_note_path": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-15 - material raw - записи-семинаров-семинар-1-2-группа.md",
       "lecture_date": "2025-11-15",
-      "current_transcript_status": "needs-stt-runtime",
+      "current_transcript_status": "metadata_only",
       "existing_artifact_path": "",
       "duration_seconds": 12051.985,
       "duration_minutes": 200.9,
       "remote_title": "Маркетинг и запуск ЦП Семинар 1 (2 группа) 15.11.25",
       "warnings": [],
-      "priority_rank": 28
+      "priority_rank": 179
     }
   ]
 }

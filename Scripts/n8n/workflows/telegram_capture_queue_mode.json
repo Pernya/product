@@ -100,7 +100,7 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.raw_text.startsWith('/capture') || ((($env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID || '') !== '') && $json.telegram_chat_id === $env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID && /^\\/(start|done|block|snooze|drop|digest|search|capture|scopes)\\b/i.test($json.raw_text || '')) }}",
+              "leftValue": "={{ $json.telegram_scope === 'dm' || $json.raw_text.startsWith('/capture') || $json.raw_text.startsWith('/callback') || ((($env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID || '') !== '') && $json.telegram_chat_id === $env.AUTOPILOT_TELEGRAM_FORUM_CHAT_ID && /^\\/(start|done|block|snooze|drop|digest|search|capture|scopes|callback)\\b/i.test($json.raw_text || '')) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",

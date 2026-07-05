@@ -1,29 +1,38 @@
 {
-  "generated_at": "2026-05-25T03:37:42+00:00",
-  "source_summary_manifest": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Scripts/study/output/lecture_pipeline_pro_vault/manifests/hse_vault_batch_summary.json",
+  "generated_at": "2026-07-05T08:47:44+00:00",
+  "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
+  "filters": {
+    "source_id_contains": [],
+    "course_title_contains": [],
+    "title_contains": [],
+    "note_path_contains": []
+  },
   "batch_id": "batch-05",
-  "duration_minutes": 193.2,
+  "duration_minutes": 194.2,
   "jobs": [
     {
-      "job_id": "fa32e0d4ef82",
-      "route_id": "hse-413904-marketing-launch",
-      "provider": "hse",
-      "course_id": "413904",
-      "course_title": "Маркетинг и запуск цифровых продуктов",
-      "domain_name": "Продуктовая аналитика и бизнес-анализ",
-      "domain_slug": "product-analytics",
+      "job_id": "a69af0cf90a3",
+      "route_id": "hse-innovation-leadership",
+      "sync_source_id": "hse-innovation-leadership",
+      "source_item_id": "hse-innovation-leadership-81ea09ca2a759e",
+      "provider": "lecture-sync",
+      "course_id": "hse-innovation-leadership",
+      "course_title": "hse-innovation-leadership",
+      "domain_name": "",
+      "domain_slug": "",
       "platform": "kinescope",
-      "title": "HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 1",
-      "source": "https://kinescope.io/g3DKCHu5oeidxTWWXKXwtc",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2025/11/2025-11-08 - HSE - Маркетинг и запуск цифровых продуктов - Записи занятий - Лекция 1 - 7d11cffbe15b.md",
-      "lecture_date": "2025-11-08",
-      "current_transcript_status": "needs-stt-runtime",
+      "title": "Лекция 6. Инвестиции и бизнес анализ - Запись лекции",
+      "source": "https://kinescope.io/6zmWAzs9V4CSwGwCamHsLY",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/material raw - лекция-6-инвестиции-и-бизнес-анализ-запись-лекции.md",
+      "original_note_path": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/material raw - лекция-6-инвестиции-и-бизнес-анализ-запись-лекции.md",
+      "lecture_date": "",
+      "current_transcript_status": "metadata_only",
       "existing_artifact_path": "",
-      "duration_seconds": 11590.859,
-      "duration_minutes": 193.2,
-      "remote_title": "Маркетинг и запуск ЦП Лекция 1-2 - Флоркина Елена 08.11.25",
+      "duration_seconds": 11649.694,
+      "duration_minutes": 194.2,
+      "remote_title": "Инвестиции и бизнес анализ _Инновационное лидерство от стартапа к корпорации 04.03",
       "warnings": [],
-      "priority_rank": 26
+      "priority_rank": 177
     }
   ]
 }

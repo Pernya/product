@@ -478,7 +478,7 @@ def current_note_transcript_status(note_path: str) -> str:
     try:
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[:60]:
             if line.startswith("transcript_status:"):
-                return clean_whitespace(line.split(":", 1)[1])
+                return clean_whitespace(line.split(":", 1)[1]).strip("'").strip('"')
     except Exception:
         return ""
     return ""

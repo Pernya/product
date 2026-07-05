@@ -17,6 +17,7 @@ related:
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|04 Покрытие материалов Бауманка и ВШЭ]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/05 Архитектура Capture для Obsidian|05 Архитектура Capture для Obsidian]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/08 Автоматизация intake лекций - registry, sync и filing|08 Автоматизация intake лекций - registry, sync и filing]]"
+  - "[[Технический продакт-менеджмент/90 Сервисные материалы/23 HSE STT backlog - sync-state handoff|23 HSE STT backlog - sync-state handoff]]"
 ---
 
 # 07 Конвейер извлечения лекций в текст - MTS Link, Moodle HSE и Бауманка
@@ -54,6 +55,8 @@ related:
   - В Colab загружается `colab_stt_jobs_remaining.json` или один из `quickstart/quick-XX.json` / `batches/batch-XX.json`, после чего notebook сам скачивает `audio_only` поток из `Kinescope` и возвращает `colab_stt_results.zip`.
   - Локально `Scripts/study/lecture_colab_stt_sync.py import --results-manifest ...` переписывает raw notes в vault и обновляет прогресс video-tail.
 - Для быстрого прогресса сначала используйте `quickstart`-manifest-ы: они отсортированы от коротких записей к более длинным.
+- Для новых iSpring nested routes использовать не только `export`, но и `export-sync-state`: этот режим берет Kinescope directly из `automation/state/lecture_sync_state.json`, включая `metadata_only` записи, которые ещё не попадали в старый batch summary.
+- Текущий durable backlog и команды продолжения зафиксированы в [[Технический продакт-менеджмент/90 Сервисные материалы/23 HSE STT backlog - sync-state handoff|23 HSE STT backlog - sync-state handoff]].
 
 ## Канонический пайплайн
 ```plantuml
