@@ -92,19 +92,19 @@
         "source_docs": [
           "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Модели управления цифровым продуктом/04 Источники/База знаний МУЦП.md"
         ],
-        "correct_label": "Б",
+        "correct_label": "А",
         "cloze_target": "CAC",
         "cloze_text": "Срок окупаемости ____ / возврат на маркетинговые инвестиции",
         "choices": [
           {
             "label": "А",
-            "answer": "RICE",
-            "correct": "false"
+            "answer": "CAC",
+            "correct": "true"
           },
           {
             "label": "Б",
-            "answer": "CAC",
-            "correct": "true"
+            "answer": "AOV",
+            "correct": "false"
           },
           {
             "label": "В",
@@ -165,6 +165,6 @@
     ],
     "current_index": 0,
     "answers": [],
-    "updated_at": "2026-07-05T13:05:19+03:00"
+    "updated_at": "2026-07-05T13:51:17+03:00"
   }
 }

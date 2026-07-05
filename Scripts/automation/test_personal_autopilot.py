@@ -583,3 +583,31 @@ ARPU::Средний доход на активного пользователя
     assert any(option["correct"] == "true" for option in options)
     assert all(len(option["answer"]) <= 34 for option in options)
     assert not any(option["answer"] == cards[1]["answer"] for option in options)
+
+
+def test_review_card_prefers_nearby_metric_acronyms(tmp_path: Path) -> None:
+    deck = tmp_path / "95 Термины - МУЦП.md"
+    deck.write_text(
+        """
+Юнит-экономика::Анализ прибыли/издержек на одну единицу.
+ARPU / ARPPU::Средний доход на активного / на платящего пользователя.
+AOV::Average Order Value — средний чек одной сделки.
+CAC::Customer Acquisition Cost — стоимость привлечения клиента.
+Payback / ROMI::Срок окупаемости CAC / возврат на маркетинговые инвестиции.
+Когорта::Группа клиентов, пришедших в один период; основа честного расчёта LTV.
+Бэклог / DEEP::Список работ / критерии здорового бэклога: Detailed, Estimated, Emergent, Prioritized.
+MoSCoW / ICE / RICE / WSJF / Kano::Фреймворки приоритизации.
+""",
+        encoding="utf-8",
+    )
+    cards = parse_flashcard_cards(deck)
+    index = next(idx for idx, card in enumerate(cards) if card["term"] == "Payback / ROMI")
+    session = {"session_id": "rv-test", "cards": cards}
+    _text, _reply_markup, _correct_label, meta = review_session_card_payload(session, index)
+    answers = {option["answer"] for option in meta["choices"]}
+
+    assert "CAC" in answers
+    assert {"AOV", "ARPPU", "LTV"} & answers
+    assert "RICE" not in answers
+    assert "DEEP" not in answers
+    assert "ROMI" not in answers

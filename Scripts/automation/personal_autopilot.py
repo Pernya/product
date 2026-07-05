@@ -68,6 +68,7 @@ COMMAND_LOG_PATH = LOG_ROOT / "telegram_commands.jsonl"
 TELEGRAM_UPDATES_STATE_PATH = STATE_ROOT / "telegram_updates_state.json"
 REVIEW_SESSIONS_ROOT = SERVICE_ROOT / "18 Telegram review sessions"
 REVIEW_SESSIONS_STATE_PATH = STATE_ROOT / "review_sessions.json"
+REVIEW_CARD_AUDIT_PATH = STATE_ROOT / "review_card_audit.json"
 
 AUTOPILOT_START = "<!-- autopilot:start -->"
 AUTOPILOT_END = "<!-- autopilot:end -->"
@@ -1842,7 +1843,8 @@ def build_review_menu_text(suppressed: list[Candidate]) -> str:
         "",
         "Как пользоваться:",
         "- Выбери дисциплину кнопкой ниже.",
-        "- Бот пришлёт карточку с дисциплиной, разделом, источником и вариантами ответа.",
+        "- Бот пришлёт карточку в режиме пропуска: в объяснении скрыто ключевое слово.",
+        "- Варианты берутся из этой же дисциплины и ближайшего контекста источника.",
         "- Нажимай `Ответ А/Б/В/Г`, `Не знаю`, `Показать ответ` или `Позже`.",
         "- После ответа бот сам пришлёт следующую карточку.",
         "- Ничего писать командами не нужно.",
@@ -2257,6 +2259,10 @@ def normalize_review_token(token: str) -> str:
     return token.strip(".,;:!?()[]{}«»\"'").replace("ё", "е")
 
 
+def display_review_token(token: str) -> str:
+    return token.strip(".,;:!?()[]{}«»\"'")
+
+
 def is_review_acronym(token: str) -> bool:
     return bool(re.fullmatch(r"[A-ZА-ЯЁ0-9]{2,10}", token.strip()))
 
@@ -2287,14 +2293,15 @@ def choose_cloze_target(card: dict[str, Any]) -> str:
     term_words = {normalize_review_token(token).lower() for token in review_tokens(str(card.get("term") or ""))}
     scored: list[tuple[int, str]] = []
     for raw_token in review_tokens(answer):
-        token = normalize_review_token(raw_token)
-        if not is_meaningful_review_token(token):
+        token = display_review_token(raw_token)
+        normalized = normalize_review_token(token)
+        if not is_meaningful_review_token(normalized):
             continue
-        lower = token.lower()
-        score = len(token)
-        if is_review_acronym(token):
+        lower = normalized.lower()
+        score = len(normalized)
+        if is_review_acronym(normalized):
             score += 14
-        if re.search(r"\d", token):
+        if re.search(r"\d", normalized):
             score += 4
         if re.search(r"[A-ZА-ЯЁ]", token[:1]):
             score += 2
@@ -2306,7 +2313,7 @@ def choose_cloze_target(card: dict[str, Any]) -> str:
     if scored:
         scored.sort(key=lambda item: (-item[0], item[1].lower()))
         return scored[0][1]
-    fallback_tokens = [normalize_review_token(token) for token in review_tokens(answer) if normalize_review_token(token)]
+    fallback_tokens = [display_review_token(token) for token in review_tokens(answer) if display_review_token(token)]
     return fallback_tokens[0] if fallback_tokens else str(card.get("term") or "ответ").strip()
 
 
@@ -2357,8 +2364,8 @@ def same_source_option_pool(card: dict[str, Any], cards: list[dict[str, Any]], t
     pool: list[str] = []
     seen: set[str] = {target_lower}
     for raw_token in review_tokens("\n".join(chunks)):
-        token = normalize_review_token(raw_token)
-        lower = token.lower()
+        token = display_review_token(raw_token)
+        lower = normalize_review_token(token).lower()
         if lower in seen:
             continue
         if target_lower in lower or lower in target_lower:
@@ -2375,8 +2382,8 @@ def option_pool_from_text(text: str, target: str) -> list[str]:
     pool: list[str] = []
     seen: set[str] = {target_lower}
     for raw_token in review_tokens(text):
-        token = normalize_review_token(raw_token)
-        lower = token.lower()
+        token = display_review_token(raw_token)
+        lower = normalize_review_token(token).lower()
         if lower in seen:
             continue
         if target_lower in lower or lower in target_lower:
@@ -2442,25 +2449,28 @@ def nearby_source_options(card: dict[str, Any], target: str, radius: int = 10) -
         distance = abs(idx - match_index)
         if not lines[idx].strip() or "::" not in lines[idx]:
             continue
+        left_side = lines[idx].split("::", 1)[0]
         for raw_token in review_tokens(lines[idx]):
-            token = normalize_review_token(raw_token)
-            lower = token.lower()
+            token = display_review_token(raw_token)
+            lower = normalize_review_token(token).lower()
             if lower in seen:
                 continue
             if target.lower() in lower or lower in target.lower():
                 continue
             if not option_matches_target_shape(token, target):
                 continue
-            term_side_bonus = 0 if lines[idx].split("::", 1)[0].find(raw_token) >= 0 else 1
-            scored.append((distance, term_side_bonus, token))
+            on_term_side = left_side.find(raw_token) >= 0
+            term_side_bonus = 0 if on_term_side else 1
+            mixed_term_penalty = 4 if is_review_acronym(target) and on_term_side and re.search(r"[А-Яа-яЁё]", left_side) else 0
+            scored.append((distance + mixed_term_penalty, distance, term_side_bonus, token))
             seen.add(lower)
-    scored.sort(key=lambda item: (item[0], item[1], item[2].lower()))
-    return [item[2] for item in scored]
+    scored.sort(key=lambda item: (item[0], item[1], item[2], item[3].lower()))
+    return [item[3] for item in scored]
 
 
 def append_unique_options(target: list[str], candidates: list[str], seen: set[str]) -> None:
     for candidate in candidates:
-        lower = candidate.lower()
+        lower = normalize_review_token(candidate).lower()
         if lower in seen:
             continue
         target.append(candidate)
@@ -2472,7 +2482,7 @@ def build_review_choices(cards: list[dict[str, Any]], index: int, session_id: st
         return []
     current = cards[index]
     pool: list[str] = []
-    seen: set[str] = {target.lower()}
+    seen: set[str] = {normalize_review_token(target).lower()}
     seen.update(
         normalize_review_token(token).lower()
         for token in review_tokens(str(current.get("term") or ""))
@@ -2490,7 +2500,7 @@ def build_review_choices(cards: list[dict[str, Any]], index: int, session_id: st
         broad_pool: list[str] = []
         for other in cards:
             for raw_token in review_tokens(f"{other.get('term', '')} {other.get('answer', '')}"):
-                token = normalize_review_token(raw_token)
+                token = display_review_token(raw_token)
                 if option_matches_target_shape(token, target):
                     broad_pool.append(token)
         broad_pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|broad|{target}|{option}".encode("utf-8")).hexdigest())
@@ -2649,6 +2659,8 @@ def review_settings_reply() -> str:
             "Настройки повторения:",
             "- Карточки запускаются кнопками, команды руками вводить не нужно.",
             "- Каждая дисциплина берёт карточки только из своей папки `03 Повторение`.",
+            "- Основной режим — пропуск ключевого слова в объяснении, а не выбор чужого полного определения.",
+            "- Варианты подбираются из текущего ответа, соседних строк deck-файла и источника дисциплины.",
             "- `Коротко` — 5 карточек, если мало сил.",
             "- `Нормально` — 10 карточек, если готов к полноценному проходу.",
             "- На карточке всегда есть дисциплина, раздел и заметка-источник.",
@@ -2910,7 +2922,7 @@ def sync_calendar(tasks: list[Candidate], scheduled: dict[str, dict[str, str]], 
     }
 
 
-def render_service_note(tasks: list[Candidate], action_paths: dict[str, Path], stale: list[Candidate], suppressed_reviews: list[Candidate], queue_health: list[QueueHealth], telegram_status: dict[str, Any], calendar_status: dict[str, Any], command_results: list[dict[str, Any]], telegram_signal_candidates: list[Candidate]) -> str:
+def render_service_note(tasks: list[Candidate], action_paths: dict[str, Path], stale: list[Candidate], suppressed_reviews: list[Candidate], queue_health: list[QueueHealth], telegram_status: dict[str, Any], calendar_status: dict[str, Any], command_results: list[dict[str, Any]], telegram_signal_candidates: list[Candidate], review_card_audit: dict[str, Any]) -> str:
     lines = [
         "---",
         'title: "13 Личный автопилот - фокус, дедлайны и эскалации"',
@@ -2995,6 +3007,21 @@ def render_service_note(tasks: list[Candidate], action_paths: dict[str, Path], s
             lines.append(f"- {task.title}")
     else:
         lines.append("- review не был вытеснен дедлайнами в этом прогоне.")
+    lines.extend(
+        [
+            "",
+            "## Review card audit",
+            f"- status: `{review_card_audit.get('status', 'unknown')}`",
+            f"- scopes checked: `{review_card_audit.get('scopes_total', 0)}`",
+            f"- issues: `{review_card_audit.get('issues_total', 0)}`",
+            f"- report: `{REVIEW_CARD_AUDIT_PATH.relative_to(VAULT_ROOT)}`",
+        ]
+    )
+    if review_card_audit.get("issues_total"):
+        for scope in review_card_audit.get("scopes", [])[:5]:
+            if not scope.get("issues_count"):
+                continue
+            lines.append(f"- {scope.get('scope_title', scope.get('scope', '-'))}: `{scope.get('issues_count')}` issues")
     lines.extend(["", "## Telegram command intake"])
     if command_results:
         for item in command_results[:10]:
@@ -3227,6 +3254,58 @@ def autopilot_run(dry_run: bool, forced_phase: str | None, force_dispatch: bool)
     return summary
 
 
+def audit_review_cards(scopes: list[str] | None = None, limit: int = 10) -> dict[str, Any]:
+    selected_scopes = scopes or [*DISCIPLINE_REVIEW_SCOPES.keys(), "product-base"]
+    scope_reports: list[dict[str, Any]] = []
+    total_issues = 0
+    for scope in selected_scopes:
+        cards = select_flashcards_for_review(scope, limit)
+        issues: list[dict[str, Any]] = []
+        for index, card in enumerate(cards[:limit]):
+            _text, _reply_markup, _correct_label, meta = review_session_card_payload(
+                {"session_id": f"rv-audit-{scope}", "cards": cards},
+                index,
+            )
+            choices = meta.get("choices") if isinstance(meta, dict) else []
+            answers = [str(choice.get("answer") or "") for choice in choices if isinstance(choice, dict)]
+            term_tokens = {
+                normalize_review_token(token).lower()
+                for token in review_tokens(str(card.get("term") or ""))
+                if normalize_review_token(token)
+            }
+            if len(answers) < 4:
+                issues.append({"index": index, "term": card.get("term", ""), "issue": "less_than_4_choices", "answers": answers})
+            if any(len(answer) > 34 for answer in answers):
+                issues.append({"index": index, "term": card.get("term", ""), "issue": "long_choice", "answers": answers})
+            bad_term_choices = [
+                answer
+                for answer in answers
+                if normalize_review_token(answer).lower() in term_tokens
+                and answer.lower() != str(meta.get("cloze_target", "")).lower()
+            ]
+            if bad_term_choices:
+                issues.append({"index": index, "term": card.get("term", ""), "issue": "choice_from_visible_term", "answers": answers, "bad": bad_term_choices})
+            if "____" not in str(meta.get("cloze_text", "")):
+                issues.append({"index": index, "term": card.get("term", ""), "issue": "missing_cloze_blank", "answers": answers})
+        total_issues += len(issues)
+        scope_reports.append(
+            {
+                "scope": scope,
+                "scope_title": review_scope_title(scope),
+                "cards_checked": len(cards[:limit]),
+                "issues_count": len(issues),
+                "issues": issues[:10],
+            }
+        )
+    return {
+        "generated_at": iso_now(),
+        "status": "ok" if total_issues == 0 else "issues",
+        "scopes_total": len(scope_reports),
+        "issues_total": total_issues,
+        "scopes": scope_reports,
+    }
+
+
 def print_json(payload: Any) -> None:
     json.dump(payload, sys.stdout, ensure_ascii=False, indent=2)
     sys.stdout.write("\n")
@@ -3247,6 +3326,10 @@ def build_parser() -> argparse.ArgumentParser:
     callback_parser = subparsers.add_parser("handle-callback", help="Handle a Telegram inline-button callback payload.")
     callback_parser.add_argument("callback_data")
 
+    audit_parser = subparsers.add_parser("audit-review-cards", help="Audit Telegram review card option quality.")
+    audit_parser.add_argument("--scope", action="append", dest="scopes")
+    audit_parser.add_argument("--limit", type=int, default=10)
+
     subparsers.add_parser("status", help="Show last run summary.")
     return parser
 
@@ -3263,6 +3346,12 @@ def main() -> int:
             return 0
         if args.command == "handle-callback":
             print_json(handle_callback(args.callback_data))
+            return 0
+        if args.command == "audit-review-cards":
+            audit = audit_review_cards(scopes=args.scopes, limit=args.limit)
+            ensure_runtime_dirs()
+            write_json(REVIEW_CARD_AUDIT_PATH, audit)
+            print_json(audit)
             return 0
         if args.command == "status":
             print_json(load_json(RUN_SUMMARY_PATH, {}))
