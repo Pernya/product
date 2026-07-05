@@ -2,22 +2,48 @@
   "inline_keyboard": [
     [
       {
-        "text": "Коротко: 5 карточек",
-        "callback_data": "rv:start:due:5"
-      },
-      {
-        "text": "Нормально: 10 карточек",
-        "callback_data": "rv:start:due:10"
-      }
-    ],
-    [
-      {
         "text": "Продуктовая аналитика",
         "callback_data": "rv:start:pa:5"
       },
       {
+        "text": "МУЦП",
+        "callback_data": "rv:start:mucp:5"
+      }
+    ],
+    [
+      {
+        "text": "Цифровые бизнес-модели",
+        "callback_data": "rv:start:dbm:5"
+      },
+      {
         "text": "Лидерство",
         "callback_data": "rv:start:leadership:5"
+      }
+    ],
+    [
+      {
+        "text": "Техноброкер",
+        "callback_data": "rv:start:technobroker:5"
+      },
+      {
+        "text": "Маркетинг",
+        "callback_data": "rv:start:marketing:5"
+      }
+    ],
+    [
+      {
+        "text": "Исследования",
+        "callback_data": "rv:start:research:5"
+      },
+      {
+        "text": "Общая база продукта",
+        "callback_data": "rv:start:product-base:5"
+      }
+    ],
+    [
+      {
+        "text": "10 карточек: продуктовая аналитика",
+        "callback_data": "rv:start:pa:10"
       }
     ],
     [

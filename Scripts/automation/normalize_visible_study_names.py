@@ -56,6 +56,7 @@ SKIP_REWRITE_PREFIXES = (
 
 RUNTIME_DIR_MARKERS = {
     "Inbox",
+    "Output Workbench",
     "_assets",
     "_bases",
     "_source",
@@ -291,13 +292,15 @@ class Normalizer:
         discipline = self.detect_discipline(path)
         parent_names = set(path.parts)
 
-        stem = re.sub(r"^\d{2}(?:\.\d+|\.A|\.P\d*)?\s+", "", stem).strip()
-        stem = re.sub(r"^\d{2}\s+", "", stem).strip()
+        stem = re.sub(r"^\d{1,2}(?:\.\d+)*(?:\.[A-Z]\d*)?\s+", "", stem).strip()
+        stem = re.sub(r"^\d{1,2}\s+", "", stem).strip()
 
         replacements = [
             (r"^Учебный cockpit$", "Учебный обзор"),
             (r"^Мастер-дашборд$", "Главный обзор"),
             (r"^Учебный Roadmap \(Kanban\)$", "Учебный план"),
+            (r"^Мой рабочий процесс \(Workflow\)$", "Рабочий процесс"),
+            (r"^Журнал \(Daily Notes\)$", "Журнал"),
             (r"^Product Analytics Overview$", "Обзор продуктовой аналитики"),
             (r"^Product analytics assignment board - HSE, UCP, МУЦП$", "Доска заданий"),
             (r"^Канонический маршрут - продуктовая аналитика, бизнес-анализ и МУЦП$", "Канонический маршрут"),
