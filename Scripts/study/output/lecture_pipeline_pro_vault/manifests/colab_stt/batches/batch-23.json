@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T11:03:53+00:00",
+  "generated_at": "2026-07-05T12:40:02+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -32,7 +32,7 @@
       "duration_minutes": 179.1,
       "remote_title": "Управление распр командами 2гр 03.02.2026",
       "warnings": [],
-      "priority_rank": 157
+      "priority_rank": 156
     }
   ]
 }

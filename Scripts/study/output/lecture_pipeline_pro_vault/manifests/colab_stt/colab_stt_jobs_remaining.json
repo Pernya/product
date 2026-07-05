@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T11:03:53+00:00",
+  "generated_at": "2026-07-05T12:40:02+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -7,33 +7,9 @@
     "title_contains": [],
     "note_path_contains": []
   },
-  "jobs_total": 179,
-  "target_batch_minutes": 180,
+  "jobs_total": 178,
+  "target_batch_minutes": 240,
   "jobs": [
-    {
-      "job_id": "1447954f9acd",
-      "route_id": "hse-corporate-leadership",
-      "sync_source_id": "hse-corporate-leadership",
-      "source_item_id": "hse-corporate-leadership-966fd480e9bf8d",
-      "provider": "lecture-sync",
-      "course_id": "hse-corporate-leadership",
-      "course_title": "hse-corporate-leadership",
-      "domain_name": "",
-      "domain_slug": "",
-      "platform": "kinescope",
-      "title": "Записи семинаров - Консультация",
-      "source": "https://kinescope.io/21GPeC1qSs4EQ5VexcxsBL",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-16 - material raw - записи-семинаров-консультация.md",
-      "original_note_path": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-16 - material raw - записи-семинаров-консультация.md",
-      "lecture_date": "2026-05-16",
-      "current_transcript_status": "metadata_only",
-      "existing_artifact_path": "",
-      "duration_seconds": 2577.357,
-      "duration_minutes": 43.0,
-      "remote_title": "Лидерство в корпоративной среде. Консультация",
-      "warnings": [],
-      "priority_rank": 1
-    },
     {
       "job_id": "82e0f7994747",
       "route_id": "hse-technobroker",
@@ -56,7 +32,7 @@
       "duration_minutes": 44.1,
       "remote_title": "Запись_кастдев_эксперт_Корчинская",
       "warnings": [],
-      "priority_rank": 2
+      "priority_rank": 1
     },
     {
       "job_id": "75a9b2fbd174",
@@ -80,7 +56,7 @@
       "duration_minutes": 64.3,
       "remote_title": "Техноброкер. Семинар 2",
       "warnings": [],
-      "priority_rank": 3
+      "priority_rank": 2
     },
     {
       "job_id": "3e13af634544",
@@ -104,7 +80,7 @@
       "duration_minutes": 71.1,
       "remote_title": "Лидерство в корпоративной среде. Лекция. 28.05.2026 2026-05-28 18:04:07",
       "warnings": [],
-      "priority_rank": 4
+      "priority_rank": 3
     },
     {
       "job_id": "4991277fc9b9",
@@ -128,7 +104,7 @@
       "duration_minutes": 71.2,
       "remote_title": "Техноброкер семинар гр 4",
       "warnings": [],
-      "priority_rank": 5
+      "priority_rank": 4
     },
     {
       "job_id": "ccf40609afc8",
@@ -152,7 +128,7 @@
       "duration_minutes": 72.6,
       "remote_title": "Маркетинг и запуск ЦП Лекция 17.12.25 -перенос с 1.11-",
       "warnings": [],
-      "priority_rank": 6
+      "priority_rank": 5
     },
     {
       "job_id": "ec43969484bd",
@@ -176,7 +152,7 @@
       "duration_minutes": 72.6,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 1. 07.04.2026",
       "warnings": [],
-      "priority_rank": 7
+      "priority_rank": 6
     },
     {
       "job_id": "5af2b7d472bc",
@@ -200,7 +176,7 @@
       "duration_minutes": 72.6,
       "remote_title": "Модели упр ЦП Семинар 1 гр 06.06.2026 2026-06-06 14:34:10",
       "warnings": [],
-      "priority_rank": 8
+      "priority_rank": 7
     },
     {
       "job_id": "ca4f40f05172",
@@ -224,7 +200,7 @@
       "duration_minutes": 74.5,
       "remote_title": "Цифровые бизнес-модели. Семинар. Группа 2. 03.06.2026 2026-06-03 19:34:06",
       "warnings": [],
-      "priority_rank": 9
+      "priority_rank": 8
     },
     {
       "job_id": "c3ddbe3b7c40",
@@ -248,7 +224,7 @@
       "duration_minutes": 74.5,
       "remote_title": "Модели упр ЦП Семинар 2 гр",
       "warnings": [],
-      "priority_rank": 10
+      "priority_rank": 9
     },
     {
       "job_id": "69f04b0e55d5",
@@ -272,7 +248,7 @@
       "duration_minutes": 75.2,
       "remote_title": "Цифровые бизнес-модели. Лекция. 27.05.2026 2026-05-27 18:04:08",
       "warnings": [],
-      "priority_rank": 11
+      "priority_rank": 10
     },
     {
       "job_id": "56f330726e3a",
@@ -296,7 +272,7 @@
       "duration_minutes": 75.6,
       "remote_title": "Модели упр ЦП Семинар 1 гр 07.03.2026",
       "warnings": [],
-      "priority_rank": 12
+      "priority_rank": 11
     },
     {
       "job_id": "c5323d49828b",
@@ -320,7 +296,7 @@
       "duration_minutes": 76.3,
       "remote_title": "Разработка программного обеспечения. Семинар 3 гр. 2026-05-19 19:34:10",
       "warnings": [],
-      "priority_rank": 13
+      "priority_rank": 12
     },
     {
       "job_id": "e1b171d030a7",
@@ -344,7 +320,7 @@
       "duration_minutes": 76.3,
       "remote_title": "Модели упр ЦП Семинар 2 гр 30.01.26",
       "warnings": [],
-      "priority_rank": 14
+      "priority_rank": 13
     },
     {
       "job_id": "3cdb2f9148c3",
@@ -368,7 +344,7 @@
       "duration_minutes": 76.3,
       "remote_title": "Модели упр ЦП Семинар 2 гр 30.01.26",
       "warnings": [],
-      "priority_rank": 15
+      "priority_rank": 14
     },
     {
       "job_id": "e6275b7aae81",
@@ -392,7 +368,7 @@
       "duration_minutes": 77.5,
       "remote_title": "Модели упр ЦП Семинар 1 гр 24.02.2026",
       "warnings": [],
-      "priority_rank": 16
+      "priority_rank": 15
     },
     {
       "job_id": "2091e6a9b1cb",
@@ -416,7 +392,7 @@
       "duration_minutes": 78.6,
       "remote_title": "Модели упр ЦП Семинар 1 гр1 24.01",
       "warnings": [],
-      "priority_rank": 17
+      "priority_rank": 16
     },
     {
       "job_id": "ca375930c06b",
@@ -440,7 +416,7 @@
       "duration_minutes": 79.1,
       "remote_title": "Разработка программного обеспечения. Семинар 2 гр 14.04.2026",
       "warnings": [],
-      "priority_rank": 18
+      "priority_rank": 17
     },
     {
       "job_id": "87539aa24304",
@@ -464,7 +440,7 @@
       "duration_minutes": 80.9,
       "remote_title": "Разработка программного обеспечения. Лекция. 10.04.2026",
       "warnings": [],
-      "priority_rank": 19
+      "priority_rank": 18
     },
     {
       "job_id": "0ea5442b6be0",
@@ -488,7 +464,7 @@
       "duration_minutes": 80.9,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 3. 13.04.2026",
       "warnings": [],
-      "priority_rank": 20
+      "priority_rank": 19
     },
     {
       "job_id": "46b036728d3c",
@@ -512,7 +488,7 @@
       "duration_minutes": 81.2,
       "remote_title": "Управление распр командами 1гр 13.01.26",
       "warnings": [],
-      "priority_rank": 21
+      "priority_rank": 20
     },
     {
       "job_id": "ef189d4e0ecf",
@@ -536,7 +512,7 @@
       "duration_minutes": 81.6,
       "remote_title": "Ux-UI Семинар -1 группа- 08.12.25",
       "warnings": [],
-      "priority_rank": 22
+      "priority_rank": 21
     },
     {
       "job_id": "29cee0244065",
@@ -560,7 +536,7 @@
       "duration_minutes": 81.7,
       "remote_title": "Разработка программного обеспечения. Семинар 2 гр. 2026-05-19 18:04:12",
       "warnings": [],
-      "priority_rank": 23
+      "priority_rank": 22
     },
     {
       "job_id": "fdce5e9b2267",
@@ -584,7 +560,7 @@
       "duration_minutes": 82.1,
       "remote_title": "Модели упр ЦП Семинар 1 гр 23.04.2026",
       "warnings": [],
-      "priority_rank": 24
+      "priority_rank": 23
     },
     {
       "job_id": "67b9d319db2b",
@@ -608,7 +584,7 @@
       "duration_minutes": 83.4,
       "remote_title": "Разработка программного обеспечения. Семинар 3 гр 14.04.2026",
       "warnings": [],
-      "priority_rank": 25
+      "priority_rank": 24
     },
     {
       "job_id": "ea710b3999c0",
@@ -632,7 +608,7 @@
       "duration_minutes": 83.5,
       "remote_title": "Запись Техноброкер Семинар 3",
       "warnings": [],
-      "priority_rank": 26
+      "priority_rank": 25
     },
     {
       "job_id": "ea319f217c8f",
@@ -656,7 +632,7 @@
       "duration_minutes": 83.7,
       "remote_title": "Модели упр ЦП Семинар 2 гр 28.02.2026",
       "warnings": [],
-      "priority_rank": 27
+      "priority_rank": 26
     },
     {
       "job_id": "0272fa467b87",
@@ -680,7 +656,7 @@
       "duration_minutes": 83.8,
       "remote_title": "Разработка программного обеспечения. Семинар 2 гр. 02.06.2026 2026-06-02 18:04:09",
       "warnings": [],
-      "priority_rank": 28
+      "priority_rank": 27
     },
     {
       "job_id": "74df67f155fc",
@@ -704,7 +680,7 @@
       "duration_minutes": 83.9,
       "remote_title": "МУЦП 2 гр 24.01",
       "warnings": [],
-      "priority_rank": 29
+      "priority_rank": 28
     },
     {
       "job_id": "8b6a28c32d15",
@@ -728,7 +704,7 @@
       "duration_minutes": 84.2,
       "remote_title": "Лидерство в корпоративной среде. Лекция. 03.04.2026",
       "warnings": [],
-      "priority_rank": 30
+      "priority_rank": 29
     },
     {
       "job_id": "dba8b7883e09",
@@ -752,7 +728,7 @@
       "duration_minutes": 84.2,
       "remote_title": "UX/UI cеминар 1 (1 группа) 24.11.25",
       "warnings": [],
-      "priority_rank": 31
+      "priority_rank": 30
     },
     {
       "job_id": "34189c4afe3b",
@@ -776,7 +752,7 @@
       "duration_minutes": 84.8,
       "remote_title": "Ux Ui семинар 2 группа 13.12.25",
       "warnings": [],
-      "priority_rank": 32
+      "priority_rank": 31
     },
     {
       "job_id": "d7609aadd36a",
@@ -800,7 +776,7 @@
       "duration_minutes": 84.9,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 2. 09.04.2026",
       "warnings": [],
-      "priority_rank": 33
+      "priority_rank": 32
     },
     {
       "job_id": "fb4229ecd826",
@@ -824,7 +800,7 @@
       "duration_minutes": 85.2,
       "remote_title": "UI-UX Л 2 1.11.25",
       "warnings": [],
-      "priority_rank": 34
+      "priority_rank": 33
     },
     {
       "job_id": "18e847dc63ad",
@@ -848,7 +824,7 @@
       "duration_minutes": 85.5,
       "remote_title": "Ux-Ui Семинар 1 группа 13.12.25",
       "warnings": [],
-      "priority_rank": 35
+      "priority_rank": 34
     },
     {
       "job_id": "392a2e4081b1",
@@ -872,7 +848,7 @@
       "duration_minutes": 85.8,
       "remote_title": "Разработка программного обеспечения. Семинар 2 гр. 2026-04-28 18:04:05",
       "warnings": [],
-      "priority_rank": 36
+      "priority_rank": 35
     },
     {
       "job_id": "a922fd3201a7",
@@ -896,7 +872,7 @@
       "duration_minutes": 86.0,
       "remote_title": "UX Ui Л1 1.11.25",
       "warnings": [],
-      "priority_rank": 37
+      "priority_rank": 36
     },
     {
       "job_id": "244d27a7366b",
@@ -920,7 +896,7 @@
       "duration_minutes": 86.1,
       "remote_title": "Наука о данных для бизнеса. Лекция. 27.01.26",
       "warnings": [],
-      "priority_rank": 38
+      "priority_rank": 37
     },
     {
       "job_id": "dcf2c287838a",
@@ -944,7 +920,7 @@
       "duration_minutes": 86.1,
       "remote_title": "Управление распр командами 4гр 15.01.26",
       "warnings": [],
-      "priority_rank": 39
+      "priority_rank": 38
     },
     {
       "job_id": "8a221953c6aa",
@@ -968,7 +944,7 @@
       "duration_minutes": 86.2,
       "remote_title": "Модели упр ЦП Семинар 2 гр 13.02.2026",
       "warnings": [],
-      "priority_rank": 40
+      "priority_rank": 39
     },
     {
       "job_id": "4a1bfb814f42",
@@ -992,7 +968,7 @@
       "duration_minutes": 86.3,
       "remote_title": "Управление распр командами 4гр 29.01.26",
       "warnings": [],
-      "priority_rank": 41
+      "priority_rank": 40
     },
     {
       "job_id": "be77c0efeb04",
@@ -1016,7 +992,7 @@
       "duration_minutes": 86.3,
       "remote_title": "Маркетинг и запуск Лекция 5 13.12.25",
       "warnings": [],
-      "priority_rank": 42
+      "priority_rank": 41
     },
     {
       "job_id": "3e6e00582fb0",
@@ -1040,7 +1016,7 @@
       "duration_minutes": 86.4,
       "remote_title": "UX UI аналитика цифровых продуктов Лекция 8 -29.11.25-",
       "warnings": [],
-      "priority_rank": 43
+      "priority_rank": 42
     },
     {
       "job_id": "71933f8f214b",
@@ -1064,7 +1040,7 @@
       "duration_minutes": 86.7,
       "remote_title": "Модели упр ЦП Семинар 1 гр 2026-05-21 19:34:05",
       "warnings": [],
-      "priority_rank": 44
+      "priority_rank": 43
     },
     {
       "job_id": "c9e1d0026acd",
@@ -1088,7 +1064,7 @@
       "duration_minutes": 87.0,
       "remote_title": "Модели упр ЦП Семинар 1 гр. 21.04.2026 (перенос с 16.04.2026)",
       "warnings": [],
-      "priority_rank": 45
+      "priority_rank": 44
     },
     {
       "job_id": "f8e5386d6c7e",
@@ -1112,7 +1088,7 @@
       "duration_minutes": 87.0,
       "remote_title": "Модели упр ЦП Семинар 2. Группа 1.",
       "warnings": [],
-      "priority_rank": 46
+      "priority_rank": 45
     },
     {
       "job_id": "5c38f6a7d253",
@@ -1136,7 +1112,7 @@
       "duration_minutes": 87.4,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 2. 23.04.2026 2026-04-23 18:04:10",
       "warnings": [],
-      "priority_rank": 47
+      "priority_rank": 46
     },
     {
       "job_id": "3bdcc88bf52b",
@@ -1160,7 +1136,7 @@
       "duration_minutes": 87.5,
       "remote_title": "Цифровые бизнес-модели. Семинар. Группа 1. 03.06.2026 2026-06-03 18:04:11",
       "warnings": [],
-      "priority_rank": 48
+      "priority_rank": 47
     },
     {
       "job_id": "a163da4567e8",
@@ -1184,7 +1160,7 @@
       "duration_minutes": 87.6,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 3. 27.04.2026 2026-04-27 18:04:14",
       "warnings": [],
-      "priority_rank": 49
+      "priority_rank": 48
     },
     {
       "job_id": "ed1811c29c4d",
@@ -1208,7 +1184,7 @@
       "duration_minutes": 87.9,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 1. 21.04.2026 2026-04-21 18:04:08",
       "warnings": [],
-      "priority_rank": 50
+      "priority_rank": 49
     },
     {
       "job_id": "499de6c39516",
@@ -1232,7 +1208,7 @@
       "duration_minutes": 87.9,
       "remote_title": "Цифровые бизнес-модели. Лекция. 25.05.2026 2026-05-25 18:04:07",
       "warnings": [],
-      "priority_rank": 51
+      "priority_rank": 50
     },
     {
       "job_id": "74de77afd365",
@@ -1256,7 +1232,7 @@
       "duration_minutes": 88.0,
       "remote_title": "UX Ui семинар 2 группа 1.12.25",
       "warnings": [],
-      "priority_rank": 52
+      "priority_rank": 51
     },
     {
       "job_id": "0e692b2c4700",
@@ -1280,7 +1256,7 @@
       "duration_minutes": 88.1,
       "remote_title": "Цифровые бизнес-модели. Семинар Гр1. 29.04.2026 2026-04-29 18:04:07",
       "warnings": [],
-      "priority_rank": 53
+      "priority_rank": 52
     },
     {
       "job_id": "cc68fd622fac",
@@ -1304,7 +1280,7 @@
       "duration_minutes": 88.1,
       "remote_title": "Модели упр ЦП Семинар 2 гр 2026-05-16 16:14:04",
       "warnings": [],
-      "priority_rank": 54
+      "priority_rank": 53
     },
     {
       "job_id": "1c9dc0585321",
@@ -1328,7 +1304,7 @@
       "duration_minutes": 88.6,
       "remote_title": "Управление распр командами 4гр 12.02.2026",
       "warnings": [],
-      "priority_rank": 55
+      "priority_rank": 54
     },
     {
       "job_id": "343ec3269f9b",
@@ -1352,7 +1328,7 @@
       "duration_minutes": 88.6,
       "remote_title": "Разработка программного обеспечения Лекция. 06.04.2026",
       "warnings": [],
-      "priority_rank": 56
+      "priority_rank": 55
     },
     {
       "job_id": "ebc936b4fa6d",
@@ -1376,7 +1352,7 @@
       "duration_minutes": 88.7,
       "remote_title": "Управление распр командами 1гр 10.02.2026",
       "warnings": [],
-      "priority_rank": 57
+      "priority_rank": 56
     },
     {
       "job_id": "77cb0ec3d662",
@@ -1400,7 +1376,7 @@
       "duration_minutes": 88.8,
       "remote_title": "Цифровые бизнес-модели Семинар Группа 1. 08.04.2026",
       "warnings": [],
-      "priority_rank": 58
+      "priority_rank": 57
     },
     {
       "job_id": "44f595f22ceb",
@@ -1424,7 +1400,7 @@
       "duration_minutes": 89.0,
       "remote_title": "Разработка программного обеспечения. Семинар 3 гр. 02.06.2026 2026-06-02 19:34:08",
       "warnings": [],
-      "priority_rank": 59
+      "priority_rank": 58
     },
     {
       "job_id": "499b3f5c3d96",
@@ -1448,7 +1424,7 @@
       "duration_minutes": 89.5,
       "remote_title": "UX Ui семинар 2 группа (24.11.25)",
       "warnings": [],
-      "priority_rank": 60
+      "priority_rank": 59
     },
     {
       "job_id": "075033a8b174",
@@ -1472,7 +1448,7 @@
       "duration_minutes": 89.5,
       "remote_title": "Ux Ui семинар 2 группа 08.12.25",
       "warnings": [],
-      "priority_rank": 61
+      "priority_rank": 60
     },
     {
       "job_id": "3080cd8fbc26",
@@ -1496,7 +1472,7 @@
       "duration_minutes": 89.5,
       "remote_title": "Наука о данных для бизнеса. Семинар 1гр 18.03.2026",
       "warnings": [],
-      "priority_rank": 62
+      "priority_rank": 61
     },
     {
       "job_id": "bd06c0831144",
@@ -1520,7 +1496,7 @@
       "duration_minutes": 89.6,
       "remote_title": "Наука о данных для бизнеса. Лекции. 07.02.26",
       "warnings": [],
-      "priority_rank": 63
+      "priority_rank": 62
     },
     {
       "job_id": "ba4212b64b82",
@@ -1544,7 +1520,7 @@
       "duration_minutes": 89.8,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 3. 2026-05-14 18:04:08",
       "warnings": [],
-      "priority_rank": 64
+      "priority_rank": 63
     },
     {
       "job_id": "e3d4b7b638a6",
@@ -1568,7 +1544,7 @@
       "duration_minutes": 90.1,
       "remote_title": "Модели упр ЦП Семинар 1 гр 2026-05-14 19:34:07",
       "warnings": [],
-      "priority_rank": 65
+      "priority_rank": 64
     },
     {
       "job_id": "31a4db9031dc",
@@ -1592,7 +1568,7 @@
       "duration_minutes": 90.2,
       "remote_title": "Модели упр ЦП Семинар 2 гр. 09.04.2026",
       "warnings": [],
-      "priority_rank": 66
+      "priority_rank": 65
     },
     {
       "job_id": "5dbe8b5c5397",
@@ -1616,7 +1592,7 @@
       "duration_minutes": 90.3,
       "remote_title": "Наука о данных для бизнеса. Семинар 2гр 28.02.2026",
       "warnings": [],
-      "priority_rank": 67
+      "priority_rank": 66
     },
     {
       "job_id": "554da6c5a9e2",
@@ -1640,7 +1616,7 @@
       "duration_minutes": 90.3,
       "remote_title": "Цифровые бизнес-модели Семинар Группа 2. 08.04.2026",
       "warnings": [],
-      "priority_rank": 68
+      "priority_rank": 67
     },
     {
       "job_id": "d4c260c20155",
@@ -1664,7 +1640,7 @@
       "duration_minutes": 90.7,
       "remote_title": "Модели упр ЦП Семинар 1 гр 29.01.26",
       "warnings": [],
-      "priority_rank": 69
+      "priority_rank": 68
     },
     {
       "job_id": "3fd311d72ea9",
@@ -1688,7 +1664,7 @@
       "duration_minutes": 90.7,
       "remote_title": "Цифровые бизнес-модели. Лекция. 2026-05-20 18:04:11",
       "warnings": [],
-      "priority_rank": 70
+      "priority_rank": 69
     },
     {
       "job_id": "9a6adaf0f106",
@@ -1712,7 +1688,7 @@
       "duration_minutes": 90.8,
       "remote_title": "Управление распр командами 2гр 13.01.26",
       "warnings": [],
-      "priority_rank": 71
+      "priority_rank": 70
     },
     {
       "job_id": "9ecbb40e377c",
@@ -1736,7 +1712,7 @@
       "duration_minutes": 90.8,
       "remote_title": "Цифровые бизнес-модели. Семинар Гр2. 29.04.2026 2026-04-29 19:34:07",
       "warnings": [],
-      "priority_rank": 72
+      "priority_rank": 71
     },
     {
       "job_id": "ccef808f1776",
@@ -1760,7 +1736,7 @@
       "duration_minutes": 91.0,
       "remote_title": "Наука о данных для бизнеса. Семинар 1гр 28.02.2026",
       "warnings": [],
-      "priority_rank": 73
+      "priority_rank": 72
     },
     {
       "job_id": "588bd4d3d549",
@@ -1784,7 +1760,7 @@
       "duration_minutes": 91.0,
       "remote_title": "Модели упр ЦП Семинар 1 гр 04.06.2026 2026-06-04 19:34:07",
       "warnings": [],
-      "priority_rank": 74
+      "priority_rank": 73
     },
     {
       "job_id": "0d82e27772a4",
@@ -1808,7 +1784,7 @@
       "duration_minutes": 91.0,
       "remote_title": "Запись Техноброкер семинар 02-02.03",
       "warnings": [],
-      "priority_rank": 75
+      "priority_rank": 74
     },
     {
       "job_id": "84fc5b88d640",
@@ -1832,7 +1808,7 @@
       "duration_minutes": 91.2,
       "remote_title": "Наука о данных для бизнеса. Семинар 1гр 21.02.2026",
       "warnings": [],
-      "priority_rank": 76
+      "priority_rank": 75
     },
     {
       "job_id": "d5ed850c3495",
@@ -1856,7 +1832,7 @@
       "duration_minutes": 91.2,
       "remote_title": "Модели упр ЦП Семинар 1 гр. 07.04.2026",
       "warnings": [],
-      "priority_rank": 77
+      "priority_rank": 76
     },
     {
       "job_id": "ed4f8c9d4f8b",
@@ -1880,7 +1856,7 @@
       "duration_minutes": 91.4,
       "remote_title": "Наука о данных для бизнеса. Семинар 3гр 28.02.26",
       "warnings": [],
-      "priority_rank": 78
+      "priority_rank": 77
     },
     {
       "job_id": "e85b00124214",
@@ -1904,7 +1880,7 @@
       "duration_minutes": 91.5,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 3. 2026-05-16 18:04:06",
       "warnings": [],
-      "priority_rank": 79
+      "priority_rank": 78
     },
     {
       "job_id": "fabec2d11e0b",
@@ -1928,7 +1904,7 @@
       "duration_minutes": 91.6,
       "remote_title": "Модели упр ЦП Семинар 2 гр. 28.05.2026 2026-05-28 19:34:14",
       "warnings": [],
-      "priority_rank": 80
+      "priority_rank": 79
     },
     {
       "job_id": "cc2761635b6c",
@@ -1952,7 +1928,7 @@
       "duration_minutes": 91.7,
       "remote_title": "Модели упр ЦП Семинар 2 гр. 25.04.2026 2026-04-25 16:14:11",
       "warnings": [],
-      "priority_rank": 81
+      "priority_rank": 80
     },
     {
       "job_id": "80a7f0a1b742",
@@ -1976,7 +1952,7 @@
       "duration_minutes": 91.8,
       "remote_title": "Наука о данных для бизнеса. Семинар 2гр 21.02.2026",
       "warnings": [],
-      "priority_rank": 82
+      "priority_rank": 81
     },
     {
       "job_id": "67396f43d10d",
@@ -2000,7 +1976,7 @@
       "duration_minutes": 91.9,
       "remote_title": "Лидерство в корпоративной среде. Лекция. 04.06.2026 2026-06-04 17:59:53",
       "warnings": [],
-      "priority_rank": 83
+      "priority_rank": 82
     },
     {
       "job_id": "26fc5032fd9d",
@@ -2024,7 +2000,7 @@
       "duration_minutes": 92.0,
       "remote_title": "Наука о данных для бизнеса. Семинар 2гр. 07.02.2026",
       "warnings": [],
-      "priority_rank": 84
+      "priority_rank": 83
     },
     {
       "job_id": "d18dc268de78",
@@ -2048,7 +2024,7 @@
       "duration_minutes": 92.1,
       "remote_title": "Модели упр ЦП Семинар 2 гр. 18.04.2026 2026-04-18 16:14:08",
       "warnings": [],
-      "priority_rank": 85
+      "priority_rank": 84
     },
     {
       "job_id": "237a6b8d7732",
@@ -2072,7 +2048,7 @@
       "duration_minutes": 93.3,
       "remote_title": "Наука о данных для бизнеса. Семинар 2гр. 31.01.2026",
       "warnings": [],
-      "priority_rank": 86
+      "priority_rank": 85
     },
     {
       "job_id": "6f0467142b25",
@@ -2096,7 +2072,7 @@
       "duration_minutes": 93.7,
       "remote_title": "Маркетинг и запуск ЦП Семинар 3 -1 группа- 06.12.25",
       "warnings": [],
-      "priority_rank": 87
+      "priority_rank": 86
     },
     {
       "job_id": "7e48b900a8ea",
@@ -2120,7 +2096,7 @@
       "duration_minutes": 93.8,
       "remote_title": "Управление распр командами 2гр 27.01.26",
       "warnings": [],
-      "priority_rank": 88
+      "priority_rank": 87
     },
     {
       "job_id": "67bcfdddcc15",
@@ -2144,7 +2120,7 @@
       "duration_minutes": 93.8,
       "remote_title": "Лидерство в корпоративной среде. Лекция. 06.04.2026",
       "warnings": [],
-      "priority_rank": 89
+      "priority_rank": 88
     },
     {
       "job_id": "f80d5de73c8c",
@@ -2168,7 +2144,7 @@
       "duration_minutes": 93.8,
       "remote_title": "Наука о данных для бизнеса. Семинар 3гр 21.02.2026",
       "warnings": [],
-      "priority_rank": 90
+      "priority_rank": 89
     },
     {
       "job_id": "2decc7c57144",
@@ -2192,7 +2168,7 @@
       "duration_minutes": 93.9,
       "remote_title": "Разработка программного обеспечения. Семинар Гр1. 27.04.2026 2026-04-27 19:34:11",
       "warnings": [],
-      "priority_rank": 91
+      "priority_rank": 90
     },
     {
       "job_id": "c055197c439e",
@@ -2216,7 +2192,7 @@
       "duration_minutes": 94.3,
       "remote_title": "Наука о данных для бизнеса. Семинар 1гр.31.01.26",
       "warnings": [],
-      "priority_rank": 92
+      "priority_rank": 91
     },
     {
       "job_id": "2285168d7302",
@@ -2240,7 +2216,7 @@
       "duration_minutes": 94.5,
       "remote_title": "Управление распр командами 1гр. 27.01.26",
       "warnings": [],
-      "priority_rank": 93
+      "priority_rank": 92
     },
     {
       "job_id": "a63e2a4f859a",
@@ -2264,7 +2240,7 @@
       "duration_minutes": 94.6,
       "remote_title": "Цифровые бизнес-модели. Лекция. 2026-05-18 18:04:08",
       "warnings": [],
-      "priority_rank": 94
+      "priority_rank": 93
     },
     {
       "job_id": "e8141387975c",
@@ -2288,7 +2264,7 @@
       "duration_minutes": 95.4,
       "remote_title": "Управление распр командами 3гр 16.01.26",
       "warnings": [],
-      "priority_rank": 95
+      "priority_rank": 94
     },
     {
       "job_id": "839009506769",
@@ -2312,7 +2288,7 @@
       "duration_minutes": 95.6,
       "remote_title": "Модели упр ЦП Семинар 1 гр 10.02.2026",
       "warnings": [],
-      "priority_rank": 96
+      "priority_rank": 95
     },
     {
       "job_id": "21b51f3505ce",
@@ -2336,7 +2312,7 @@
       "duration_minutes": 96.7,
       "remote_title": "Наука о данных для бизнеса. Семинар 3гр. 31.01.26",
       "warnings": [],
-      "priority_rank": 97
+      "priority_rank": 96
     },
     {
       "job_id": "32624a0d5c87",
@@ -2360,7 +2336,7 @@
       "duration_minutes": 96.9,
       "remote_title": "Наука о данных для бизнеса. Семинар 3гр. 12.02.2026",
       "warnings": [],
-      "priority_rank": 98
+      "priority_rank": 97
     },
     {
       "job_id": "dfcedc42cdd4",
@@ -2384,7 +2360,7 @@
       "duration_minutes": 97.2,
       "remote_title": "Маркетинг и запуск ЦП Семинар 2 -1 группа- 06.12.25",
       "warnings": [],
-      "priority_rank": 99
+      "priority_rank": 98
     },
     {
       "job_id": "e1602f0e941f",
@@ -2408,7 +2384,7 @@
       "duration_minutes": 97.7,
       "remote_title": "Наука о данных для бизнеса. Семинар 3гр 24.01.26",
       "warnings": [],
-      "priority_rank": 100
+      "priority_rank": 99
     },
     {
       "job_id": "6b8efde8a2a2",
@@ -2432,7 +2408,7 @@
       "duration_minutes": 97.7,
       "remote_title": "Разработка программного обеспечения. Семинар 1 гр. 2026-05-18 19:34:11",
       "warnings": [],
-      "priority_rank": 101
+      "priority_rank": 100
     },
     {
       "job_id": "9569f6861ffe",
@@ -2456,7 +2432,7 @@
       "duration_minutes": 98.0,
       "remote_title": "Наука о данных для бизнеса. Семинар 1гр 22.01.26",
       "warnings": [],
-      "priority_rank": 102
+      "priority_rank": 101
     },
     {
       "job_id": "f1b3859b87d2",
@@ -2480,7 +2456,7 @@
       "duration_minutes": 98.5,
       "remote_title": "Управление распр командами 1гр 20.01.26",
       "warnings": [],
-      "priority_rank": 103
+      "priority_rank": 102
     },
     {
       "job_id": "b79be270b820",
@@ -2504,7 +2480,7 @@
       "duration_minutes": 98.8,
       "remote_title": "Управление распр командами 2гр 20.01.26",
       "warnings": [],
-      "priority_rank": 104
+      "priority_rank": 103
     },
     {
       "job_id": "504f9c1c7b92",
@@ -2528,7 +2504,7 @@
       "duration_minutes": 99.9,
       "remote_title": "Лидерство в корпоративной среде. Лекция. 2026-05-20 19:20:57",
       "warnings": [],
-      "priority_rank": 105
+      "priority_rank": 104
     },
     {
       "job_id": "03e73c22f777",
@@ -2552,7 +2528,7 @@
       "duration_minutes": 100.1,
       "remote_title": "Наука о данных для бизнеса. Семинар 1гр. 07.02.2026",
       "warnings": [],
-      "priority_rank": 106
+      "priority_rank": 105
     },
     {
       "job_id": "a7982fbd873c",
@@ -2576,7 +2552,7 @@
       "duration_minutes": 100.4,
       "remote_title": "Наука о данных для бизнеса. Семинар 2гр 18.03.2026",
       "warnings": [],
-      "priority_rank": 107
+      "priority_rank": 106
     },
     {
       "job_id": "900290f1e441",
@@ -2600,7 +2576,7 @@
       "duration_minutes": 101.3,
       "remote_title": "Управление распр командами 2гр 10.02.2026",
       "warnings": [],
-      "priority_rank": 108
+      "priority_rank": 107
     },
     {
       "job_id": "6b15377fe00f",
@@ -2624,7 +2600,7 @@
       "duration_minutes": 104.0,
       "remote_title": "Наука о данных для бизнеса. Семинар 2гр 23.01.26",
       "warnings": [],
-      "priority_rank": 109
+      "priority_rank": 108
     },
     {
       "job_id": "5375e8c73fad",
@@ -2648,7 +2624,7 @@
       "duration_minutes": 107.5,
       "remote_title": "Управление портфелем проектов -2 группа- 18.12.25",
       "warnings": [],
-      "priority_rank": 110
+      "priority_rank": 109
     },
     {
       "job_id": "ceabd0ae85c8",
@@ -2672,7 +2648,7 @@
       "duration_minutes": 108.8,
       "remote_title": "Управление распр командами 4гр 22.01.26",
       "warnings": [],
-      "priority_rank": 111
+      "priority_rank": 110
     },
     {
       "job_id": "54cb617109d9",
@@ -2696,7 +2672,7 @@
       "duration_minutes": 110.6,
       "remote_title": "Маркетинг и запуск ЦП Семинар 1 (1 группа) 15.11.25",
       "warnings": [],
-      "priority_rank": 112
+      "priority_rank": 111
     },
     {
       "job_id": "3b986f8b12aa",
@@ -2720,7 +2696,7 @@
       "duration_minutes": 111.6,
       "remote_title": "Разработка программного обеспечения. Семинар 3 гр. 28.04.2026 2026-04-28 19:04:25",
       "warnings": [],
-      "priority_rank": 113
+      "priority_rank": 112
     },
     {
       "job_id": "fcb3689aa249",
@@ -2744,7 +2720,7 @@
       "duration_minutes": 111.8,
       "remote_title": "Управление распр командами 3гр 23.01.26",
       "warnings": [],
-      "priority_rank": 114
+      "priority_rank": 113
     },
     {
       "job_id": "7c0ad312509b",
@@ -2768,7 +2744,7 @@
       "duration_minutes": 119.3,
       "remote_title": "UX UI Л3 7.11.25",
       "warnings": [],
-      "priority_rank": 115
+      "priority_rank": 114
     },
     {
       "job_id": "8f1357d77191",
@@ -2792,7 +2768,7 @@
       "duration_minutes": 121.9,
       "remote_title": "Лекция Техноброкер 15.12.25",
       "warnings": [],
-      "priority_rank": 116
+      "priority_rank": 115
     },
     {
       "job_id": "2c934d38204e",
@@ -2816,7 +2792,7 @@
       "duration_minutes": 126.3,
       "remote_title": "Управление портфелем проектов -2 группа- 04.12.25",
       "warnings": [],
-      "priority_rank": 117
+      "priority_rank": 116
     },
     {
       "job_id": "d0e798480a51",
@@ -2840,7 +2816,7 @@
       "duration_minutes": 126.3,
       "remote_title": "Управление портфелем проектов -2 группа- 04.12.25",
       "warnings": [],
-      "priority_rank": 118
+      "priority_rank": 117
     },
     {
       "job_id": "4da22fa10ee6",
@@ -2864,7 +2840,7 @@
       "duration_minutes": 128.3,
       "remote_title": "Управление портфелем проектов 1 группа 16.12.25",
       "warnings": [],
-      "priority_rank": 119
+      "priority_rank": 118
     },
     {
       "job_id": "94f2102078f9",
@@ -2888,7 +2864,7 @@
       "duration_minutes": 129.0,
       "remote_title": "Управление портфелем проектов 1 группа 09.12.25",
       "warnings": [],
-      "priority_rank": 120
+      "priority_rank": 119
     },
     {
       "job_id": "d2f1f94f7c69",
@@ -2912,7 +2888,7 @@
       "duration_minutes": 130.0,
       "remote_title": "Научно-исследовательский семинар Основы проведения продуктовых исследований (1)",
       "warnings": [],
-      "priority_rank": 121
+      "priority_rank": 120
     },
     {
       "job_id": "3dfe6d8bf20c",
@@ -2936,7 +2912,7 @@
       "duration_minutes": 130.0,
       "remote_title": "Управление портфелем проектов Занятие 1 (2 группа) 131125",
       "warnings": [],
-      "priority_rank": 122
+      "priority_rank": 121
     },
     {
       "job_id": "c810bd74dd8a",
@@ -2960,7 +2936,7 @@
       "duration_minutes": 135.1,
       "remote_title": "Управление портфелем 1 группа 02.12.25 (1)",
       "warnings": [],
-      "priority_rank": 123
+      "priority_rank": 122
     },
     {
       "job_id": "c115ed0e8cb4",
@@ -2984,7 +2960,7 @@
       "duration_minutes": 136.2,
       "remote_title": "НИС 1 группы Основы проведения продукт исследований (1)",
       "warnings": [],
-      "priority_rank": 124
+      "priority_rank": 123
     },
     {
       "job_id": "96c81d6f53f3",
@@ -3008,7 +2984,7 @@
       "duration_minutes": 137.7,
       "remote_title": "Маркетинг и запуск ЦП Лекция 3-4 22.11.25",
       "warnings": [],
-      "priority_rank": 125
+      "priority_rank": 124
     },
     {
       "job_id": "2357ae95dd3f",
@@ -3032,7 +3008,7 @@
       "duration_minutes": 143.2,
       "remote_title": "Продуктовая аналитика. Лекция. 07.02.2026",
       "warnings": [],
-      "priority_rank": 126
+      "priority_rank": 125
     },
     {
       "job_id": "eac051317040",
@@ -3056,7 +3032,7 @@
       "duration_minutes": 144.9,
       "remote_title": "UX UI Лекция с приглашенным спикером 10.11.25",
       "warnings": [],
-      "priority_rank": 127
+      "priority_rank": 126
     },
     {
       "job_id": "1ef9da2e86ad",
@@ -3080,7 +3056,7 @@
       "duration_minutes": 146.5,
       "remote_title": "Управление портфелем продуктов -2 группа- 11.12.25",
       "warnings": [],
-      "priority_rank": 128
+      "priority_rank": 127
     },
     {
       "job_id": "18b5dab9bfcd",
@@ -3104,7 +3080,7 @@
       "duration_minutes": 146.7,
       "remote_title": "Запись Лекция Экономика и финансы",
       "warnings": [],
-      "priority_rank": 129
+      "priority_rank": 128
     },
     {
       "job_id": "0f7a5389487f",
@@ -3128,7 +3104,7 @@
       "duration_minutes": 152.5,
       "remote_title": "Разработка программного обеспечения. Дополнительное занятие. 2026-06-18 19:34:07",
       "warnings": [],
-      "priority_rank": 130
+      "priority_rank": 129
     },
     {
       "job_id": "2aee6f808746",
@@ -3152,7 +3128,7 @@
       "duration_minutes": 155.2,
       "remote_title": "Лекция 3. 02.02.26",
       "warnings": [],
-      "priority_rank": 131
+      "priority_rank": 130
     },
     {
       "job_id": "c287a090068a",
@@ -3176,7 +3152,7 @@
       "duration_minutes": 155.9,
       "remote_title": "Управление портфелем проектов Занятие 2 (2 группа) 20.11.25 Токмажевский Владимир",
       "warnings": [],
-      "priority_rank": 132
+      "priority_rank": 131
     },
     {
       "job_id": "db90f3cc015f",
@@ -3200,7 +3176,7 @@
       "duration_minutes": 159.6,
       "remote_title": "Разработка программного обеспечения. Лекция. 29.05.2026 2026-05-29 18:04:09",
       "warnings": [],
-      "priority_rank": 133
+      "priority_rank": 132
     },
     {
       "job_id": "0f8e95e695e6",
@@ -3224,7 +3200,7 @@
       "duration_minutes": 159.9,
       "remote_title": "Семинар №1 (группа 2)",
       "warnings": [],
-      "priority_rank": 134
+      "priority_rank": 133
     },
     {
       "job_id": "0c26769d18de",
@@ -3248,7 +3224,7 @@
       "duration_minutes": 160.1,
       "remote_title": "Управление портфелем проектов - Занятие 2 (1 группа) 18.11.25",
       "warnings": [],
-      "priority_rank": 135
+      "priority_rank": 134
     },
     {
       "job_id": "0238163f174d",
@@ -3272,7 +3248,7 @@
       "duration_minutes": 160.3,
       "remote_title": "Управление портфелем проектов. Занятие 3 (2 группа) 27.11.25",
       "warnings": [],
-      "priority_rank": 136
+      "priority_rank": 135
     },
     {
       "job_id": "2b2b1e848368",
@@ -3296,7 +3272,7 @@
       "duration_minutes": 160.7,
       "remote_title": "Л6-7 Юлия Фризен 17.11.25",
       "warnings": [],
-      "priority_rank": 137
+      "priority_rank": 136
     },
     {
       "job_id": "ab01b7e6185e",
@@ -3320,7 +3296,7 @@
       "duration_minutes": 163.7,
       "remote_title": "Маркетинг и запуск ЦП Лекция 4-5 29.11.25",
       "warnings": [],
-      "priority_rank": 138
+      "priority_rank": 137
     },
     {
       "job_id": "54286ea31072",
@@ -3344,7 +3320,7 @@
       "duration_minutes": 164.1,
       "remote_title": "Управление портфелем проектов Тема 3 Планирование ч 2. 1 группа 25.11.25",
       "warnings": [],
-      "priority_rank": 139
+      "priority_rank": 138
     },
     {
       "job_id": "909145420e7a",
@@ -3368,7 +3344,7 @@
       "duration_minutes": 165.2,
       "remote_title": "Разработка программного обеспечения. Лекция. 2026-05-15 18:04:06",
       "warnings": [],
-      "priority_rank": 140
+      "priority_rank": 139
     },
     {
       "job_id": "b50878018a20",
@@ -3392,7 +3368,7 @@
       "duration_minutes": 165.6,
       "remote_title": "Лекция 2 19.01.26",
       "warnings": [],
-      "priority_rank": 141
+      "priority_rank": 140
     },
     {
       "job_id": "b6f1385bd7be",
@@ -3416,7 +3392,7 @@
       "duration_minutes": 168.5,
       "remote_title": "18.02.26 Лекция 4 Типы стратегий",
       "warnings": [],
-      "priority_rank": 142
+      "priority_rank": 141
     },
     {
       "job_id": "b1c23be41165",
@@ -3440,7 +3416,7 @@
       "duration_minutes": 168.7,
       "remote_title": "Лекция 1. 21012026_Инновационное лидерство от стартапа к корпорации",
       "warnings": [],
-      "priority_rank": 143
+      "priority_rank": 142
     },
     {
       "job_id": "11730daf50c5",
@@ -3464,7 +3440,7 @@
       "duration_minutes": 169.3,
       "remote_title": "Управление портфелем проектов Занятие 1 (1 группа) 11.11.25",
       "warnings": [],
-      "priority_rank": 144
+      "priority_rank": 143
     },
     {
       "job_id": "45bbd1db5305",
@@ -3488,7 +3464,7 @@
       "duration_minutes": 171.5,
       "remote_title": "4 февраля 2026_Инновационное лидерство от стартапа к корпорации",
       "warnings": [],
-      "priority_rank": 145
+      "priority_rank": 144
     },
     {
       "job_id": "7da513135eee",
@@ -3512,7 +3488,7 @@
       "duration_minutes": 171.7,
       "remote_title": "Наука о данных для бизнеса. Лекция.",
       "warnings": [],
-      "priority_rank": 146
+      "priority_rank": 145
     },
     {
       "job_id": "01118a8d9b61",
@@ -3536,7 +3512,7 @@
       "duration_minutes": 171.8,
       "remote_title": "НИС Основы проведения продукт исследований",
       "warnings": [],
-      "priority_rank": 147
+      "priority_rank": 146
     },
     {
       "job_id": "049bb59eead7",
@@ -3560,7 +3536,7 @@
       "duration_minutes": 172.5,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 3. 05.06.2026 2026-06-05 18:04:08",
       "warnings": [],
-      "priority_rank": 148
+      "priority_rank": 147
     },
     {
       "job_id": "e0308a24cc07",
@@ -3584,7 +3560,7 @@
       "duration_minutes": 173.7,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 2. 26.05.2026 2026-05-26 18:04:08",
       "warnings": [],
-      "priority_rank": 149
+      "priority_rank": 148
     },
     {
       "job_id": "c5135538f80b",
@@ -3608,7 +3584,7 @@
       "duration_minutes": 175.3,
       "remote_title": "Продуктовая аналитика Семинар Гр1 06.03.2026",
       "warnings": [],
-      "priority_rank": 150
+      "priority_rank": 149
     },
     {
       "job_id": "f64a2c6a2796",
@@ -3632,7 +3608,7 @@
       "duration_minutes": 176.0,
       "remote_title": "Продуктовая аналитика. Лекция. 24.01.2026",
       "warnings": [],
-      "priority_rank": 151
+      "priority_rank": 150
     },
     {
       "job_id": "4a594879dbd1",
@@ -3656,7 +3632,7 @@
       "duration_minutes": 176.8,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 2. 09.06.2026 2026-06-09 18:04:05",
       "warnings": [],
-      "priority_rank": 152
+      "priority_rank": 151
     },
     {
       "job_id": "f38224a7a408",
@@ -3680,7 +3656,7 @@
       "duration_minutes": 178.3,
       "remote_title": "Управление распр командами 4гр 05.02.2026",
       "warnings": [],
-      "priority_rank": 153
+      "priority_rank": 152
     },
     {
       "job_id": "6debdffad128",
@@ -3704,7 +3680,7 @@
       "duration_minutes": 178.7,
       "remote_title": "Разработка программного обеспечения. Лекция. 24.04.2026 2026-04-24 18:04:06",
       "warnings": [],
-      "priority_rank": 154
+      "priority_rank": 153
     },
     {
       "job_id": "10abd320b2aa",
@@ -3728,7 +3704,7 @@
       "duration_minutes": 179.0,
       "remote_title": "Управление распр командами 1гр 10.03.2026",
       "warnings": [],
-      "priority_rank": 155
+      "priority_rank": 154
     },
     {
       "job_id": "1d23648f3239",
@@ -3752,7 +3728,7 @@
       "duration_minutes": 179.0,
       "remote_title": "Управление распр командами 1гр 03.02.2026",
       "warnings": [],
-      "priority_rank": 156
+      "priority_rank": 155
     },
     {
       "job_id": "3a3fdab9df3d",
@@ -3776,7 +3752,7 @@
       "duration_minutes": 179.1,
       "remote_title": "Управление распр командами 2гр 03.02.2026",
       "warnings": [],
-      "priority_rank": 157
+      "priority_rank": 156
     },
     {
       "job_id": "b53092b3f66d",
@@ -3800,7 +3776,7 @@
       "duration_minutes": 179.4,
       "remote_title": "Управление распр командами 4гр 12.03.2026",
       "warnings": [],
-      "priority_rank": 158
+      "priority_rank": 157
     },
     {
       "job_id": "3cbaa8ac3bcd",
@@ -3824,7 +3800,7 @@
       "duration_minutes": 179.6,
       "remote_title": "Управление распр командами 4гр 19.02.26",
       "warnings": [],
-      "priority_rank": 159
+      "priority_rank": 158
     },
     {
       "job_id": "22cc8eb6c233",
@@ -3848,7 +3824,7 @@
       "duration_minutes": 179.7,
       "remote_title": "Продуктовая аналитика Семинар Гр2 10.03.2026",
       "warnings": [],
-      "priority_rank": 160
+      "priority_rank": 159
     },
     {
       "job_id": "faef64593fcb",
@@ -3872,7 +3848,7 @@
       "duration_minutes": 182.3,
       "remote_title": "Продуктовая аналитика Семинар Гр2 03.03.2026",
       "warnings": [],
-      "priority_rank": 161
+      "priority_rank": 160
     },
     {
       "job_id": "f38be10f6491",
@@ -3896,7 +3872,7 @@
       "duration_minutes": 182.5,
       "remote_title": "Управление распр командами 2гр 10.03.2026",
       "warnings": [],
-      "priority_rank": 162
+      "priority_rank": 161
     },
     {
       "job_id": "a06a2fceae0b",
@@ -3920,7 +3896,7 @@
       "duration_minutes": 183.1,
       "remote_title": "Продуктовая аналитика. Лекция. 28.02.2026",
       "warnings": [],
-      "priority_rank": 163
+      "priority_rank": 162
     },
     {
       "job_id": "360047effaba",
@@ -3944,7 +3920,7 @@
       "duration_minutes": 184.2,
       "remote_title": "Продуктовая аналитика Семинар Гр1 20.02.2026",
       "warnings": [],
-      "priority_rank": 164
+      "priority_rank": 163
     },
     {
       "job_id": "49f30faa8551",
@@ -3968,7 +3944,7 @@
       "duration_minutes": 184.3,
       "remote_title": "Цифровые бизнес-модели Лекция 22.04.2026 2026-04-22 18:04:10",
       "warnings": [],
-      "priority_rank": 165
+      "priority_rank": 164
     },
     {
       "job_id": "5c9148928483",
@@ -3992,7 +3968,7 @@
       "duration_minutes": 185.3,
       "remote_title": "Управление распр командами 1гр 17.02.2026",
       "warnings": [],
-      "priority_rank": 166
+      "priority_rank": 165
     },
     {
       "job_id": "e64f25c8e032",
@@ -4016,7 +3992,7 @@
       "duration_minutes": 186.5,
       "remote_title": "Управление распр командами 3гр 20.02.2026",
       "warnings": [],
-      "priority_rank": 167
+      "priority_rank": 166
     },
     {
       "job_id": "683d3d3a654a",
@@ -4040,7 +4016,7 @@
       "duration_minutes": 188.0,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 1. 23.05.2026 2026-05-23 12:54:07",
       "warnings": [],
-      "priority_rank": 168
+      "priority_rank": 167
     },
     {
       "job_id": "751285e255bf",
@@ -4064,7 +4040,7 @@
       "duration_minutes": 188.9,
       "remote_title": "11.02.26 Культура и инструменты",
       "warnings": [],
-      "priority_rank": 169
+      "priority_rank": 168
     },
     {
       "job_id": "eafe3cf31272",
@@ -4088,7 +4064,7 @@
       "duration_minutes": 189.8,
       "remote_title": "Цифровые бизнес-модели Лекция. 02.04.2026",
       "warnings": [],
-      "priority_rank": 170
+      "priority_rank": 169
     },
     {
       "job_id": "0fa0a9ae02ac",
@@ -4112,7 +4088,7 @@
       "duration_minutes": 190.0,
       "remote_title": "Управление распр командами 2гр 17.02.2026",
       "warnings": [],
-      "priority_rank": 171
+      "priority_rank": 170
     },
     {
       "job_id": "ea3a68c01628",
@@ -4136,7 +4112,7 @@
       "duration_minutes": 190.9,
       "remote_title": "Управление распр командами 3гр 06.02.2026",
       "warnings": [],
-      "priority_rank": 172
+      "priority_rank": 171
     },
     {
       "job_id": "52c95e19eb62",
@@ -4160,7 +4136,7 @@
       "duration_minutes": 193.2,
       "remote_title": "Маркетинг и запуск ЦП Лекция 1-2 - Флоркина Елена 08.11.25",
       "warnings": [],
-      "priority_rank": 173
+      "priority_rank": 172
     },
     {
       "job_id": "23a2e3ef87d6",
@@ -4184,7 +4160,7 @@
       "duration_minutes": 193.5,
       "remote_title": "Лидерство в корпоративной среде. Лекция. 20.04.2026 2026-04-20 17:48:15",
       "warnings": [],
-      "priority_rank": 174
+      "priority_rank": 173
     },
     {
       "job_id": "a69af0cf90a3",
@@ -4208,7 +4184,7 @@
       "duration_minutes": 194.2,
       "remote_title": "Инвестиции и бизнес анализ _Инновационное лидерство от стартапа к корпорации 04.03",
       "warnings": [],
-      "priority_rank": 175
+      "priority_rank": 174
     },
     {
       "job_id": "9f4a093e3806",
@@ -4232,7 +4208,7 @@
       "duration_minutes": 200.9,
       "remote_title": "Лидерство в корпоративной среде. Семинар. Группа 1. 06.06.2026 2026-06-06 11:04:10",
       "warnings": [],
-      "priority_rank": 176
+      "priority_rank": 175
     },
     {
       "job_id": "88e9a0e096af",
@@ -4256,7 +4232,7 @@
       "duration_minutes": 200.9,
       "remote_title": "Маркетинг и запуск ЦП Семинар 1 (2 группа) 15.11.25",
       "warnings": [],
-      "priority_rank": 177
+      "priority_rank": 176
     },
     {
       "job_id": "1a1c34225604",
@@ -4280,7 +4256,7 @@
       "duration_minutes": 222.1,
       "remote_title": "Лекция 5. Внешняя среда. 24.02.26",
       "warnings": [],
-      "priority_rank": 178
+      "priority_rank": 177
     },
     {
       "job_id": "9ac2c137ba7e",
@@ -4304,7 +4280,7 @@
       "duration_minutes": 236.8,
       "remote_title": "Маркетинг и запуск ЦП Семинар 2 -2 группа- 06.12.25",
       "warnings": [],
-      "priority_rank": 179
+      "priority_rank": 178
     }
   ],
   "batches": [
@@ -4455,8 +4431,8 @@
     },
     {
       "batch_id": "batch-30",
-      "duration_minutes": 175.3,
-      "jobs_count": 1
+      "duration_minutes": 239.6,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-31",
@@ -4490,433 +4466,343 @@
     },
     {
       "batch_id": "batch-37",
-      "duration_minutes": 168.7,
-      "jobs_count": 1
+      "duration_minutes": 239.9,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-38",
-      "duration_minutes": 168.5,
-      "jobs_count": 1
+      "duration_minutes": 239.6,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-39",
-      "duration_minutes": 165.6,
-      "jobs_count": 1
+      "duration_minutes": 238.2,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-40",
-      "duration_minutes": 165.2,
-      "jobs_count": 1
+      "duration_minutes": 239.8,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-41",
-      "duration_minutes": 164.1,
-      "jobs_count": 1
+      "duration_minutes": 239.7,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-42",
-      "duration_minutes": 163.7,
-      "jobs_count": 1
+      "duration_minutes": 240.0,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-43",
-      "duration_minutes": 160.7,
-      "jobs_count": 1
+      "duration_minutes": 239.7,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-44",
-      "duration_minutes": 160.3,
-      "jobs_count": 1
+      "duration_minutes": 238.9,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-45",
-      "duration_minutes": 160.1,
-      "jobs_count": 1
+      "duration_minutes": 236.4,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-46",
-      "duration_minutes": 159.9,
-      "jobs_count": 1
+      "duration_minutes": 234.4,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-47",
-      "duration_minutes": 159.6,
-      "jobs_count": 1
+      "duration_minutes": 232.2,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-48",
-      "duration_minutes": 155.9,
-      "jobs_count": 1
+      "duration_minutes": 239.8,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-49",
-      "duration_minutes": 155.2,
-      "jobs_count": 1
+      "duration_minutes": 240.0,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-50",
-      "duration_minutes": 152.5,
-      "jobs_count": 1
+      "duration_minutes": 240.0,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-51",
-      "duration_minutes": 146.7,
-      "jobs_count": 1
+      "duration_minutes": 238.9,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-52",
-      "duration_minutes": 146.5,
-      "jobs_count": 1
+      "duration_minutes": 239.8,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-53",
-      "duration_minutes": 144.9,
-      "jobs_count": 1
+      "duration_minutes": 239.5,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-54",
-      "duration_minutes": 143.2,
-      "jobs_count": 1
+      "duration_minutes": 239.9,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-55",
-      "duration_minutes": 137.7,
-      "jobs_count": 1
+      "duration_minutes": 239.0,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-56",
-      "duration_minutes": 179.2,
+      "duration_minutes": 236.7,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-57",
-      "duration_minutes": 179.3,
+      "duration_minutes": 239.1,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-58",
-      "duration_minutes": 130.0,
-      "jobs_count": 1
+      "duration_minutes": 238.9,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-59",
-      "duration_minutes": 130.0,
-      "jobs_count": 1
+      "duration_minutes": 237.5,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-60",
-      "duration_minutes": 129.0,
-      "jobs_count": 1
+      "duration_minutes": 239.6,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-61",
-      "duration_minutes": 128.3,
-      "jobs_count": 1
+      "duration_minutes": 239.9,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-62",
-      "duration_minutes": 126.3,
-      "jobs_count": 1
+      "duration_minutes": 238.1,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-63",
-      "duration_minutes": 126.3,
-      "jobs_count": 1
+      "duration_minutes": 226.3,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-64",
-      "duration_minutes": 121.9,
-      "jobs_count": 1
+      "duration_minutes": 221.8,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-65",
-      "duration_minutes": 119.3,
-      "jobs_count": 1
+      "duration_minutes": 218.1,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-66",
-      "duration_minutes": 176.1,
+      "duration_minutes": 196.5,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-67",
-      "duration_minutes": 111.6,
-      "jobs_count": 1
+      "duration_minutes": 239.6,
+      "jobs_count": 3
     },
     {
       "batch_id": "batch-68",
-      "duration_minutes": 110.6,
-      "jobs_count": 1
+      "duration_minutes": 194.1,
+      "jobs_count": 2
     },
     {
       "batch_id": "batch-69",
-      "duration_minutes": 179.9,
+      "duration_minutes": 191.0,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-70",
-      "duration_minutes": 178.7,
+      "duration_minutes": 188.8,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-71",
-      "duration_minutes": 179.5,
+      "duration_minutes": 187.7,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-72",
-      "duration_minutes": 179.9,
+      "duration_minutes": 187.6,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-73",
-      "duration_minutes": 179.5,
+      "duration_minutes": 185.7,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-74",
-      "duration_minutes": 177.5,
+      "duration_minutes": 183.7,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-75",
-      "duration_minutes": 176.3,
+      "duration_minutes": 183.4,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-76",
-      "duration_minutes": 180.0,
+      "duration_minutes": 182.8,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-77",
-      "duration_minutes": 179.5,
+      "duration_minutes": 182.4,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-78",
-      "duration_minutes": 179.7,
+      "duration_minutes": 182.1,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-79",
-      "duration_minutes": 179.8,
+      "duration_minutes": 181.9,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-80",
-      "duration_minutes": 179.3,
+      "duration_minutes": 181.6,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-81",
-      "duration_minutes": 178.1,
+      "duration_minutes": 181.0,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-82",
-      "duration_minutes": 173.3,
+      "duration_minutes": 180.5,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-83",
-      "duration_minutes": 173.0,
+      "duration_minutes": 179.9,
       "jobs_count": 2
     },
     {
       "batch_id": "batch-84",
-      "duration_minutes": 179.8,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-85",
-      "duration_minutes": 179.6,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-86",
-      "duration_minutes": 179.9,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-87",
-      "duration_minutes": 179.4,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-88",
-      "duration_minutes": 179.7,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-89",
-      "duration_minutes": 179.9,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-90",
-      "duration_minutes": 180.0,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-91",
-      "duration_minutes": 179.8,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-92",
-      "duration_minutes": 179.8,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-93",
-      "duration_minutes": 180.0,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-94",
-      "duration_minutes": 179.7,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-95",
-      "duration_minutes": 180.0,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-96",
-      "duration_minutes": 180.0,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-97",
-      "duration_minutes": 180.0,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-98",
-      "duration_minutes": 180.0,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-99",
-      "duration_minutes": 179.8,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-100",
       "duration_minutes": 179.2,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-101",
+      "batch_id": "batch-85",
       "duration_minutes": 179.0,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-102",
-      "duration_minutes": 179.9,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-103",
-      "duration_minutes": 180.0,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-104",
-      "duration_minutes": 179.9,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-105",
-      "duration_minutes": 179.8,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-106",
-      "duration_minutes": 178.4,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-107",
-      "duration_minutes": 178.1,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-108",
-      "duration_minutes": 179.9,
-      "jobs_count": 2
-    },
-    {
-      "batch_id": "batch-109",
+      "batch_id": "batch-86",
       "duration_minutes": 177.8,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-110",
-      "duration_minutes": 177.5,
+      "batch_id": "batch-87",
+      "duration_minutes": 177.4,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-111",
-      "duration_minutes": 177.0,
+      "batch_id": "batch-88",
+      "duration_minutes": 176.7,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-112",
-      "duration_minutes": 179.9,
+      "batch_id": "batch-89",
+      "duration_minutes": 176.2,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-113",
-      "duration_minutes": 179.8,
+      "batch_id": "batch-90",
+      "duration_minutes": 175.8,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-114",
-      "duration_minutes": 179.7,
+      "batch_id": "batch-91",
+      "duration_minutes": 175.0,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-115",
-      "duration_minutes": 179.9,
+      "batch_id": "batch-92",
+      "duration_minutes": 174.0,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-116",
-      "duration_minutes": 175.3,
+      "batch_id": "batch-93",
+      "duration_minutes": 173.1,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-117",
-      "duration_minutes": 168.7,
+      "batch_id": "batch-94",
+      "duration_minutes": 172.6,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-118",
+      "batch_id": "batch-95",
+      "duration_minutes": 172.2,
+      "jobs_count": 2
+    },
+    {
+      "batch_id": "batch-96",
+      "duration_minutes": 172.1,
+      "jobs_count": 2
+    },
+    {
+      "batch_id": "batch-97",
+      "duration_minutes": 171.3,
+      "jobs_count": 2
+    },
+    {
+      "batch_id": "batch-98",
+      "duration_minutes": 170.2,
+      "jobs_count": 2
+    },
+    {
+      "batch_id": "batch-99",
+      "duration_minutes": 168.3,
+      "jobs_count": 2
+    },
+    {
+      "batch_id": "batch-100",
       "duration_minutes": 167.6,
       "jobs_count": 2
     },
     {
-      "batch_id": "batch-119",
-      "duration_minutes": 166.9,
-      "jobs_count": 2
+      "batch_id": "batch-101",
+      "duration_minutes": 239.6,
+      "jobs_count": 3
     },
     {
-      "batch_id": "batch-120",
-      "duration_minutes": 149.8,
-      "jobs_count": 2
+      "batch_id": "batch-102",
+      "duration_minutes": 239.1,
+      "jobs_count": 3
     },
     {
-      "batch_id": "batch-121",
-      "duration_minutes": 147.2,
-      "jobs_count": 2
+      "batch_id": "batch-103",
+      "duration_minutes": 239.1,
+      "jobs_count": 3
     },
     {
-      "batch_id": "batch-122",
-      "duration_minutes": 145.2,
-      "jobs_count": 2
+      "batch_id": "batch-104",
+      "duration_minutes": 239.3,
+      "jobs_count": 3
     }
   ]
 }

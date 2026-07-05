@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T11:03:53+00:00",
+  "generated_at": "2026-07-05T12:40:02+00:00",
   "source_sync_state": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/state/lecture_sync_state.json",
   "filters": {
     "source_id_contains": [],
@@ -8,32 +8,8 @@
     "note_path_contains": []
   },
   "batch_id": "quick-01",
-  "duration_minutes": 151.4,
+  "duration_minutes": 179.6,
   "jobs": [
-    {
-      "job_id": "1447954f9acd",
-      "route_id": "hse-corporate-leadership",
-      "sync_source_id": "hse-corporate-leadership",
-      "source_item_id": "hse-corporate-leadership-966fd480e9bf8d",
-      "provider": "lecture-sync",
-      "course_id": "hse-corporate-leadership",
-      "course_title": "hse-corporate-leadership",
-      "domain_name": "",
-      "domain_slug": "",
-      "platform": "kinescope",
-      "title": "Записи семинаров - Консультация",
-      "source": "https://kinescope.io/21GPeC1qSs4EQ5VexcxsBL",
-      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-16 - material raw - записи-семинаров-консультация.md",
-      "original_note_path": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-16 - material raw - записи-семинаров-консультация.md",
-      "lecture_date": "2026-05-16",
-      "current_transcript_status": "metadata_only",
-      "existing_artifact_path": "",
-      "duration_seconds": 2577.357,
-      "duration_minutes": 43.0,
-      "remote_title": "Лидерство в корпоративной среде. Консультация",
-      "warnings": [],
-      "priority_rank": 1
-    },
     {
       "job_id": "82e0f7994747",
       "route_id": "hse-technobroker",
@@ -56,7 +32,7 @@
       "duration_minutes": 44.1,
       "remote_title": "Запись_кастдев_эксперт_Корчинская",
       "warnings": [],
-      "priority_rank": 2
+      "priority_rank": 1
     },
     {
       "job_id": "75a9b2fbd174",
@@ -79,6 +55,30 @@
       "duration_seconds": 3859.749,
       "duration_minutes": 64.3,
       "remote_title": "Техноброкер. Семинар 2",
+      "warnings": [],
+      "priority_rank": 2
+    },
+    {
+      "job_id": "3e13af634544",
+      "route_id": "hse-corporate-leadership",
+      "sync_source_id": "hse-corporate-leadership",
+      "source_item_id": "hse-corporate-leadership-7b9ab947907540",
+      "provider": "lecture-sync",
+      "course_id": "hse-corporate-leadership",
+      "course_title": "hse-corporate-leadership",
+      "domain_name": "",
+      "domain_slug": "",
+      "platform": "kinescope",
+      "title": "Записи лекций - Лекция 5",
+      "source": "https://kinescope.io/qsyUffhjZxwe4AhjKvHC1q",
+      "note_path": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-28 - material raw - записи-лекций-лекция-5.md",
+      "original_note_path": "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts/2026/05/2026-05-28 - material raw - записи-лекций-лекция-5.md",
+      "lecture_date": "2026-05-28",
+      "current_transcript_status": "metadata_only",
+      "existing_artifact_path": "",
+      "duration_seconds": 4267.993,
+      "duration_minutes": 71.1,
+      "remote_title": "Лидерство в корпоративной среде. Лекция. 28.05.2026 2026-05-28 18:04:07",
       "warnings": [],
       "priority_rank": 3
     }

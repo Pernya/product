@@ -3,7 +3,7 @@ title: "23 HSE STT backlog - sync-state handoff"
 kind: "service"
 domain: "cross-domain"
 status: "active"
-generated_at: "2026-07-05T14:29:30+03:00"
+generated_at: "2026-07-05T15:40:30+03:00"
 tags:
   - technical-product-management
   - hse
@@ -24,25 +24,25 @@ related:
 ## Текущее состояние
 | Метрика | Значение |
 | --- | ---: |
-| Processed Kinescope jobs | `2` |
-| Remaining Kinescope jobs | `179` |
-| Balanced batches | `122` |
-| Quickstart batches | `146` |
+| Processed Kinescope jobs | `3` |
+| Remaining Kinescope jobs | `178` |
+| Balanced batches | `104` |
+| Quickstart batches | `118` |
 | Current quick batch | `quick-01` |
 | Current quick jobs | `3` |
-| Current quick duration | `151.4 min` |
-| Local smoke batches | `micro-01`, `micro-02` |
-| Local smoke jobs | `2` |
-| Local smoke duration | `40.6 min` |
-| Local active batch | `micro-03` (`processing`, 43.0 min) |
+| Current quick duration | `179.6 min` |
+| Local smoke batches | `micro-01`, `micro-02`, `micro-03` |
+| Local smoke jobs | `3` |
+| Local smoke duration | `83.6 min` |
+| Local active batch | none |
 
 ## Backlog по route
 | Route | Jobs | Minutes |
 | --- | ---: | ---: |
 | `hse-distributed-teams` | 26 | 3410.5 |
 | `hse-digital-product-management-models` | 23 | 1964.0 |
-| `hse-corporate-leadership` | 20 | 2271.9 |
 | `hse-data-science-for-business` | 20 | 1959.8 |
+| `hse-corporate-leadership` | 19 | 2228.9 |
 | `hse-software-engineering` | 16 | 1707.8 |
 | `hse-ux-ui-analytics` | 13 | 1285.6 |
 | `hse-project-portfolio-management` | 13 | 1838.7 |
@@ -57,15 +57,15 @@ related:
 - Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_quick_batch.json`
 - Upload copy: `~/Downloads/colab_next_quick_batch.json`
 - Upload bundle: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/upload_ready/colab_next_batch_upload_bundle.zip`
-- Jobs: `hse-corporate-leadership`, `hse-technobroker`, `hse-technobroker`
+- Jobs: `hse-technobroker`, `hse-technobroker`, `hse-corporate-leadership`
 
 ## Local smoke-test batch
 - Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_micro_batch.json`
-- Queue tasks: `local-stt-micro-01-35315bd25f28`, `local-stt-micro-02-e5cbb8e113d4`
+- Queue tasks: `local-stt-micro-01-35315bd25f28`, `local-stt-micro-02-e5cbb8e113d4`, `local-stt-micro-03-584584a330ab`
 - Result `micro-01`: `extracted`, `12084` chars, imported into UX/UI raw note.
 - Result `micro-02`: `extracted`, `13856` chars, imported into MУЦП raw note.
-- Active `micro-03`: `local-stt-micro-03-584584a330ab`, route `hse-corporate-leadership`, 43.0 min, currently `processing`.
-- Queue paths: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-01-35315bd25f28.json`, `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-02-e5cbb8e113d4.json`
+- Result `micro-03`: `extracted`, `32598` chars, imported into corporate leadership raw note.
+- Queue paths: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-01-35315bd25f28.json`, `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-02-e5cbb8e113d4.json`, `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-03-584584a330ab.json`
 - Runtime: `faster_whisper=true`, `yt_dlp=true`, `ffmpeg=true` через `Scripts/automation/.venv`
 
 ## Команды продолжения
@@ -89,7 +89,7 @@ python3 Scripts/study/lecture_colab_stt_sync.py import \
 ```
 
 ## Правило приоритизации
-- Для локального STT брать следующий короткий элемент из `next_quick_batch.json` как `micro-03+`, чтобы закрывать tail без длинной блокировки.
+- Для локального STT брать короткие элементы до 25-30 минут; 40+ минут отправлять в Colab/GPU или запускать только фоновым worker.
 - Для Colab брать `quick-01`, если нужен быстрый прогресс across routes.
 - Для глубокого закрытия дисциплины фильтровать export по `--source-id-contains hse-<route>`, но помнить, что текущая реализация фильтра — AND, не OR.
 - После каждого import запускать `lecture_material_normalizer.py --all`, чтобы новые transcripts сразу попадали в concept/practice/cards/kanban layer.

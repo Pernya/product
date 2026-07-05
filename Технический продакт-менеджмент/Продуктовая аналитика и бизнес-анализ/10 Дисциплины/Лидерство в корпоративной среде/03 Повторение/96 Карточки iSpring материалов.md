@@ -3,10 +3,10 @@ title: "Карточки iSpring материалов - Лидерство в к
 kind: "flashcards"
 status: "draft"
 generated_by: "lecture_material_normalizer.py"
-generated_at: "2026-07-04T17:49:14Z"
+generated_at: "2026-07-05T12:39:48Z"
 domain: "Продуктовая аналитика и бизнес-анализ"
 course: "Лидерство в корпоративной среде"
-source_count: 30
+source_count: 31
 tags:
   - "technical-product-management"
   - "lecture-capture"
