@@ -218,9 +218,9 @@ def discipline_for_card(path: Path) -> str | None:
         return "leadership"
     if "Low Code" in text or "low code" in stem or "low-code" in stem:
         return "lowcode"
-    if "Инженерная база и основы разработки ПО" in text:
+    if "Основы разработки ПО" in text:
         return "dev"
-    if "Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/Flashcards" in text:
+    if "Продуктовая аналитика/90 Сервисные материалы/Flashcards" in text:
         return "mucp"
     return None
 

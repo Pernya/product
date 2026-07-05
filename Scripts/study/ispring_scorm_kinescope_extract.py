@@ -472,7 +472,7 @@ def extract(args: argparse.Namespace) -> int:
     atomic_write_json(scorm_data_path, scorm_payload)
 
     course = args.course or note_scalar(note_text, "course") or "Продуктовая аналитика"
-    domain_candidate = args.domain_candidate or note_scalar(note_text, "domain_candidate") or "Продуктовая аналитика и бизнес-анализ"
+    domain_candidate = args.domain_candidate or note_scalar(note_text, "domain_candidate") or "Продуктовая аналитика"
     parent_source_item_id = args.parent_source_item_id or note_scalar(note_text, "source_item_id") or stable_id(str(parent_note))
     route_id = args.route_id
     lecture_date = args.lecture_date or note_scalar(note_text, "lecture_date")

@@ -92,8 +92,25 @@ OLD_PRODUCT_DISCIPLINES = (
 HSE_ROOT = "Технический продакт-менеджмент/ВШЭ"
 
 
-def rewrite_text(text: str) -> str:
+def detect_visible_domain(path: Path | None) -> str | None:
+    if path is None:
+        return None
+    absolute = path if path.is_absolute() else VAULT / path
+    try:
+        rel_parts = absolute.relative_to(VAULT).parts
+    except ValueError:
+        return None
+    for root in ("ВШЭ", "Бауманка"):
+        if root in rel_parts:
+            index = rel_parts.index(root)
+            if len(rel_parts) > index + 1:
+                return rel_parts[index + 1]
+    return None
+
+
+def rewrite_text(text: str, path: Path | None = None) -> str:
     updated = text
+    visible_domain = detect_visible_domain(path)
 
     ucp_root = "Технический продакт-менеджмент/10 Учебные дисциплины UCP"
     ucp_course_roots = {
@@ -196,10 +213,11 @@ def rewrite_text(text: str) -> str:
     updated = updated.replace("/97 Банк кейсов и каверзных вопросов", "/Банк кейсов и каверзных вопросов")
     updated = updated.replace("/98 Формат экзамена и исследовательской работы", "/Формат экзамена и исследовательской работы")
 
-    updated = re.sub(r"/\d{2}\.P\d*\s+", "/", updated)
-    updated = re.sub(r"/\d{2}\.A\s+", "/", updated)
-    updated = re.sub(r"/\d{1,2}(?:\.\d+)+(?:\.[A-Z]\d*)?\s+", "/", updated)
-    updated = re.sub(r"/\d{1,2}\s+", "/", updated)
+    visible_numbered_path = r"/(?!90 Сервисные материалы|06 Capture Drafts|07 Capture Drafts|09 Capture Drafts|Capture Drafts)"
+    updated = re.sub(visible_numbered_path + r"\d{2}\.P\d*\s+", "/", updated)
+    updated = re.sub(visible_numbered_path + r"\d{2}\.A\s+", "/", updated)
+    updated = re.sub(visible_numbered_path + r"\d{1,2}(?:\.\d+)+(?:\.[A-Z]\d*)?\s+", "/", updated)
+    updated = re.sub(visible_numbered_path + r"\d{1,2}\s+", "/", updated)
 
     updated = re.sub(
         r"(?m)^(title:\s*[\"']?)(\d{1,2}(?:\.\d+)*(?:\.[A-Z]\d*)?\s+)",
@@ -237,6 +255,32 @@ def rewrite_text(text: str) -> str:
     }
     for old, new in display_replacements.items():
         updated = updated.replace(old, new)
+
+    short_wikilinks = {
+        "[[00 Карта темы": "[[Карта курса",
+        "[[01 Источники и контекст": "[[Источники и контекст",
+        "[[02 Канонический маршрут - продуктовая аналитика, бизнес-анализ и МУЦП": "[[Канонический маршрут",
+        "[[03 Router - слои, дубли и правила пересборки": "[[Правила структуры - слои, дубли и правила пересборки",
+        "[[00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP": "[[Обзор - решения, метрики, эксперименты",
+        "00 Карта темы": "Карта курса",
+        "01 Источники и контекст": "Источники и контекст",
+        "00 Карта темы (Auto-MOC)": "Карта курса",
+        "00 Product analytics cockpit": "Обзор продуктовой аналитики",
+        "Low Code cockpit": "Low Code - обзор",
+        "UCP leadership cockpit": "обзор лидерства из UCP",
+        "Продуктовая аналитика и бизнес-анализ": "Продуктовая аналитика",
+        "Инженерная база и основы разработки ПО": "Основы разработки ПО",
+        "Машинное обучение и Data Science": "Архитектор данных",
+    }
+    for old, new in short_wikilinks.items():
+        updated = updated.replace(old, new)
+
+    if visible_domain:
+        updated = re.sub(
+            r"(?m)^(domain(?:_candidate)?:\s*)[\"']?Продуктовая аналитика[\"']?",
+            lambda match: f'{match.group(1)}"{visible_domain}"',
+            updated,
+        )
 
     return updated
 
@@ -277,7 +321,7 @@ def main() -> None:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
-        updated = rewrite_text(text)
+        updated = rewrite_text(text, path)
         if updated != text:
             changed.append(path.relative_to(VAULT).as_posix())
             if args.apply:

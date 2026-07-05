@@ -5,6 +5,7 @@
 .nav-folder:has(> .nav-folder-title[data-path="daily"]),
 .nav-folder:has(> .nav-folder-title[data-path="weekly"]),
 .nav-folder:has(> .nav-folder-title[data-path$="/90 Сервисные материалы"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/Output Workbench"]),
 .nav-folder:has(> .nav-folder-title[data-path$="/Capture Drafts"]),
 .nav-folder:has(> .nav-folder-title[data-path$="/06 Capture Drafts"]),
 .nav-folder:has(> .nav-folder-title[data-path$="/07 Capture Drafts"]),
