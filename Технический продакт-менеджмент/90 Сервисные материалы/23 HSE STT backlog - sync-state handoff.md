@@ -65,6 +65,7 @@ related:
 - Micro alias: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_micro_batch.json`
 - Selector status: `no_eligible_jobs` for `<=30 min`; next available quick jobs are `44.1`, `64.3`, `71.1 min`.
 - Safe `cycle` behavior: без explicit `--batch-manifest` команда сначала строит `next_local_batch.json`; если он пустой, queue не пополняется.
+- Docker/n8n request path smoke-test: `codex-safe-selector-test` processed into `automation/local_stt_requests/done` without starting STT, because no eligible local jobs exist.
 - Queue tasks: `local-stt-micro-01-35315bd25f28`, `local-stt-micro-02-e5cbb8e113d4`, `local-stt-micro-03-584584a330ab`
 - Result `micro-01`: `extracted`, `12084` chars, imported into UX/UI raw note.
 - Result `micro-02`: `extracted`, `13856` chars, imported into MУЦП raw note.

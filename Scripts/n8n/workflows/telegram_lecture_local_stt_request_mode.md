@@ -42,11 +42,13 @@ Payload:
   "language": "ru",
   "device": "cpu",
   "compute_type": "int8",
-  "max_tasks": 1
+  "max_tasks": 1,
+  "local_max_duration_minutes": 30,
+  "local_max_jobs": 1
 }
 ```
 
-If `batch_manifest` is empty, the host consumer uses the current `colab_stt/next_quick_batch.json` or `next_balanced_batch.json`.
+If `batch_manifest` is empty and `batch_type=quick`, the host consumer first builds `colab_stt/next_local_batch.json` with `local_max_duration_minutes`. If no eligible short jobs exist, no local STT task is queued. Use `balanced` only when you explicitly want the balanced Colab-style batch on the local worker.
 
 ## Trigger phrase
 
@@ -61,11 +63,13 @@ Optional flags in the same message:
 - `model=small`
 - `lang=ru`
 - `max=1`
+- `local_max=30`
+- `local_jobs=1`
 
 Example:
 
 ```text
-/lecture-stt balanced model=small lang=ru max=1
+/lecture-stt quick model=small lang=ru max=1 local_max=30
 ```
 
 ## Nodes in order
@@ -141,6 +145,8 @@ let batchType = 'quick';
 let model = 'small';
 let language = 'ru';
 let maxTasks = 1;
+let localMaxDurationMinutes = 30;
+let localMaxJobs = 1;
 
 for (const token of args) {
   const low = token.toLowerCase();
@@ -160,6 +166,20 @@ for (const token of args) {
     const parsed = Number(token.split('=', 2)[1]);
     if (Number.isFinite(parsed) && parsed > 0) {
       maxTasks = Math.min(5, Math.floor(parsed));
+    }
+    continue;
+  }
+  if (low.startsWith('local_max=') || low.startsWith('max_duration=')) {
+    const parsed = Number(token.split('=', 2)[1]);
+    if (Number.isFinite(parsed) && parsed > 0) {
+      localMaxDurationMinutes = Math.min(240, Math.floor(parsed));
+    }
+    continue;
+  }
+  if (low.startsWith('local_jobs=')) {
+    const parsed = Number(token.split('=', 2)[1]);
+    if (Number.isFinite(parsed) && parsed > 0) {
+      localMaxJobs = Math.min(5, Math.floor(parsed));
     }
   }
 }
@@ -182,6 +202,8 @@ const request = {
   device: 'cpu',
   compute_type: 'int8',
   max_tasks: maxTasks,
+  local_max_duration_minutes: localMaxDurationMinutes,
+  local_max_jobs: localMaxJobs,
 };
 
 return {
@@ -192,6 +214,8 @@ return {
     model,
     language,
     max_tasks: maxTasks,
+    local_max_duration_minutes: localMaxDurationMinutes,
+    local_max_jobs: localMaxJobs,
     request_path_tmp: `${queueRoot}/inbox/request-${requestId}.tmp`,
     request_path_json: `${queueRoot}/inbox/request-${requestId}.json`,
     request_json: JSON.stringify(request, null, 2) + '\\n',
@@ -253,7 +277,7 @@ return {
 ```text
 Lecture STT request queued:
 {{$json.request_id}}
-batch={{$json.batch_type}} model={{$json.model}} lang={{$json.language}} max={{$json.max_tasks}}
+batch={{$json.batch_type}} model={{$json.model}} lang={{$json.language}} max={{$json.max_tasks}} local_max={{$json.local_max_duration_minutes}}
 ```
 
 ## What happens next
@@ -262,7 +286,8 @@ The macOS host consumer:
 
 - watches `automation/local_stt_requests/inbox`
 - converts the request into a local STT cycle
-- reads the current `next_quick_batch.json` or `next_balanced_batch.json`
+- for `quick`, builds `next_local_batch.json` with duration guard before queueing
+- for `balanced`, reads the current `next_balanced_batch.json`
 - runs local transcription on the host
 - imports results back into raw lecture notes
 - refreshes `colab_stt/upload_ready` and the next recommended batch
