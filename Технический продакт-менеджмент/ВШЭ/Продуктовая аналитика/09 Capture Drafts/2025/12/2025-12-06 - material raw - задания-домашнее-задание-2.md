@@ -13,10 +13,10 @@ lecture_date: "2025-12-06"
 domain_candidate: "Продуктовая аналитика и бизнес-анализ"
 source_item_id: "hse-ux-ui-analytics-8c2869cdb6125d"
 source_url: "https://hse.ispringlearn.ru/content/info/411444/from/358126"
-artifact_path: "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics/2025/12/задания-домашнее-задание-2/домашнеезадание2.docx"
+artifact_path: "Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/_source/lectures/hse-ux-ui-analytics/2025/12/задания-домашнее-задание-2/домашнеезадание2.docx"
 transcript_status: "docx_text_extracted"
 integration_targets:
-  - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/UX-UI аналитика цифровых продуктов/00 Навигация/78 ВШЭ - UX-UI аналитика цифровых продуктов|78 ВШЭ - UX/UI аналитика]]"
+  - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/UX-UI аналитика цифровых продуктов/00 Навигация/78 ВШЭ - UX-UI аналитика цифровых продуктов|78 ВШЭ - UX/UI аналитика]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]"
 tags:
   - "technical-product-management"
@@ -37,10 +37,10 @@ tags:
 - source ref: https://hse.ispringlearn.ru/proxy/learn-cnode-0/content/10123069-GoZib-vk4WG-4kGcs/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6ImtpZDEifQ.eyJhdSI6ImlzbHJ1LTEwMTIzMDY5IiwidXUiOiI2ZDY0YmExMS1hNWM0LTExZjAtODFlZS03YWY4NzZjMDU2MTYiLCJjayI6IjEwMTIzMDY5LUdvWmliLXZrNFdHLTRrR2NzIiwiY2kiOiI4MWIzNzVjMi0wMWM2LTExZjEtODM4MS1lNmVjZGYwN2M2NGEiLCJhbSI6MSwiZXQiOjE3ODM3OTE3MDh9.BK_qDYHjEnUbb8z9WLDrncRectlsj7veOTypbdfd0NE/support/%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5+%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%E2%84%962.docx
 - content type: doc
 - lecture date: 2025-12-06
-- artifact path: Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/_source/lectures/hse-ux-ui-analytics/2025/12/задания-домашнее-задание-2/домашнеезадание2.docx
+- artifact path: Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/_source/lectures/hse-ux-ui-analytics/2025/12/задания-домашнее-задание-2/домашнеезадание2.docx
 
 # Интеграция в vault
-- [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/UX-UI аналитика цифровых продуктов/00 Навигация/78 ВШЭ - UX-UI аналитика цифровых продуктов|78 ВШЭ - UX/UI аналитика]]
+- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/UX-UI аналитика цифровых продуктов/00 Навигация/78 ВШЭ - UX-UI аналитика цифровых продуктов|78 ВШЭ - UX/UI аналитика]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]
 
 # Raw Text

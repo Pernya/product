@@ -58,6 +58,9 @@ related:
 - Batch file: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/next_quick_batch.json`
 - Upload copy: `~/Downloads/colab_next_quick_batch.json`
 - Upload bundle: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt/upload_ready/colab_next_batch_upload_bundle.zip`
+- Drive queue seed: `~/Downloads/colab_drive_queue_seed.zip`
+- Notebook: `Scripts/study/lecture_kinescope_retry_colab.ipynb`
+- Drive outbox target: `MyDrive/lecture_stt_queue/outbox/colab_stt_results.json`
 - Jobs: `hse-technobroker`, `hse-technobroker`, `hse-corporate-leadership`
 
 ## Local smoke-test batch
@@ -96,7 +99,7 @@ Scripts/automation/.venv/bin/python Scripts/study/lecture_local_stt_queue.py imp
 
 ```bash
 python3 Scripts/study/lecture_colab_stt_sync.py import \
-  --results-manifest "$HOME/Downloads/colab_stt_results.zip" \
+  --results-manifest "$HOME/Downloads/colab_stt_results.json" \
   --source-id-contains hse
 ```
 

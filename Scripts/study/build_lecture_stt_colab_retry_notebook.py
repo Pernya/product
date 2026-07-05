@@ -3,27 +3,40 @@
 from __future__ import annotations
 
 import json
+import textwrap
 from pathlib import Path
 
 
 NOTEBOOK_PATH = Path(__file__).with_name("lecture_kinescope_retry_colab.ipynb")
 
 
+def normalize_cell_text(text: str) -> str:
+    text = textwrap.dedent(text).strip("\n")
+    lines = text.splitlines()
+    first = next((line for line in lines if line.strip()), "")
+    indent = len(first) - len(first.lstrip())
+    if indent:
+        lines = [line[indent:] if line.startswith(" " * indent) else line for line in lines]
+    return "\n".join(lines)
+
+
 def markdown_cell(text: str) -> dict:
+    text = normalize_cell_text(text).strip()
     return {
         "cell_type": "markdown",
         "metadata": {},
-        "source": [line + "\n" for line in text.strip().splitlines()],
+        "source": [line + "\n" for line in text.splitlines()],
     }
 
 
 def code_cell(text: str) -> dict:
+    text = normalize_cell_text(text)
     return {
         "cell_type": "code",
         "execution_count": None,
         "metadata": {},
         "outputs": [],
-        "source": [line + "\n" for line in text.strip("\n").splitlines()],
+        "source": [line + "\n" for line in text.splitlines()],
     }
 
 
@@ -37,10 +50,15 @@ def build_notebook() -> dict:
 
             Workflow:
             1. Локально запустите `lecture_colab_stt_sync.py export`.
-            2. Загрузите в этот notebook `colab_stt_jobs_remaining.json` или любой `batch-XX.json`.
-            3. Прогоните transcription на GPU.
-            4. Скачайте `colab_stt_results.zip`.
+            2. Загрузите в этот notebook `colab_stt_jobs_remaining.json` или любой `batch-XX.json`, либо положите manifest в Google Drive queue.
+            3. Прогоните transcription на GPU. Notebook сохраняет результат после каждого video job в Google Drive.
+            4. Заберите `colab_stt_results.json` или `colab_stt_results.zip` из `MyDrive/lecture_stt_queue/outbox`.
             5. Локально выполните `lecture_colab_stt_sync.py import --results-manifest ...`.
+
+            Crash-resumable mode:
+            - `queue.json` хранит `pending/processing/done/failed`.
+            - `outbox/<job_id>.result.json` пишется сразу после каждого видео.
+            - При повторном запуске уже готовые `outbox/*.result.json` пропускаются.
             """
         ),
         code_cell(
@@ -60,20 +78,30 @@ def build_notebook() -> dict:
             import subprocess
             import time
             import zipfile
+            import contextlib
+            from datetime import datetime, timezone
 
             import requests
             from tqdm.auto import tqdm
 
             try:
                 from google.colab import files
+                from google.colab import drive
             except Exception:
                 files = None
+                drive = None
 
             USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/136 Safari/537.36"
             OUTPUT_ROOT = Path("/content/lecture_colab_stt")
             DOWNLOADS_DIR = OUTPUT_ROOT / "downloads"
             RESULTS_DIR = OUTPUT_ROOT / "results"
             MANIFESTS_DIR = OUTPUT_ROOT / "manifests"
+            DRIVE_QUEUE_ROOT = Path("/content/drive/MyDrive/lecture_stt_queue")
+            DRIVE_INBOX_DIR = DRIVE_QUEUE_ROOT / "inbox"
+            DRIVE_PROCESSING_DIR = DRIVE_QUEUE_ROOT / "processing"
+            DRIVE_OUTBOX_DIR = DRIVE_QUEUE_ROOT / "outbox"
+            DRIVE_FAILED_DIR = DRIVE_QUEUE_ROOT / "failed"
+            DRIVE_LOGS_DIR = DRIVE_QUEUE_ROOT / "logs"
 
             WHISPER_MODEL = "large-v3"
             LANGUAGE = "ru"
@@ -83,6 +111,8 @@ def build_notebook() -> dict:
             VAD_FILTER = True
             MAX_JOBS = 0
             KEEP_AUDIO = False
+            USE_GOOGLE_DRIVE_QUEUE = True
+            STALE_PROCESSING_MINUTES = 90
 
             OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
             DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
@@ -147,9 +177,36 @@ def build_notebook() -> dict:
                 m, s = divmod(rem, 60)
                 return f"{h:02d}:{m:02d}:{s:02d}" if h else f"{m:02d}:{s:02d}"
 
-            def load_manifest():
+            def utc_now_iso():
+                return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+            def read_json(path, default=None):
+                path = Path(path)
+                if not path.exists():
+                    return default
+                return json.loads(path.read_text(encoding="utf-8"))
+
+            def atomic_write_json(path, payload):
+                path = Path(path)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = path.with_suffix(path.suffix + ".tmp")
+                tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+                tmp.replace(path)
+
+            def mount_drive_if_needed():
+                if not USE_GOOGLE_DRIVE_QUEUE:
+                    return False
+                if drive is None:
+                    print("Google Drive module is unavailable; falling back to upload-only mode.")
+                    return False
+                drive.mount("/content/drive", force_remount=False)
+                for path in [DRIVE_QUEUE_ROOT, DRIVE_INBOX_DIR, DRIVE_PROCESSING_DIR, DRIVE_OUTBOX_DIR, DRIVE_FAILED_DIR, DRIVE_LOGS_DIR]:
+                    path.mkdir(parents=True, exist_ok=True)
+                return True
+
+            def load_manifest_from_upload():
                 if files is None:
-                    raise RuntimeError("This notebook expects Google Colab files.upload() support.")
+                    raise RuntimeError("This notebook expects Google Colab files.upload() support when Drive queue is empty.")
                 uploaded = files.upload()
                 if not uploaded:
                     raise RuntimeError("No manifest uploaded.")
@@ -160,6 +217,124 @@ def build_notebook() -> dict:
                     jobs = jobs[:MAX_JOBS]
                 print(f"Loaded jobs: {len(jobs)}")
                 return Path(manifest_path), jobs
+
+            def job_id(job):
+                return clean_whitespace(job.get("job_id")) or slugify(f"{job.get('route_id')}-{job.get('title')}-{job.get('source')}", 64)
+
+            def initialize_or_load_queue():
+                drive_ready = mount_drive_if_needed()
+                queue_path = DRIVE_QUEUE_ROOT / "queue.json" if drive_ready else MANIFESTS_DIR / "queue.json"
+                existing = read_json(queue_path)
+                if existing and isinstance(existing, dict) and existing.get("jobs"):
+                    print("Loaded existing queue:", queue_path)
+                    return queue_path, existing
+
+                if drive_ready:
+                    manifests = sorted(DRIVE_INBOX_DIR.glob("*.json"))
+                    if manifests:
+                        manifest_path = manifests[0]
+                        payload = read_json(manifest_path, {})
+                        jobs = payload.get("jobs", []) if isinstance(payload, dict) else payload
+                    else:
+                        manifest_path, jobs = load_manifest_from_upload()
+                        shutil.copy2(manifest_path, DRIVE_INBOX_DIR / manifest_path.name)
+                else:
+                    manifest_path, jobs = load_manifest_from_upload()
+
+                if MAX_JOBS and MAX_JOBS > 0:
+                    jobs = jobs[:MAX_JOBS]
+                now = utc_now_iso()
+                queue = {
+                    "created_at": now,
+                    "updated_at": now,
+                    "source_manifest": str(manifest_path),
+                    "jobs_total": len(jobs),
+                    "pending": [job_id(job) for job in jobs],
+                    "processing": [],
+                    "done": [],
+                    "failed": [],
+                    "jobs": {
+                        job_id(job): {
+                            **job,
+                            "job_id": job_id(job),
+                            "queue_status": "pending",
+                            "queue_updated_at": now,
+                        }
+                        for job in jobs
+                    },
+                }
+                atomic_write_json(queue_path, queue)
+                print("Initialized queue:", queue_path, "jobs:", len(jobs))
+                return queue_path, queue
+
+            def save_queue(queue_path, queue):
+                queue["updated_at"] = utc_now_iso()
+                atomic_write_json(queue_path, queue)
+
+            def result_paths(job_id_value):
+                if USE_GOOGLE_DRIVE_QUEUE and DRIVE_OUTBOX_DIR.exists():
+                    return DRIVE_OUTBOX_DIR / f"{job_id_value}.result.json"
+                return RESULTS_DIR / f"{job_id_value}.result.json"
+
+            def failed_path(job_id_value):
+                if USE_GOOGLE_DRIVE_QUEUE and DRIVE_FAILED_DIR.exists():
+                    return DRIVE_FAILED_DIR / f"{job_id_value}.failed.json"
+                return RESULTS_DIR / f"{job_id_value}.failed.json"
+
+            def reconcile_queue(queue_path, queue):
+                now_ts = time.time()
+                for jid in list(queue.get("pending", [])):
+                    if result_paths(jid).exists():
+                        queue["pending"].remove(jid)
+                        if jid not in queue["done"]:
+                            queue["done"].append(jid)
+                        queue["jobs"][jid]["queue_status"] = "done"
+                for jid in list(queue.get("processing", [])):
+                    result_path = result_paths(jid)
+                    if result_path.exists():
+                        queue["processing"].remove(jid)
+                        if jid not in queue["done"]:
+                            queue["done"].append(jid)
+                        queue["jobs"][jid]["queue_status"] = "done"
+                        continue
+                    started = queue["jobs"].get(jid, {}).get("started_at")
+                    try:
+                        started_ts = datetime.fromisoformat(started.replace("Z", "+00:00")).timestamp() if started else now_ts
+                    except Exception:
+                        started_ts = now_ts
+                    if now_ts - started_ts > STALE_PROCESSING_MINUTES * 60:
+                        queue["processing"].remove(jid)
+                        if jid not in queue["pending"]:
+                            queue["pending"].insert(0, jid)
+                        queue["jobs"][jid]["queue_status"] = "pending"
+                        queue["jobs"][jid]["recovered_at"] = utc_now_iso()
+                save_queue(queue_path, queue)
+                return queue
+
+            def write_aggregate_results(queue_path, queue):
+                result_files = sorted((DRIVE_OUTBOX_DIR if DRIVE_OUTBOX_DIR.exists() else RESULTS_DIR).glob("*.result.json"))
+                results = [read_json(path) for path in result_files]
+                results = [item for item in results if isinstance(item, dict)]
+                manifest = {
+                    "generated_at": utc_now_iso(),
+                    "source_manifest": queue.get("source_manifest", ""),
+                    "queue_path": str(queue_path),
+                    "jobs_total": len(results),
+                    "jobs": results,
+                }
+                local_path = MANIFESTS_DIR / "colab_stt_results.json"
+                atomic_write_json(local_path, manifest)
+                target_dir = DRIVE_OUTBOX_DIR if DRIVE_OUTBOX_DIR.exists() else MANIFESTS_DIR
+                drive_path = target_dir / "colab_stt_results.json"
+                atomic_write_json(drive_path, manifest)
+                zip_path = target_dir / "colab_stt_results.zip"
+                with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                    zf.write(drive_path, arcname="colab_stt_results.json")
+                    for result_file in result_files:
+                        zf.write(result_file, arcname=f"jobs/{result_file.name}")
+                    for transcript in sorted(RESULTS_DIR.glob("*.md")):
+                        zf.write(transcript, arcname=f"transcripts/{transcript.name}")
+                return drive_path, zip_path
             """
         ),
         code_cell(
@@ -266,36 +441,64 @@ def build_notebook() -> dict:
         ),
         code_cell(
             """
-            import contextlib
+            queue_path, queue = initialize_or_load_queue()
+            queue = reconcile_queue(queue_path, queue)
 
-            manifest_path, jobs = load_manifest()
-            results = []
-            for job in tqdm(jobs, desc="Transcribing jobs"):
-                results.append(process_job(job))
+            processed_this_run = 0
+            pending = list(queue.get("pending", []))
+            if MAX_JOBS and MAX_JOBS > 0:
+                pending = pending[:MAX_JOBS]
 
-            result_manifest = {
-                "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "source_manifest": str(manifest_path),
-                "jobs_total": len(results),
-                "jobs": results,
-            }
-            result_manifest_path = MANIFESTS_DIR / "colab_stt_results.json"
-            result_manifest_path.write_text(json.dumps(result_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+            for jid in tqdm(pending, desc="Transcribing queue"):
+                if result_paths(jid).exists():
+                    continue
+                job = queue["jobs"][jid]
+                now = utc_now_iso()
+                if jid in queue["pending"]:
+                    queue["pending"].remove(jid)
+                if jid not in queue["processing"]:
+                    queue["processing"].append(jid)
+                job["queue_status"] = "processing"
+                job["started_at"] = now
+                job["queue_updated_at"] = now
+                save_queue(queue_path, queue)
 
-            zip_path = OUTPUT_ROOT / "colab_stt_results.zip"
-            with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-                zf.write(result_manifest_path, arcname="colab_stt_results.json")
-                for transcript in sorted(RESULTS_DIR.glob("*.md")):
-                    zf.write(transcript, arcname=f"transcripts/{transcript.name}")
+                result = process_job(job)
+                result["job_id"] = jid
+                result["queue_completed_at"] = utc_now_iso()
+                if result.get("status") == "extracted":
+                    atomic_write_json(result_paths(jid), result)
+                    if jid in queue["processing"]:
+                        queue["processing"].remove(jid)
+                    if jid not in queue["done"]:
+                        queue["done"].append(jid)
+                    job["queue_status"] = "done"
+                else:
+                    atomic_write_json(failed_path(jid), result)
+                    if jid in queue["processing"]:
+                        queue["processing"].remove(jid)
+                    if jid not in queue["failed"]:
+                        queue["failed"].append(jid)
+                    job["queue_status"] = "failed"
+                job["queue_updated_at"] = utc_now_iso()
+                save_queue(queue_path, queue)
+                result_manifest_path, zip_path = write_aggregate_results(queue_path, queue)
+                processed_this_run += 1
+                print("saved:", jid, "status:", result.get("status"), "aggregate:", result_manifest_path)
 
+            result_manifest_path, zip_path = write_aggregate_results(queue_path, queue)
+            print("processed_this_run:", processed_this_run)
+            print("queue:", queue_path)
             print("result manifest:", result_manifest_path)
             print("zip:", zip_path)
             """
         ),
         code_cell(
             """
-            if files is not None:
-                files.download(str(OUTPUT_ROOT / "colab_stt_results.zip"))
+            if files is not None and not USE_GOOGLE_DRIVE_QUEUE:
+                files.download(str(MANIFESTS_DIR / "colab_stt_results.zip"))
+            else:
+                print("Drive mode: download or sync results from", DRIVE_OUTBOX_DIR)
             """
         ),
     ]

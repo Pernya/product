@@ -16,7 +16,7 @@ source_url: "https://hse.ispringlearn.ru/content/info/413904"
 artifact_path: ""
 transcript_status: "metadata_only"
 integration_targets:
-  - "[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00 Навигация/Product Analytics Overview|Product Analytics Overview]]"
+  - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/Product Analytics Overview|Product Analytics Overview]]"
   - "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]"
 tags:
   - "technical-product-management"
@@ -40,7 +40,7 @@ tags:
 - artifact path: -
 
 # Интеграция в vault
-- [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/00 Навигация/Product Analytics Overview|Product Analytics Overview]]
+- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/Product Analytics Overview|Product Analytics Overview]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]
 
 # Raw Text

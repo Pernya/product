@@ -8,7 +8,7 @@ deadline_at: ''
 hard_deadline: false
 energy_mode: sprint
 stall_profile: perfection80
-next_action: Открыть [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/03 Данные и хранилища/25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы|25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы]] и дописать один конкретный блок вместо расширения scope.
+next_action: Открыть [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Данные и хранилища/25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы|25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы]] и дописать один конкретный блок вместо расширения scope.
 finish_checklist:
 - Открыть note и снять, какой именно кусок остаётся незакрытым.
 - Дописать один законченный смысловой блок, а не «почти всё».
@@ -17,7 +17,7 @@ finish_checklist:
 last_progress_at: ''
 calendar_event_id: ''
 telegram_message_key: ''
-source_ref: '[[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/03 Данные и хранилища/25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы|25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы]]'
+source_ref: '[[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Данные и хранилища/25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы|25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы]]'
 source_url: ''
 route_id: ''
 task_type: roadmap
@@ -41,12 +41,12 @@ tags:
 - domain: cross-domain
 - deadline_at: -
 - hard_deadline: false
-- source_ref: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/03 Данные и хранилища/25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы|25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы]]
+- source_ref: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Данные и хранилища/25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы|25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы]]
 - source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - roadmap-25-postgresql---psql-транзакции-индексы-explain- - ap-7ff848941a8e|capture note]]
 - existing_status: backlog
 
 ## 2-minute start
-- Открыть [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/03 Данные и хранилища/25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы|25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы]] и дописать один конкретный блок вместо расширения scope.
+- Открыть [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Данные и хранилища/25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы|25 PostgreSQL - psql, транзакции, индексы, EXPLAIN и кейсы]] и дописать один конкретный блок вместо расширения scope.
 
 ## Ugly finish mode
 - Не улучшать задачу и не расширять scope.

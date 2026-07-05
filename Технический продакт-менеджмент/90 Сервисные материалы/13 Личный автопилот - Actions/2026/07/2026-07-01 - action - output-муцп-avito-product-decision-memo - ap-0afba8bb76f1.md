@@ -21,7 +21,7 @@ source_ref: '[[Технический продакт-менеджмент/ВШЭ
 source_url: ''
 route_id: product-analytics-output-factory
 task_type: product decision memo
-workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md
+workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md
 task_id: ap-0afba8bb76f1
 updated_at: '2026-07-05T19:30:51+03:00'
 date_created: '2026-07-01'
@@ -43,11 +43,11 @@ tags:
 - hard_deadline: false
 - source_ref: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
 - source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-муцп-avito-product-decision-memo - ap-0afba8bb76f1|capture note]]
-- output_note: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1|output draft]]
+- output_note: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1|output draft]]
 - existing_status: committed
 
 ## 2-minute start
-- Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1|output draft]] и заполнить первый пустой блок; затем: Открыть 81.P3 и сформулировать Avito problem statement без готового решения внутри формулировки.
+- Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1|output draft]] и заполнить первый пустой блок; затем: Открыть 81.P3 и сформулировать Avito problem statement без готового решения внутри формулировки.
 
 ## Ugly finish mode
 - Не улучшать задачу и не расширять scope.

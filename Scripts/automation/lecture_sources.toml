@@ -30,8 +30,8 @@ include_text_patterns = ["Вебинар", "Лекция", "Lecture", "Webinar",
 include_url_patterns = ["webinar", "lecture", "record", "view", "mod/", "resource", "page", "folder", "url", "assign", "course/view.php"]
 exclude_url_patterns = ["logout", "profile", "grade", "forum", "calendar"]
 integration_targets = [
-  "[[Технический продакт-менеджмент/Бауманка/Архитектор данных/00 Навигация/00 Карта темы|домен ML]]",
-  "[[Технический продакт-менеджмент/Бауманка/Архитектор данных/00 Навигация/02 Бауманка - Архитектор данных (Data Architect Pro): карта курса|карта курса]]",
+  "[[Технический продакт-менеджмент/Бауманка/Архитектор данных/Навигация/00 Карта темы|домен ML]]",
+  "[[Технический продакт-менеджмент/Бауманка/Архитектор данных/Навигация/02 Бауманка - Архитектор данных (Data Architect Pro): карта курса|карта курса]]",
 ]
 tags = ["bmstu", "ml", "data-architecture"]
 cookie_env = "BMSTU_LMS_COOKIE"
@@ -56,7 +56,7 @@ include_url_patterns = ["lecture", "record", "seminar", "module", "content", "vi
 exclude_text_patterns = ["ведомост", "заполняет преподаватель", "здесь будет отображаться"]
 exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
 integration_targets = [
-  "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/00 Карта темы|домен product analytics]]",
+  "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/00 Карта темы|домен product analytics]]",
   "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
 ]
 tags = ["hse", "product-analytics", "moodle"]
@@ -82,8 +82,8 @@ include_url_patterns = ["lecture", "record", "seminar", "practice", "module", "c
 exclude_text_patterns = ["ведомост", "заполняет преподаватель", "пуд"]
 exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
 integration_targets = [
-  "[[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/00 Навигация/00 Карта темы|домен engineering]]",
-  "[[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/00 Навигация/03 ВШЭ - Основы разработки ПО: карта курса и связи|карта курса]]",
+  "[[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Навигация/00 Карта темы|домен engineering]]",
+  "[[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Навигация/03 ВШЭ - Основы разработки ПО: карта курса и связи|карта курса]]",
 ]
 tags = ["hse", "software-engineering", "moodle"]
 cookie_env = "HSE_MOODLE_COOKIE"
@@ -155,7 +155,7 @@ include_url_patterns = ["lecture", "record", "seminar", "module", "content", "vi
 exclude_text_patterns = ["ведомост", "заполняет преподаватель", "пуд"]
 exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
 integration_targets = [
-  "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/Product Analytics Overview|Product Analytics Overview]]",
+  "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/Product Analytics Overview|Product Analytics Overview]]",
   "[[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ|карта покрытия]]",
 ]
 tags = ["hse", "product-analytics", "moodle", "marketing-launch"]
@@ -284,7 +284,7 @@ exclude_text_patterns = ["ведомост", "заполняет препода�
 exclude_url_patterns = ["logout", "profile", "forum", "grade", "submission"]
 integration_targets = [
   "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Наука о данных для бизнеса/00 Навигация/79 ВШЭ - Наука о данных для бизнеса|79 ВШЭ - DS для бизнеса]]",
-  "[[Технический продакт-менеджмент/Бауманка/Архитектор данных/00 Навигация/00 Карта темы|ML/DS карта темы]]",
+  "[[Технический продакт-менеджмент/Бауманка/Архитектор данных/Навигация/00 Карта темы|ML/DS карта темы]]",
 ]
 tags = ["hse", "product-analytics", "moodle", "data-science-for-business"]
 download_remote = true
@@ -379,7 +379,7 @@ source_folder = "Технический продакт-менеджмент/Ба
 inventory_mode = "directory_scan"
 watch_folders = ["/Users/sanalpernyaev/Downloads/MTS-Link"]
 integration_targets = [
-  "[[Технический продакт-менеджмент/Бауманка/Архитектор данных/00 Навигация/00 Карта темы|домен ML]]",
+  "[[Технический продакт-менеджмент/Бауманка/Архитектор данных/Навигация/00 Карта темы|домен ML]]",
 ]
 tags = ["mts-link", "manual-drop", "ml"]
 download_remote = false

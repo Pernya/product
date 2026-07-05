@@ -52,7 +52,8 @@ related:
 - Локальный bridge теперь такой:
   - `Scripts/study/lecture_colab_stt_sync.py export` собирает оставшиеся `needs-stt-runtime` notes, сортирует их по длительности и пишет handoff-manifest в `Scripts/study/output/lecture_pipeline_pro_vault/manifests/colab_stt`.
   - `Scripts/study/build_lecture_stt_colab_retry_notebook.py` генерирует notebook `Scripts/study/lecture_kinescope_retry_colab.ipynb`.
-  - В Colab загружается `colab_stt_jobs_remaining.json` или один из `quickstart/quick-XX.json` / `batches/batch-XX.json`, после чего notebook сам скачивает `audio_only` поток из `Kinescope` и возвращает `colab_stt_results.zip`.
+  - В Colab загружается `colab_stt_jobs_remaining.json` или один из `quickstart/quick-XX.json` / `batches/batch-XX.json`, после чего notebook сам скачивает `audio_only` поток из `Kinescope`.
+  - Новый crash-resumable режим пишет состояние в Google Drive: `MyDrive/lecture_stt_queue/queue.json`, результаты по одному видео в `outbox/<job_id>.result.json`, агрегат для импорта в `outbox/colab_stt_results.json`.
   - Локально `Scripts/study/lecture_colab_stt_sync.py import --results-manifest ...` переписывает raw notes в vault и обновляет прогресс video-tail.
 - Для быстрого прогресса сначала используйте `quickstart`-manifest-ы: они отсортированы от коротких записей к более длинным.
 - Для новых iSpring nested routes использовать не только `export`, но и `export-sync-state`: этот режим берет Kinescope directly из `automation/state/lecture_sync_state.json`, включая `metadata_only` записи, которые ещё не попадали в старый batch summary.
@@ -267,6 +268,6 @@ source_type: "video | slides | mixed"
 ## Связанные заметки
 - [[Технический продакт-менеджмент/90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/05 Архитектура Capture для Obsidian]]
-- [[Технический продакт-менеджмент/00 Мой рабочий процесс (Workflow)]]
+- [[Технический продакт-менеджмент/Мой рабочий процесс (Workflow)]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/08 Автоматизация intake лекций - registry, sync и filing]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/09 Kanban - lecture intake]]

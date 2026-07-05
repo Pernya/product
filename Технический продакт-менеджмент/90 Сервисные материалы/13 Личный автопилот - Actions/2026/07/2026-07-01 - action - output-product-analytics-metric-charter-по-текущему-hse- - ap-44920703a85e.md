@@ -21,7 +21,7 @@ source_ref: '[[Технический продакт-менеджмент/ВШЭ
 source_url: ''
 route_id: product-analytics-output-factory
 task_type: metric charter
-workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md
+workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md
 task_id: ap-44920703a85e
 updated_at: '2026-07-05T19:30:51+03:00'
 date_created: '2026-07-01'
@@ -43,11 +43,11 @@ tags:
 - hard_deadline: false
 - source_ref: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
 - source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-product-analytics-metric-charter-по-текущему-hse- - ap-44920703a85e|capture note]]
-- output_note: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e|output draft]]
+- output_note: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e|output draft]]
 - existing_status: committed
 
 ## 2-minute start
-- Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e|output draft]] и заполнить первый пустой блок; затем: Открыть 75.P1 и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.
+- Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e|output draft]] и заполнить первый пустой блок; затем: Открыть 75.P1 и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.
 
 ## Ugly finish mode
 - Не улучшать задачу и не расширять scope.

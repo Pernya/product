@@ -4,7 +4,7 @@ filters:
     - 'file.ext == "md"'
 
 formulas:
-  layer: 'if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация"), "00 navigation", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/09 Capture Drafts"), "09 capture", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины"), "10 course", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы"), "90 service/review", "20 canonical"))))'
+  layer: 'if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация"), "00 navigation", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/09 Capture Drafts"), "09 capture", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины"), "10 course", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы"), "90 service/review", "20 canonical"))))'
   work_mode: 'if(module == "Метрики и аналитика", "metric decision", if(module == "Эксперименты и причинность", "experiment/causality", if(module == "Практика", "practice output", if(kind == "capture", "raw intake", if(kind == "service", "system hygiene", "study/read")))))'
   action_hint: 'if(kind == "capture", "do not study directly", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины"), "course bridge -> output", if(kind == "service", "use as control surface", "make decision artifact")))'
   age_days: '(today() - file.mtime).days.round(0)'
@@ -70,7 +70,7 @@ views:
         - 'file.name.contains("Output artifact factory")'
         - 'kind == "practice"'
         - 'module == "Практика"'
-        - 'file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика")'
+        - 'file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика")'
     groupBy:
       property: formula.layer
       direction: ASC

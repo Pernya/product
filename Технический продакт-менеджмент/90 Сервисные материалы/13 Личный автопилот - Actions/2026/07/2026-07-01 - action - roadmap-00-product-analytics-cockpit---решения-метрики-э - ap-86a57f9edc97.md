@@ -8,7 +8,7 @@ deadline_at: ''
 hard_deadline: false
 energy_mode: sprint
 stall_profile: perfection80
-next_action: Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]] и дописать один конкретный блок вместо расширения scope.
+next_action: Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]] и дописать один конкретный блок вместо расширения scope.
 finish_checklist:
 - Открыть note и снять, какой именно кусок остаётся незакрытым.
 - Дописать один законченный смысловой блок, а не «почти всё».
@@ -17,7 +17,7 @@ finish_checklist:
 last_progress_at: ''
 calendar_event_id: ''
 telegram_message_key: ''
-source_ref: '[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]]'
+source_ref: '[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]]'
 source_url: ''
 route_id: ''
 task_type: roadmap
@@ -41,12 +41,12 @@ tags:
 - domain: cross-domain
 - deadline_at: -
 - hard_deadline: false
-- source_ref: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]]
+- source_ref: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]]
 - source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - roadmap-00-product-analytics-cockpit---решения-метрики-э - ap-86a57f9edc97|capture note]]
 - existing_status: backlog
 
 ## 2-minute start
-- Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]] и дописать один конкретный блок вместо расширения scope.
+- Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP]] и дописать один конкретный блок вместо расширения scope.
 
 ## Ugly finish mode
 - Не улучшать задачу и не расширять scope.

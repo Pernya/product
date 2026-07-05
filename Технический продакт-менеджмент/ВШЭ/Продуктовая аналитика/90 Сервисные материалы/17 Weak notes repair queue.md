@@ -7,7 +7,7 @@ created: 2026-06-29
 source:
   - "local vault audit 2026-06-29"
 related:
-  - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit]]"
+  - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit]]"
   - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/_bases/Product analytics control.base|Product analytics control.base]]"
 tags:
   - product-analytics
@@ -54,7 +54,7 @@ tags:
 | 7 | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/UX-UI аналитика цифровых продуктов/01 Концепты/78.1 UX UI analytics - сценарии, friction, funnels и qual quant synthesis|78.1 UX UI analytics]] | concept too thin | scenario/funnel/friction synthesis model | repaired 2026-06-29 |
 | 8 | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Управление портфелем проектов/01 Концепты/77.1 Portfolio operating model - buckets, capacity, WIP и governance|77.1 Portfolio operating model]] | concept too thin | governance model + portfolio review ritual | repaired 2026-06-29 |
 | 9 | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Управление распределенными командами/02 Практика/80.P1 Практика и домашние задания - distributed teams|80.P1 Distributed teams practice]] | practice too thin | team charter + DRI/RACI + dependency board + escalation playbook | repaired 2026-06-29 |
-| 10 | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/06 Библиотека и ресурсы/51 Источники комплексной методологии|51 Источники комплексной методологии]] | source note не говорил, какой output делать после чтения | use-case map + reading order by artifact + finish criteria | repaired 2026-06-30 |
+| 10 | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Библиотека и ресурсы/51 Источники комплексной методологии|51 Источники комплексной методологии]] | source note не говорил, какой output делать после чтения | use-case map + reading order by artifact + finish criteria | repaired 2026-06-30 |
 | 11 | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Цифровые бизнес-модели/02 Практика/67 Проект и домашние задания - трансформация бизнес-модели|67 Проект ЦБМ]] | practice bridge слишком тонкий для проекта | business-model transformation readout + decision matrix + finish checklist | repaired 2026-06-30 |
 | 12 | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Модели управления цифровым продуктом/02 Практика/81.P3 Домашние задания и артефакты - Avito, discovery и product decisions|81.P3 Avito]] | Avito/homework layer без product decision contract | Avito decision memo + data sanity checks + case decomposition | repaired 2026-06-30 |
 
@@ -69,7 +69,7 @@ tags:
 - [x] Repair 77.1: portfolio operating model concept.
 - [x] Repair 78.1: UX/UI analytics concept.
 - [x] Repair 80.P1: distributed teams practice.
-- [x] Update [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/04 Product analytics assignment board - HSE, UCP, МУЦП|04 Product analytics assignment board]] with repaired practice links if needed.
+- [x] Update [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/04 Product analytics assignment board - HSE, UCP, МУЦП|04 Product analytics assignment board]] with repaired practice links if needed.
 - [x] Add [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]].
 - [x] Repair 51: source reading layer as artifact-driven reading order.
 - [x] Repair 67: ЦБМ project as business-model transformation readout.
@@ -81,7 +81,7 @@ tags:
 |---|---|---|
 | Term decks with 1 heading | `95 Термины - UX UI`, `95 Термины - Продуктовая аналитика`, `95 Термины - Техноброкер`, etc. | не чинить как articles; следующий проход должен расширять их как карточки/active recall, а не как long notes |
 | General flashcards | `95 Термины - Приоритизация`, `95 Термины - Основа продукта`, `95 Термины - Метрики и аналитика` | оставить в review layer; чинить через flashcard generation tooling |
-| Bibliography/source notes | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/06 Библиотека и ресурсы/51 Источники комплексной методологии|51 Источники комплексной методологии]] | repaired: источник теперь привязан к output factory |
+| Bibliography/source notes | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Библиотека и ресурсы/51 Источники комплексной методологии|51 Источники комплексной методологии]] | repaired: источник теперь привязан к output factory |
 | False positives | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Лидерство в корпоративной среде/02 Практика/82.P1 Практика и домашние задания - corporate leadership|82.P1 corporate leadership]] | уже action-ready; scanner цепляет слово "заполнения" |
 | Large but still marked by placeholders | МУЦП/Техноброкер/ЦБМ advanced notes | чинить отдельно после карточек и STT/OCR, чтобы не смешивать source gaps и article repair |
 

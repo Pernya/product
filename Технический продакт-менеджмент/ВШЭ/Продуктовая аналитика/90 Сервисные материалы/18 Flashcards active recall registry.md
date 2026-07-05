@@ -6,7 +6,7 @@ status: "active"
 created: 2026-06-30
 related:
   - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/17 Weak notes repair queue - product analytics|17 Weak notes repair queue]]"
-  - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/00 Навигация/04 Product analytics assignment board - HSE, UCP, МУЦП|04 Product analytics assignment board]]"
+  - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/04 Product analytics assignment board - HSE, UCP, МУЦП|04 Product analytics assignment board]]"
 tags:
   - product-analytics
   - flashcards

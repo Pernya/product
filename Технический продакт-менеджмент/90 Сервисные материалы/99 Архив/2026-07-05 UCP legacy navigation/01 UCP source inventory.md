@@ -26,17 +26,17 @@ tags:
 
 | Дисциплина | Файл | Объем выгрузки | Что извлечено в vault |
 |---|---|---:|---|
-| САП | [База знаний САП.md](https://baza-znaniy-ucp.vercel.app/downloads/sap/baza-znaniy-sap.md) | ~155k chars | [[Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/00 Навигация/01 Карта курса и экзаменационный маршрут|САП course map]] |
+| САП | [База знаний САП.md](https://baza-znaniy-ucp.vercel.app/downloads/sap/baza-znaniy-sap.md) | ~155k chars | [[Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/Навигация/01 Карта курса и экзаменационный маршрут|САП course map]] |
 | САП | [RAG-данные САП.md](https://baza-znaniy-ucp.vercel.app/downloads/sap/rag-dannye-sap.md) | ~239k chars | темы, вопросы, шпаргалки, ловушки |
-| МУЦП | [База знаний МУЦП.md](https://baza-znaniy-ucp.vercel.app/downloads/mucp/baza-znaniy-mucp.md) | ~126k chars | [[Технический продакт-менеджмент/ВШЭ/Модели управления цифровым продуктом/00 Навигация/МУЦП - карта курса и экзаменационный маршрут|МУЦП course map]] |
+| МУЦП | [База знаний МУЦП.md](https://baza-znaniy-ucp.vercel.app/downloads/mucp/baza-znaniy-mucp.md) | ~126k chars | [[Технический продакт-менеджмент/ВШЭ/Модели управления цифровым продуктом/Навигация/МУЦП - карта курса и экзаменационный маршрут|МУЦП course map]] |
 | МУЦП | [RAG-данные и формулы МУЦП.md](https://baza-znaniy-ucp.vercel.app/downloads/mucp/rag-dannye-i-formuly-mucp.md) | ~61k chars | формулы, темы, кейсы, A/B details |
-| Low Code | [База знаний Low Code.md](https://baza-znaniy-ucp.vercel.app/downloads/lowcode/baza-znaniy-low-code.md) | ~83k chars | [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/08 Low-code, automation и AI-инструменты/00 Навигация/Low Code - карта курса и экзаменационный маршрут|Low Code course map]], новый canonical cluster |
+| Low Code | [База знаний Low Code.md](https://baza-znaniy-ucp.vercel.app/downloads/lowcode/baza-znaniy-low-code.md) | ~83k chars | [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Low-code, automation и AI-инструменты/Навигация/Low Code - карта курса и экзаменационный маршрут|Low Code course map]], новый canonical cluster |
 | Low Code | [Low Code для RAG.md](https://baza-znaniy-ucp.vercel.app/downloads/lowcode/baza-znaniy-low-code-rag.md) | ~64k chars | AI agents, RAG, n8n, glossary |
-| Разработка ПО | [База знаний Разработка ПО.md](https://baza-znaniy-ucp.vercel.app/downloads/dev/baza-znaniy-razrabotka-po.md) | ~142k chars | [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/00 Навигация/01 Карта курса и экзаменационный маршрут|Dev course map]] |
+| Разработка ПО | [База знаний Разработка ПО.md](https://baza-znaniy-ucp.vercel.app/downloads/dev/baza-znaniy-razrabotka-po.md) | ~142k chars | [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Навигация/01 Карта курса и экзаменационный маршрут|Dev course map]] |
 | Разработка ПО | [Вопросы и ответы Разработка ПО.md](https://baza-znaniy-ucp.vercel.app/downloads/dev/voprosy-i-otvety-razrabotka-po.md) | ~34k chars | exam route, Q/A targets |
-| ЦБМ | [База знаний ЦБМ.md](https://baza-znaniy-ucp.vercel.app/downloads/cbm/baza-znaniy-cbm.md) | ~129k chars | [[Технический продакт-менеджмент/ВШЭ/Цифровые бизнес-модели/00 Навигация/01 Карта курса и экзаменационный маршрут|ЦБМ course map]] |
+| ЦБМ | [База знаний ЦБМ.md](https://baza-znaniy-ucp.vercel.app/downloads/cbm/baza-znaniy-cbm.md) | ~129k chars | [[Технический продакт-менеджмент/ВШЭ/Цифровые бизнес-модели/Навигация/01 Карта курса и экзаменационный маршрут|ЦБМ course map]] |
 | ЦБМ | [RAG-данные ЦБМ.md](https://baza-znaniy-ucp.vercel.app/downloads/cbm/rag-dannye-cbm.md) | ~119k chars | формулы, glossary, bank Q/A |
-| Лидерство | [База знаний Лидерство.md](https://baza-znaniy-ucp.vercel.app/downloads/leadership/baza-znaniy-liderstvo.md) | ~177k chars | [[Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде/00 Навигация/01 Карта курса и экзаменационный маршрут|Лидерство course map]], 10 topic notes |
+| Лидерство | [База знаний Лидерство.md](https://baza-znaniy-ucp.vercel.app/downloads/leadership/baza-znaniy-liderstvo.md) | ~177k chars | [[Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде/Навигация/01 Карта курса и экзаменационный маршрут|Лидерство course map]], 10 topic notes |
 | Лидерство | [RAG-данные Лидерство.md](https://baza-znaniy-ucp.vercel.app/downloads/leadership/rag-dannye-liderstvo.md) | ~215k chars | terms, models, cheat sheet, exam/case bank |
 
 ## Что не делаем автоматически
