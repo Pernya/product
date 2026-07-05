@@ -1,0 +1,32 @@
+{
+  "inline_keyboard": [
+    [
+      {
+        "text": "Ответ А",
+        "callback_data": "rv:ans:rv-92924e97b7:0:А"
+      },
+      {
+        "text": "Ответ Б",
+        "callback_data": "rv:ans:rv-92924e97b7:0:Б"
+      },
+      {
+        "text": "Ответ В",
+        "callback_data": "rv:ans:rv-92924e97b7:0:В"
+      }
+    ],
+    [
+      {
+        "text": "Показать ответ",
+        "callback_data": "rv:show:rv-92924e97b7:0"
+      },
+      {
+        "text": "Не знаю",
+        "callback_data": "rv:miss:rv-92924e97b7:0"
+      },
+      {
+        "text": "Позже",
+        "callback_data": "rv:later:rv-92924e97b7:0"
+      }
+    ]
+  ]
+}

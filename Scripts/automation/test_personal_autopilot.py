@@ -254,8 +254,11 @@ def test_topic_telegram_text_hides_manual_commands() -> None:
 def test_review_menu_markup_routes_to_review_callbacks() -> None:
     markup = build_review_menu_markup([])
     buttons = [button for row in markup["inline_keyboard"] for button in row]
-    assert any(button["text"] == "Коротко: 5 карточек" for button in buttons)
+    assert any(button["text"] == "Продуктовая аналитика" for button in buttons)
+    assert any(button["text"] == "МУЦП" for button in buttons)
+    assert any(button["text"] == "Цифровые бизнес-модели" for button in buttons)
     assert any(button["callback_data"] == "rv:start:pa:5" for button in buttons)
+    assert any(button["callback_data"] == "rv:start:mucp:5" for button in buttons)
     assert any(button["text"] == "Настройки повторения" for button in buttons)
 
 
@@ -553,5 +556,5 @@ Guardrail::Ограничительная метрика, которую нел�
     note = Path(result["note_path"])
     text = note.read_text(encoding="utf-8")
     assert "kind: review-session" in text
-    assert "## Questions" in text
-    assert "## Answers" in text
+    assert "## Вопросы" in text
+    assert "## Ответы" in text

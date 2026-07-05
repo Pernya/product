@@ -84,6 +84,81 @@ TELEGRAM_CONTROL_LAUNCHD_LABEL = "com.pernya.telegram-control-plane"
 LOCAL_TZ = ZoneInfo(os.getenv("AUTOPILOT_TIMEZONE", "Europe/Moscow"))
 WIP_LIMIT = int(os.getenv("AUTOPILOT_WIP_LIMIT", "3"))
 
+DISCIPLINE_REVIEW_SCOPES: dict[str, str] = {
+    "pa": "Продуктовая аналитика",
+    "mucp": "Модели управления цифровым продуктом",
+    "dbm": "Цифровые бизнес-модели",
+    "leadership": "Лидерство в корпоративной среде",
+    "technobroker": "Техноброкер",
+    "marketing": "Маркетинг и запуск цифровых продуктов",
+    "innovation": "Инновационное лидерство",
+    "research": "Основы проведения продуктовых исследований",
+    "data-business": "Наука о данных для бизнеса",
+    "ux-ui": "UX-UI аналитика цифровых продуктов",
+    "portfolio": "Управление портфелем проектов",
+    "teams": "Управление распределенными командами",
+}
+REVIEW_SCOPE_TITLES: dict[str, str] = {
+    **DISCIPLINE_REVIEW_SCOPES,
+    "product-base": "Общая база продукта",
+    "all-product": "Все продуктовые дисциплины",
+    "tpm": "Весь vault TPM",
+}
+REVIEW_OPTION_LABELS = ["А", "Б", "В", "Г"]
+REVIEW_STOPWORDS = {
+    "без",
+    "более",
+    "будет",
+    "быть",
+    "важно",
+    "весь",
+    "вместо",
+    "время",
+    "всего",
+    "где",
+    "для",
+    "если",
+    "есть",
+    "или",
+    "как",
+    "когда",
+    "которые",
+    "который",
+    "между",
+    "можно",
+    "нельзя",
+    "один",
+    "одна",
+    "одно",
+    "перед",
+    "после",
+    "потому",
+    "при",
+    "про",
+    "свою",
+    "себя",
+    "так",
+    "того",
+    "только",
+    "через",
+    "что",
+    "чтобы",
+    "это",
+    "этот",
+    "this",
+    "that",
+    "with",
+    "from",
+    "into",
+    "when",
+    "where",
+    "which",
+    "what",
+    "value",
+    "user",
+    "users",
+}
+
 
 @dataclass
 class RoadmapItem:
@@ -1766,9 +1841,11 @@ def build_review_menu_text(suppressed: list[Candidate]) -> str:
         "Меню повторения",
         "",
         "Как пользоваться:",
-        "- Нажми короткую сессию, если мало сил.",
-        "- Нажми длинную сессию, если готов нормально повторять.",
-        "- Каждая карточка покажет предмет, тему, источник и варианты ответа.",
+        "- Выбери дисциплину кнопкой ниже.",
+        "- Бот пришлёт карточку с дисциплиной, разделом, источником и вариантами ответа.",
+        "- Нажимай `Ответ А/Б/В`, `Не знаю`, `Показать ответ` или `Позже`.",
+        "- После ответа бот сам пришлёт следующую карточку.",
+        "- Ничего писать командами не нужно.",
         "- Ответы и слабые места сохраняются в Obsidian.",
     ]
     if suppressed:
@@ -1779,11 +1856,13 @@ def build_review_menu_text(suppressed: list[Candidate]) -> str:
 
 
 def build_review_menu_markup(suppressed: list[Candidate]) -> dict[str, Any]:
-    scope = "due" if suppressed else "pa"
     return {
         "inline_keyboard": [
-            [telegram_button("Коротко: 5 карточек", f"rv:start:{scope}:5"), telegram_button("Нормально: 10 карточек", f"rv:start:{scope}:10")],
-            [telegram_button("Продуктовая аналитика", "rv:start:pa:5"), telegram_button("Лидерство", "rv:start:leadership:5")],
+            [telegram_button("Продуктовая аналитика", "rv:start:pa:5"), telegram_button("МУЦП", "rv:start:mucp:5")],
+            [telegram_button("Цифровые бизнес-модели", "rv:start:dbm:5"), telegram_button("Лидерство", "rv:start:leadership:5")],
+            [telegram_button("Техноброкер", "rv:start:technobroker:5"), telegram_button("Маркетинг", "rv:start:marketing:5")],
+            [telegram_button("Исследования", "rv:start:research:5"), telegram_button("Общая база продукта", "rv:start:product-base:5")],
+            [telegram_button("10 карточек: продуктовая аналитика", "rv:start:pa:10")],
             [telegram_button("Настройки повторения", "rv:settings")],
         ]
     }
@@ -2040,27 +2119,60 @@ def poll_telegram_commands(env: dict[str, str], dry_run: bool) -> list[dict[str,
     return results
 
 
+def review_scope_title(scope: str) -> str:
+    return REVIEW_SCOPE_TITLES.get(scope.lower().strip(), scope)
+
+
+def discipline_review_root(discipline: str) -> Path:
+    return PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / discipline
+
+
 def flashcard_deck_paths(scope: str) -> list[Path]:
-    scope = scope.lower().strip()
-    if scope == "leadership":
-        roots = [TPM_ROOT / "10 Учебные дисциплины UCP" / "Лидерство в корпоративной среде", PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / "Лидерство в корпоративной среде"]
-    elif scope == "pa":
-        roots = [PRODUCT_ANALYTICS_ROOT]
-    else:
+    scope = scope.lower().strip() or "pa"
+    if scope in DISCIPLINE_REVIEW_SCOPES:
+        roots = [discipline_review_root(DISCIPLINE_REVIEW_SCOPES[scope])]
+    elif scope == "product-base":
+        roots = [PRODUCT_ANALYTICS_ROOT / "90 Сервисные материалы" / "95 Flashcards"]
+    elif scope == "all-product":
+        roots = [PRODUCT_ANALYTICS_ROOT / "10 Дисциплины"]
+    elif scope == "tpm":
         roots = [TPM_ROOT]
+    else:
+        roots = [discipline_review_root(DISCIPLINE_REVIEW_SCOPES["pa"])]
     paths: list[Path] = []
     for root in roots:
         if root.exists():
             paths.extend(path for path in root.rglob("95 Термины*.md") if path.is_file())
+    if not paths and scope in DISCIPLINE_REVIEW_SCOPES:
+        fallback_root = PRODUCT_ANALYTICS_ROOT / "90 Сервисные материалы" / "95 Flashcards"
+        if fallback_root.exists():
+            paths.extend(path for path in fallback_root.rglob("95 Термины*.md") if path.is_file())
     return sorted(set(paths))
+
+
+def flashcard_subject_from_path(path: Path, frontmatter: dict[str, Any]) -> str:
+    parts = list(path.parts)
+    if "10 Дисциплины" in parts:
+        idx = parts.index("10 Дисциплины")
+        if idx + 1 < len(parts):
+            return parts[idx + 1]
+    if "95 Flashcards" in parts:
+        return "Общая база продукта"
+    value = str(frontmatter.get("module") or frontmatter.get("domain") or path.parent.parent.name).strip()
+    return value or path.parent.parent.name
 
 
 def parse_flashcard_cards(path: Path) -> list[dict[str, str]]:
     cards: list[dict[str, str]] = []
     text = read_text(path)
     frontmatter, _ = split_frontmatter(text)
-    subject = str(frontmatter.get("module") or frontmatter.get("domain") or path.parent.parent.name).strip()
+    subject = flashcard_subject_from_path(path, frontmatter)
     topic = str(frontmatter.get("title") or path.stem).replace("95 Термины - ", "").strip()
+    source_docs = frontmatter.get("source_docs") or []
+    if isinstance(source_docs, str):
+        source_docs = [source_docs]
+    if not isinstance(source_docs, list):
+        source_docs = []
     for raw_line in text.splitlines():
         line = raw_line.strip()
         if not line or line.startswith("|") or line.startswith("#") or "::" not in line:
@@ -2078,6 +2190,7 @@ def parse_flashcard_cards(path: Path) -> list[dict[str, str]]:
                 "source_link": vault_wikilink(path, path.stem),
                 "subject": subject,
                 "topic": topic,
+                "source_docs": [str(item) for item in source_docs if str(item).strip()],
             }
         )
     return cards
@@ -2121,20 +2234,20 @@ def review_session_card_payload(session: dict[str, Any], index: int) -> tuple[st
     choices = build_review_choices(cards, index, session_id)
     correct_label = next((choice["label"] for choice in choices if choice["correct"] == "true"), "А")
     text_lines = [
-        f"Карточка {index + 1}/{len(cards)}",
+        f"Карточка {index + 1} из {len(cards)}",
         "",
-        f"Предмет: {card.get('subject', '-')}",
-        f"Тема: {card.get('topic', '-')}",
-        f"Источник: {card.get('source_link', '-')}",
+        f"Дисциплина: {card.get('subject', '-')}",
+        f"Раздел: {card.get('topic', '-')}",
+        f"Заметка-источник: {card.get('source_link', '-')}",
         "",
-        f"Вопрос: что означает «{card.get('term', '-')}»?",
+        f"Вопрос: выбери правильное объяснение для «{card.get('term', '-')}».",
         "",
         "Варианты:",
     ]
     for choice in choices:
         text_lines.append(f"{choice['label']}. {choice['answer']}")
     rows = [
-        [telegram_button(choice["label"], f"rv:ans:{session_id}:{index}:{choice['label']}") for choice in choices],
+        [telegram_button(f"Ответ {choice['label']}", f"rv:ans:{session_id}:{index}:{choice['label']}") for choice in choices],
         [
             telegram_button("Показать ответ", f"rv:show:{session_id}:{index}"),
             telegram_button("Не знаю", f"rv:miss:{session_id}:{index}"),
@@ -2164,38 +2277,40 @@ def send_review_card(session_id: str, index: int, dry_run: bool = False) -> dict
 
 
 def render_review_session_note(session_id: str, scope: str, cards: list[dict[str, str]]) -> str:
+    scope_title = review_scope_title(scope)
     frontmatter = {
-        "title": f"Telegram review session - {scope} - {now_local().strftime('%Y-%m-%d')}",
+        "title": f"Telegram повторение - {scope_title} - {now_local().strftime('%Y-%m-%d')}",
         "kind": "review-session",
         "status": "active",
         "origin": "telegram-button",
         "scope": scope,
+        "scope_title": scope_title,
         "session_id": session_id,
         "cards_total": len(cards),
         "created_at": iso_now(),
         "tags": ["technical-product-management", "telegram", "review", "flashcards"],
     }
     lines = [
-        f"# Telegram review session - {scope}",
+        f"# Telegram повторение - {scope_title}",
         "",
         "> [!summary]",
-        "> Сессия создана кнопкой Telegram. Отвечать надо по памяти; ответы ниже нужны только для проверки после попытки.",
+        "> Сессия создана кнопкой Telegram. Сначала отвечай по памяти в боте; ответы ниже нужны для проверки и разбора ошибок.",
         "",
-        "## Questions",
+        "## Вопросы",
     ]
     for idx, card in enumerate(cards, 1):
         lines.append(f"- [ ] {idx}. {card['term']} — ответить без подсказки.")
-    lines.extend(["", "## Answers"])
+    lines.extend(["", "## Ответы"])
     for idx, card in enumerate(cards, 1):
         lines.append(f"- **{idx}. {card['term']}**: {card['answer']}")
-        lines.append(f"  source: {card['source_link']}")
+        lines.append(f"  источник: {card['source_link']}")
     lines.extend(
         [
             "",
-            "## Closeout",
+            "## Закрытие сессии",
             "- [ ] Все ответы проговорены вслух.",
-            "- [ ] Ошибки выписаны как confusion pairs или missed questions.",
-            "- [ ] Один weak term связан с practice/output note.",
+            "- [ ] Ошибки выписаны как пары `путал с ...` или `не знал ...`.",
+            "- [ ] Один слабый термин связан с практической заметкой или заданием.",
             "",
         ]
     )
@@ -2203,9 +2318,11 @@ def render_review_session_note(session_id: str, scope: str, cards: list[dict[str
 
 
 def create_review_session(scope: str, limit: int, send_first_card: bool = True) -> dict[str, Any]:
+    scope = scope.lower().strip() or "pa"
+    scope_title = review_scope_title(scope)
     cards = select_flashcards_for_review(scope, limit)
     if not cards:
-        return {"status": "empty", "reply_text": f"Нет карточек для review scope `{scope}`."}
+        return {"status": "empty", "reply_text": f"Нет карточек для темы: {scope_title}."}
     seed = f"{now_local().strftime('%Y-%m-%d')}|{scope}|{limit}|" + "|".join(card["term"] for card in cards)
     session_id = "rv-" + hashlib.sha1(seed.encode("utf-8")).hexdigest()[:10]
     path = REVIEW_SESSIONS_ROOT / now_local().strftime("%Y") / now_local().strftime("%m") / f"{now_local().strftime('%Y-%m-%d')} - review - {scope} - {session_id}.md"
@@ -2219,9 +2336,9 @@ def create_review_session(scope: str, limit: int, send_first_card: bool = True) 
     card_status = send_review_card(session_id, 0, dry_run=False) if send_first_card else {"status": "not-sent"}
     reply_text = "\n".join(
         [
-            f"Review session `{session_id}`",
-            f"scope: `{scope}`, cards: `{len(cards)}`",
-            f"note: {path}",
+            f"Сессия повторения: {scope_title}",
+            f"Карточек: {len(cards)}",
+            f"Заметка в Obsidian: {path}",
             "",
             "Первая карточка отправлена в тему `Повторение`.",
         ]
@@ -2232,14 +2349,15 @@ def create_review_session(scope: str, limit: int, send_first_card: bool = True) 
 def review_settings_reply() -> str:
     return "\n".join(
         [
-            "Настройки повторения v1:",
-            "- `Коротко: 5 карточек` — быстрый проход, если мало сил.",
-            "- `Нормально: 10 карточек` — полноценный проход.",
-            "- `Лидерство` — карточки по лидерству отдельно от продуктовой аналитики.",
-            "- Источник карточек: заметки Obsidian `95 Термины*.md`.",
-            "- Каждая сессия создаёт заметку `kind: review-session` в Obsidian.",
+            "Настройки повторения:",
+            "- Карточки запускаются кнопками, команды руками вводить не нужно.",
+            "- Каждая дисциплина берёт карточки только из своей папки `03 Повторение`.",
+            "- `Коротко` — 5 карточек, если мало сил.",
+            "- `Нормально` — 10 карточек, если готов к полноценному проходу.",
+            "- На карточке всегда есть дисциплина, раздел и заметка-источник.",
+            "- Каждый ответ сохраняется в Obsidian в заметку сессии.",
             "",
-            "Следующий слой: кнопки `Не знаю / Помню / Легко` и интервалы повторения прямо в свойствах заметок.",
+            "Если нужна новая дисциплина в меню — добавь для неё `95 Термины*.md`, и я подключу отдельную кнопку.",
         ]
     )
 
