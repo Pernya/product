@@ -3,7 +3,7 @@ title: "23 HSE STT backlog - sync-state handoff"
 kind: "service"
 domain: "cross-domain"
 status: "active"
-generated_at: "2026-07-05T14:04:30+03:00"
+generated_at: "2026-07-05T14:29:30+03:00"
 tags:
   - technical-product-management
   - hse
@@ -34,6 +34,7 @@ related:
 | Local smoke batches | `micro-01`, `micro-02` |
 | Local smoke jobs | `2` |
 | Local smoke duration | `40.6 min` |
+| Local active batch | `micro-03` (`processing`, 43.0 min) |
 
 ## Backlog по route
 | Route | Jobs | Minutes |
@@ -63,6 +64,7 @@ related:
 - Queue tasks: `local-stt-micro-01-35315bd25f28`, `local-stt-micro-02-e5cbb8e113d4`
 - Result `micro-01`: `extracted`, `12084` chars, imported into UX/UI raw note.
 - Result `micro-02`: `extracted`, `13856` chars, imported into MУЦП raw note.
+- Active `micro-03`: `local-stt-micro-03-584584a330ab`, route `hse-corporate-leadership`, 43.0 min, currently `processing`.
 - Queue paths: `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-01-35315bd25f28.json`, `Scripts/study/output/lecture_pipeline_pro_vault/manifests/local_stt/queue/done/task-local-stt-micro-02-e5cbb8e113d4.json`
 - Runtime: `faster_whisper=true`, `yt_dlp=true`, `ffmpeg=true` через `Scripts/automation/.venv`
 
