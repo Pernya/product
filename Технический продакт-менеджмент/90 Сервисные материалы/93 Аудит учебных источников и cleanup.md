@@ -48,7 +48,7 @@ tags:
   - `03 attendance_with_roster_import.json`
   - `04 attendance_roster_upload_form.json`
   - `05 attendance_with_roster_tables.md`
-- Эти материалы вынесены в отдельный intake-note: [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/07 Capture Drafts/00 HSE n8n и attendance - intake|HSE n8n intake]].
+- Эти материалы вынесены в отдельный intake-note: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/07 Capture Drafts/00 HSE n8n и attendance - intake|HSE n8n intake]].
 
 ## Правило дальнейшей чистки
 

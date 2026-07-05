@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T19:20:45+03:00",
+  "generated_at": "2026-07-05T19:31:22+03:00",
   "dry_run": false,
   "phase": "evening",
   "selected_tasks": [
@@ -9,7 +9,7 @@
       "origin": "output-factory",
       "deadline_at": "",
       "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-product-analytics-metric-charter-по-текущему-hse- - ap-44920703a85e.md",
-      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md"
+      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md"
     },
     {
       "task_id": "ap-0afba8bb76f1",
@@ -17,7 +17,7 @@
       "origin": "output-factory",
       "deadline_at": "",
       "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-муцп-avito-product-decision-memo - ap-0afba8bb76f1.md",
-      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md"
+      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md"
     },
     {
       "task_id": "ap-6b7cbd28c090",
@@ -25,7 +25,7 @@
       "origin": "output-factory",
       "deadline_at": "",
       "action_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-цбм-business-model-transformation-readout - ap-6b7cbd28c090.md",
-      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md"
+      "workbench_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md"
     }
   ],
   "suppressed_reviews": [
@@ -57,17 +57,12 @@
     "issues_total": 0,
     "report": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/state/review_card_audit.json"
   },
-  "output_factory_candidates": [
-    "Output: Product analytics — metric charter по текущему HSE assignment",
-    "Output: МУЦП / Avito — product decision memo",
-    "Output: ЦБМ — business-model transformation readout",
-    "Output: Leadership — case answer по модели `model -> action -> metric`"
-  ],
+  "output_factory_candidates": [],
   "output_workbench_notes": {
-    "ap-44920703a85e": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md",
-    "ap-0afba8bb76f1": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md",
-    "ap-6b7cbd28c090": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md",
-    "ap-bc410f6d0cd8": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - leadership-case-answer - ap-bc410f6d0cd8.md"
+    "ap-44920703a85e": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - metric-charter - ap-44920703a85e.md",
+    "ap-0afba8bb76f1": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - avito-decision-memo - ap-0afba8bb76f1.md",
+    "ap-6b7cbd28c090": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md",
+    "ap-bc410f6d0cd8": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - leadership-case-answer - ap-bc410f6d0cd8.md"
   },
   "output_workbench_index": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/00 Output Workbench - active drafts.md",
   "calendar": {

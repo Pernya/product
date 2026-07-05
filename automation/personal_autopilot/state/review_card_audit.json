@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T19:20:45+03:00",
+  "generated_at": "2026-07-05T19:31:21+03:00",
   "status": "ok",
   "scopes_total": 13,
   "issues_total": 0,
@@ -7,91 +7,91 @@
     {
       "scope": "pa",
       "scope_title": "Продуктовая аналитика",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "mucp",
       "scope_title": "Модели управления цифровым продуктом",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "dbm",
       "scope_title": "Цифровые бизнес-модели",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "leadership",
       "scope_title": "Лидерство в корпоративной среде",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "technobroker",
       "scope_title": "Техноброкер",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "marketing",
       "scope_title": "Маркетинг и запуск цифровых продуктов",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "innovation",
       "scope_title": "Инновационное лидерство",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "research",
       "scope_title": "Основы проведения продуктовых исследований",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "data-business",
       "scope_title": "Наука о данных для бизнеса",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "ux-ui",
       "scope_title": "UX-UI аналитика цифровых продуктов",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "portfolio",
       "scope_title": "Управление портфелем проектов",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "teams",
       "scope_title": "Управление распределенными командами",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     },
     {
       "scope": "product-base",
       "scope_title": "Общая база продукта",
-      "cards_checked": 10,
+      "cards_checked": 0,
       "issues_count": 0,
       "issues": []
     }

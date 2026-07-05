@@ -17,13 +17,13 @@ finish_checklist:
 last_progress_at: '2026-07-05T12:47:44+03:00'
 calendar_event_id: autopilot-ap-6b7cbd28c090
 telegram_message_key: ''
-source_ref: '[[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]'
+source_ref: '[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]'
 source_url: ''
 route_id: product-analytics-output-factory
 task_type: business-model readout
-workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md
+workbench_note_path: /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090.md
 task_id: ap-6b7cbd28c090
-updated_at: '2026-07-05T19:20:41+03:00'
+updated_at: '2026-07-05T19:30:51+03:00'
 date_created: '2026-07-01'
 tags:
 - technical-product-management
@@ -41,15 +41,13 @@ tags:
 - domain: product-analytics
 - deadline_at: -
 - hard_deadline: false
-- source_ref: [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
-- output_note: [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090|output draft]]
-- output_template: business-model readout
-- factory: [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
-- practice_note: [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/10 Дисциплины/Цифровые бизнес-модели/02 Практика/67 Проект и домашние задания - трансформация бизнес-модели|67 Проект ЦБМ]]
-- workbench_note: [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090|fillable output]]
+- source_ref: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
+- source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-цбм-business-model-transformation-readout - ap-6b7cbd28c090|capture note]]
+- output_note: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090|output draft]]
+- existing_status: in-progress
 
 ## 2-minute start
-- Открыть [[Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090|output draft]] и заполнить первый пустой блок; затем: Открыть 67 и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.
+- Открыть [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/07 Практика/Output Workbench/2026/07/2026-07-02 - output - business-model-readout - ap-6b7cbd28c090|output draft]] и заполнить первый пустой блок; затем: Открыть 67 и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.
 
 ## Ugly finish mode
 - Не улучшать задачу и не расширять scope.

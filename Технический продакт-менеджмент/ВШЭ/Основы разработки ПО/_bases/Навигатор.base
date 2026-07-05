@@ -1,0 +1,99 @@
+filters:
+  and:
+    - 'file.inFolder("Технический продакт-менеджмент/ВШЭ/Основы разработки ПО")'
+    - 'file.ext == "md"'
+
+formulas:
+  out_links: 'file.links.length()'
+  backlinks_count: 'file.backlinks.length()'
+
+properties:
+  title:
+    displayName: "Заметка"
+  kind:
+    displayName: "Тип"
+  module:
+    displayName: "Модуль"
+  domain:
+    displayName: "Домен"
+  learning_stage:
+    displayName: "Этап"
+  pm_value:
+    displayName: "Ценность для PM"
+  source_docs:
+    displayName: "Источники"
+  depends_on:
+    displayName: "Зависит от"
+  formula.out_links:
+    displayName: "Исходящие ссылки"
+  formula.backlinks_count:
+    displayName: "Обратные ссылки"
+  tags:
+    displayName: "Теги"
+
+views:
+  - type: table
+    name: "Все заметки"
+    groupBy:
+      property: module
+      direction: ASC
+    order:
+      - title
+      - kind
+      - module
+      - learning_stage
+      - pm_value
+      - formula.backlinks_count
+
+  - type: table
+    name: "Технологии"
+    filters:
+      and:
+        - 'module == "Языки и скриптинг" || module == "Данные и хранилища" || module == "Контейнеры и платформы"'
+    order:
+      - title
+      - kind
+      - source_docs
+      - depends_on
+
+  - type: cards
+    name: "Практика"
+    filters:
+      and:
+        - 'kind == "practice" || kind == "review"'
+    order:
+      - title
+      - module
+      - learning_stage
+
+  - type: table
+    name: "Runbooks и методы"
+    filters:
+      and:
+        - 'kind == "method" || kind == "framework"'
+    order:
+      - module
+      - title
+      - learning_stage
+      - formula.backlinks_count
+
+  - type: table
+    name: "Операции и runtime"
+    filters:
+      and:
+        - 'module == "Данные и хранилища" || module == "Контейнеры и платформы" || module == "Эксплуатация и сервис-менеджмент"'
+    order:
+      - module
+      - title
+      - kind
+      - pm_value
+
+  - type: cards
+    name: "Повторение и drills"
+    filters:
+      and:
+        - 'learning_stage == "review" || kind == "review" || kind == "practice"'
+    order:
+      - title
+      - module
+      - formula.backlinks_count

@@ -46,7 +46,7 @@ TELEGRAM_CONTROL_PLANE_BIN = SCRIPT_DIR / "telegram_control_plane.py"
 LECTURE_MATERIAL_NORMALIZER_BIN = SCRIPT_DIR / "lecture_material_normalizer.py"
 LECTURE_SYNC_LOCAL_NORMALIZER = os.getenv("LECTURE_SYNC_LOCAL_NORMALIZER", "1").strip().lower() not in {"0", "false", "no"}
 
-PRODUCT_ANALYTICS_CAPTURE = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+PRODUCT_ANALYTICS_CAPTURE = "Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/09 Capture Drafts"
 DISCIPLINE_TOPIC_ROUTES: dict[str, dict[str, str]] = {
     "Продуктовая аналитика": {
         "discipline": "Продуктовая аналитика",

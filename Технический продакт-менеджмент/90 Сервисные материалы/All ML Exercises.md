@@ -19,7 +19,7 @@ TABLE WITHOUT ID
   choice(status, status, "active") as "Status",
   pm_value as "PM Value",
   date_completed as "Completed"
-FROM "Технический продакт-менеджмент/Машинное обучение и Data Science"
+FROM "Технический продакт-менеджмент/Бауманка/Архитектор данных"
 WHERE kind = "practice"
 SORT file.name ASC
 ```

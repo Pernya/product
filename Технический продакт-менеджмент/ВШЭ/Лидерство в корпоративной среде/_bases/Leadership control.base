@@ -1,0 +1,97 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - or:
+        - 'file.inFolder("Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде")'
+        - 'file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Лидерство в корпоративной среде")'
+
+formulas:
+  source_layer: 'if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде"), "UCP course", "product analytics bridge")'
+  course_layer: 'if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде/00 Навигация"), "00 navigation", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде/01 Темы"), "01 topics", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде/02 Справочник"), "02 reference", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде/03 Повторение"), "03 review", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде/04 Экзамен"), "04 exam", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Лидерство в корпоративной среде/02 Практика"), "practice bridge", if(file.inFolder("Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Лидерство в корпоративной среде/03 Повторение"), "review bridge", "concept/navigation bridge")))))))'
+  exam_action: 'if(kind == "course-topic", "answer topic + one exam question", if(kind == "case-bank", "solve case in model -> action -> metric format", if(kind == "exam-bank", "drill Q/A aloud", if(kind == "flashcards", "definition -> confusion check -> applied artifact", if(kind == "practice", "produce homework artifact", "use as navigation/control")))))'
+  age_days: '(today() - file.mtime).days.round(0)'
+  out_links: 'file.links.length()'
+  backlinks_count: 'file.backlinks.length()'
+
+properties:
+  title:
+    displayName: "Заметка"
+  kind:
+    displayName: "Тип"
+  course:
+    displayName: "Курс"
+  status:
+    displayName: "Статус"
+  source_url:
+    displayName: "Источник"
+  formula.source_layer:
+    displayName: "Слой"
+  formula.course_layer:
+    displayName: "Раздел"
+  formula.exam_action:
+    displayName: "Что делать"
+  formula.age_days:
+    displayName: "Дней с изменения"
+  formula.out_links:
+    displayName: "Исходящие"
+  formula.backlinks_count:
+    displayName: "Backlinks"
+
+views:
+  - type: table
+    name: "Start Here"
+    filters:
+      or:
+        - 'file.name.contains("Leadership cockpit")'
+        - 'file.name.contains("карта курса")'
+        - 'file.name.contains("82 ВШЭ")'
+    order:
+      - file.name
+      - kind
+      - formula.source_layer
+      - formula.course_layer
+      - formula.exam_action
+
+  - type: table
+    name: "UCP Topic Sequence"
+    filters:
+      and:
+        - 'formula.source_layer == "UCP course"'
+        - 'kind == "course-topic"'
+    order:
+      - file.name
+      - status
+      - source_url
+      - formula.exam_action
+
+  - type: table
+    name: "Exam And Review"
+    filters:
+      or:
+        - 'formula.course_layer == "03 review"'
+        - 'formula.course_layer == "04 exam"'
+        - 'formula.course_layer == "review bridge"'
+        - 'kind == "exam-bank"'
+    groupBy:
+      property: formula.course_layer
+      direction: ASC
+    order:
+      - file.name
+      - kind
+      - status
+      - formula.exam_action
+
+  - type: table
+    name: "Product Bridge And Practice"
+    filters:
+      and:
+        - 'formula.source_layer == "product analytics bridge"'
+    groupBy:
+      property: formula.course_layer
+      direction: ASC
+    order:
+      - file.name
+      - kind
+      - status
+      - formula.exam_action
+      - formula.backlinks_count

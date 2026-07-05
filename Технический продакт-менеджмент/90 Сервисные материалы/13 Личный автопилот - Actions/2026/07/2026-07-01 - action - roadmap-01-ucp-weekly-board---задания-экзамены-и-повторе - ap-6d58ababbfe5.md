@@ -8,7 +8,7 @@ deadline_at: ''
 hard_deadline: false
 energy_mode: sprint
 stall_profile: perfection80
-next_action: Открыть [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]] и дописать один конкретный блок вместо расширения scope.
+next_action: Открыть [[Технический продакт-менеджмент/90 Сервисные материалы/99 Архив/2026-07-05 UCP legacy navigation/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]] и дописать один конкретный блок вместо расширения scope.
 finish_checklist:
 - Открыть note и снять, какой именно кусок остаётся незакрытым.
 - Дописать один законченный смысловой блок, а не «почти всё».
@@ -17,13 +17,13 @@ finish_checklist:
 last_progress_at: ''
 calendar_event_id: ''
 telegram_message_key: ''
-source_ref: '[[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]]'
+source_ref: '[[Технический продакт-менеджмент/90 Сервисные материалы/99 Архив/2026-07-05 UCP legacy navigation/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]]'
 source_url: ''
 route_id: ''
 task_type: roadmap
 workbench_note_path: ''
 task_id: ap-6d58ababbfe5
-updated_at: '2026-07-05T19:20:41+03:00'
+updated_at: '2026-07-05T19:30:51+03:00'
 date_created: '2026-07-01'
 tags:
 - technical-product-management
@@ -41,12 +41,12 @@ tags:
 - domain: cross-domain
 - deadline_at: -
 - hard_deadline: false
-- source_ref: [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]]
-- roadmap_column: in-progress
-- source: [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]]
+- source_ref: [[Технический продакт-менеджмент/90 Сервисные материалы/99 Архив/2026-07-05 UCP legacy navigation/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]]
+- source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - roadmap-01-ucp-weekly-board---задания-экзамены-и-повторе - ap-6d58ababbfe5|capture note]]
+- existing_status: backlog
 
 ## 2-minute start
-- Открыть [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/00 Навигация/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]] и дописать один конкретный блок вместо расширения scope.
+- Открыть [[Технический продакт-менеджмент/90 Сервисные материалы/99 Архив/2026-07-05 UCP legacy navigation/01 UCP weekly board - задания, экзамены и повторение|01 UCP weekly board - задания, экзамены и повторение]] и дописать один конкретный блок вместо расширения scope.
 
 ## Ugly finish mode
 - Не улучшать задачу и не расширять scope.
