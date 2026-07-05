@@ -46,6 +46,48 @@ TELEGRAM_CONTROL_PLANE_BIN = SCRIPT_DIR / "telegram_control_plane.py"
 LECTURE_MATERIAL_NORMALIZER_BIN = SCRIPT_DIR / "lecture_material_normalizer.py"
 LECTURE_SYNC_LOCAL_NORMALIZER = os.getenv("LECTURE_SYNC_LOCAL_NORMALIZER", "1").strip().lower() not in {"0", "false", "no"}
 
+PRODUCT_ANALYTICS_CAPTURE = "Технический продакт-менеджмент/Продуктовая аналитика и бизнес-анализ/09 Capture Drafts"
+DISCIPLINE_TOPIC_ROUTES: dict[str, dict[str, str]] = {
+    "Продуктовая аналитика": {
+        "discipline": "Продуктовая аналитика",
+        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
+    },
+    "МУЦП и Avito": {
+        "discipline": "Модели управления цифровым продуктом",
+        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
+    },
+    "Цифровые бизнес-модели": {
+        "discipline": "Цифровые бизнес-модели",
+        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
+    },
+    "Лидерство": {
+        "discipline": "Лидерство в корпоративной среде",
+        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
+    },
+    "Техноброкер": {
+        "discipline": "Техноброкер",
+        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
+    },
+    "Задания и дедлайны": {
+        "discipline": "Задания и дедлайны",
+        "domain": "cross-domain",
+        "capture_folder": "Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/Inbox",
+    },
+}
+DISCIPLINE_THREAD_NAMES = {
+    "17": "Продуктовая аналитика",
+    "18": "МУЦП и Avito",
+    "20": "Цифровые бизнес-модели",
+    "22": "Лидерство",
+    "26": "Техноброкер",
+    "27": "Задания и дедлайны",
+}
+
 TASK_FILE_RE = re.compile(r"^task-(?P<task_id>.+)\.json$")
 DEFAULT_CODEX_WORKDIR = Path.home() / ".codex" / "workspace_aliases" / "obsidian_vault"
 CODEX_WORKDIR = VAULT_ROOT
@@ -141,6 +183,16 @@ def safe_task_id(task_id: str) -> str:
     return normalized or "task"
 
 
+def slugify(value: str, limit: int = 80) -> str:
+    normalized = re.sub(r"[^\w\s-]+", " ", value.lower(), flags=re.UNICODE)
+    normalized = re.sub(r"\s+", "-", normalized).strip("-_")
+    return normalized[:limit].strip("-_") or "telegram-capture"
+
+
+def yaml_quote(value: str) -> str:
+    return json.dumps(str(value), ensure_ascii=False)
+
+
 def task_filename(task: TaskEnvelope | str) -> str:
     value = task.safe_task_id if isinstance(task, TaskEnvelope) else safe_task_id(task)
     return f"task-{value}.json"
@@ -172,6 +224,14 @@ def write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
         json.dump(payload, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
+        temp_path = Path(handle.name)
+    temp_path.replace(path)
+
+
+def write_text_atomic(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        handle.write(content)
         temp_path = Path(handle.name)
     temp_path.replace(path)
 
@@ -389,6 +449,11 @@ def extract_telegram_meta(task: TaskEnvelope) -> dict[str, str]:
         "message_id": "",
         "message_thread_id": "",
         "reply_to_message_id": "",
+        "callback_query_id": "",
+        "topic_name": "",
+        "discipline": "",
+        "domain": "",
+        "capture_mode": "",
     }
     if isinstance(payload_meta, dict):
         for key in result:
@@ -411,7 +476,136 @@ def extract_telegram_meta(task: TaskEnvelope) -> dict[str, str]:
             result["message_thread_id"] = value
         elif key == "telegram_reply_to_message_id":
             result["reply_to_message_id"] = value
+        elif key == "telegram_callback_query_id":
+            result["callback_query_id"] = value
+        elif key == "telegram_topic_name":
+            result["topic_name"] = value
+        elif key == "telegram_discipline":
+            result["discipline"] = value
+        elif key == "telegram_domain":
+            result["domain"] = value
+        elif key == "telegram_capture_mode":
+            result["capture_mode"] = value
     return result
+
+
+def extract_raw_text(prompt: str) -> str:
+    lines = prompt.splitlines()
+    for idx, line in enumerate(lines):
+        if line.strip() == "raw_text:" and idx + 1 < len(lines):
+            return "\n".join(lines[idx + 1 :]).strip()
+    return ""
+
+
+def telegram_topic_route(meta: dict[str, str]) -> dict[str, str] | None:
+    topic_name = meta.get("topic_name", "").strip()
+    if topic_name in DISCIPLINE_TOPIC_ROUTES:
+        return {"topic_name": topic_name, **DISCIPLINE_TOPIC_ROUTES[topic_name]}
+    thread_name = DISCIPLINE_THREAD_NAMES.get(str(meta.get("message_thread_id", "")).strip())
+    if thread_name:
+        return {"topic_name": thread_name, **DISCIPLINE_TOPIC_ROUTES[thread_name]}
+    return None
+
+
+def is_telegram_discipline_capture(task: TaskEnvelope) -> bool:
+    if task.source != "n8n":
+        return False
+    meta = extract_telegram_meta(task)
+    if meta.get("capture_mode") != "discipline_capture":
+        return False
+    raw_text = extract_raw_text(task.prompt)
+    if not raw_text or raw_text.startswith("/"):
+        return False
+    return telegram_topic_route(meta) is not None
+
+
+def telegram_message_link(meta: dict[str, str]) -> str:
+    chat_id = meta.get("chat_id", "").strip()
+    message_id = meta.get("message_id", "").strip()
+    if chat_id.startswith("-100") and message_id:
+        return f"https://t.me/c/{chat_id[4:]}/{message_id}"
+    return ""
+
+
+def run_telegram_discipline_capture(task: TaskEnvelope) -> CodexRunResult:
+    started_at = utc_now()
+    meta = extract_telegram_meta(task)
+    route = telegram_topic_route(meta)
+    raw_text = extract_raw_text(task.prompt)
+    if route is None:
+        raise RuntimeError("No discipline route for Telegram message.")
+    now = datetime.now()
+    capture_root = VAULT_ROOT / route["capture_folder"] / now.strftime("%Y") / now.strftime("%m")
+    slug = slugify(raw_text, 56)
+    filename = f"{now.strftime('%Y-%m-%d')} - telegram - {slug} - {task.safe_task_id[:12]}.md"
+    note_path = capture_root / filename
+    source_url = telegram_message_link(meta)
+    frontmatter = [
+        "---",
+        f"title: {yaml_quote('Telegram - ' + route['discipline'] + ' - raw capture')}",
+        'kind: "capture"',
+        'status: "raw"',
+        "processed: false",
+        'capture_source: "telegram"',
+        'capture_stage: "raw"',
+        'platform: "telegram"',
+        f"course: {yaml_quote(route['discipline'])}",
+        f"domain_candidate: {yaml_quote(route['domain'])}",
+        f"telegram_chat_id: {yaml_quote(meta.get('chat_id', ''))}",
+        f"telegram_message_thread_id: {yaml_quote(meta.get('message_thread_id', ''))}",
+        f"telegram_topic_name: {yaml_quote(route['topic_name'])}",
+        f"telegram_message_id: {yaml_quote(meta.get('message_id', ''))}",
+        f"source_url: {yaml_quote(source_url)}",
+        "tags:",
+        '  - "telegram"',
+        '  - "capture"',
+        '  - "discipline-capture"',
+        "---",
+        "",
+    ]
+    body = [
+        f"# Telegram capture — {route['discipline']}",
+        "",
+        "# Контекст",
+        f"- тема Telegram: `{route['topic_name']}`",
+        f"- дисциплина: {route['discipline']}",
+        f"- домен: {route['domain']}",
+        f"- source: {source_url or '-'}",
+        "",
+        "# Быстрые сигналы",
+        "- [ ] разобрать и привязать к теме дисциплины",
+        "- [ ] выделить термины / вопросы / задания, если они есть",
+        "",
+        "# Raw Text",
+        raw_text or "-",
+        "",
+    ]
+    write_text_atomic(note_path, "\n".join(frontmatter + body))
+    relative = note_path.relative_to(VAULT_ROOT).as_posix()
+    reply_text = "\n".join(
+        [
+            "Сохранено в Obsidian.",
+            f"Тема: {route['topic_name']}",
+            f"Дисциплина: {route['discipline']}",
+            f"Файл: {relative}",
+        ]
+    )
+    payload = {
+        "status": "ok",
+        "reply_text": reply_text,
+        "note_path": str(note_path),
+        "topic_name": route["topic_name"],
+        "discipline": route["discipline"],
+    }
+    return CodexRunResult(
+        command=["local-telegram-discipline-capture"],
+        exit_code=0,
+        final_message=json.dumps(payload, ensure_ascii=False, indent=2),
+        stdout=json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        stderr="",
+        started_at=started_at,
+        finished_at=utc_now(),
+    )
 
 
 def allowed_command_chat_id() -> str:
@@ -590,6 +784,22 @@ def reply_via_telegram(meta: dict[str, str], text: str) -> None:
     subprocess.run(cmd, cwd=CODEX_WORKDIR, capture_output=True, text=True, timeout=120, check=False)
 
 
+def answer_callback_via_telegram(meta: dict[str, str], text: str) -> None:
+    callback_query_id = meta.get("callback_query_id", "").strip()
+    if not callback_query_id:
+        return
+    cmd = [
+        sys.executable,
+        str(TELEGRAM_CONTROL_PLANE_BIN),
+        "answer-callback",
+        "--callback-query-id",
+        callback_query_id,
+        "--text",
+        text[:180],
+    ]
+    subprocess.run(cmd, cwd=CODEX_WORKDIR, capture_output=True, text=True, timeout=120, check=False)
+
+
 def run_codex(task: TaskEnvelope) -> CodexRunResult:
     started_at = utc_now()
     with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as handle:
@@ -720,12 +930,18 @@ def process_task_file(path: Path) -> None:
         telegram_control_command = extract_telegram_control_command(task.prompt) if command_from_allowed_chat(task) else None
         if autopilot_callback:
             result = run_autopilot_callback(task, autopilot_callback)
-            reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
+            meta = extract_telegram_meta(task)
+            reply_text = reply_text_from_result(result)
+            answer_callback_via_telegram(meta, reply_text)
+            reply_via_telegram(meta, reply_text)
         elif autopilot_command:
             result = run_autopilot_command(task, autopilot_command)
             reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
         elif telegram_control_command:
             result = run_telegram_control_command(task, telegram_control_command)
+            reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
+        elif is_telegram_discipline_capture(task):
+            result = run_telegram_discipline_capture(task)
             reply_via_telegram(extract_telegram_meta(task), reply_text_from_result(result))
         elif is_lecture_sync_task(task):
             result = run_lecture_material_normalizer(task)

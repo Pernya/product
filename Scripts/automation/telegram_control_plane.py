@@ -506,6 +506,19 @@ def bot_send_reply(
     return {"status": "sent" if response.get("ok") else "degraded", "response": response}
 
 
+def bot_answer_callback(env: dict[str, str], callback_query_id: str, text: str = "", dry_run: bool = False) -> dict[str, Any]:
+    callback_query_id = str(callback_query_id or "").strip()
+    if not env.get("TELEGRAM_BOT_TOKEN", "").strip() or not callback_query_id:
+        return {"status": "degraded", "reason": "missing-telegram-config-or-callback-query-id"}
+    payload: dict[str, Any] = {"callback_query_id": callback_query_id}
+    if text.strip():
+        payload["text"] = text.strip()[:180]
+    if dry_run:
+        return {"status": "dry-run", "payload": payload}
+    response = bot_api_request(env, "answerCallbackQuery", payload)
+    return {"status": "sent" if response.get("ok") else "degraded", "response": response}
+
+
 def telethon_runtime(env: dict[str, str]) -> tuple[str, Any, str]:
     api_id = (env.get("TG_API_ID") or env.get("TELEGRAM_API_ID") or "").strip()
     api_hash = (env.get("TG_API_HASH") or env.get("TELEGRAM_API_HASH") or "").strip()
@@ -1222,6 +1235,11 @@ def build_parser() -> argparse.ArgumentParser:
     reply_parser.add_argument("--message-thread-id", default="")
     reply_parser.add_argument("--dry-run", action="store_true")
 
+    callback_answer_parser = subparsers.add_parser("answer-callback", help="Answer a Telegram inline callback query.")
+    callback_answer_parser.add_argument("--callback-query-id", required=True)
+    callback_answer_parser.add_argument("--text", default="")
+    callback_answer_parser.add_argument("--dry-run", action="store_true")
+
     command_parser = subparsers.add_parser("handle-command", help="Handle Telegram read-side commands.")
     command_parser.add_argument("command_text")
     return parser
@@ -1260,6 +1278,9 @@ def main() -> int:
                     dry_run=bool(args.dry_run),
                 )
             )
+            return 0
+        if args.command == "answer-callback":
+            print_json(bot_answer_callback(load_env(), callback_query_id=args.callback_query_id, text=args.text, dry_run=bool(args.dry_run)))
             return 0
         if args.command == "handle-command":
             print_json(handle_command(args.command_text))
