@@ -211,7 +211,7 @@ Requirements Management должен не просто “добавлять н�
 - [[05 TOGAF и ADM - обзор]]
 
 ## Инфографика из презентации
-![[Технический продакт-менеджмент/Архитектура предприятия/_assets/slides/slide-25.png|900]]
+![[Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/_assets/slides/slide-25.png|900]]
 
 ## Связанные заметки
 - [[06 Architecture Repository и Enterprise Continuum]]

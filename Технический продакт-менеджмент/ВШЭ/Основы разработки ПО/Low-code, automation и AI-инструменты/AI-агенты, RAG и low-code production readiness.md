@@ -4,8 +4,8 @@ kind: "concept"
 domain: "software-engineering"
 status: "active"
 up:
-  - "[[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Low Code/00 Навигация/Low Code - карта курса и экзаменационный маршрут|Low Code - карта курса]]"
-  - "[[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/08 Low-code, automation и AI-инструменты/60 Low-code, no-code и citizen development|Low-code и no-code]]"
+  - "[[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Low Code/Навигация/Low Code - карта курса и экзаменационный маршрут|Low Code - карта курса]]"
+  - "[[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/08 Low-code, automation и AI-инструменты/60 Low-code, no-code и citizen development|Low-code и no-code]]"
 source_url: "https://baza-znaniy-ucp.vercel.app/downloads/lowcode/baza-znaniy-low-code-rag.md"
 created: 2026-06-28
 tags:
@@ -83,6 +83,6 @@ tags:
 
 ## Связанные заметки
 
-- [[Технический продакт-менеджмент/Машинное обучение и Data Science/04 Deep Learning/09.4 GenAI, LLM, RAG, prompt engineering и fine-tuning]]
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/08 Low-code, automation и AI-инструменты/61 n8n и workflow automation как операционный слой]]
+- [[Технический продакт-менеджмент/Бауманка/Архитектор данных/Deep Learning/GenAI, LLM, RAG, prompt engineering и fine-tuning]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/08 Low-code, automation и AI-инструменты/61 n8n и workflow automation как операционный слой]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/15 Telegram control plane - registry]]

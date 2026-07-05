@@ -39,5 +39,5 @@ tags:
 - Queue prefix: `lecture_sync_hse-product-research-basics`.
 
 ## Следующее действие
-- Humanize PDF/DOC материалы в [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Основы проведения продуктовых исследований/01 Концепты/76.1 Research design - вопрос, метод, выборка, evidence quality|research design]].
+- Humanize PDF/DOC материалы в [[Технический продакт-менеджмент/ВШЭ/Основы проведения продуктовых исследований/Темы/Research design - вопрос, метод, выборка, evidence quality|research design]].
 - Вынести Kano/readings в практические карточки и вопросы повторения.

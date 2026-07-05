@@ -183,7 +183,7 @@ Target state:
 - [[06 Architecture Repository и Enterprise Continuum]]
 
 ## Инфографика из презентации
-![[Технический продакт-менеджмент/Архитектура предприятия/_assets/slides/slide-28.png|900]]
+![[Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/_assets/slides/slide-28.png|900]]
 
 ## Связанные заметки
 - [[05.7 Phase F - Migration Planning]]

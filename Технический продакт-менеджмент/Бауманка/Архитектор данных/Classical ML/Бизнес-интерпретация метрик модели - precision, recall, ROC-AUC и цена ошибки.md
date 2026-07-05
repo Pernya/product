@@ -17,7 +17,7 @@ depends_on:
 - 11.6 Корреляция, регрессия и метрики модели
 related:
 - 12.1 Практикум по classical ML, RNN и lifecycle моделей
-- Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Эксперименты и причинность/31.2 Product ML, uplift и policy layer
+- Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Эксперименты и причинность/Product ML, uplift и policy layer
 status: evergreen
 mastery: understood
 date_created: 2026-04-19
@@ -178,4 +178,4 @@ EV = TP \\cdot Value_{save} - FP \\cdot Cost_{action} - FN \\cdot Cost_{miss}
 - [[08.2 Классификация и метрики]]
 - [[12.1 Практикум по classical ML, RNN и lifecycle моделей]]
 - [[10 MLOps и жизненный цикл модели]]
-- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Эксперименты и причинность/31.2 Product ML, uplift и policy layer]]
+- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Эксперименты и причинность/Product ML, uplift и policy layer]]

@@ -37,5 +37,5 @@ tags:
 - Queue prefix: `lecture_sync_hse-project-portfolio-management`.
 
 ## Следующее действие
-- Разложить материалы по [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Управление портфелем проектов/01 Концепты/77.1 Portfolio operating model - buckets, capacity, WIP и governance|portfolio operating model]].
+- Разложить материалы по [[Технический продакт-менеджмент/ВШЭ/Управление портфелем проектов/Темы/Portfolio operating model - buckets, capacity, WIP и governance|portfolio operating model]].
 - Сделать практический слой: capacity, WIP, governance, portfolio review.

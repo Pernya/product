@@ -138,7 +138,7 @@ K --> L
 - `attendance_summary_partial` как промежуточная агрегация;
 - `attendance_final` как итоговая витрина для использования.
 
-Подробная схема полей лежит в [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/05 attendance_with_roster_tables.md|attendance tables]].
+Подробная схема полей лежит в [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/_source/05 attendance_with_roster_tables.md|attendance tables]].
 
 ## Что должен уметь проговорить техпродакт
 
@@ -158,8 +158,8 @@ K --> L
 
 ## Источники
 
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/01 HSE - Семинар 1 - Первые автоматизации в n8n.pdf|HSE семинар 1]]
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/02 HSE - Семинар 2 - Сложные сценарии n8n.pdf|HSE семинар 2]]
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/03 attendance_with_roster_import.json|attendance import workflow]]
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/04 attendance_roster_upload_form.json|roster upload workflow]]
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/_source/05 attendance_with_roster_tables.md|attendance tables]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/_source/01 HSE - Семинар 1 - Первые автоматизации в n8n.pdf|HSE семинар 1]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/_source/02 HSE - Семинар 2 - Сложные сценарии n8n.pdf|HSE семинар 2]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/_source/03 attendance_with_roster_import.json|attendance import workflow]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/_source/04 attendance_roster_upload_form.json|roster upload workflow]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/_source/05 attendance_with_roster_tables.md|attendance tables]]

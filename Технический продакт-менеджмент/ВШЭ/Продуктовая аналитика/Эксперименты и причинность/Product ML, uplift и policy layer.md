@@ -16,9 +16,9 @@ depends_on:
   - "11 Метрики продукта — полная система"
 related:
   - "45 Experiment governance, feature flags, rollout, rollback и holdouts"
-  - "Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10 MLOps и жизненный цикл модели"
-  - "Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10.1 MLflow, CI-CD и monitoring"
-  - "Технический продакт-менеджмент/Машинное обучение и Data Science/04 Deep Learning/09.2 RNN, GAN и трансформеры"
+  - "Технический продакт-менеджмент/Бауманка/Архитектор данных/MLOps/10 MLOps и жизненный цикл модели"
+  - "Технический продакт-менеджмент/Бауманка/Архитектор данных/MLOps/MLflow, CI-CD и monitoring"
+  - "Технический продакт-менеджмент/Бауманка/Архитектор данных/Deep Learning/RNN, GAN и трансформеры"
 tags:
   - "technical-product-management"
   - "product-analytics"
@@ -196,6 +196,6 @@ Value создаёт не propensity сама по себе, а policy:
 - [[00 Карта темы]]
 - [[31.1 Quasi-experiments - DiD, RD, IV, Synthetic Control, PSM]]
 - [[45 Experiment governance, feature flags, rollout, rollback и holdouts]]
-- [[Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10 MLOps и жизненный цикл модели]]
-- [[Технический продакт-менеджмент/Машинное обучение и Data Science/05 MLOps/10.1 MLflow, CI-CD и monitoring]]
-- [[Технический продакт-менеджмент/Машинное обучение и Data Science/04 Deep Learning/09.2 RNN, GAN и трансформеры]]
+- [[Технический продакт-менеджмент/Бауманка/Архитектор данных/MLOps/10 MLOps и жизненный цикл модели]]
+- [[Технический продакт-менеджмент/Бауманка/Архитектор данных/MLOps/MLflow, CI-CD и monitoring]]
+- [[Технический продакт-менеджмент/Бауманка/Архитектор данных/Deep Learning/RNN, GAN и трансформеры]]

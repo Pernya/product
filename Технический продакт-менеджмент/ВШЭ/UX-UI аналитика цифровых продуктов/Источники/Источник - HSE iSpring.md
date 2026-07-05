@@ -38,5 +38,5 @@ tags:
 - Queue prefix: `lecture_sync_hse-ux-ui-analytics`.
 
 ## Следующее действие
-- Humanize презентации в [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/UX-UI аналитика цифровых продуктов/01 Концепты/78.1 UX UI analytics - сценарии, friction, funnels и qual quant synthesis|UX/UI analytics]].
+- Humanize презентации в [[Технический продакт-менеджмент/ВШЭ/UX-UI аналитика цифровых продуктов/Темы/UX UI analytics - сценарии, friction, funnels и qual quant synthesis|UX/UI analytics]].
 - Видео отправить в STT batch как отдельный хвост Kinescope.

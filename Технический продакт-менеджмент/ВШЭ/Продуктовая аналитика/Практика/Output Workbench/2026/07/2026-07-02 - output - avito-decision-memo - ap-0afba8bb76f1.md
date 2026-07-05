@@ -7,7 +7,7 @@ output_type: product decision memo
 domain: product-analytics
 source_action: '[[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-муцп-avito-product-decision-memo - ap-0afba8bb76f1|source action]]'
 source_ref: '[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]'
-practice_note: '[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Модели управления цифровым продуктом/02 Практика/81.P3 Домашние задания и артефакты - Avito, discovery и product decisions|81.P3 Avito]]'
+practice_note: '[[Технический продакт-менеджмент/ВШЭ/Модели управления цифровым продуктом/Задания и кейсы/Домашние задания и артефакты - Avito, discovery и product decisions|81.P3 Avito]]'
 task_id: ap-0afba8bb76f1
 date_created: '2026-07-02'
 updated_at: '2026-07-02T11:41:26+03:00'
@@ -27,7 +27,7 @@ tags:
 ## Source
 - action: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-муцп-avito-product-decision-memo - ap-0afba8bb76f1|source action]]
 - factory: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
-- practice_note: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Модели управления цифровым продуктом/02 Практика/81.P3 Домашние задания и артефакты - Avito, discovery и product decisions|81.P3 Avito]]
+- practice_note: [[Технический продакт-менеджмент/ВШЭ/Модели управления цифровым продуктом/Задания и кейсы/Домашние задания и артефакты - Avito, discovery и product decisions|81.P3 Avito]]
 - task_id: `ap-0afba8bb76f1`
 
 ## Fill This First

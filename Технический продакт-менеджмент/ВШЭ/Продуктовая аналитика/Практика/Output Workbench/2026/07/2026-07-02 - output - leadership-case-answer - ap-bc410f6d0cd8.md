@@ -7,7 +7,7 @@ output_type: leadership case answer
 domain: product-analytics
 source_action: '[[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-leadership-case-answer-по-модели-model---action-- - ap-bc410f6d0cd8|source action]]'
 source_ref: '[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]'
-practice_note: '[[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Лидерство в корпоративной среде/00 Навигация/00 Leadership cockpit - экзамен, практика, повторение|Leadership cockpit]]'
+practice_note: '[[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Лидерство в корпоративной среде/Навигация/Обзор - экзамен, практика, повторение|Лидерство - обзор]]'
 task_id: ap-bc410f6d0cd8
 date_created: '2026-07-02'
 updated_at: '2026-07-02T11:42:51+03:00'
@@ -27,7 +27,7 @@ tags:
 ## Source
 - action: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-01 - action - output-leadership-case-answer-по-модели-model---action-- - ap-bc410f6d0cd8|source action]]
 - factory: [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/19 Output artifact factory - product analytics|19 Output artifact factory]]
-- practice_note: [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Лидерство в корпоративной среде/00 Навигация/00 Leadership cockpit - экзамен, практика, повторение|Leadership cockpit]]
+- practice_note: [[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Лидерство в корпоративной среде/Навигация/Обзор - экзамен, практика, повторение|Лидерство - обзор]]
 - task_id: `ap-bc410f6d0cd8`
 
 ## Fill This First

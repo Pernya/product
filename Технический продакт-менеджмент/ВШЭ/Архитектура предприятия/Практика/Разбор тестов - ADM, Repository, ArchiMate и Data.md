@@ -8,7 +8,7 @@ pm_value: high
 source_origin: "HSE / Совершенствование архитектуры предприятия"
 source_docs:
   - "тесты.pdf"
-source_file: "[[Технический продакт-менеджмент/Архитектура предприятия/_source/2026 HSE Совершенствование архитектуры предприятия/тесты.pdf]]"
+source_file: "[[Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/_source/2026 HSE Совершенствование архитектуры предприятия/тесты.pdf]]"
 depends_on:
   - "05 TOGAF и ADM - обзор"
   - "06 Architecture Repository и Enterprise Continuum"

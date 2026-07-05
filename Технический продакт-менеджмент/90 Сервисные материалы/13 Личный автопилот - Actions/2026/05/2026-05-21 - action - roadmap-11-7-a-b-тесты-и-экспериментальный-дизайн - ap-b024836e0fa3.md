@@ -23,7 +23,7 @@ route_id: ''
 task_type: roadmap
 workbench_note_path: ''
 task_id: ap-b024836e0fa3
-updated_at: '2026-07-05T19:30:51+03:00'
+updated_at: '2026-07-05T19:41:23+03:00'
 date_created: '2026-05-21'
 tags:
 - technical-product-management
@@ -42,8 +42,8 @@ tags:
 - deadline_at: -
 - hard_deadline: false
 - source_ref: [[11.7 A-B тесты и экспериментальный дизайн]]
-- roadmap_column: in-progress
-- source: [[11.7 A-B тесты и экспериментальный дизайн]]
+- source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - roadmap-11-7-a-b-тесты-и-экспериментальный-дизайн - ap-b024836e0fa3|capture note]]
+- existing_status: backlog
 
 ## 2-minute start
 - Открыть [[11.7 A-B тесты и экспериментальный дизайн]] и дописать один конкретный блок вместо расширения scope.

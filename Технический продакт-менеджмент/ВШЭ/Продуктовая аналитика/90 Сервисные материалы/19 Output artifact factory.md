@@ -8,7 +8,7 @@ created: 2026-06-30
 related:
   - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/00 Product analytics cockpit - решения, метрики, эксперименты, HSE-UCP|00 Product analytics cockpit]]"
   - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Навигация/04 Product analytics assignment board - HSE, UCP, МУЦП|04 Product analytics assignment board]]"
-  - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/00 Output Workbench - active drafts|00 Output Workbench]]"
+  - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/Output Workbench - active drafts|00 Output Workbench]]"
   - "[[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/90 Сервисные материалы/18 Flashcards active recall registry - product analytics|18 Flashcards active recall registry]]"
 tags:
   - product-analytics
@@ -37,7 +37,7 @@ tags:
 
 | Нужно | Открыть |
 |---|---|
-| Заполнить текущие output drafts | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/00 Output Workbench - active drafts|00 Output Workbench]] |
+| Заполнить текущие output drafts | [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Практика/Output Workbench/Output Workbench - active drafts|00 Output Workbench]] |
 | Посмотреть сегодняшний committed set | [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации|13 Личный автопилот]] |
 
 ## Output menu

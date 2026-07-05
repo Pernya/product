@@ -23,7 +23,7 @@ route_id: ''
 task_type: roadmap
 workbench_note_path: ''
 task_id: ap-c8b59e05ff40
-updated_at: '2026-07-05T19:30:51+03:00'
+updated_at: '2026-07-05T19:41:23+03:00'
 date_created: '2026-05-21'
 tags:
 - technical-product-management
@@ -42,8 +42,8 @@ tags:
 - deadline_at: -
 - hard_deadline: false
 - source_ref: [[11.5 Проверка гипотез и статистические критерии]]
-- roadmap_column: in-progress
-- source: [[11.5 Проверка гипотез и статистические критерии]]
+- source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/05/2026-05-21 - action - roadmap-11-5-проверка-гипотез-и-статистические-критерии - ap-c8b59e05ff40|capture note]]
+- existing_status: backlog
 
 ## 2-minute start
 - Открыть [[11.5 Проверка гипотез и статистические критерии]] и дописать один конкретный блок вместо расширения scope.

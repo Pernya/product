@@ -108,9 +108,9 @@ decision volume
 ## Связанные notes
 
 - [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Метрики и аналитика/12 Decision architecture - metric charter, OEC и guardrails|12 Decision architecture]]
-- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Метрики и аналитика/14.2 Semantic layer, marts и metric governance|14.2 Semantic layer]]
-- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Эксперименты и причинность/31.2 Product ML, uplift и policy layer|31.2 Product ML, uplift и policy layer]]
-- [[Технический продакт-менеджмент/Бауманка/Архитектор данных/Навигация/00 Карта темы|ML/Data Science domain]]
+- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Метрики и аналитика/Semantic layer, marts и metric governance|14.2 Semantic layer]]
+- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/Эксперименты и причинность/Product ML, uplift и policy layer|31.2 Product ML, uplift и policy layer]]
+- [[Технический продакт-менеджмент/Бауманка/Архитектор данных/Навигация/Карта курса|ML/Data Science domain]]
 
 ## 2-minute start
 

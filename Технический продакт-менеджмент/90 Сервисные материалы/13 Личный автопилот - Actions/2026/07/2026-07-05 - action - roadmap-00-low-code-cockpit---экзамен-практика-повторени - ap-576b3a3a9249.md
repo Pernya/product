@@ -23,7 +23,7 @@ route_id: ''
 task_type: roadmap
 workbench_note_path: ''
 task_id: ap-576b3a3a9249
-updated_at: '2026-07-05T19:30:52+03:00'
+updated_at: '2026-07-05T19:41:24+03:00'
 date_created: '2026-07-05'
 tags:
 - technical-product-management
@@ -42,8 +42,8 @@ tags:
 - deadline_at: -
 - hard_deadline: false
 - source_ref: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Low-code, automation и AI-инструменты/Навигация/00 Low Code cockpit - экзамен, практика, повторение|00 Low Code cockpit - экзамен, практика, повторение]]
-- roadmap_column: in-progress
-- source: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Low-code, automation и AI-инструменты/Навигация/00 Low Code cockpit - экзамен, практика, повторение|00 Low Code cockpit - экзамен, практика, повторение]]
+- source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-05 - action - roadmap-00-low-code-cockpit---экзамен-практика-повторени - ap-576b3a3a9249|capture note]]
+- existing_status: backlog
 
 ## 2-minute start
 - Открыть [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Low-code, automation и AI-инструменты/Навигация/00 Low Code cockpit - экзамен, практика, повторение|00 Low Code cockpit - экзамен, практика, повторение]] и дописать один конкретный блок вместо расширения scope.

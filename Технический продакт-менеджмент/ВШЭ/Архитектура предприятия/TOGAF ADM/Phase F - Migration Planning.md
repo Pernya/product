@@ -189,7 +189,7 @@ Target state может быть всем понятен, но на практи
 - [[05.6 Phase E - Opportunities and Solutions]]
 
 ## Инфографика из презентации
-![[Технический продакт-менеджмент/Архитектура предприятия/_assets/slides/slide-22.png|900]]
+![[Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/_assets/slides/slide-22.png|900]]
 
 ## Связанные заметки
 - [[05.8 Phase G - Implementation Governance]]

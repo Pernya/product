@@ -23,7 +23,7 @@ route_id: ''
 task_type: roadmap
 workbench_note_path: ''
 task_id: ap-436ae2771ac3
-updated_at: '2026-07-05T19:30:52+03:00'
+updated_at: '2026-07-05T19:41:24+03:00'
 date_created: '2026-07-05'
 tags:
 - technical-product-management
@@ -42,8 +42,8 @@ tags:
 - deadline_at: -
 - hard_deadline: false
 - source_ref: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Языки и скриптинг/12 Bash и Unix-инструменты для техпродакта|12 Bash и Unix-инструменты для техпродакта]]
-- roadmap_column: in-progress
-- source: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Языки и скриптинг/12 Bash и Unix-инструменты для техпродакта|12 Bash и Unix-инструменты для техпродакта]]
+- source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-05 - action - roadmap-12-bash-и-unix-инструменты-для-техпродакта - ap-436ae2771ac3|capture note]]
+- existing_status: backlog
 
 ## 2-minute start
 - Открыть [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Языки и скриптинг/12 Bash и Unix-инструменты для техпродакта|12 Bash и Unix-инструменты для техпродакта]] и дописать один конкретный блок вместо расширения scope.

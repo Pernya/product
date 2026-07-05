@@ -37,5 +37,5 @@ tags:
 - Queue prefix: `lecture_sync_hse-distributed-teams`.
 
 ## Следующее действие
-- Humanize презентации в [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Управление распределенными командами/01 Концепты/80.1 Distributed teams - ownership, async artifacts и dependency management|distributed teams]].
+- Humanize презентации в [[Технический продакт-менеджмент/ВШЭ/Управление распределенными командами/Темы/Distributed teams - ownership, async artifacts и dependency management|distributed teams]].
 - Видео поставить в STT очередь после приоритизации по группам и датам.

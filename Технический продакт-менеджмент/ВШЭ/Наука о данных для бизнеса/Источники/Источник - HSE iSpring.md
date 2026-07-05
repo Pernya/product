@@ -38,5 +38,5 @@ tags:
 - Queue prefix: `lecture_sync_hse-data-science-for-business`.
 
 ## Следующее действие
-- Разложить материалы между [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Наука о данных для бизнеса/01 Концепты/79.1 Data science for business - use case economics, model risk и impact|DS for business]] и [[Технический продакт-менеджмент/Бауманка/Архитектор данных/Навигация/00 Карта темы|ML/DS картой]].
+- Разложить материалы между [[Технический продакт-менеджмент/ВШЭ/Наука о данных для бизнеса/Темы/Data science for business - use case economics, model risk и impact|DS for business]] и [[Технический продакт-менеджмент/Бауманка/Архитектор данных/Навигация/Карта курса|ML/DS картой]].
 - Отдельно выделить use case economics, model risk, business impact и ограничения внедрения.

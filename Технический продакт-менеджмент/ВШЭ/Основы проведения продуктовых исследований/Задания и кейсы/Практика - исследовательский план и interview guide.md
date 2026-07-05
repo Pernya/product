@@ -93,7 +93,7 @@ completion_state_auto: "not-started"
 
 - [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/01 Основы продукта/03 Discovery, Delivery и Learning Loop|03 Discovery, Delivery и Learning Loop]]
 - [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/02 Метрики и аналитика/16 Добавленная ценность — JTBD и PMF|16 JTBD и PMF]]
-- [[Технический продакт-менеджмент/ВШЭ/Продуктовая аналитика/10 Дисциплины/Модели управления цифровым продуктом/01 Концепты/81.2 МУЦП - product discovery и problem statement|81.2 Product discovery и problem statement]]
+- [[Технический продакт-менеджмент/ВШЭ/Модели управления цифровым продуктом/Темы/МУЦП - product discovery и problem statement|81.2 Product discovery и problem statement]]
 
 ## 2-minute start
 

@@ -23,7 +23,7 @@ route_id: ''
 task_type: roadmap
 workbench_note_path: ''
 task_id: ap-4fccf4c1aa85
-updated_at: '2026-07-05T19:30:52+03:00'
+updated_at: '2026-07-05T19:41:24+03:00'
 date_created: '2026-07-05'
 tags:
 - technical-product-management
@@ -42,8 +42,8 @@ tags:
 - deadline_at: -
 - hard_deadline: false
 - source_ref: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Контейнеры и платформы/30 Docker - образы, контейнеры, Compose и Dockerfile|30 Docker - образы, контейнеры, Compose и Dockerfile]]
-- roadmap_column: in-progress
-- source: [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Контейнеры и платформы/30 Docker - образы, контейнеры, Compose и Dockerfile|30 Docker - образы, контейнеры, Compose и Dockerfile]]
+- source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-05 - action - roadmap-30-docker---образы-контейнеры-compose-и-dockerfi - ap-4fccf4c1aa85|capture note]]
+- existing_status: backlog
 
 ## 2-minute start
 - Открыть [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Контейнеры и платформы/30 Docker - образы, контейнеры, Compose и Dockerfile|30 Docker - образы, контейнеры, Compose и Dockerfile]] и дописать один конкретный блок вместо расширения scope.

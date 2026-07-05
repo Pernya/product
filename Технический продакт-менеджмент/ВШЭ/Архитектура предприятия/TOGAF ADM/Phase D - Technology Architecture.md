@@ -194,7 +194,7 @@ Gap analysis часто выявляет не только технику, но 
 - [[05.4 Phase C - Information Systems Architectures]]
 
 ## Инфографика из презентации
-![[Технический продакт-менеджмент/Архитектура предприятия/_assets/slides/slide-20.png|900]]
+![[Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/_assets/slides/slide-20.png|900]]
 
 ## Связанные заметки
 - [[05.6 Phase E - Opportunities and Solutions]]

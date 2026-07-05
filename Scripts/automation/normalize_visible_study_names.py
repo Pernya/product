@@ -295,7 +295,13 @@ class Normalizer:
         stem = re.sub(r"^\d{2}\s+", "", stem).strip()
 
         replacements = [
+            (r"^Учебный cockpit$", "Учебный обзор"),
+            (r"^Мастер-дашборд$", "Главный обзор"),
+            (r"^Учебный Roadmap \(Kanban\)$", "Учебный план"),
             (r"^Product Analytics Overview$", "Обзор продуктовой аналитики"),
+            (r"^Product analytics assignment board - HSE, UCP, МУЦП$", "Доска заданий"),
+            (r"^Канонический маршрут - продуктовая аналитика, бизнес-анализ и МУЦП$", "Канонический маршрут"),
+            (r"^Обзор - решения, метрики, эксперименты, HSE-UCP$", "Обзор - решения, метрики, эксперименты"),
             (r"^Source intake - HSE iSpring$", "Источник - HSE iSpring"),
             (r"^Kanban - материалы iSpring$", "Доска материалов iSpring"),
             (r"^Карта темы \(Auto-MOC\)$", "Карта темы"),

@@ -17,8 +17,8 @@ depends_on:
 related:
 - 31.2 Product ML, uplift и policy layer
 - 63 Практикум по rollout, decision memo и causal readout
-- Технический продакт-менеджмент/Инженерная база и основы разработки ПО/05 Эксплуатация и сервис-менеджмент/42 Release, smoke tests, load tests и incident response
-- Технический продакт-менеджмент/Инженерная база и основы разработки ПО/05 Эксплуатация и сервис-менеджмент/43 Наблюдаемость, health checks и operational signals
+- Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/05 Эксплуатация и сервис-менеджмент/42 Release, smoke tests, load tests и incident response
+- Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/05 Эксплуатация и сервис-менеджмент/43 Наблюдаемость, health checks и operational signals
 tags:
 - technical-product-management
 - product-analytics
@@ -237,5 +237,5 @@ Holdout помогает ответить:
 - [[30 A-B тесты для продукта]]
 - [[31.2 Product ML, uplift и policy layer]]
 - [[63 Практикум по rollout, decision memo и causal readout]]
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/05 Эксплуатация и сервис-менеджмент/42 Release, smoke tests, load tests и incident response]]
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/05 Эксплуатация и сервис-менеджмент/43 Наблюдаемость, health checks и operational signals]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/05 Эксплуатация и сервис-менеджмент/42 Release, smoke tests, load tests и incident response]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/05 Эксплуатация и сервис-менеджмент/43 Наблюдаемость, health checks и operational signals]]

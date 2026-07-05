@@ -220,7 +220,7 @@ def discipline_for_card(path: Path) -> str | None:
         return "lowcode"
     if "Инженерная база и основы разработки ПО" in text:
         return "dev"
-    if "Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/95 Flashcards" in text:
+    if "Продуктовая аналитика и бизнес-анализ/90 Сервисные материалы/Flashcards" in text:
         return "mucp"
     return None
 

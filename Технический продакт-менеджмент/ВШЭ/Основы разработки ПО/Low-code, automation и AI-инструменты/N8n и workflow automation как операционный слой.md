@@ -4,8 +4,8 @@ kind: "concept"
 domain: "software-engineering"
 status: "active"
 up:
-  - "[[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Low Code/00 Навигация/Low Code - карта курса и экзаменационный маршрут|Low Code - карта курса]]"
-  - "[[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/08 Low-code, automation и AI-инструменты/60 Low-code, no-code и citizen development|Low-code и no-code]]"
+  - "[[Технический продакт-менеджмент/10 Учебные дисциплины UCP/Low Code/Навигация/Low Code - карта курса и экзаменационный маршрут|Low Code - карта курса]]"
+  - "[[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/08 Low-code, automation и AI-инструменты/60 Low-code, no-code и citizen development|Low-code и no-code]]"
 source_url: "https://baza-znaniy-ucp.vercel.app/downloads/lowcode/baza-znaniy-low-code.md"
 created: 2026-06-28
 tags:
@@ -74,6 +74,6 @@ tags:
 
 ## Связанные заметки
 
-- [[Технический продакт-менеджмент/Инженерная база и основы разработки ПО/06 Практика и повторение/67 n8n - workflow orchestration и attendance pipeline]]
+- [[Технический продакт-менеджмент/ВШЭ/Основы разработки ПО/Практика и повторение/67 n8n - workflow orchestration и attendance pipeline]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/06 Архитектура Automation Queue для n8n и Codex]]
 - [[Технический продакт-менеджмент/90 Сервисные материалы/14 Очереди automation и STT - health]]

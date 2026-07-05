@@ -16,7 +16,7 @@ depends_on:
 - 03 Архитектура систем - Монолит, Микросервисы, SOA
 - 04 Архитектура API и интеграций - REST, GraphQL, gRPC
 related:
-- Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/09.1 Solution architecture, clean architecture и bounded contexts
+- Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/04 Представления и домены/Solution architecture, clean architecture и bounded contexts
 - 41 Моделирование угроз для веб-сервиса
 - 66 Практикум по clean architecture, threat modeling и identity
 status: evergreen
@@ -297,5 +297,5 @@ Use case зависит от ORM model, конкретной таблицы, SQL
 - [[03 Архитектура систем - Монолит, Микросервисы, SOA]]
 - [[04 Архитектура API и интеграций - REST, GraphQL, gRPC]]
 - [[41 Моделирование угроз для веб-сервиса]]
-- [[Технический продакт-менеджмент/Архитектура предприятия/04 Представления и домены/09.1 Solution architecture, clean architecture и bounded contexts]]
+- [[Технический продакт-менеджмент/ВШЭ/Архитектура предприятия/04 Представления и домены/Solution architecture, clean architecture и bounded contexts]]
 - [[66 Практикум по clean architecture, threat modeling и identity]]

@@ -23,7 +23,7 @@ route_id: ''
 task_type: roadmap
 workbench_note_path: ''
 task_id: ap-0235c281f40d
-updated_at: '2026-07-05T19:30:52+03:00'
+updated_at: '2026-07-05T19:41:24+03:00'
 date_created: '2026-07-05'
 tags:
 - technical-product-management
@@ -42,8 +42,8 @@ tags:
 - deadline_at: -
 - hard_deadline: false
 - source_ref: [[Технический продакт-менеджмент/90 Сервисные материалы/99 Архив/2026-07-05 UCP legacy navigation/00 UCP cockpit - дисциплины, экзамены, повторение|00 UCP cockpit - дисциплины, экзамены, повторение]]
-- roadmap_column: in-progress
-- source: [[Технический продакт-менеджмент/90 Сервисные материалы/99 Архив/2026-07-05 UCP legacy navigation/00 UCP cockpit - дисциплины, экзамены, повторение|00 UCP cockpit - дисциплины, экзамены, повторение]]
+- source_note: [[Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/2026/07/2026-07-05 - action - roadmap-00-ucp-cockpit---дисциплины-экзамены-повторение - ap-0235c281f40d|capture note]]
+- existing_status: backlog
 
 ## 2-minute start
 - Открыть [[Технический продакт-менеджмент/90 Сервисные материалы/99 Архив/2026-07-05 UCP legacy navigation/00 UCP cockpit - дисциплины, экзамены, повторение|00 UCP cockpit - дисциплины, экзамены, повторение]] и дописать один конкретный блок вместо расширения scope.
