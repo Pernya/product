@@ -2413,6 +2413,51 @@ def nearby_source_text(card: dict[str, Any], radius: int = 10) -> str:
     return "\n".join(lines[start:end])
 
 
+def nearby_source_options(card: dict[str, Any], target: str, radius: int = 10) -> list[str]:
+    source = str(card.get("source") or "").strip()
+    term = str(card.get("term") or "").strip()
+    if not source or not term:
+        return []
+    path = Path(source)
+    if not path.exists() or not path.is_file():
+        return []
+    lines = read_text(path).splitlines()
+    term_lower = term.lower()
+    match_index = -1
+    for idx, line in enumerate(lines):
+        if "::" not in line:
+            continue
+        left = line.split("::", 1)[0].strip().lower()
+        if left == term_lower:
+            match_index = idx
+            break
+    if match_index < 0:
+        return []
+
+    scored: list[tuple[int, int, str]] = []
+    seen: set[str] = {target.lower()}
+    start = max(0, match_index - radius)
+    end = min(len(lines), match_index + radius + 1)
+    for idx in range(start, end):
+        distance = abs(idx - match_index)
+        if not lines[idx].strip() or "::" not in lines[idx]:
+            continue
+        for raw_token in review_tokens(lines[idx]):
+            token = normalize_review_token(raw_token)
+            lower = token.lower()
+            if lower in seen:
+                continue
+            if target.lower() in lower or lower in target.lower():
+                continue
+            if not option_matches_target_shape(token, target):
+                continue
+            term_side_bonus = 0 if lines[idx].split("::", 1)[0].find(raw_token) >= 0 else 1
+            scored.append((distance, term_side_bonus, token))
+            seen.add(lower)
+    scored.sort(key=lambda item: (item[0], item[1], item[2].lower()))
+    return [item[2] for item in scored]
+
+
 def append_unique_options(target: list[str], candidates: list[str], seen: set[str]) -> None:
     for candidate in candidates:
         lower = candidate.lower()
@@ -2428,11 +2473,15 @@ def build_review_choices(cards: list[dict[str, Any]], index: int, session_id: st
     current = cards[index]
     pool: list[str] = []
     seen: set[str] = {target.lower()}
+    seen.update(
+        normalize_review_token(token).lower()
+        for token in review_tokens(str(current.get("term") or ""))
+        if normalize_review_token(token)
+    )
     local_pool = option_pool_from_text(str(current.get("answer") or ""), target)
     local_pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|local|{target}|{option}".encode("utf-8")).hexdigest())
     append_unique_options(pool, local_pool, seen)
-    nearby_pool = option_pool_from_text(nearby_source_text(current), target)
-    nearby_pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|nearby|{target}|{option}".encode("utf-8")).hexdigest())
+    nearby_pool = nearby_source_options(current, target)
     append_unique_options(pool, nearby_pool, seen)
     source_pool = same_source_option_pool(current, cards, target)
     source_pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|source|{target}|{option}".encode("utf-8")).hexdigest())
