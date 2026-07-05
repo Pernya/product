@@ -50,27 +50,27 @@ PRODUCT_ANALYTICS_CAPTURE = "Технический продакт-менедж�
 DISCIPLINE_TOPIC_ROUTES: dict[str, dict[str, str]] = {
     "Продуктовая аналитика": {
         "discipline": "Продуктовая аналитика",
-        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "domain": "Продуктовая аналитика",
         "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
     },
     "МУЦП и Avito": {
         "discipline": "Модели управления цифровым продуктом",
-        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "domain": "Продуктовая аналитика",
         "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
     },
     "Цифровые бизнес-модели": {
         "discipline": "Цифровые бизнес-модели",
-        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "domain": "Продуктовая аналитика",
         "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
     },
     "Лидерство": {
         "discipline": "Лидерство в корпоративной среде",
-        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "domain": "Продуктовая аналитика",
         "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
     },
     "Техноброкер": {
         "discipline": "Техноброкер",
-        "domain": "Продуктовая аналитика и бизнес-анализ",
+        "domain": "Продуктовая аналитика",
         "capture_folder": PRODUCT_ANALYTICS_CAPTURE,
     },
     "Задания и дедлайны": {

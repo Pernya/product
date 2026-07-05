@@ -38,15 +38,15 @@ SERVICE_ROOT = TPM_ROOT / "90 Сервисные материалы"
 DAILY_ROOT = VAULT_ROOT / "daily"
 WEEKLY_ROOT = VAULT_ROOT / "weekly"
 
-ROADMAP_NOTE = TPM_ROOT / "00 Учебный Roadmap (Kanban).md"
+ROADMAP_NOTE = TPM_ROOT / "Учебный план.md"
 HSE_BOARD_NOTE = SERVICE_ROOT / "11 HSE - Мои дисциплины и задания.md"
 HSE_SYNC_SUMMARY = VAULT_ROOT / "Scripts" / "study" / "output" / "lecture_pipeline_pro_vault" / "manifests" / "hse_schedule_sync_summary.json"
 HSE_SYNC_STATE = VAULT_ROOT / "Scripts" / "study" / "output" / "lecture_pipeline_pro_vault" / "manifests" / "hse_schedule_state.json"
 HSE_BATCH_SUMMARY = VAULT_ROOT / "Scripts" / "study" / "output" / "lecture_pipeline_pro_vault" / "manifests" / "hse_vault_batch_summary.json"
 AUTOMATION_QUEUE_ROOT = VAULT_ROOT / "automation"
 LOCAL_STT_QUEUE_ROOT = VAULT_ROOT / "Scripts" / "study" / "output" / "lecture_pipeline_pro_vault" / "manifests" / "local_stt"
-PRODUCT_ANALYTICS_ROOT = TPM_ROOT / "Продуктовая аналитика и бизнес-анализ"
-OUTPUT_FACTORY_NOTE = PRODUCT_ANALYTICS_ROOT / "90 Сервисные материалы" / "19 Output artifact factory - product analytics.md"
+PRODUCT_ANALYTICS_ROOT = TPM_ROOT / "ВШЭ" / "Продуктовая аналитика"
+OUTPUT_FACTORY_NOTE = PRODUCT_ANALYTICS_ROOT / "90 Сервисные материалы" / "19 Output artifact factory.md"
 
 RUNTIME_ROOT = AUTOMATION_QUEUE_ROOT / "personal_autopilot"
 STATE_ROOT = RUNTIME_ROOT / "state"
@@ -760,7 +760,12 @@ def build_roadmap_candidates(roadmap: list[RoadmapItem]) -> list[Candidate]:
 
 def review_due_from_frontmatter() -> list[Candidate]:
     candidates: list[Candidate] = []
-    roots = [TPM_ROOT / "Архитектура предприятия", TPM_ROOT / "Машинное обучение и Data Science", TPM_ROOT / "Продуктовая аналитика и бизнес-анализ", TPM_ROOT / "Инженерная база и основы разработки ПО"]
+    roots = [
+        TPM_ROOT / "ВШЭ" / "Архитектура предприятия",
+        TPM_ROOT / "Бауманка" / "Архитектор данных",
+        TPM_ROOT / "ВШЭ" / "Продуктовая аналитика",
+        TPM_ROOT / "ВШЭ" / "Основы разработки ПО",
+    ]
     scored: list[tuple[int, Candidate]] = []
     for root in roots:
         if not root.exists():

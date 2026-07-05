@@ -38,9 +38,9 @@ CONTENT_KINDS = {
 }
 DOMAIN_BY_PATH = {
     "Архитектура предприятия": "enterprise-architecture",
-    "Машинное обучение и Data Science": "machine-learning",
-    "Продуктовая аналитика и бизнес-анализ": "product-analytics",
-    "Инженерная база и основы разработки ПО": "software-engineering",
+    "Архитектор данных": "machine-learning",
+    "Продуктовая аналитика": "product-analytics",
+    "Основы разработки ПО": "software-engineering",
 }
 DEFAULT_SKIP_PARTS = {"_templates", "_bases", "Inbox", "95 Flashcards", ".obsidian", ".trash"}
 REVIEW_FIELDS = ("study_read", "study_practiced", "review_interval_days", "completion_state_auto")

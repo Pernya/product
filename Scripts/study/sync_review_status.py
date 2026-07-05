@@ -31,9 +31,9 @@ CONTENT_KINDS = {
 
 DOMAIN_BY_PATH = {
     "Архитектура предприятия": "enterprise-architecture",
-    "Машинное обучение и Data Science": "machine-learning",
-    "Продуктовая аналитика и бизнес-анализ": "product-analytics",
-    "Инженерная база и основы разработки ПО": "software-engineering",
+    "Архитектор данных": "machine-learning",
+    "Продуктовая аналитика": "product-analytics",
+    "Основы разработки ПО": "software-engineering",
 }
 
 SKIP_PARTS = {

@@ -1,4 +1,7 @@
 {
   "interfaceFontFamily": "PT Sans",
-  "textFontFamily": "Apple SD Gothic Neo"
+  "textFontFamily": "Apple SD Gothic Neo",
+  "enabledCssSnippets": [
+    "clean-study-navigation"
+  ]
 }

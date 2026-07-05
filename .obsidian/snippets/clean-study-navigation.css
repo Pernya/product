@@ -1,0 +1,18 @@
+/* Hide service/runtime folders from the visible study navigation. */
+.nav-folder:has(> .nav-folder-title[data-path="Scripts"]),
+.nav-folder:has(> .nav-folder-title[data-path="automation"]),
+.nav-folder:has(> .nav-folder-title[data-path="output"]),
+.nav-folder:has(> .nav-folder-title[data-path="daily"]),
+.nav-folder:has(> .nav-folder-title[data-path="weekly"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/90 Сервисные материалы"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/Capture Drafts"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/06 Capture Drafts"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/07 Capture Drafts"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/09 Capture Drafts"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/_assets"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/_bases"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/_source"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/_templates"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/Inbox"]) {
+  display: none !important;
+}
