@@ -49,3 +49,11 @@ automation/health/
 
 # Ignore Smart Environment folder
 .smart-env/
+
+# Deploy hygiene: keep generated vault/course artifacts out of Git.
+# These files can have very long Cyrillic paths that break Vercel checkout.
+Технический продакт-менеджмент/
+automation/quarantine/
+Scripts/study/output/
+Scripts/study/article_enrichment_queue/
+**/_source/
