@@ -28,6 +28,7 @@ from personal_autopilot import (
     replace_marker_block,
     render_output_workbench_index,
     resolve_output_workbench_path,
+    review_session_card_payload,
     score_open_action_priority,
     select_committed,
     telegram_topic_for_task,
@@ -558,3 +559,27 @@ Guardrail::Ограничительная метрика, которую нел�
     assert "kind: review-session" in text
     assert "## Вопросы" in text
     assert "## Ответы" in text
+
+
+def test_review_card_uses_cloze_word_options_not_foreign_answers(tmp_path: Path) -> None:
+    deck = tmp_path / "95 Термины - МУЦП.md"
+    deck.write_text(
+        """
+Payback / ROMI::Срок окупаемости CAC / возврат на маркетинговые инвестиции.
+NSM::North Star Metric — главная метрика долгосрочной ценности и роста.
+OMTM::One Metric That Matters — временная метрика фокуса на текущем ограничении.
+ARPU::Средний доход на активного пользователя.
+""",
+        encoding="utf-8",
+    )
+    cards = parse_flashcard_cards(deck)
+    session = {"session_id": "rv-test", "cards": cards}
+    text, _reply_markup, correct_label, meta = review_session_card_payload(session, 0)
+    options = meta["choices"]
+
+    assert "____" in text
+    assert "Режим: пропуск ключевого слова" in text
+    assert correct_label in {"А", "Б", "В", "Г"}
+    assert any(option["correct"] == "true" for option in options)
+    assert all(len(option["answer"]) <= 34 for option in options)
+    assert not any(option["answer"] == cards[1]["answer"] for option in options)

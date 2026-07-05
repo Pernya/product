@@ -12,6 +12,10 @@
       {
         "text": "Ответ В",
         "callback_data": "rv:ans:rv-92924e97b7:0:В"
+      },
+      {
+        "text": "Ответ Г",
+        "callback_data": "rv:ans:rv-92924e97b7:0:Г"
       }
     ],
     [

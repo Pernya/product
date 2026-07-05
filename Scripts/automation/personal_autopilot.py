@@ -1843,7 +1843,7 @@ def build_review_menu_text(suppressed: list[Candidate]) -> str:
         "Как пользоваться:",
         "- Выбери дисциплину кнопкой ниже.",
         "- Бот пришлёт карточку с дисциплиной, разделом, источником и вариантами ответа.",
-        "- Нажимай `Ответ А/Б/В`, `Не знаю`, `Показать ответ` или `Позже`.",
+        "- Нажимай `Ответ А/Б/В/Г`, `Не знаю`, `Показать ответ` или `Позже`.",
         "- После ответа бот сам пришлёт следующую карточку.",
         "- Ничего писать командами не нужно.",
         "- Ответы и слабые места сохраняются в Obsidian.",
@@ -2205,42 +2205,210 @@ def select_flashcards_for_review(scope: str, limit: int) -> list[dict[str, str]]
     return cards[: max(1, min(limit, 20))]
 
 
-def build_review_choices(cards: list[dict[str, str]], index: int, session_id: str) -> list[dict[str, str]]:
+def clean_review_text(text: str) -> str:
+    text = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", r"\2", text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"[*_#>|]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def review_source_paths(card: dict[str, Any]) -> list[Path]:
+    paths: list[Path] = []
+    source = str(card.get("source") or "").strip()
+    if source:
+        paths.append(Path(source))
+    source_docs = card.get("source_docs") or []
+    if isinstance(source_docs, str):
+        source_docs = [source_docs]
+    if isinstance(source_docs, list):
+        for item in source_docs:
+            value = str(item).strip()
+            if not value:
+                continue
+            path = Path(value)
+            paths.append(path if path.is_absolute() else VAULT_ROOT / path)
+    unique: list[Path] = []
+    seen: set[str] = set()
+    for path in paths:
+        try:
+            resolved = path.resolve()
+        except FileNotFoundError:
+            resolved = path
+        key = str(resolved)
+        if key not in seen and path.exists() and path.is_file():
+            unique.append(path)
+            seen.add(key)
+    return unique
+
+
+def review_context_text(card: dict[str, Any], max_chars: int = 120_000) -> str:
+    chunks = [str(card.get("answer") or ""), str(card.get("term") or "")]
+    for path in review_source_paths(card):
+        chunks.append(read_text(path)[:max_chars])
+    return clean_review_text("\n".join(chunks))[:max_chars]
+
+
+def review_tokens(text: str) -> list[str]:
+    return re.findall(r"[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё0-9+.-]*(?:-[A-Za-zА-Яа-яЁё0-9+.-]+)?", clean_review_text(text))
+
+
+def normalize_review_token(token: str) -> str:
+    return token.strip(".,;:!?()[]{}«»\"'").replace("ё", "е")
+
+
+def is_review_acronym(token: str) -> bool:
+    return bool(re.fullmatch(r"[A-ZА-ЯЁ0-9]{2,10}", token.strip()))
+
+
+def is_meaningful_review_token(token: str) -> bool:
+    token = normalize_review_token(token)
+    if not token or token.lower() in REVIEW_STOPWORDS:
+        return False
+    if token.isdigit():
+        return False
+    if len(token) < 4 and not is_review_acronym(token):
+        return False
+    if len(token) > 34:
+        return False
+    return bool(re.search(r"[A-Za-zА-Яа-яЁё]", token))
+
+
+def review_token_script(token: str) -> str:
+    if re.search(r"[А-Яа-яЁё]", token):
+        return "cyrillic"
+    if re.search(r"[A-Za-z]", token):
+        return "latin"
+    return "mixed"
+
+
+def choose_cloze_target(card: dict[str, Any]) -> str:
+    answer = str(card.get("answer") or "").strip()
+    term_words = {normalize_review_token(token).lower() for token in review_tokens(str(card.get("term") or ""))}
+    scored: list[tuple[int, str]] = []
+    for raw_token in review_tokens(answer):
+        token = normalize_review_token(raw_token)
+        if not is_meaningful_review_token(token):
+            continue
+        lower = token.lower()
+        score = len(token)
+        if is_review_acronym(token):
+            score += 14
+        if re.search(r"\d", token):
+            score += 4
+        if re.search(r"[A-ZА-ЯЁ]", token[:1]):
+            score += 2
+        if lower in term_words:
+            score -= 10
+        if lower in {"метрика", "данные", "продукт", "пользователь", "пользователя"}:
+            score -= 4
+        scored.append((score, token))
+    if scored:
+        scored.sort(key=lambda item: (-item[0], item[1].lower()))
+        return scored[0][1]
+    fallback_tokens = [normalize_review_token(token) for token in review_tokens(answer) if normalize_review_token(token)]
+    return fallback_tokens[0] if fallback_tokens else str(card.get("term") or "ответ").strip()
+
+
+def cloze_text(answer: str, target: str) -> str:
+    answer = clean_review_text(answer)
+    if not answer or not target:
+        return answer
+    pattern = re.compile(re.escape(target), re.I)
+    if pattern.search(answer):
+        return pattern.sub("____", answer, count=1)
+    return answer.replace(target, "____", 1)
+
+
+def option_matches_target_shape(option: str, target: str) -> bool:
+    if not is_meaningful_review_token(option):
+        return False
+    if is_review_acronym(target):
+        if not is_review_acronym(option):
+            return False
+        if not re.search(r"\d", target) and re.search(r"\d", option):
+            return False
+        if len(option) > max(6, len(target) + 2):
+            return False
+        return True
+    if is_review_acronym(option):
+        return False
+    if target[:1].isupper() and not option[:1].isupper():
+        return False
+    return review_token_script(option) == review_token_script(target)
+
+
+def same_source_option_pool(card: dict[str, Any], cards: list[dict[str, Any]], target: str) -> list[str]:
+    target_lower = target.lower()
+    same_source = str(card.get("source") or "")
+    chunks = [review_context_text(card)]
+    for other in cards:
+        if str(other.get("source") or "") == same_source:
+            chunks.append(str(other.get("term") or ""))
+            chunks.append(str(other.get("answer") or ""))
+    pool: list[str] = []
+    seen: set[str] = {target_lower}
+    for raw_token in review_tokens("\n".join(chunks)):
+        token = normalize_review_token(raw_token)
+        lower = token.lower()
+        if lower in seen:
+            continue
+        if target_lower in lower or lower in target_lower:
+            continue
+        if not option_matches_target_shape(token, target):
+            continue
+        pool.append(token)
+        seen.add(lower)
+    return pool
+
+
+def build_review_choices(cards: list[dict[str, Any]], index: int, session_id: str, target: str) -> list[dict[str, str]]:
     if not cards:
         return []
     current = cards[index]
-    distractors = [card for idx, card in enumerate(cards) if idx != index and card["answer"] != current["answer"]]
-    if len(distractors) < 2:
-        pool: list[dict[str, str]] = []
-        for path in flashcard_deck_paths("pa"):
-            pool.extend(parse_flashcard_cards(path))
-        distractors.extend(card for card in pool if card["answer"] != current["answer"])
-    selected = distractors[:2]
-    options = [{"label": "А", "answer": current["answer"], "correct": "true"}]
-    labels = ["Б", "В"]
-    for label, card in zip(labels, selected):
-        options.append({"label": label, "answer": card["answer"], "correct": "false"})
-    options.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|{option['answer']}".encode("utf-8")).hexdigest())
-    return [{"label": label, "answer": option["answer"], "correct": option["correct"]} for label, option in zip(["А", "Б", "В"], options)]
+    pool = same_source_option_pool(current, cards, target)
+    if len(pool) < 3:
+        for other in cards:
+            for raw_token in review_tokens(f"{other.get('term', '')} {other.get('answer', '')}"):
+                token = normalize_review_token(raw_token)
+                if token.lower() not in {item.lower() for item in pool} and option_matches_target_shape(token, target):
+                    pool.append(token)
+    fallback = ["метрика", "гипотеза", "когорта", "сегмент", "ценность", "барьер", "риск", "эксперимент"]
+    for token in fallback:
+        if token.lower() != target.lower() and option_matches_target_shape(token, target) and token.lower() not in {item.lower() for item in pool}:
+            pool.append(token)
+    pool.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|{target}|{option}".encode("utf-8")).hexdigest())
+    options = [{"answer": target, "correct": "true"}] + [{"answer": item, "correct": "false"} for item in pool[:3]]
+    options.sort(key=lambda option: hashlib.sha1(f"{session_id}|{index}|choice|{option['answer']}".encode("utf-8")).hexdigest())
+    return [
+        {"label": label, "answer": str(option["answer"]), "correct": str(option["correct"])}
+        for label, option in zip(REVIEW_OPTION_LABELS, options)
+    ]
 
 
-def review_session_card_payload(session: dict[str, Any], index: int) -> tuple[str, dict[str, Any], str]:
+def review_session_card_payload(session: dict[str, Any], index: int) -> tuple[str, dict[str, Any], str, dict[str, Any]]:
     cards = session.get("cards", [])
     if not isinstance(cards, list) or not cards:
-        return "В этой сессии нет карточек.", {"inline_keyboard": []}, ""
+        return "В этой сессии нет карточек.", {"inline_keyboard": []}, "", {}
     index = max(0, min(index, len(cards) - 1))
     card = cards[index]
     session_id = str(session.get("session_id", "rv"))
-    choices = build_review_choices(cards, index, session_id)
+    target = choose_cloze_target(card)
+    hidden_answer = cloze_text(str(card.get("answer") or ""), target)
+    choices = build_review_choices(cards, index, session_id, target)
     correct_label = next((choice["label"] for choice in choices if choice["correct"] == "true"), "А")
     text_lines = [
         f"Карточка {index + 1} из {len(cards)}",
+        "Режим: пропуск ключевого слова",
         "",
         f"Дисциплина: {card.get('subject', '-')}",
         f"Раздел: {card.get('topic', '-')}",
         f"Заметка-источник: {card.get('source_link', '-')}",
         "",
-        f"Вопрос: выбери правильное объяснение для «{card.get('term', '-')}».",
+        f"Термин: {card.get('term', '-')}",
+        "Задание: вставь пропущенное слово или короткую фразу.",
+        "",
+        hidden_answer,
         "",
         "Варианты:",
     ]
@@ -2254,17 +2422,24 @@ def review_session_card_payload(session: dict[str, Any], index: int) -> tuple[st
             telegram_button("Позже", f"rv:later:{session_id}:{index}"),
         ],
     ]
-    return "\n".join(text_lines), {"inline_keyboard": rows}, correct_label
+    cloze_meta = {
+        "cloze_target": target,
+        "cloze_text": hidden_answer,
+        "choices": choices,
+        "correct_label": correct_label,
+    }
+    return "\n".join(text_lines), {"inline_keyboard": rows}, correct_label, cloze_meta
 
 
 def send_review_card(session_id: str, index: int, dry_run: bool = False) -> dict[str, Any]:
     state = load_json(REVIEW_SESSIONS_STATE_PATH, {})
     session = state.get(session_id, {}) if isinstance(state, dict) else {}
-    text, reply_markup, correct_label = review_session_card_payload(session, index)
+    text, reply_markup, correct_label, cloze_meta = review_session_card_payload(session, index)
     if isinstance(session, dict):
         cards = session.get("cards", [])
         if isinstance(cards, list) and 0 <= index < len(cards):
             cards[index]["correct_label"] = correct_label
+            cards[index].update(cloze_meta)
             session["cards"] = cards
             session["current_index"] = index
             session["updated_at"] = iso_now()
@@ -2400,16 +2575,38 @@ def handle_callback(raw: str) -> dict[str, Any]:
                 raise ValueError(f"Unknown review card: {session_id}:{index}")
             card = cards[index]
             correct_label = str(card.get("correct_label") or "")
+            choices = card.get("choices") if isinstance(card, dict) else []
+            selected_answer = ""
+            correct_answer = str(card.get("cloze_target") or "")
+            if isinstance(choices, list):
+                for choice in choices:
+                    if not isinstance(choice, dict):
+                        continue
+                    if str(choice.get("label") or "") == selected:
+                        selected_answer = str(choice.get("answer") or "")
+                    if str(choice.get("correct") or "") == "true":
+                        correct_answer = str(choice.get("answer") or correct_answer)
             is_correct = selected == correct_label
-            answer_entry = {"ts": iso_now(), "index": index, "term": card.get("term", ""), "selected": selected, "correct": is_correct}
+            answer_entry = {
+                "ts": iso_now(),
+                "index": index,
+                "term": card.get("term", ""),
+                "selected": selected,
+                "selected_answer": selected_answer,
+                "correct_label": correct_label,
+                "correct_answer": correct_answer,
+                "cloze_text": card.get("cloze_text", ""),
+                "correct": is_correct,
+            }
             session.setdefault("answers", []).append(answer_entry)
             state[session_id] = session
             write_json(REVIEW_SESSIONS_STATE_PATH, state)
             next_result = send_review_card(session_id, index + 1, dry_run=False) if index + 1 < len(cards) else {"status": "finished"}
             reply = [
-                "Верно." if is_correct else f"Неверно. Правильный вариант: {correct_label or '-'}",
+                "Верно." if is_correct else f"Неверно. Правильный вариант: {correct_label or '-'} — {correct_answer or '-'}",
                 f"Термин: {card.get('term', '-')}",
-                f"Ответ: {card.get('answer', '-')}",
+                f"Пропуск: {card.get('cloze_text', '-')}",
+                f"Полный ответ: {card.get('answer', '-')}",
             ]
             if next_result.get("status") == "finished":
                 reply.append("Сессия закончена. Открой note и выпиши слабые места.")
@@ -2426,7 +2623,17 @@ def handle_callback(raw: str) -> dict[str, Any]:
                 raise ValueError(f"Unknown review card: {session_id}:{index}")
             card = cards[index]
             action_label = {"show": "Показан ответ", "miss": "Отмечено как не знаю", "later": "Отложено"}[parts[1]]
-            session.setdefault("answers", []).append({"ts": iso_now(), "index": index, "term": card.get("term", ""), "selected": parts[1], "correct": False})
+            session.setdefault("answers", []).append(
+                {
+                    "ts": iso_now(),
+                    "index": index,
+                    "term": card.get("term", ""),
+                    "selected": parts[1],
+                    "correct_answer": card.get("cloze_target", ""),
+                    "cloze_text": card.get("cloze_text", ""),
+                    "correct": False,
+                }
+            )
             state[session_id] = session
             write_json(REVIEW_SESSIONS_STATE_PATH, state)
             if parts[1] in {"miss", "later"} and index + 1 < len(cards):
@@ -2434,7 +2641,7 @@ def handle_callback(raw: str) -> dict[str, Any]:
             return {
                 "status": f"review-{parts[1]}",
                 "session_id": session_id,
-                "reply_text": f"{action_label}\nТермин: {card.get('term', '-')}\nОтвет: {card.get('answer', '-')}",
+                "reply_text": f"{action_label}\nТермин: {card.get('term', '-')}\nПропущено: {card.get('cloze_target', '-')}\nПолный ответ: {card.get('answer', '-')}",
             }
     raise ValueError(f"Unsupported callback data: {raw}")
 

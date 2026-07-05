@@ -414,7 +414,7 @@ def extract_autopilot_command(prompt: str) -> str | None:
 
 
 def extract_autopilot_callback(prompt: str) -> str | None:
-    callback_re = re.compile(r"^(?:/callback\s+)?(ap:(?:start|done|block|snooze|drop|open):ap-[A-Za-z0-9]+|rv:(?:settings|start:[A-Za-z0-9_-]+:(?:5|10|20)|ans:rv-[A-Za-z0-9]+:\d+:[АБВ]|show:rv-[A-Za-z0-9]+:\d+|miss:rv-[A-Za-z0-9]+:\d+|later:rv-[A-Za-z0-9]+:\d+))$")
+    callback_re = re.compile(r"^(?:/callback\s+)?(ap:(?:start|done|block|snooze|drop|open):ap-[A-Za-z0-9]+|rv:(?:settings|start:[A-Za-z0-9_-]+:(?:5|10|20)|ans:rv-[A-Za-z0-9]+:\d+:[АБВГ]|show:rv-[A-Za-z0-9]+:\d+|miss:rv-[A-Za-z0-9]+:\d+|later:rv-[A-Za-z0-9]+:\d+))$")
     lines = [line.strip() for line in prompt.splitlines() if line.strip()]
     for idx, line in enumerate(lines):
         if line == "raw_text:" and idx + 1 < len(lines):
