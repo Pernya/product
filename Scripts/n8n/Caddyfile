@@ -1,4 +1,15 @@
-{$N8N_HOST} {
+http://{$N8N_HOST} {
 	encode zstd gzip
-	reverse_proxy n8n:5678
+
+	@ucp path /ucp /ucp/*
+	handle @ucp {
+		uri strip_prefix /ucp
+		root * /srv/ucp-miniapp
+		try_files {path} {path}/ /index.html
+		file_server
+	}
+
+	handle {
+		reverse_proxy n8n:5678
+	}
 }

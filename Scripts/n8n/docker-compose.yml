@@ -46,6 +46,7 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../webapp/ucp-miniapp:/srv/ucp-miniapp:ro
       - caddy_data:/data
       - caddy_config:/config
 

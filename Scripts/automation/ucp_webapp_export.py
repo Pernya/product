@@ -322,6 +322,7 @@ INDEX_HTML = """<!doctype html>
   <meta name="color-scheme" content="light">
   <meta name="robots" content="noindex, nofollow">
   <title>База знаний UCP · Obsidian</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23221d18'/%3E%3Cpath d='M16 18h32v28H16z' fill='%23f4efe4'/%3E%3Cpath d='M21 24h22M21 31h18M21 38h12' stroke='%238f4d28' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/app.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -1482,7 +1483,7 @@ function renderExport(item) {
 
 function render() {
   if (!state.data) return;
-  if (state.query && !state.discipline) {
+  if (state.query.trim()) {
     renderHome();
     return;
   }

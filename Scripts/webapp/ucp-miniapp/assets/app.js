@@ -491,7 +491,7 @@ function renderExport(item) {
 
 function render() {
   if (!state.data) return;
-  if (state.query && !state.discipline) {
+  if (state.query.trim()) {
     renderHome();
     return;
   }

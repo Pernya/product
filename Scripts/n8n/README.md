@@ -148,6 +148,33 @@ http://n8n.pernyaev.ru:5678/
 - фильтрует sender/chat allowlist
 - создаёт JSON task
 - пишет `task-*.tmp` в `/automation/inbox`
+
+## UCP Telegram WebApp
+
+В `Caddyfile` есть отдельный read-only route:
+
+```text
+https://<N8N_HOST>/ucp/
+```
+
+Он отдаёт статический экспорт из:
+
+```text
+Scripts/webapp/ucp-miniapp
+```
+
+Обновить webapp из Obsidian:
+
+```bash
+cd /Users/sanalpernyaev/Documents/Обсидиан/Обсидиан
+python3 Scripts/automation/ucp_webapp_export.py --output Scripts/webapp/ucp-miniapp
+```
+
+После публичной проверки URL можно добавить в `Scripts/automation/.env`:
+
+```env
+UCP_WEBAPP_URL=https://n8n.pernyaev.ru/ucp/
+```
 - атомарно переименовывает `.tmp -> .json`
 - не обрабатывает задачу сам
 
