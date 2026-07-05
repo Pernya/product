@@ -69,23 +69,23 @@ def default_configs(root: Path) -> list[DeckConfig]:
     base = root / "Технический продакт-менеджмент"
     return [
         DeckConfig(
-            glossary_path=base / "ВШЭ/Архитектура предприятия/90 Сервисные материалы/Глоссарий.md",
-            output_dir=base / "ВШЭ/Архитектура предприятия/90 Сервисные материалы/Flashcards",
+            glossary_path=base / "ВШЭ/Архитектура предприятия/90 Сервисные материалы/90 Глоссарий.md",
+            output_dir=base / "ВШЭ/Архитектура предприятия/90 Сервисные материалы/95 Flashcards",
             domain_tag="enterprise-architecture",
         ),
         DeckConfig(
-            glossary_path=base / "Бауманка/Архитектор данных/90 Сервисные материалы/Глоссарий.md",
-            output_dir=base / "Бауманка/Архитектор данных/90 Сервисные материалы/Flashcards",
+            glossary_path=base / "Бауманка/Архитектор данных/90 Сервисные материалы/90 Глоссарий.md",
+            output_dir=base / "Бауманка/Архитектор данных/90 Сервисные материалы/95 Flashcards",
             domain_tag="machine-learning",
         ),
         DeckConfig(
-            glossary_path=base / "ВШЭ/Продуктовая аналитика/90 Сервисные материалы/Глоссарий.md",
-            output_dir=base / "ВШЭ/Продуктовая аналитика/90 Сервисные материалы/Flashcards",
+            glossary_path=base / "ВШЭ/Продуктовая аналитика/90 Сервисные материалы/90 Глоссарий.md",
+            output_dir=base / "ВШЭ/Продуктовая аналитика/90 Сервисные материалы/95 Flashcards",
             domain_tag="product-analytics",
         ),
         DeckConfig(
-            glossary_path=base / "ВШЭ/Основы разработки ПО/90 Сервисные материалы/Глоссарий.md",
-            output_dir=base / "ВШЭ/Основы разработки ПО/90 Сервисные материалы/Flashcards",
+            glossary_path=base / "ВШЭ/Основы разработки ПО/90 Сервисные материалы/90 Глоссарий.md",
+            output_dir=base / "ВШЭ/Основы разработки ПО/90 Сервисные материалы/95 Flashcards",
             domain_tag="software-engineering",
         ),
     ]

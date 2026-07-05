@@ -76,7 +76,7 @@ DISCIPLINE_TOPIC_ROUTES: dict[str, dict[str, str]] = {
     "Задания и дедлайны": {
         "discipline": "Задания и дедлайны",
         "domain": "cross-domain",
-        "capture_folder": "Технический продакт-менеджмент/90 Сервисные материалы/Личный автопилот - Actions/Inbox",
+        "capture_folder": "Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - Actions/Inbox",
     },
 }
 DISCIPLINE_THREAD_NAMES = {

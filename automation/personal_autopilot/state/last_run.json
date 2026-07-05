@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T19:52:00+03:00",
+  "generated_at": "2026-07-05T20:02:18+03:00",
   "dry_run": false,
   "phase": "evening",
   "selected_tasks": [
@@ -43,122 +43,9 @@
     "phase": "evening"
   },
   "telegram_review_menu": {
-    "status": "sent",
-    "chat_id": "-1003844098030",
-    "topic_name": "Повторение",
-    "response": {
-      "ok": true,
-      "result": {
-        "message_id": 61,
-        "from": {
-          "id": 8794872951,
-          "is_bot": true,
-          "first_name": "PernyaevSanal",
-          "username": "pernyaevPMBot"
-        },
-        "chat": {
-          "id": -1003844098030,
-          "title": "Education",
-          "is_forum": true,
-          "type": "supergroup"
-        },
-        "date": 1783270294,
-        "message_thread_id": 16,
-        "reply_to_message": {
-          "message_id": 16,
-          "from": {
-            "id": 8794872951,
-            "is_bot": true,
-            "first_name": "PernyaevSanal",
-            "username": "pernyaevPMBot"
-          },
-          "chat": {
-            "id": -1003844098030,
-            "title": "Education",
-            "is_forum": true,
-            "type": "supergroup"
-          },
-          "date": 1783187921,
-          "message_thread_id": 16,
-          "forum_topic_created": {
-            "name": "Повторение",
-            "icon_color": 7322096
-          },
-          "is_topic_message": true
-        },
-        "text": "Меню повторения\n\nКак пользоваться:\n- Выбери дисциплину кнопкой ниже.\n- Бот пришлёт карточку в режиме пропуска: в объяснении скрыто ключевое слово.\n- Варианты берутся из этой же дисциплины и ближайшего контекста источника.\n- Нажимай `Ответ А/Б/В/Г`, `Не знаю`, `Показать ответ` или `Позже`.\n- После ответа бот сам пришлёт следующую карточку.\n- Ничего писать командами не нужно.\n- Ответы и слабые места сохраняются в Obsidian.\n\nСегодня автопилот отложил повторение из-за практических задач:\n- 04 Python-библиотеки для анализа данных и ML\n- 06 Подготовка выборки и качество данных\n- 70 Цифровые бизнес-модели и платформенная стратегия",
-        "reply_markup": {
-          "inline_keyboard": [
-            [
-              {
-                "text": "Продуктовая аналитика",
-                "callback_data": "rv:start:pa:5"
-              },
-              {
-                "text": "МУЦП",
-                "callback_data": "rv:start:mucp:5"
-              }
-            ],
-            [
-              {
-                "text": "Цифровые бизнес-модели",
-                "callback_data": "rv:start:dbm:5"
-              },
-              {
-                "text": "Лидерство",
-                "callback_data": "rv:start:leadership:5"
-              }
-            ],
-            [
-              {
-                "text": "Техноброкер",
-                "callback_data": "rv:start:technobroker:5"
-              },
-              {
-                "text": "Маркетинг",
-                "callback_data": "rv:start:marketing:5"
-              }
-            ],
-            [
-              {
-                "text": "Исследования",
-                "callback_data": "rv:start:research:5"
-              },
-              {
-                "text": "Общая база продукта",
-                "callback_data": "rv:start:product-base:5"
-              }
-            ],
-            [
-              {
-                "text": "10 карточек: продуктовая аналитика",
-                "callback_data": "rv:start:pa:10"
-              }
-            ],
-            [
-              {
-                "text": "Настройки повторения",
-                "callback_data": "rv:settings"
-              }
-            ]
-          ]
-        },
-        "is_topic_message": true,
-        "sender_tag": "бот"
-      }
-    },
-    "write_surface": {
-      "chat_id": "-1003844098030",
-      "chat_type": "supergroup",
-      "title": "Education",
-      "is_forum": true,
-      "status": "ready",
-      "reason": "",
-      "bot_admin": true,
-      "can_manage_topics": true
-    },
-    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-05-повторение-review-menu.md",
-    "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-05-повторение-review-menu.reply_markup.json"
+    "status": "skipped",
+    "reason": "already-sent",
+    "topic_name": "Повторение"
   },
   "telegram_commands": [
     {

@@ -869,9 +869,9 @@ def build_output_factory_candidates(registry: dict[str, Any]) -> list[Candidate]
             "priority": 94,
             "energy_mode": "sprint",
             "template": "metric charter",
-            "source": PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / "Продуктовая аналитика" / "02 Практика" / "75.P1 Практика и домашние задания - метрики, AB и решения.md",
-            "source_alias": "75.P1 Практика продуктовой аналитики",
-            "next_action": "Открыть 75.P1 и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.",
+            "source": PRODUCT_ANALYTICS_ROOT / "Задания и кейсы" / "Практика и домашние задания - метрики, AB и решения.md",
+            "source_alias": "Практика продуктовой аналитики",
+            "next_action": "Открыть практику продуктовой аналитики и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.",
             "checklist": [
                 "Есть product decision, а не пересказ задания.",
                 "Есть primary metric, denominator, segment и observation window.",
@@ -885,9 +885,9 @@ def build_output_factory_candidates(registry: dict[str, Any]) -> list[Candidate]
             "priority": 92,
             "energy_mode": "deep",
             "template": "product decision memo",
-            "source": PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / "Модели управления цифровым продуктом" / "02 Практика" / "81.P3 Домашние задания и артефакты - Avito, discovery и product decisions.md",
-            "source_alias": "81.P3 Avito",
-            "next_action": "Открыть 81.P3 и сформулировать Avito problem statement без готового решения внутри формулировки.",
+            "source": TPM_ROOT / "ВШЭ" / "Модели управления цифровым продуктом" / "Задания и кейсы" / "Домашние задания и артефакты - Avito, discovery и product decisions.md",
+            "source_alias": "Avito decision memo",
+            "next_action": "Открыть задание Avito и сформулировать problem statement без готового решения внутри формулировки.",
             "checklist": [
                 "Problem statement отделён от solution idea.",
                 "Есть evidence из PDF/Excel/docx.",
@@ -901,9 +901,9 @@ def build_output_factory_candidates(registry: dict[str, Any]) -> list[Candidate]
             "priority": 90,
             "energy_mode": "deep",
             "template": "business-model readout",
-            "source": PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / "Цифровые бизнес-модели" / "02 Практика" / "67 Проект и домашние задания - трансформация бизнес-модели.md",
-            "source_alias": "67 Проект ЦБМ",
-            "next_action": "Открыть 67 и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.",
+            "source": TPM_ROOT / "ВШЭ" / "Цифровые бизнес-модели" / "Задания и кейсы" / "Проект и домашние задания - трансформация бизнес-модели.md",
+            "source_alias": "Проект ЦБМ",
+            "next_action": "Открыть проект ЦБМ и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.",
             "checklist": [
                 "Есть before -> after модель.",
                 "Есть data feedback loop, а не только цифровой канал.",
@@ -917,9 +917,9 @@ def build_output_factory_candidates(registry: dict[str, Any]) -> list[Candidate]
             "priority": 86,
             "energy_mode": "sprint",
             "template": "leadership case answer",
-            "source": TPM_ROOT / "10 Учебные дисциплины UCP" / "Лидерство в корпоративной среде" / "00 Навигация" / "00 Leadership cockpit - экзамен, практика, повторение.md",
-            "source_alias": "Leadership cockpit",
-            "next_action": "Открыть Leadership cockpit и решить один кейс в формате `symptom -> model -> intervention -> metric`.",
+            "source": TPM_ROOT / "ВШЭ" / "Лидерство в корпоративной среде" / "Навигация" / "Обзор - экзамен, практика, повторение.md",
+            "source_alias": "Обзор лидерства",
+            "next_action": "Открыть обзор лидерства и решить один кейс в формате `symptom -> model -> intervention -> metric`.",
             "checklist": [
                 "Назван leadership symptom.",
                 "Выбрана модель курса и источник власти/влияния.",
@@ -2146,7 +2146,7 @@ def review_scope_title(scope: str) -> str:
 
 
 def discipline_review_root(discipline: str) -> Path:
-    return PRODUCT_ANALYTICS_ROOT / "10 Дисциплины" / discipline
+    return TPM_ROOT / "ВШЭ" / discipline
 
 
 def flashcard_deck_paths(scope: str) -> list[Path]:
@@ -2156,7 +2156,7 @@ def flashcard_deck_paths(scope: str) -> list[Path]:
     elif scope == "product-base":
         roots = [PRODUCT_ANALYTICS_ROOT / "90 Сервисные материалы" / "95 Flashcards"]
     elif scope == "all-product":
-        roots = [PRODUCT_ANALYTICS_ROOT / "10 Дисциплины"]
+        roots = [discipline_review_root(discipline) for discipline in DISCIPLINE_REVIEW_SCOPES.values()]
     elif scope == "tpm":
         roots = [TPM_ROOT]
     else:
@@ -2174,8 +2174,12 @@ def flashcard_deck_paths(scope: str) -> list[Path]:
 
 def flashcard_subject_from_path(path: Path, frontmatter: dict[str, Any]) -> str:
     parts = list(path.parts)
-    if "10 Дисциплины" in parts:
-        idx = parts.index("10 Дисциплины")
+    if "ВШЭ" in parts:
+        idx = parts.index("ВШЭ")
+        if idx + 1 < len(parts):
+            return parts[idx + 1]
+    if "Бауманка" in parts:
+        idx = parts.index("Бауманка")
         if idx + 1 < len(parts):
             return parts[idx + 1]
     if "95 Flashcards" in parts:

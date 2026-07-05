@@ -282,6 +282,15 @@ def rewrite_text(text: str, path: Path | None = None) -> str:
             updated,
         )
 
+    service_path_restores = {
+        "90 Сервисные материалы/Покрытие материалов Бауманка и ВШЭ": "90 Сервисные материалы/04 Покрытие материалов Бауманка и ВШЭ",
+        "90 Сервисные материалы/Личный автопилот - Actions": "90 Сервисные материалы/13 Личный автопилот - Actions",
+        "90 Сервисные материалы/Глоссарий.md": "90 Сервисные материалы/90 Глоссарий.md",
+        "90 Сервисные материалы/Flashcards": "90 Сервисные материалы/95 Flashcards",
+    }
+    for old, new in service_path_restores.items():
+        updated = updated.replace(old, new)
+
     return updated
 
 
