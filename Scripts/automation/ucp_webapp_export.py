@@ -1571,6 +1571,7 @@ def write_static_app(output_root: Path, content: dict[str, Any]) -> dict[str, An
     write_text_atomic(output_root / "assets" / "app.css", APP_CSS)
     write_text_atomic(output_root / "assets" / "app.js", APP_JS)
     write_json(output_root / "data" / "content.json", content)
+    json.loads((output_root / "data" / "content.json").read_text(encoding="utf-8"))
     write_text_atomic(output_root / "README.md", README)
     write_json(output_root / "vercel.json", VERCEL_JSON)
     report = {
