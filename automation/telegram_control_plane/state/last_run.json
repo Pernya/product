@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-07T01:01:04+03:00",
+  "generated_at": "2026-07-07T01:16:07+03:00",
   "dry_run": false,
   "registry_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/15 Telegram control plane - registry.md",
   "health_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/16 Telegram control plane - health.md",
@@ -15,15 +15,17 @@
     "can_manage_topics": true
   },
   "topics": {
-    "status": "degraded",
-    "reason": "getChatAdministrators-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=30)",
+    "status": "ready",
+    "reason": "",
     "write_surface": {
       "chat_id": "-1003844098030",
       "chat_type": "supergroup",
       "title": "Education",
       "is_forum": true,
-      "status": "degraded",
-      "reason": "getChatAdministrators-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=30)"
+      "status": "ready",
+      "reason": "",
+      "bot_admin": true,
+      "can_manage_topics": true
     },
     "topics": {
       "Autopilot": {
@@ -88,7 +90,20 @@
       }
     },
     "created": [],
-    "skipped": []
+    "skipped": [
+      "Autopilot",
+      "Capture",
+      "Group Intel",
+      "HSE",
+      "Review",
+      "Повторение",
+      "Продуктовая аналитика",
+      "МУЦП и Avito",
+      "Цифровые бизнес-модели",
+      "Лидерство",
+      "Техноброкер",
+      "Задания и дедлайны"
+    ]
   },
   "reader": {
     "status": "degraded",
