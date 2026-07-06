@@ -1644,12 +1644,14 @@ function bindShell() {
 
 function renderHome() {
   const total = stats();
+  const sorted = [...state.data.disciplines].sort((a, b) => (b.stats.cards + b.stats.sections) - (a.stats.cards + a.stats.sections));
+  const focus = sorted.slice(0, 5);
   shell(`
     <section class="hero">
-      <div>
+      <div class="hero-copy">
         <div class="eyebrow">Учебный webapp для Telegram</div>
-        <h2>2026</h2>
-        <p>Чтение, поиск и повторение по UCP-дисциплинам из твоего Obsidian. Интерфейс не меняет vault: он только читает экспорт и хранит прогресс карточек локально в браузере.</p>
+        <h2>Learning Cockpit</h2>
+        <p>Один read-only слой поверх Obsidian: курс, темы, практика, карточки и экспорт. Дизайн теперь работает как LMS-панель, а не как папка markdown-файлов.</p>
       </div>
       <div class="hero-panel">
         <div class="stat-grid">
@@ -1657,38 +1659,77 @@ function renderHome() {
           <div class="stat"><strong>${total.sections}</strong><span>разделов</span></div>
           <div class="stat"><strong>${total.cards}</strong><span>карточек</span></div>
         </div>
+        <div class="signal-stack">
+          <div class="signal"><span>Навигация</span><strong>ВШЭ · Бауманка · UCP</strong></div>
+          <div class="signal"><span>Режим</span><strong>read-only snapshot</strong></div>
+          <div class="signal"><span>Повторение</span><strong>локальный прогресс</strong></div>
+        </div>
         <button class="primary-button" data-open="${state.data.disciplines[0].slug}">Открыть первую дисциплину</button>
       </div>
     </section>
     ${state.query ? renderSearchResults() : `
-      <div class="section-head">
-        <div>
-          <h3>Дисциплины</h3>
-          <div class="muted">Структура повторяет референс: веб-чтение, мобильное повторение, экспорт markdown.</div>
+      <section class="focus-strip">
+        <div class="focus-panel">
+          <div class="eyebrow">Сегодняшний вход</div>
+          <h3>Самые плотные контуры</h3>
+          <div class="focus-list">
+            ${focus.map((item, idx) => `
+              <article class="focus-item" data-open="${item.slug}">
+                <span class="focus-index" style="background:${item.color}">${idx + 1}</span>
+                <div>
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <span>${item.stats.sections} разделов · ${item.stats.cards} карточек · ${readinessText(item)}</span>
+                </div>
+                <span class="mini-pill">${escapeHtml(providerOf(item))}</span>
+              </article>
+            `).join("")}
+          </div>
         </div>
-      </div>
-      <section class="card-grid">
-        ${state.data.disciplines.map(renderCourseCard).join("")}
+        <div class="focus-panel">
+          <div class="eyebrow">Операционный статус</div>
+          <h3>Где есть пробелы</h3>
+          <p class="muted">Курсы без карточек видны в общем списке, но помечены как read-контур. Их следующий шаг: добавить active recall и экзаменационные вопросы.</p>
+          <div class="course-actions">
+            <span class="mini-pill">${state.data.disciplines.filter((item) => item.stats.cards > 0).length} с карточками</span>
+            <span class="mini-pill">${state.data.disciplines.filter((item) => item.stats.cards === 0).length} без карточек</span>
+            <span class="mini-pill">${groupedDisciplines().length} источника</span>
+          </div>
+        </div>
       </section>
+      ${groupedDisciplines().map((group) => `
+        <section class="course-lane">
+          <div class="lane-head">
+            <div>
+              <div class="eyebrow">${escapeHtml(group.provider)}</div>
+              <h3>${group.provider === "Бауманка" ? "Инженерный трек" : group.provider === "ВШЭ" ? "Университетские дисциплины" : "Кураторские базы"}</h3>
+            </div>
+            <span class="mini-pill">${group.items.length} курсов</span>
+          </div>
+          <div class="card-grid">
+            ${group.items.map(renderCourseCard).join("")}
+          </div>
+        </section>
+      `).join("")}
     `}
   `);
 }
 
 function renderCourseCard(item) {
   return `
-    <article class="course-card" data-open="${item.slug}">
+    <article class="course-card" data-open="${item.slug}" style="--accent:${item.color}; --accent-soft:${item.color}22">
       <div>
         <div class="course-top">
           <span class="course-code" style="background:${item.color}">${escapeHtml(item.short)}</span>
-          <span class="mini-pill">${item.stats.cards} карточек</span>
+          <span class="mini-pill">${escapeHtml(readinessText(item))}</span>
         </div>
         <h4>${escapeHtml(item.title)}</h4>
         <p>${escapeHtml(item.description)}</p>
       </div>
       <div class="course-bottom">
+        <span class="mini-pill">${escapeHtml(providerOf(item))}</span>
         <span class="mini-pill">${item.stats.sections} разделов</span>
-        <span class="mini-pill">${item.stats.exam_cards} экзамен</span>
-        <span class="mini-pill">read-only</span>
+        <span class="mini-pill">${item.stats.cards} карточек</span>
+        <span class="mini-pill">${escapeHtml(sourceLabel(item))}</span>
       </div>
     </article>
   `;
@@ -1736,15 +1777,24 @@ function renderDiscipline() {
   const inner = `
     <section class="discipline-view">
       <div class="course-hero" style="--accent:${item.color}">
-        <div class="eyebrow">${escapeHtml(item.short)} · ${escapeHtml(item.source_snapshot || "vault")}</div>
-        <h2>${escapeHtml(item.title)}</h2>
-        <p>${escapeHtml(item.description)}</p>
-        <div class="course-actions">
-          <a class="action-link" href="${item.downloads.base}" download>Скачать базу .md</a>
-          ${item.downloads.rag ? `<a class="action-link" href="${item.downloads.rag}" download>Скачать RAG .md</a>` : ""}
-          <span class="mini-pill">${item.stats.sections} разделов</span>
-          <span class="mini-pill">${item.stats.cards} карточек</span>
+        <div>
+          <div class="eyebrow">${escapeHtml(item.short)} · ${escapeHtml(providerOf(item))} · ${escapeHtml(sourceLabel(item))}</div>
+          <h2>${escapeHtml(item.title)}</h2>
+          <p>${escapeHtml(item.description)}</p>
+          <div class="course-actions">
+            ${item.downloads.base ? `<a class="action-link" href="${item.downloads.base}" download>Скачать базу .md</a>` : ""}
+            ${item.downloads.rag ? `<a class="action-link" href="${item.downloads.rag}" download>Скачать RAG .md</a>` : ""}
+            <span class="mini-pill">${item.stats.sections} разделов</span>
+            <span class="mini-pill">${item.stats.cards} карточек</span>
+            <span class="mini-pill">${escapeHtml(readinessText(item))}</span>
+          </div>
         </div>
+        <aside class="course-score">
+          <div class="score-number">${item.stats.sections}</div>
+          <div class="score-caption">разделов в текущем snapshot</div>
+          <div class="progress-bar"><span style="width:${Math.min(100, Math.max(12, item.stats.cards ? 100 : item.stats.sections * 4))}%"></span></div>
+          <div class="score-caption">${item.stats.cards ? `${item.stats.cards} карточек для повторения` : "карточки еще не заведены"}</div>
+        </aside>
       </div>
       <div class="tabs">
         <button class="tab-button ${tab === "read" ? "active" : ""}" data-tab="read">Читать</button>
@@ -1920,7 +1970,7 @@ function renderExport(item) {
           <h4>База знаний</h4>
           <p>Основной markdown-экспорт для чтения и переноса.</p>
         </div>
-        <a class="primary-button" href="${item.downloads.base}" download>Скачать</a>
+        ${item.downloads.base ? `<a class="primary-button" href="${item.downloads.base}" download>Скачать</a>` : `<span class="mini-pill">Собрано из vault-папки</span>`}
       </article>
       <article class="course-card">
         <div>
