@@ -85,6 +85,55 @@ DISCIPLINES: list[dict[str, str]] = [
     },
 ]
 
+DISCIPLINE_SOURCE_DIRS: dict[str, str] = {
+    "sap": "ВШЭ/Архитектура предприятия",
+    "mucp": "ВШЭ/Модели управления цифровым продуктом",
+    "lowcode": "ВШЭ/Основы разработки ПО",
+    "dev": "ВШЭ/Основы разработки ПО",
+    "cbm": "ВШЭ/Цифровые бизнес-модели",
+    "leadership": "ВШЭ/Лидерство в корпоративной среде",
+}
+
+COURSE_ROOTS = [TPM_ROOT / "ВШЭ", TPM_ROOT / "Бауманка"]
+SKIP_COURSE_NAMES = {"Навигация"}
+SKIP_NOTE_PARTS = {
+    "_assets",
+    "_bases",
+    "_source",
+    "07 Capture Drafts",
+    "09 Capture Drafts",
+    "06 Capture Drafts",
+    "90 Сервисные материалы",
+    "Источники",
+}
+COURSE_COLORS = [
+    "#8f4d28",
+    "#2f7d6f",
+    "#335e91",
+    "#8b4d57",
+    "#6d4e8e",
+    "#5c6d2d",
+    "#9d3c36",
+    "#5e6f91",
+    "#8a6f2f",
+    "#476f5f",
+]
+SECTION_FOLDER_PRIORITY = {
+    "Навигация": 0,
+    "Темы": 1,
+    "Основы": 1,
+    "Основы продукта": 1,
+    "Метрики и аналитика": 1,
+    "Эксперименты и причинность": 1,
+    "Приоритизация и roadmap": 1,
+    "Практика": 2,
+    "Практика и повторение": 2,
+    "Задания и кейсы": 2,
+    "Экзамен": 3,
+    "Повторение": 3,
+    "Справочник": 4,
+}
+
 
 def now_local() -> datetime:
     return datetime.now(LOCAL_TZ)
@@ -108,7 +157,9 @@ def write_json(path: Path, payload: Any) -> None:
 
 
 def newest_source(filename: str) -> Path | None:
-    matches = sorted(SOURCE_ROOT.glob(f"*/{filename}"), key=lambda path: path.parent.name)
+    if not filename:
+        return None
+    matches = sorted((path for path in SOURCE_ROOT.glob(f"*/{filename}") if path.is_file()), key=lambda path: path.parent.name)
     return matches[-1] if matches else None
 
 
@@ -205,6 +256,136 @@ def parse_markdown_document(text: str) -> dict[str, Any]:
     }
 
 
+def course_short(title: str) -> str:
+    known = {
+        "Архитектор данных": "Data",
+        "Архитектура предприятия": "САП",
+        "Инновационное лидерство": "ИнЛид",
+        "Лидерство в корпоративной среде": "Лидерство",
+        "Маркетинг и запуск цифровых продуктов": "Маркетинг",
+        "Модели управления цифровым продуктом": "МУЦП",
+        "Наука о данных для бизнеса": "DS",
+        "Основы проведения продуктовых исследований": "Исслед.",
+        "Основы разработки ПО": "Dev",
+        "Продуктовая аналитика": "ПА",
+        "Техноброкер": "Техно",
+        "Управление портфелем проектов": "Портфель",
+        "Управление распределенными командами": "Команды",
+        "UX-UI аналитика цифровых продуктов": "UX/UI",
+        "Цифровые бизнес-модели": "ЦБМ",
+    }
+    if title in known:
+        return known[title]
+    words = re.findall(r"[\w]+", title, flags=re.UNICODE)
+    return "".join(word[0].upper() for word in words[:3])[:8] or title[:8]
+
+
+def course_description(course_dir: Path) -> str:
+    provider = course_dir.parent.name
+    return f"{provider}: материалы, темы, практика, повторение и навигация из Obsidian vault."
+
+
+def course_slug(course_dir: Path) -> str:
+    rel = course_dir.relative_to(TPM_ROOT).as_posix()
+    digest = hashlib.sha1(rel.encode("utf-8")).hexdigest()[:6]
+    return f"{slugify(rel, 54)}-{digest}"
+
+
+def iter_course_dirs() -> list[Path]:
+    dirs: list[Path] = []
+    for root in COURSE_ROOTS:
+        if not root.exists():
+            continue
+        for child in sorted(path for path in root.iterdir() if path.is_dir()):
+            if child.name.startswith("_") or child.name in SKIP_COURSE_NAMES:
+                continue
+            if any(path.is_file() for path in child.rglob("*.md")):
+                dirs.append(child)
+    return dirs
+
+
+def note_priority(path: Path, course_dir: Path) -> tuple[int, str]:
+    rel = path.relative_to(course_dir)
+    first = rel.parts[0] if rel.parts else ""
+    return (SECTION_FOLDER_PRIORITY.get(first, 9), rel.as_posix().lower())
+
+
+def is_exportable_note(path: Path, course_dir: Path) -> bool:
+    try:
+        rel = path.relative_to(course_dir)
+    except ValueError:
+        return False
+    if any(part in SKIP_NOTE_PARTS or part.startswith(".") for part in rel.parts):
+        return False
+    if path.name.startswith("."):
+        return False
+    return True
+
+
+def build_vault_course_document(course_dir: Path, max_sections: int = 96) -> dict[str, Any]:
+    notes = sorted(
+        (path for path in course_dir.rglob("*.md") if is_exportable_note(path, course_dir)),
+        key=lambda path: note_priority(path, course_dir),
+    )
+    intro_path = next((path for path in notes if "Обзор" in path.name or "Карта курса" in path.name), notes[0] if notes else None)
+    intro = read_text(intro_path) if intro_path else ""
+    sections: list[dict[str, Any]] = []
+    for number, path in enumerate(notes[:max_sections], 1):
+        rel = path.relative_to(course_dir)
+        raw = strip_frontmatter(read_text(path)).strip()
+        heading = path.stem
+        if raw.startswith("# "):
+            heading = raw.splitlines()[0][2:].strip() or heading
+        folder = rel.parts[0] if len(rel.parts) > 1 else "Материал"
+        body = raw[:24_000]
+        sections.append(
+            {
+                "id": f"s{number}",
+                "number": number,
+                "title": f"{folder} · {heading}" if folder != heading else heading,
+                "summary": excerpt(raw),
+                "subsections": [
+                    match.group(1).strip()
+                    for line in raw.splitlines()
+                    if (match := re.match(r"^#{2,3}\s+(.+?)\s*$", line))
+                ][:24],
+                "markdown": body,
+                "plain": clean_inline(raw)[:12_000],
+            }
+        )
+    if not sections:
+        return parse_markdown_document("")
+    return {
+        "title": course_dir.name,
+        "intro": strip_frontmatter(intro).strip()[:18_000],
+        "intro_plain": clean_inline(intro)[:6_000],
+        "sections": sections,
+        "section_count": len(sections),
+    }
+
+
+def discovered_disciplines() -> list[dict[str, str]]:
+    known_dirs = {value for value in DISCIPLINE_SOURCE_DIRS.values()}
+    result: list[dict[str, str]] = []
+    for index, course_dir in enumerate(iter_course_dirs()):
+        rel = course_dir.relative_to(TPM_ROOT).as_posix()
+        if rel in known_dirs:
+            continue
+        result.append(
+            {
+                "slug": course_slug(course_dir),
+                "short": course_short(course_dir.name),
+                "title": course_dir.name,
+                "description": course_description(course_dir),
+                "base_glob": "",
+                "rag_glob": "",
+                "color": COURSE_COLORS[index % len(COURSE_COLORS)],
+                "course_dir": rel,
+            }
+        )
+    return result
+
+
 def discipline_for_card(path: Path) -> str | None:
     text = str(path)
     stem = path.stem.lower()
@@ -282,10 +463,19 @@ def copy_download(source: Path | None, output_root: Path, slug: str, kind: str) 
 def build_content(output_root: Path) -> dict[str, Any]:
     cards_by_slug = export_cards_for_disciplines()
     disciplines: list[dict[str, Any]] = []
-    for item in DISCIPLINES:
+    for item in [*DISCIPLINES, *discovered_disciplines()]:
         base_path = newest_source(item["base_glob"])
         rag_path = newest_source(item["rag_glob"])
-        document = parse_markdown_document(read_text(base_path)) if base_path else parse_markdown_document("")
+        course_dir = TPM_ROOT / item.get("course_dir", DISCIPLINE_SOURCE_DIRS.get(item["slug"], ""))
+        if base_path:
+            document = parse_markdown_document(read_text(base_path))
+            source_kind = "ucp-source-snapshot"
+        elif course_dir.exists():
+            document = build_vault_course_document(course_dir)
+            source_kind = "vault-course-folder"
+        else:
+            document = parse_markdown_document("")
+            source_kind = "empty"
         base_download = copy_download(base_path, output_root, item["slug"], "base")
         rag_download = copy_download(rag_path, output_root, item["slug"], "rag")
         cards = cards_by_slug.get(item["slug"], [])
@@ -294,6 +484,8 @@ def build_content(output_root: Path) -> dict[str, Any]:
                 **item,
                 "source_path": str(base_path.relative_to(VAULT_ROOT)) if base_path else "",
                 "source_snapshot": base_path.parent.name if base_path else "",
+                "source_kind": source_kind,
+                "course_dir": str(course_dir.relative_to(VAULT_ROOT)) if course_dir.exists() else "",
                 "rag_path": str(rag_path.relative_to(VAULT_ROOT)) if rag_path else "",
                 "downloads": {"base": base_download, "rag": rag_download},
                 "document": document,
@@ -1315,6 +1507,7 @@ function renderDiscipline() {
       render();
     });
   });
+  bindToc();
   bindCards(item);
 }
 
@@ -1326,7 +1519,7 @@ function renderRead(item) {
     <div class="read-layout">
       <aside class="toc">
         ${item.document.sections.map((section) => `
-          <a href="#${section.id}">
+          <a href="#/d/${item.slug}/read" data-section="${section.id}">
             <span class="toc-num">${section.number}</span>
             <span>${escapeHtml(section.title)}</span>
           </a>
@@ -1350,6 +1543,18 @@ function renderRead(item) {
       </div>
     </div>
   `;
+}
+
+function bindToc() {
+  document.querySelectorAll("[data-section]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const target = document.getElementById(link.dataset.section);
+      if (!target) return;
+      target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 }
 
 function cardsFor(item) {

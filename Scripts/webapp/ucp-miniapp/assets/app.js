@@ -322,6 +322,7 @@ function renderDiscipline() {
       render();
     });
   });
+  bindToc();
   bindCards(item);
 }
 
@@ -333,7 +334,7 @@ function renderRead(item) {
     <div class="read-layout">
       <aside class="toc">
         ${item.document.sections.map((section) => `
-          <a href="#${section.id}">
+          <a href="#/d/${item.slug}/read" data-section="${section.id}">
             <span class="toc-num">${section.number}</span>
             <span>${escapeHtml(section.title)}</span>
           </a>
@@ -357,6 +358,18 @@ function renderRead(item) {
       </div>
     </div>
   `;
+}
+
+function bindToc() {
+  document.querySelectorAll("[data-section]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const target = document.getElementById(link.dataset.section);
+      if (!target) return;
+      target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 }
 
 function cardsFor(item) {
