@@ -144,6 +144,8 @@ def resolve_yt_dlp_binary() -> str | None:
         Path(sys.executable).parent / "yt_dlp",
         Path(sys.executable).resolve().parent / "yt-dlp",
         Path(sys.executable).resolve().parent / "yt_dlp",
+        Path.home() / ".local" / "bin" / "yt-dlp",
+        Path.home() / ".local" / "bin" / "yt_dlp",
     ]
     for candidate in candidates:
         if candidate.exists():
