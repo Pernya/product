@@ -2013,11 +2013,17 @@ body::before {
 .studio-copy {
   display: grid;
   align-content: end;
+  min-width: 0;
   padding: 12px 0;
 }
 
 .studio-copy .kicker { color: var(--atlas-green); }
-.studio-copy h1 { font-size: clamp(44px, 7vw, 96px); }
+.studio-copy h1 {
+  max-width: 16ch;
+  font-size: clamp(38px, 5vw, 70px);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
 .studio-copy p { max-width: 860px; font-size: 16px; }
 
 .quick-actions {
