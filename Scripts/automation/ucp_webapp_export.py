@@ -2055,6 +2055,26 @@ body::before {
     linear-gradient(135deg, #0b0e0c, #182119 66%, #243427);
 }
 
+.studio-masthead > *,
+.course-cover-panel,
+.studio-inspector,
+.course-control-strip,
+.control-tile,
+.course-playbook.syllabus-board,
+.syllabus-summary,
+.syllabus-list,
+.syllabus-unit,
+.learner-dashboard > *,
+.planner-card,
+.path-card,
+.compliance-card,
+.bank-toolbar,
+.bank-controls,
+.problem-bank,
+.practice-panel {
+  min-width: 0;
+}
+
 .studio-copy {
   display: grid;
   align-content: end;
@@ -2066,6 +2086,8 @@ body::before {
 .studio-copy h1 {
   max-width: 22ch;
   font-size: clamp(34px, 4.4vw, 58px);
+  line-height: .92;
+  letter-spacing: -.068em;
   overflow-wrap: break-word;
   text-wrap: balance;
 }
@@ -2243,8 +2265,7 @@ body::before {
 }
 
 .mode-switch {
-  position: sticky;
-  top: 104px;
+  position: static;
   z-index: 30;
   display: flex;
   gap: 8px;
@@ -2477,11 +2498,11 @@ body::before {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: 16px;
+  gap: 12px;
 }
 
 .bank-toolbar h2 {
-  margin: 6px 0 0;
+  margin: 0;
   font-size: clamp(34px, 5vw, 62px);
   line-height: .86;
   letter-spacing: -.075em;
@@ -2489,9 +2510,11 @@ body::before {
 
 .bank-count {
   display: grid;
-  min-width: 90px;
-  padding: 10px 14px;
-  border-radius: 20px;
+  place-items: center;
+  min-width: 58px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 18px;
   color: #f7f8ef;
   background: #0b0e0c;
   line-height: 1;
@@ -2501,13 +2524,6 @@ body::before {
   font-size: 30px;
   font-weight: 950;
   letter-spacing: -.07em;
-}
-
-.bank-count span {
-  margin-top: 4px;
-  color: rgba(247, 248, 239, .64);
-  font-size: 11px;
-  font-weight: 900;
 }
 
 .bank-controls {
@@ -2693,12 +2709,6 @@ body::before {
   font-weight: 950;
   letter-spacing: .12em;
   text-transform: uppercase;
-}
-
-.task-instruction {
-  margin: 0;
-  color: var(--atlas-muted);
-  line-height: 1.45;
 }
 
 .bank-progress {
@@ -3513,29 +3523,6 @@ body::before {
   color: rgba(247, 248, 239, .68);
 }
 
-.confidence-scale {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-  margin-top: 12px;
-}
-
-.confidence-scale span {
-  display: grid;
-  place-items: center;
-  height: 32px;
-  border-radius: 999px;
-  color: var(--atlas-muted);
-  background: rgba(17, 21, 17, .08);
-  font-size: 12px;
-  font-weight: 950;
-}
-
-.confidence-scale span.filled {
-  color: #0b0e0c;
-  background: var(--atlas-green);
-}
-
 .operations-board {
   display: grid;
   grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.12fr) minmax(300px, .86fr);
@@ -3771,12 +3758,15 @@ body::before {
   .command-stats { display: none; }
   .section-jump { top: 88px; }
   .atlas-grid,
+  .learner-dashboard,
   .learning-os,
   .mastery-studio,
   .operations-board,
   .bank-grid,
   .course-timeline,
   .course-project-lab,
+  .course-control-strip,
+  .course-playbook.syllabus-board,
   .reader-grid,
   .studio-masthead,
   .trainer-grid { grid-template-columns: 1fr; }
@@ -3824,7 +3814,11 @@ body::before {
   }
   .atlas-landing,
   .course-playbook,
+  .course-control-strip,
   .export-lab { grid-template-columns: 1fr; }
+  .syllabus-metrics { grid-template-columns: 1fr; }
+  .syllabus-unit { grid-template-columns: 40px minmax(0, 1fr); }
+  .syllabus-unit em { grid-column: 2; justify-self: start; }
   .matrix-row { grid-template-columns: minmax(0, 1fr); }
   .matrix-row i,
   .matrix-row em { grid-column: 1; }
@@ -3866,6 +3860,27 @@ body::before {
   .section-body { padding: 0 18px 22px; }
   .task-meta { grid-template-columns: 1fr; }
   .problem-bank-head { display: none; }
+  .studio-copy h1 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .course-cover-panel,
+  .studio-inspector,
+  .course-control-strip,
+  .course-playbook.syllabus-board,
+  .bank-toolbar,
+  .bank-grid {
+    width: 100%;
+    max-width: 100%;
+  }
+  .cover-unit span,
+  .syllabus-unit strong,
+  .path-step strong,
+  .problem-row strong,
+  .problem-row small {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
   .problem-row {
     grid-template-columns: 34px minmax(0, 1fr);
   }
@@ -4167,18 +4182,13 @@ function studyGuideMode(item) {
   return "study guide";
 }
 
-function confidenceScore(cardIndex, total) {
-  if (!total) return 0;
-  return Math.max(1, Math.min(5, Math.ceil(((cardIndex + 1) / total) * 5)));
-}
-
 function streakDays(item) {
   return Math.max(2, Math.min(14, Math.round(coveragePercent(item) / 9)));
 }
 
 function pacingLabel(item) {
-  if ((item.stats.cards || 0) > 0) return "practice-paced";
-  if ((item.stats.sections || 0) >= 12) return "self-paced";
+  if ((item.stats.cards || 0) > 0) return "практика";
+  if ((item.stats.sections || 0) >= 12) return "самостоятельно";
   return "intake";
 }
 
@@ -4360,7 +4370,7 @@ function renderHome() {
       <section class="learner-dashboard" id="learning-os">
         <article class="planner-card">
           <div>
-            <div class="kicker">Learner dashboard</div>
+            <div class="kicker">Учебный dashboard</div>
             <h2>Сегодня</h2>
           </div>
           <div class="planner-grid">
@@ -4373,7 +4383,7 @@ function renderHome() {
         <article class="path-card">
           <div class="panel-head">
             <div>
-              <div class="kicker">Guided path</div>
+              <div class="kicker">Маршрут</div>
               <h2>Следующий правильный шаг</h2>
             </div>
             <span class="status-chip">path + review</span>
@@ -4392,7 +4402,7 @@ function renderHome() {
           </div>
         </article>
         <article class="compliance-card">
-          <div class="kicker">Compliance</div>
+          <div class="kicker">Контроль</div>
           <h2>Статусы</h2>
           <div class="compliance-list">
             ${sourceStats.map((group) => `
@@ -4607,7 +4617,7 @@ function renderDiscipline() {
               </span>
             `).join("")}
           </div>
-          <div class="cover-bottomline"><span>${item.stats.sections} modules</span><span>${item.stats.cards} recall</span></div>
+          <div class="cover-bottomline"><span>${item.stats.sections} модулей</span><span>${item.stats.cards} вопросов</span></div>
         </aside>
         <aside class="studio-inspector">
           <div><strong>${item.stats.sections}</strong><span>темы</span></div>
@@ -4618,22 +4628,21 @@ function renderDiscipline() {
       </div>
       <div class="course-control-strip">
         <div class="control-tile accent">
-          <span>Next</span>
+          <span>Далее</span>
           <strong>${escapeHtml(nextActionLabel(item))}</strong>
           <small>${escapeHtml(nextSection?.title || "Открыть материал")}</small>
         </div>
         <div class="control-tile">
-          <span>Plan</span>
+          <span>План</span>
           <strong>${escapeHtml(scheduleWindow(0))}</strong>
-          <small>${escapeHtml(pacingLabel(item))} · ${streakDays(item)} day streak</small>
+          <small>${escapeHtml(pacingLabel(item))} · серия ${streakDays(item)} дней</small>
         </div>
         <div class="control-tile">
-          <span>Recall</span>
+          <span>Повтор</span>
           <strong>${item.stats.cards}</strong>
-          <small>${item.stats.term_cards} терминов · ${item.stats.exam_cards} exam</small>
         </div>
         <div class="control-tile">
-          <span>Compliance</span>
+          <span>Статус</span>
           <strong>${coveragePercent(item)}%</strong>
           <small>${escapeHtml(complianceText(item))}</small>
         </div>
@@ -4660,28 +4669,33 @@ function renderDiscipline() {
 }
 
 function renderCoursePlaybook(item) {
+  const units = item.document.sections.slice(0, 6);
   return `
-    <section class="course-playbook" id="playbook">
-      <article>
-        <span>01</span>
-        <strong>Modules</strong>
-        <small>${item.stats.sections} тем в линейном пути</small>
+    <section class="course-playbook syllabus-board" id="playbook">
+      <article class="syllabus-summary">
+        <div>
+          <div class="kicker">Syllabus</div>
+          <h2>Карта курса</h2>
+          <p>Модули идут как LMS-outline: сначала ориентация, затем core-темы, практика и повторение.</p>
+        </div>
+        <div class="syllabus-metrics">
+          <span><strong>${item.stats.sections}</strong>модулей</span>
+          <span><strong>${item.stats.cards}</strong>вопросов</span>
+          <span><strong>${coveragePercent(item)}%</strong>готовность</span>
+        </div>
       </article>
-      <article>
-        <span>02</span>
-        <strong>Bank</strong>
-        <small>задачи, вопросы, сортировки</small>
-      </article>
-      <article>
-        <span>03</span>
-        <strong>Recall</strong>
-        <small>${item.stats.cards || "нет"} вопросов в банке</small>
-      </article>
-      <article>
-        <span>04</span>
-        <strong>Status</strong>
-        <small>${escapeHtml(readinessText(item))}</small>
-      </article>
+      <div class="syllabus-list">
+        ${units.map((section, idx) => `
+          <a href="#/d/${item.slug}/read" data-section="${section.id}" class="syllabus-unit">
+            <span>${String(idx + 1).padStart(2, "0")}</span>
+            <div>
+              <strong>${escapeHtml(section.title)}</strong>
+              <small>${escapeHtml(unitLabel(section, idx))} · ${lessonEta(section)} мин · ${escapeHtml(moduleState(idx))}</small>
+            </div>
+            <em>${escapeHtml(lessonKind(section))}</em>
+          </a>
+        `).join("")}
+      </div>
     </section>
   `;
 }
@@ -4862,18 +4876,6 @@ function cardQuestion(card) {
   return `Какой термин или фрагмент пропущен в вопросе «${term}»?`;
 }
 
-function cardPracticePrompt(card) {
-  if (card.kind === "term") return "Выберите пропущенное слово в определении.";
-  return "Выберите пропущенный фрагмент в формулировке.";
-}
-
-function sortText() {
-  if (state.cardSort === "title") return "по названию";
-  if (state.cardSort === "difficulty") return "по сложности";
-  if (state.cardSort === "kind") return "по типу";
-  return "по теме";
-}
-
 function cardsFor(item) {
   let cards = item.cards || [];
   if (state.cardKind !== "all") cards = cards.filter((card) => card.kind === state.cardKind);
@@ -4918,9 +4920,8 @@ function renderBank(item) {
     <section class="bank-view" id="bank">
       <div class="bank-toolbar">
         <div class="bank-heading">
-          <div class="kicker">Тренажер</div>
           <h2>Банк задач</h2>
-          <div class="bank-count"><strong>0</strong><span>задач</span></div>
+          <div class="bank-count" aria-label="0 задач"><strong>0</strong></div>
         </div>
         ${renderBankControls()}
       </div>
@@ -4928,18 +4929,13 @@ function renderBank(item) {
     </section>
   `;
   const pct = Math.round(((index + 1) / cards.length) * 100);
-  const confidence = confidenceScore(index, cards.length);
   return `
     <section class="bank-view" id="bank">
       <div class="bank-toolbar">
         <div class="bank-heading">
-          <div>
-          <div class="kicker">Тренажер</div>
           <h2>Банк задач</h2>
-          </div>
-          <div class="bank-count">
+          <div class="bank-count" aria-label="${cards.length} ${escapeHtml(pluralRu(cards.length, "задача", "задачи", "задач"))}">
             <strong>${cards.length}</strong>
-            <span>${escapeHtml(pluralRu(cards.length, "задача", "задачи", "задач"))}</span>
           </div>
         </div>
         ${renderBankControls()}
@@ -4958,7 +4954,7 @@ function renderBank(item) {
               <strong>${escapeHtml(cardQuestion(problem))}</strong>
               <i>${escapeHtml(cardKindLabel(problem))}</i>
               <em class="difficulty-${cardDifficulty(problem).toLowerCase()}">${escapeHtml(difficultyLabel(cardDifficulty(problem)))}</em>
-              <small>Раздел: ${escapeHtml(cardSectionLabel(problem))}</small>
+              <small>${escapeHtml(cardSectionLabel(problem))}</small>
             </button>
           `).join("")}
         </aside>
@@ -4973,9 +4969,8 @@ function renderBank(item) {
           <div class="task-meta">
             <span><strong>Раздел / тема</strong>${escapeHtml(cardSectionLabel(card))}</span>
             <span><strong>Тип</strong>${escapeHtml(cardKindLabel(card))}</span>
-            <span><strong>Понятие</strong>${escapeHtml(card.term || "по формулировке")}</span>
+            <span><strong>${card.kind === "term" ? "Понятие" : "Вопрос"}</strong>${escapeHtml(card.term || "по формулировке")}</span>
           </div>
-          <p class="task-instruction">${escapeHtml(cardPracticePrompt(card))}</p>
           <div class="cloze">${inlineMd(card.cloze)}</div>
           <div class="choice-grid">
             ${(card.choices || []).map((choice) => `
@@ -5002,11 +4997,6 @@ function renderBank(item) {
             <button class="primary-button" data-next-card>Следующая</button>
             <button class="action-link" data-show-answer>Показать ответ</button>
             <button class="action-link" data-reset-cards>Сначала</button>
-          </div>
-          <div class="confidence-scale" aria-label="Confidence rating">
-            ${[1, 2, 3, 4, 5].map((value) => `
-              <span class="${value <= confidence ? "filled" : ""}">${value}</span>
-            `).join("")}
           </div>
         </article>
       </div>

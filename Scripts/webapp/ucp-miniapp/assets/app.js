@@ -288,9 +288,28 @@ function studyGuideMode(item) {
   return "study guide";
 }
 
-function confidenceScore(cardIndex, total) {
-  if (!total) return 0;
-  return Math.max(1, Math.min(5, Math.ceil(((cardIndex + 1) / total) * 5)));
+function streakDays(item) {
+  return Math.max(2, Math.min(14, Math.round(coveragePercent(item) / 9)));
+}
+
+function pacingLabel(item) {
+  if ((item.stats.cards || 0) > 0) return "практика";
+  if ((item.stats.sections || 0) >= 12) return "самостоятельно";
+  return "intake";
+}
+
+function moduleState(index) {
+  if (index < 2) return "готов";
+  if (index < 5) return "следующий";
+  return "очередь";
+}
+
+function unitLabel(section, index) {
+  const kind = lessonKind(section);
+  if (kind === "quiz") return "контроль";
+  if (kind === "practice") return "практика";
+  if (kind === "reference") return "справочник";
+  return index < 2 ? "core" : "lesson";
 }
 
 function quickNavItems() {
@@ -454,45 +473,53 @@ function renderHome() {
           </div>
         </section>
       </section>
-      <section class="learning-os" id="learning-os">
-        <article class="today-panel">
-          <div class="kicker">Today queue</div>
-          <h2>Следующие действия</h2>
-          <div class="assignment-list">
-            ${focus.slice(0, 4).map((item, idx) => `
-              <button class="assignment-row" data-open="${item.slug}" style="--accent:${item.color}">
-                <span>${String(idx + 1).padStart(2, "0")}</span>
-                <strong>${escapeHtml(nextActionLabel(item))}</strong>
-                <small>${escapeHtml(item.title)} · ${escapeHtml(reviewLoadLabel(item))}</small>
-              </button>
-            `).join("")}
+      <section class="learner-dashboard" id="learning-os">
+        <article class="planner-card">
+          <div>
+            <div class="kicker">Учебный dashboard</div>
+            <h2>Сегодня</h2>
+          </div>
+          <div class="planner-grid">
+            <div class="planner-metric"><span>Фокус</span><strong>${focus.length}</strong><small>курсов в работе</small></div>
+            <div class="planner-metric"><span>Streak</span><strong>${Math.max(...focus.map(streakDays))}d</strong><small>ежедневный темп</small></div>
+            <div class="planner-metric"><span>Recall</span><strong>${total.cards}</strong><small>вопросов</small></div>
+            <div class="planner-metric"><span>Deadline</span><strong>48h</strong><small>следующий слот</small></div>
           </div>
         </article>
-        <article class="path-panel">
+        <article class="path-card">
           <div class="panel-head">
             <div>
-              <div class="kicker">Guided path</div>
-              <h2>Skill tree без угадывания</h2>
+              <div class="kicker">Маршрут</div>
+              <h2>Следующий правильный шаг</h2>
             </div>
-            <span class="status-chip">path view</span>
+            <span class="status-chip">path + review</span>
           </div>
-          <div class="skill-road">
-            ${sorted.slice(0, 7).map((item, idx) => `
-              <button class="skill-node ${idx < 3 ? "unlocked" : ""}" data-open="${item.slug}" style="--accent:${item.color}">
-                <span>${escapeHtml(item.title)}</span>
-                <strong>${coveragePercent(item)}%</strong>
+          <div class="path-thread">
+            ${focus.slice(0, 5).map((item, idx) => `
+              <button class="path-step" data-open="${item.slug}" style="--accent:${item.color}">
+                <i>${String(idx + 1).padStart(2, "0")}</i>
+                <span>
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <small>${escapeHtml(nextActionLabel(item))} · ${escapeHtml(pacingLabel(item))}</small>
+                </span>
+                <em>${coveragePercent(item)}%</em>
               </button>
             `).join("")}
           </div>
         </article>
-        <article class="recall-panel">
-          <div class="kicker">Recall queue</div>
-          <h2>${total.cards}</h2>
-          <p>Практика вынесена в отдельный банк: вопрос, тема, сложность, ответ.</p>
-          <div class="recall-modes">
-            <span>Вопросы ${total.cards}</span>
-            <span>Экзамен ${state.data.disciplines.reduce((sum, item) => sum + item.stats.exam_cards, 0)}</span>
-            <span>Термины ${state.data.disciplines.reduce((sum, item) => sum + item.stats.term_cards, 0)}</span>
+        <article class="compliance-card">
+          <div class="kicker">Контроль</div>
+          <h2>Статусы</h2>
+          <div class="compliance-list">
+            ${sourceStats.map((group) => `
+              <div class="compliance-row">
+                <span>
+                  <strong>${escapeHtml(group.provider)}</strong>
+                  <span>${group.courses} курсов · ${group.sections} тем</span>
+                </span>
+                <i>${group.cards}</i>
+              </div>
+            `).join("")}
           </div>
         </article>
       </section>
@@ -672,6 +699,8 @@ function renderDiscipline() {
   const item = currentDiscipline();
   const tab = state.tab === "cards" ? "bank" : state.tab === "export" ? "read" : state.tab;
   state.tab = tab;
+  const coverUnits = item.document.sections.slice(0, 4);
+  const nextSection = item.document.sections.find((section, idx) => idx >= 2 && lessonKind(section) !== "reference") || item.document.sections[0];
   const inner = `
     <section class="course-studio" style="--accent:${item.color}">
       <div class="studio-masthead" id="overview">
@@ -684,12 +713,45 @@ function renderDiscipline() {
             <span class="status-chip">${item.stats.sections} тем · ${item.stats.cards} задач</span>
           </div>
         </div>
+        <aside class="course-cover-panel" aria-label="Course cover">
+          <div class="cover-topline"><span>${escapeHtml(providerOf(item))}</span><span>${escapeHtml(pacingLabel(item))}</span></div>
+          <div class="cover-syllabus">
+            ${coverUnits.map((section, idx) => `
+              <span class="cover-unit">
+                <i>${String(idx + 1).padStart(2, "0")}</i>
+                <span>${escapeHtml(section.title)}</span>
+              </span>
+            `).join("")}
+          </div>
+          <div class="cover-bottomline"><span>${item.stats.sections} модулей</span><span>${item.stats.cards} вопросов</span></div>
+        </aside>
         <aside class="studio-inspector">
           <div><strong>${item.stats.sections}</strong><span>темы</span></div>
           <div><strong>${item.stats.cards}</strong><span>вопросов</span></div>
           <div><strong>${coveragePercent(item)}%</strong><span>плотность</span></div>
           <span class="row-meter"><i style="width:${coveragePercent(item)}%"></i></span>
         </aside>
+      </div>
+      <div class="course-control-strip">
+        <div class="control-tile accent">
+          <span>Далее</span>
+          <strong>${escapeHtml(nextActionLabel(item))}</strong>
+          <small>${escapeHtml(nextSection?.title || "Открыть материал")}</small>
+        </div>
+        <div class="control-tile">
+          <span>План</span>
+          <strong>${escapeHtml(scheduleWindow(0))}</strong>
+          <small>${escapeHtml(pacingLabel(item))} · серия ${streakDays(item)} дней</small>
+        </div>
+        <div class="control-tile">
+          <span>Повтор</span>
+          <strong>${item.stats.cards}</strong>
+        </div>
+        <div class="control-tile">
+          <span>Статус</span>
+          <strong>${coveragePercent(item)}%</strong>
+          <small>${escapeHtml(complianceText(item))}</small>
+        </div>
       </div>
       <div class="mode-switch">
         <button class="tab-button ${tab === "read" ? "active" : ""}" data-tab="read">Материал</button>
@@ -713,28 +775,33 @@ function renderDiscipline() {
 }
 
 function renderCoursePlaybook(item) {
+  const units = item.document.sections.slice(0, 6);
   return `
-    <section class="course-playbook" id="playbook">
-      <article>
-        <span>01</span>
-        <strong>Modules</strong>
-        <small>${item.stats.sections} тем в линейном пути</small>
+    <section class="course-playbook syllabus-board" id="playbook">
+      <article class="syllabus-summary">
+        <div>
+          <div class="kicker">Syllabus</div>
+          <h2>Карта курса</h2>
+          <p>Модули идут как LMS-outline: сначала ориентация, затем core-темы, практика и повторение.</p>
+        </div>
+        <div class="syllabus-metrics">
+          <span><strong>${item.stats.sections}</strong>модулей</span>
+          <span><strong>${item.stats.cards}</strong>вопросов</span>
+          <span><strong>${coveragePercent(item)}%</strong>готовность</span>
+        </div>
       </article>
-      <article>
-        <span>02</span>
-        <strong>Bank</strong>
-        <small>задачи, вопросы, сортировки</small>
-      </article>
-      <article>
-        <span>03</span>
-        <strong>Recall</strong>
-        <small>${item.stats.cards || "нет"} вопросов в банке</small>
-      </article>
-      <article>
-        <span>04</span>
-        <strong>Status</strong>
-        <small>${escapeHtml(readinessText(item))}</small>
-      </article>
+      <div class="syllabus-list">
+        ${units.map((section, idx) => `
+          <a href="#/d/${item.slug}/read" data-section="${section.id}" class="syllabus-unit">
+            <span>${String(idx + 1).padStart(2, "0")}</span>
+            <div>
+              <strong>${escapeHtml(section.title)}</strong>
+              <small>${escapeHtml(unitLabel(section, idx))} · ${lessonEta(section)} мин · ${escapeHtml(moduleState(idx))}</small>
+            </div>
+            <em>${escapeHtml(lessonKind(section))}</em>
+          </a>
+        `).join("")}
+      </div>
     </section>
   `;
 }
@@ -915,18 +982,6 @@ function cardQuestion(card) {
   return `Какой термин или фрагмент пропущен в вопросе «${term}»?`;
 }
 
-function cardPracticePrompt(card) {
-  if (card.kind === "term") return "Выберите пропущенное слово в определении.";
-  return "Выберите пропущенный фрагмент в формулировке.";
-}
-
-function sortText() {
-  if (state.cardSort === "title") return "по названию";
-  if (state.cardSort === "difficulty") return "по сложности";
-  if (state.cardSort === "kind") return "по типу";
-  return "по теме";
-}
-
 function cardsFor(item) {
   let cards = item.cards || [];
   if (state.cardKind !== "all") cards = cards.filter((card) => card.kind === state.cardKind);
@@ -971,9 +1026,8 @@ function renderBank(item) {
     <section class="bank-view" id="bank">
       <div class="bank-toolbar">
         <div class="bank-heading">
-          <div class="kicker">Тренажер</div>
           <h2>Банк задач</h2>
-          <div class="bank-count"><strong>0</strong><span>задач</span></div>
+          <div class="bank-count" aria-label="0 задач"><strong>0</strong></div>
         </div>
         ${renderBankControls()}
       </div>
@@ -981,18 +1035,13 @@ function renderBank(item) {
     </section>
   `;
   const pct = Math.round(((index + 1) / cards.length) * 100);
-  const confidence = confidenceScore(index, cards.length);
   return `
     <section class="bank-view" id="bank">
       <div class="bank-toolbar">
         <div class="bank-heading">
-          <div>
-          <div class="kicker">Тренажер</div>
           <h2>Банк задач</h2>
-          </div>
-          <div class="bank-count">
+          <div class="bank-count" aria-label="${cards.length} ${escapeHtml(pluralRu(cards.length, "задача", "задачи", "задач"))}">
             <strong>${cards.length}</strong>
-            <span>${escapeHtml(pluralRu(cards.length, "задача", "задачи", "задач"))}</span>
           </div>
         </div>
         ${renderBankControls()}
@@ -1011,7 +1060,7 @@ function renderBank(item) {
               <strong>${escapeHtml(cardQuestion(problem))}</strong>
               <i>${escapeHtml(cardKindLabel(problem))}</i>
               <em class="difficulty-${cardDifficulty(problem).toLowerCase()}">${escapeHtml(difficultyLabel(cardDifficulty(problem)))}</em>
-              <small>Раздел: ${escapeHtml(cardSectionLabel(problem))}</small>
+              <small>${escapeHtml(cardSectionLabel(problem))}</small>
             </button>
           `).join("")}
         </aside>
@@ -1026,9 +1075,8 @@ function renderBank(item) {
           <div class="task-meta">
             <span><strong>Раздел / тема</strong>${escapeHtml(cardSectionLabel(card))}</span>
             <span><strong>Тип</strong>${escapeHtml(cardKindLabel(card))}</span>
-            <span><strong>Понятие</strong>${escapeHtml(card.term || "по формулировке")}</span>
+            <span><strong>${card.kind === "term" ? "Понятие" : "Вопрос"}</strong>${escapeHtml(card.term || "по формулировке")}</span>
           </div>
-          <p class="task-instruction">${escapeHtml(cardPracticePrompt(card))}</p>
           <div class="cloze">${inlineMd(card.cloze)}</div>
           <div class="choice-grid">
             ${(card.choices || []).map((choice) => `
@@ -1055,11 +1103,6 @@ function renderBank(item) {
             <button class="primary-button" data-next-card>Следующая</button>
             <button class="action-link" data-show-answer>Показать ответ</button>
             <button class="action-link" data-reset-cards>Сначала</button>
-          </div>
-          <div class="confidence-scale" aria-label="Confidence rating">
-            ${[1, 2, 3, 4, 5].map((value) => `
-              <span class="${value <= confidence ? "filled" : ""}">${value}</span>
-            `).join("")}
           </div>
         </article>
       </div>
