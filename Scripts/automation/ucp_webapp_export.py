@@ -2577,6 +2577,230 @@ body::before {
 .grade-grid button:nth-child(3) { background: rgba(183, 255, 60, .22); }
 .grade-grid button:nth-child(4) { background: rgba(45, 97, 255, .14); }
 
+.mastery-studio {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.15fr) minmax(280px, .85fr) minmax(280px, .85fr);
+  gap: 16px;
+}
+
+.mastery-map,
+.project-board,
+.guide-board,
+.course-project-lab {
+  border: 1px solid var(--atlas-line);
+  border-radius: 32px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+  padding: 22px;
+  overflow: hidden;
+}
+
+.mastery-map h2,
+.project-board h2,
+.guide-board h2,
+.course-project-lab h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: .9;
+  letter-spacing: -.07em;
+}
+
+.mastery-lanes,
+.project-prompts,
+.guide-list,
+.deliverable-list {
+  display: grid;
+  gap: 9px;
+}
+
+.mastery-lane {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) minmax(96px, .34fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 62px;
+  padding: 10px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 20px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .60);
+  text-align: left;
+}
+
+.mastery-lane span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 42px;
+  border-radius: 15px;
+  color: #0b0e0c;
+  background: var(--accent, var(--atlas-green));
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.mastery-lane strong {
+  line-height: 1.05;
+}
+
+.mastery-lane i {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(17, 21, 17, .10);
+  overflow: hidden;
+}
+
+.mastery-lane b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent, var(--atlas-blue)), var(--atlas-green));
+}
+
+.project-board {
+  color: #f7f8ef;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(45, 97, 255, .24), transparent 16rem),
+    linear-gradient(135deg, #0b0e0c, #1b241d);
+}
+
+.project-board .kicker { color: var(--atlas-green); }
+
+.project-board p,
+.guide-board p,
+.course-project-lab p {
+  color: var(--atlas-muted);
+  line-height: 1.48;
+}
+
+.project-board p { color: rgba(247, 248, 239, .68); }
+
+.project-prompts button,
+.guide-list button {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 18px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .62);
+  text-align: left;
+}
+
+.project-prompts button {
+  border-color: rgba(247, 248, 239, .14);
+  color: #f7f8ef;
+  background: rgba(247, 248, 239, .08);
+}
+
+.project-prompts strong {
+  color: var(--accent, var(--atlas-green));
+  font-size: 13px;
+}
+
+.project-prompts span,
+.guide-list span {
+  color: inherit;
+  opacity: .72;
+  line-height: 1.28;
+}
+
+.guide-board {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(183, 255, 60, .18), transparent 15rem),
+    rgba(251, 251, 242, .82);
+}
+
+.course-project-lab {
+  display: grid;
+  grid-template-columns: minmax(240px, .68fr) minmax(0, 1fr) minmax(220px, .52fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.project-brief {
+  min-height: 100%;
+}
+
+.deliverable-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+  min-height: 64px;
+  padding: 10px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 18px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .60);
+  text-decoration: none;
+}
+
+.deliverable-row span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  color: #0b0e0c;
+  background: var(--accent, var(--atlas-green));
+  font-weight: 950;
+}
+
+.deliverable-row strong {
+  line-height: 1.08;
+}
+
+.deliverable-row small {
+  color: var(--atlas-muted);
+}
+
+.study-guide-card {
+  min-height: 100%;
+  padding: 18px;
+  border-radius: 24px;
+  color: #f7f8ef;
+  background: linear-gradient(135deg, #0b0e0c, #1b241d);
+}
+
+.study-guide-card .kicker { color: var(--atlas-green); }
+
+.study-guide-card h3 {
+  margin: 8px 0 10px;
+  font-size: 32px;
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+
+.study-guide-card p {
+  color: rgba(247, 248, 239, .68);
+}
+
+.confidence-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.confidence-scale span {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--atlas-muted);
+  background: rgba(17, 21, 17, .08);
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.confidence-scale span.filled {
+  color: #0b0e0c;
+  background: var(--atlas-green);
+}
+
 .operations-board {
   display: grid;
   grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.12fr) minmax(300px, .86fr);
@@ -2824,8 +3048,10 @@ body::before {
   .command-stats { display: none; }
   .atlas-grid,
   .learning-os,
+  .mastery-studio,
   .operations-board,
   .course-timeline,
+  .course-project-lab,
   .reader-grid,
   .studio-masthead,
   .trainer-grid { grid-template-columns: 1fr; }
@@ -3165,6 +3391,25 @@ function masteryBand(item) {
   return "draft";
 }
 
+function practiceSignal(item) {
+  const title = item.title.toLowerCase();
+  if (/аналит|данн|data|метрик/.test(title)) return "метрики + разбор кейса";
+  if (/разработ|low|архитект/.test(title)) return "схема + прототип";
+  if (/лидер|команд/.test(title)) return "ситуационный разбор";
+  return "проектный артефакт";
+}
+
+function studyGuideMode(item) {
+  if ((item.stats.cards || 0) > 0) return "flashcards + quiz";
+  if ((item.stats.sections || 0) > 20) return "summary + mind map";
+  return "study guide";
+}
+
+function confidenceScore(cardIndex, total) {
+  if (!total) return 0;
+  return Math.max(1, Math.min(5, Math.ceil(((cardIndex + 1) / total) * 5)));
+}
+
 function shell(inner) {
   const disciplines = state.data.disciplines;
   const total = stats();
@@ -3389,6 +3634,52 @@ function renderHome() {
           </div>
         </article>
       </section>
+      <section class="mastery-studio">
+        <article class="mastery-map">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Mastery map</div>
+              <h2>Навыки, а не папки</h2>
+            </div>
+            <span class="status-chip">practice-first</span>
+          </div>
+          <div class="mastery-lanes">
+            ${sorted.slice(0, 6).map((item) => `
+              <button class="mastery-lane" data-open="${item.slug}" style="--accent:${item.color}">
+                <span>${escapeHtml(item.short)}</span>
+                <strong>${escapeHtml(practiceSignal(item))}</strong>
+                <i><b style="width:${coveragePercent(item)}%"></b></i>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+        <article class="project-board">
+          <div class="kicker">Project lab</div>
+          <h2>Практика</h2>
+          <p>Каждая дисциплина должна заканчиваться артефактом: таблицей метрик, картой решения, UX-разбором, API-схемой или управленческим кейсом.</p>
+          <div class="project-prompts">
+            ${focus.slice(0, 3).map((item) => `
+              <button data-open="${item.slug}" style="--accent:${item.color}">
+                <strong>${escapeHtml(item.short)}</strong>
+                <span>${escapeHtml(practiceSignal(item))}</span>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+        <article class="guide-board">
+          <div class="kicker">AI study guide</div>
+          <h2>Notebook mode</h2>
+          <p>Для каждого курса виден следующий формат переработки: summary, mind map, quiz или карточки.</p>
+          <div class="guide-list">
+            ${focus.slice(0, 4).map((item) => `
+              <button data-open="${item.slug}">
+                <strong>${escapeHtml(studyGuideMode(item))}</strong>
+                <span>${escapeHtml(item.title)}</span>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+      </section>
       <section class="course-matrix">
         ${groups.map((group) => `
           <div class="provider-lane">
@@ -3493,7 +3784,7 @@ function renderDiscipline() {
         <button class="tab-button ${tab === "cards" ? "active" : ""}" data-tab="cards">Тренажер</button>
         <button class="tab-button ${tab === "export" ? "active" : ""}" data-tab="export">Экспорт</button>
       </div>
-      ${tab === "read" ? `${renderCoursePlaybook(item)}${renderCourseTimeline(item)}` : ""}
+      ${tab === "read" ? `${renderCoursePlaybook(item)}${renderCourseTimeline(item)}${renderCourseProjectLab(item)}` : ""}
       ${tab === "cards" ? renderCards(item) : tab === "export" ? renderExport(item) : renderRead(item)}
     </section>
   `;
@@ -3555,6 +3846,36 @@ function renderCourseTimeline(item) {
           </a>
         `).join("")}
       </div>
+    </section>
+  `;
+}
+
+function renderCourseProjectLab(item) {
+  const projectSections = item.document.sections
+    .filter((section) => ["practice", "quiz", "reference"].includes(lessonKind(section)))
+    .slice(0, 4);
+  const selected = projectSections.length ? projectSections : item.document.sections.slice(0, 4);
+  return `
+    <section class="course-project-lab">
+      <article class="project-brief">
+        <div class="kicker">Class project</div>
+        <h2>${escapeHtml(practiceSignal(item))}</h2>
+        <p>Собери один проверяемый результат по курсу: не пересказ, а артефакт, который можно положить в портфолио или использовать на экзамене.</p>
+      </article>
+      <div class="deliverable-list">
+        ${selected.map((section, idx) => `
+          <a href="#/d/${item.slug}/read" data-section="${section.id}" class="deliverable-row">
+            <span>${String(idx + 1).padStart(2, "0")}</span>
+            <strong>${escapeHtml(section.title)}</strong>
+            <small>${escapeHtml(lessonKind(section))} · ${lessonEta(section)} мин</small>
+          </a>
+        `).join("")}
+      </div>
+      <aside class="study-guide-card">
+        <div class="kicker">Guide output</div>
+        <h3>${escapeHtml(studyGuideMode(item))}</h3>
+        <p>Сначала выдели тезисы и слабые места, потом переходи к quiz/flashcards. Это имитирует NotebookLM/RemNote, но остаётся read-only.</p>
+      </aside>
     </section>
   `;
 }
@@ -3639,6 +3960,7 @@ function renderCards(item) {
   const card = cards[index];
   if (!card) return `<div class="empty">Для этой дисциплины пока нет карточек.</div>`;
   const pct = Math.round(((index + 1) / cards.length) * 100);
+  const confidence = confidenceScore(index, cards.length);
   return `
     <div class="trainer-grid">
       <article class="trainer-card">
@@ -3683,6 +4005,11 @@ function renderCards(item) {
             <span><strong>${cards.length}</strong> в очереди</span>
             <span><strong>${Math.max(1, Math.round(cards.length * .18))}</strong> сегодня</span>
             <span><strong>${state.cardKind}</strong> режим</span>
+          </div>
+          <div class="confidence-scale" aria-label="Confidence rating">
+            ${[1, 2, 3, 4, 5].map((value) => `
+              <span class="${value <= confidence ? "filled" : ""}">${value}</span>
+            `).join("")}
           </div>
         </div>
         <div class="quick-actions">

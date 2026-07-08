@@ -261,6 +261,25 @@ function masteryBand(item) {
   return "draft";
 }
 
+function practiceSignal(item) {
+  const title = item.title.toLowerCase();
+  if (/аналит|данн|data|метрик/.test(title)) return "метрики + разбор кейса";
+  if (/разработ|low|архитект/.test(title)) return "схема + прототип";
+  if (/лидер|команд/.test(title)) return "ситуационный разбор";
+  return "проектный артефакт";
+}
+
+function studyGuideMode(item) {
+  if ((item.stats.cards || 0) > 0) return "flashcards + quiz";
+  if ((item.stats.sections || 0) > 20) return "summary + mind map";
+  return "study guide";
+}
+
+function confidenceScore(cardIndex, total) {
+  if (!total) return 0;
+  return Math.max(1, Math.min(5, Math.ceil(((cardIndex + 1) / total) * 5)));
+}
+
 function shell(inner) {
   const disciplines = state.data.disciplines;
   const total = stats();
@@ -485,6 +504,52 @@ function renderHome() {
           </div>
         </article>
       </section>
+      <section class="mastery-studio">
+        <article class="mastery-map">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Mastery map</div>
+              <h2>Навыки, а не папки</h2>
+            </div>
+            <span class="status-chip">practice-first</span>
+          </div>
+          <div class="mastery-lanes">
+            ${sorted.slice(0, 6).map((item) => `
+              <button class="mastery-lane" data-open="${item.slug}" style="--accent:${item.color}">
+                <span>${escapeHtml(item.short)}</span>
+                <strong>${escapeHtml(practiceSignal(item))}</strong>
+                <i><b style="width:${coveragePercent(item)}%"></b></i>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+        <article class="project-board">
+          <div class="kicker">Project lab</div>
+          <h2>Практика</h2>
+          <p>Каждая дисциплина должна заканчиваться артефактом: таблицей метрик, картой решения, UX-разбором, API-схемой или управленческим кейсом.</p>
+          <div class="project-prompts">
+            ${focus.slice(0, 3).map((item) => `
+              <button data-open="${item.slug}" style="--accent:${item.color}">
+                <strong>${escapeHtml(item.short)}</strong>
+                <span>${escapeHtml(practiceSignal(item))}</span>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+        <article class="guide-board">
+          <div class="kicker">AI study guide</div>
+          <h2>Notebook mode</h2>
+          <p>Для каждого курса виден следующий формат переработки: summary, mind map, quiz или карточки.</p>
+          <div class="guide-list">
+            ${focus.slice(0, 4).map((item) => `
+              <button data-open="${item.slug}">
+                <strong>${escapeHtml(studyGuideMode(item))}</strong>
+                <span>${escapeHtml(item.title)}</span>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+      </section>
       <section class="course-matrix">
         ${groups.map((group) => `
           <div class="provider-lane">
@@ -589,7 +654,7 @@ function renderDiscipline() {
         <button class="tab-button ${tab === "cards" ? "active" : ""}" data-tab="cards">Тренажер</button>
         <button class="tab-button ${tab === "export" ? "active" : ""}" data-tab="export">Экспорт</button>
       </div>
-      ${tab === "read" ? `${renderCoursePlaybook(item)}${renderCourseTimeline(item)}` : ""}
+      ${tab === "read" ? `${renderCoursePlaybook(item)}${renderCourseTimeline(item)}${renderCourseProjectLab(item)}` : ""}
       ${tab === "cards" ? renderCards(item) : tab === "export" ? renderExport(item) : renderRead(item)}
     </section>
   `;
@@ -651,6 +716,36 @@ function renderCourseTimeline(item) {
           </a>
         `).join("")}
       </div>
+    </section>
+  `;
+}
+
+function renderCourseProjectLab(item) {
+  const projectSections = item.document.sections
+    .filter((section) => ["practice", "quiz", "reference"].includes(lessonKind(section)))
+    .slice(0, 4);
+  const selected = projectSections.length ? projectSections : item.document.sections.slice(0, 4);
+  return `
+    <section class="course-project-lab">
+      <article class="project-brief">
+        <div class="kicker">Class project</div>
+        <h2>${escapeHtml(practiceSignal(item))}</h2>
+        <p>Собери один проверяемый результат по курсу: не пересказ, а артефакт, который можно положить в портфолио или использовать на экзамене.</p>
+      </article>
+      <div class="deliverable-list">
+        ${selected.map((section, idx) => `
+          <a href="#/d/${item.slug}/read" data-section="${section.id}" class="deliverable-row">
+            <span>${String(idx + 1).padStart(2, "0")}</span>
+            <strong>${escapeHtml(section.title)}</strong>
+            <small>${escapeHtml(lessonKind(section))} · ${lessonEta(section)} мин</small>
+          </a>
+        `).join("")}
+      </div>
+      <aside class="study-guide-card">
+        <div class="kicker">Guide output</div>
+        <h3>${escapeHtml(studyGuideMode(item))}</h3>
+        <p>Сначала выдели тезисы и слабые места, потом переходи к quiz/flashcards. Это имитирует NotebookLM/RemNote, но остаётся read-only.</p>
+      </aside>
     </section>
   `;
 }
@@ -735,6 +830,7 @@ function renderCards(item) {
   const card = cards[index];
   if (!card) return `<div class="empty">Для этой дисциплины пока нет карточек.</div>`;
   const pct = Math.round(((index + 1) / cards.length) * 100);
+  const confidence = confidenceScore(index, cards.length);
   return `
     <div class="trainer-grid">
       <article class="trainer-card">
@@ -779,6 +875,11 @@ function renderCards(item) {
             <span><strong>${cards.length}</strong> в очереди</span>
             <span><strong>${Math.max(1, Math.round(cards.length * .18))}</strong> сегодня</span>
             <span><strong>${state.cardKind}</strong> режим</span>
+          </div>
+          <div class="confidence-scale" aria-label="Confidence rating">
+            ${[1, 2, 3, 4, 5].map((value) => `
+              <span class="${value <= confidence ? "filled" : ""}">${value}</span>
+            `).join("")}
           </div>
         </div>
         <div class="quick-actions">
