@@ -167,8 +167,13 @@ function providerOf(item) {
   return "UCP";
 }
 
-function sourceLabel(item) {
-  return item.source_kind === "vault-course-folder" ? "vault course" : "curated snapshot";
+function pluralRu(count, one, few, many) {
+  const value = Math.abs(Number(count) || 0) % 100;
+  const last = value % 10;
+  if (value > 10 && value < 20) return many;
+  if (last > 1 && last < 5) return few;
+  if (last === 1) return one;
+  return many;
 }
 
 function groupedDisciplines() {
@@ -192,7 +197,7 @@ function courseReadiness(item) {
 function readinessText(item) {
   const value = courseReadiness(item);
   if (value === "ready") return "готово к повторению";
-  if (value === "read") return "нужно добить карточки";
+  if (value === "read") return "нужно добить вопросы";
   return "сырой контур";
 }
 
@@ -212,7 +217,7 @@ function providerStats(provider, items) {
 }
 
 function nextActionLabel(item) {
-  if ((item.stats.cards || 0) > 0) return "Повторить карточки";
+  if ((item.stats.cards || 0) > 0) return "Повторить вопросы";
   if ((item.stats.sections || 0) >= 8) return "Собрать чеклист";
   return "Разобрать raw notes";
 }
@@ -278,7 +283,7 @@ function practiceSignal(item) {
 }
 
 function studyGuideMode(item) {
-  if ((item.stats.cards || 0) > 0) return "flashcards + quiz";
+  if ((item.stats.cards || 0) > 0) return "банк + quiz";
   if ((item.stats.sections || 0) > 20) return "summary + mind map";
   return "study guide";
 }
@@ -290,6 +295,9 @@ function confidenceScore(cardIndex, total) {
 
 function quickNavItems() {
   if (state.discipline) {
+    if (state.tab === "bank" || state.tab === "cards") {
+      return [];
+    }
     return [
       ["overview", "Overview"],
       ["playbook", "Playbook"],
@@ -328,7 +336,7 @@ function shell(inner) {
         <div class="command-stats" aria-label="Сводка базы">
           <span><strong>${total.disciplines}</strong> дисциплин</span>
           <span><strong>${total.sections}</strong> разделов</span>
-          <span><strong>${total.cards}</strong> карточек</span>
+          <span><strong>${total.cards}</strong> вопросов</span>
         </div>
       </header>
       <nav class="course-dock" aria-label="Все дисциплины">
@@ -336,15 +344,15 @@ function shell(inner) {
             <button class="dock-pill ${item.slug === state.discipline ? "active" : ""}" data-open="${item.slug}" style="--accent:${item.color}">
               <span>
                 <strong>${escapeHtml(item.title)}</strong>
-                <small>${escapeHtml(providerOf(item))} · ${item.stats.sections} тем · ${item.stats.cards} cards</small>
+                <small>${escapeHtml(providerOf(item))} · ${item.stats.sections} тем · ${item.stats.cards} вопросов</small>
               </span>
               <i>${coveragePercent(item)}%</i>
             </button>
           `).join("")}
       </nav>
-      <nav class="section-jump" aria-label="Быстрая навигация по экрану">
+      ${jumpItems.length ? `<nav class="section-jump" aria-label="Быстрая навигация по экрану">
         ${jumpItems.map(([id, label]) => `<button class="jump-link" type="button" data-jump="${id}">${escapeHtml(label)}</button>`).join("")}
-      </nav>
+      </nav>` : ""}
       <main class="workspace">${inner}</main>
     </div>
   `;
@@ -400,12 +408,12 @@ function renderHome() {
       <div class="landing-copy">
         <div class="kicker">Read-only snapshot · HSE · BMSTU · UCP</div>
         <h1>Учебный атлас</h1>
-        <p>Не папка markdown-файлов, а навигационный слой: дисциплины разложены по источникам, у каждой видна плотность тем, карточек и готовность к повторению.</p>
+        <p>Навигационный слой по дисциплинам: темы, практические вопросы и готовность к повторению видны без поиска по папкам.</p>
       </div>
       <aside class="landing-console">
         <div class="console-line"><span>inventory</span><strong>${total.disciplines} courses</strong></div>
         <div class="console-line"><span>content graph</span><strong>${total.sections} sections</strong></div>
-        <div class="console-line"><span>active recall</span><strong>${total.cards} cards</strong></div>
+        <div class="console-line"><span>практика</span><strong>${total.cards} вопросов</strong></div>
         <button class="primary-button" data-open="${state.data.disciplines[0].slug}">Открыть первый курс</button>
       </aside>
     </section>
@@ -414,12 +422,12 @@ function renderHome() {
         <aside class="mission-board">
           <div class="kicker">Операционный срез</div>
           <h2>Что заполнено и где тонко</h2>
-          <p>Курсы без карточек остаются в атласе, но помечаются как read-контур. Следующий слой для них: чеклисты, практикум, карточки и экзаменационные вопросы.</p>
+          <p>Курсы без банка вопросов остаются в read-контуре. Следующий слой: чеклисты, практикум и экзаменационные вопросы.</p>
           <div class="source-stack">
             ${sourceStats.map((group) => `
               <button class="source-tile">
                 <strong>${escapeHtml(group.provider)}</strong>
-                <span>${group.courses} курсов · ${group.sections} тем · ${group.cards} cards</span>
+                <span>${group.courses} курсов · ${group.sections} тем · ${group.cards} вопросов</span>
               </button>
             `).join("")}
           </div>
@@ -480,11 +488,11 @@ function renderHome() {
         <article class="recall-panel">
           <div class="kicker">Recall queue</div>
           <h2>${total.cards}</h2>
-          <p>Карточки, экзамен и быстрый self-test вынесены отдельным режимом, чтобы чтение не смешивалось с повторением.</p>
+          <p>Практика вынесена в отдельный банк: вопрос, тема, сложность, ответ.</p>
           <div class="recall-modes">
-            <span>Cards ${total.cards}</span>
-            <span>Exam ${state.data.disciplines.reduce((sum, item) => sum + item.stats.exam_cards, 0)}</span>
-            <span>Terms ${state.data.disciplines.reduce((sum, item) => sum + item.stats.term_cards, 0)}</span>
+            <span>Вопросы ${total.cards}</span>
+            <span>Экзамен ${state.data.disciplines.reduce((sum, item) => sum + item.stats.exam_cards, 0)}</span>
+            <span>Термины ${state.data.disciplines.reduce((sum, item) => sum + item.stats.term_cards, 0)}</span>
           </div>
         </article>
       </section>
@@ -534,7 +542,7 @@ function renderHome() {
               <button class="cover-card cover-${idx + 1}" data-open="${item.slug}" style="--accent:${item.color}">
                 <span>${escapeHtml(providerOf(item))}</span>
                 <strong>${escapeHtml(item.title)}</strong>
-                <small>${item.stats.sections} modules · ${item.stats.cards} recall cards</small>
+                <small>${item.stats.sections} модулей · ${item.stats.cards} вопросов</small>
               </button>
             `).join("")}
           </div>
@@ -575,7 +583,7 @@ function renderHome() {
         <article class="guide-board">
           <div class="kicker">AI study guide</div>
           <h2>Notebook mode</h2>
-          <p>Для каждого курса виден следующий формат переработки: summary, mind map, quiz или карточки.</p>
+          <p>Для каждого курса виден следующий формат переработки: summary, mind map, quiz или банк вопросов.</p>
           <div class="guide-list">
             ${focus.slice(0, 4).map((item) => `
               <button data-open="${item.slug}">
@@ -614,7 +622,7 @@ function renderCourseCard(item) {
         <p>${escapeHtml(item.description)}</p>
       </div>
       <span class="row-stat">${item.stats.sections}<small>тем</small></span>
-      <span class="row-stat">${item.stats.cards}<small>cards</small></span>
+      <span class="row-stat">${item.stats.cards}<small>вопросы</small></span>
       <span class="row-readiness">${escapeHtml(readinessText(item))}</span>
       <span class="row-meter"><i style="width:${coveragePercent(item)}%"></i></span>
     </article>
@@ -633,7 +641,7 @@ function renderSearchResults() {
     }
     for (const card of discipline.cards) {
       const hay = `${card.term} ${card.answer} ${card.topic}`.toLowerCase();
-      if (hay.includes(q)) hits.push({ discipline, card, type: "карточка" });
+      if (hay.includes(q)) hits.push({ discipline, card, type: "вопрос" });
       if (hits.length >= 24) break;
     }
     if (hits.length >= 24) break;
@@ -668,7 +676,7 @@ function renderDiscipline() {
     <section class="course-studio" style="--accent:${item.color}">
       <div class="studio-masthead" id="overview">
         <div class="studio-copy">
-          <div class="kicker">${escapeHtml(providerOf(item))} · ${escapeHtml(sourceLabel(item))}</div>
+          <div class="kicker">${escapeHtml(providerOf(item))}</div>
           <h1>${escapeHtml(item.title)}</h1>
           <p>${escapeHtml(item.description)}</p>
           <div class="quick-actions">
@@ -777,7 +785,7 @@ function renderCourseProjectLab(item) {
       <aside class="study-guide-card">
         <div class="kicker">Guide output</div>
         <h3>${escapeHtml(studyGuideMode(item))}</h3>
-        <p>Сначала выдели тезисы и слабые места, потом переходи к quiz/flashcards. Это имитирует NotebookLM/RemNote, но остаётся read-only.</p>
+        <p>Сначала выдели тезисы и слабые места, потом переходи к quiz и банку вопросов.</p>
       </aside>
     </section>
   `;
@@ -881,10 +889,15 @@ function cardDifficulty(card) {
   return "Medium";
 }
 
+function difficultyLabel(level) {
+  if (level === "Easy") return "Легко";
+  if (level === "Medium") return "Средне";
+  if (level === "Hard") return "Сложно";
+  return level;
+}
+
 function cardSourceLabel(card) {
-  const source = card.source_path || card.source || "";
-  const file = source.split("/").filter(Boolean).pop() || "";
-  return file.replace(/\.md$/i, "") || card.topic || "vault";
+  return card.topic || "Без раздела";
 }
 
 function cardSectionLabel(card) {
@@ -903,8 +916,8 @@ function cardQuestion(card) {
 }
 
 function cardPracticePrompt(card) {
-  if (card.kind === "term") return "Выберите пропущенное слово в определении. После ответа сравните себя с полным объяснением.";
-  return "Выберите пропущенный фрагмент в экзаменационной формулировке. Сначала ответьте, потом откройте объяснение.";
+  if (card.kind === "term") return "Выберите пропущенное слово в определении.";
+  return "Выберите пропущенный фрагмент в формулировке.";
 }
 
 function sortText() {
@@ -931,44 +944,58 @@ function cardsFor(item) {
   return cards;
 }
 
+function renderBankControls() {
+  return `
+    <div class="bank-controls" aria-label="Фильтры банка">
+      <div class="segmented-control">
+        <button class="${state.cardKind === "all" ? "active" : ""}" data-card-kind="all">Все</button>
+        <button class="${state.cardKind === "term" ? "active" : ""}" data-card-kind="term">Термины</button>
+        <button class="${state.cardKind === "exam" ? "active" : ""}" data-card-kind="exam">Экзамен</button>
+      </div>
+      <div class="segmented-control">
+        <button class="${state.cardSort === "topic" ? "active" : ""}" data-card-sort="topic">Тема</button>
+        <button class="${state.cardSort === "title" ? "active" : ""}" data-card-sort="title">Вопрос</button>
+        <button class="${state.cardSort === "difficulty" ? "active" : ""}" data-card-sort="difficulty">Сложность</button>
+        <button class="${state.cardSort === "kind" ? "active" : ""}" data-card-sort="kind">Тип</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderBank(item) {
   const cards = cardsFor(item);
+  const totalCards = (item.cards || []).length;
   const index = Math.max(0, Math.min(state.cardIndex, cards.length - 1));
   const card = cards[index];
   if (!card) return `
-    <section class="bank-view">
+    <section class="bank-view" id="bank">
       <div class="bank-toolbar">
-        <div>
-          <div class="kicker">Problem bank</div>
+        <div class="bank-heading">
+          <div class="kicker">Тренажер</div>
           <h2>Банк задач</h2>
-          <p>Для этой дисциплины пока нет карточек. Сначала нужно собрать recall-контур.</p>
+          <div class="bank-count"><strong>0</strong><span>задач</span></div>
         </div>
+        ${renderBankControls()}
       </div>
+      <div class="empty">${totalCards ? "В выбранном фильтре нет задач." : "Для этой дисциплины пока нет вопросов."}</div>
     </section>
   `;
   const pct = Math.round(((index + 1) / cards.length) * 100);
   const confidence = confidenceScore(index, cards.length);
   return `
-    <section class="bank-view">
+    <section class="bank-view" id="bank">
       <div class="bank-toolbar">
-        <div>
-          <div class="kicker">Problem bank</div>
+        <div class="bank-heading">
+          <div>
+          <div class="kicker">Тренажер</div>
           <h2>Банк задач</h2>
-          <p>${cards.length} задач в текущей выборке · ${escapeHtml(sortText())}. Фильтры не меняют vault, только порядок тренировки в браузере.</p>
-        </div>
-        <div class="bank-controls" aria-label="Фильтры банка">
-          <div class="segmented-control">
-            <button class="${state.cardKind === "all" ? "active" : ""}" data-card-kind="all">Все</button>
-            <button class="${state.cardKind === "term" ? "active" : ""}" data-card-kind="term">Термины</button>
-            <button class="${state.cardKind === "exam" ? "active" : ""}" data-card-kind="exam">Экзамен</button>
           </div>
-          <div class="segmented-control">
-            <button class="${state.cardSort === "topic" ? "active" : ""}" data-card-sort="topic">Тема</button>
-            <button class="${state.cardSort === "title" ? "active" : ""}" data-card-sort="title">Название</button>
-            <button class="${state.cardSort === "difficulty" ? "active" : ""}" data-card-sort="difficulty">Сложность</button>
-            <button class="${state.cardSort === "kind" ? "active" : ""}" data-card-sort="kind">Тип</button>
+          <div class="bank-count">
+            <strong>${cards.length}</strong>
+            <span>${escapeHtml(pluralRu(cards.length, "задача", "задачи", "задач"))}</span>
           </div>
         </div>
+        ${renderBankControls()}
       </div>
       <div class="bank-grid">
         <aside class="problem-bank" aria-label="Список задач">
@@ -983,7 +1010,7 @@ function renderBank(item) {
               <span>${String(idx + 1).padStart(2, "0")}</span>
               <strong>${escapeHtml(cardQuestion(problem))}</strong>
               <i>${escapeHtml(cardKindLabel(problem))}</i>
-              <em class="difficulty-${cardDifficulty(problem).toLowerCase()}">${escapeHtml(cardDifficulty(problem))}</em>
+              <em class="difficulty-${cardDifficulty(problem).toLowerCase()}">${escapeHtml(difficultyLabel(cardDifficulty(problem)))}</em>
               <small>Раздел: ${escapeHtml(cardSectionLabel(problem))}</small>
             </button>
           `).join("")}
@@ -991,15 +1018,15 @@ function renderBank(item) {
         <article class="practice-panel">
           <div class="practice-head">
             <div>
-              <div class="kicker">Task ${index + 1} / ${cards.length}</div>
+              <div class="kicker">Задание ${index + 1} / ${cards.length}</div>
               <h3>${escapeHtml(cardQuestion(card))}</h3>
             </div>
-            <span class="difficulty-pill difficulty-${cardDifficulty(card).toLowerCase()}">${escapeHtml(cardDifficulty(card))}</span>
+            <span class="difficulty-pill difficulty-${cardDifficulty(card).toLowerCase()}">${escapeHtml(difficultyLabel(cardDifficulty(card)))}</span>
           </div>
           <div class="task-meta">
-            <span><strong>Раздел</strong>${escapeHtml(cardSectionLabel(card))}</span>
+            <span><strong>Раздел / тема</strong>${escapeHtml(cardSectionLabel(card))}</span>
             <span><strong>Тип</strong>${escapeHtml(cardKindLabel(card))}</span>
-            <span><strong>Ожидается</strong>${escapeHtml(card.term || card.cloze_target || "ответ")}</span>
+            <span><strong>Понятие</strong>${escapeHtml(card.term || "по формулировке")}</span>
           </div>
           <p class="task-instruction">${escapeHtml(cardPracticePrompt(card))}</p>
           <div class="cloze">${inlineMd(card.cloze)}</div>
@@ -1016,13 +1043,13 @@ function renderBank(item) {
           </div>
           <div class="bank-progress">
             <div class="progress-bar"><span style="width:${pct}%"></span></div>
-            <span>${pct}% текущей выборки</span>
+            <span>${index + 1} / ${cards.length}</span>
           </div>
           <div class="grade-grid" aria-label="Оценка ответа">
-            <button data-grade="again">Again</button>
-            <button data-grade="hard">Hard</button>
-            <button data-grade="good">Good</button>
-            <button data-grade="easy">Easy</button>
+            <button data-grade="again">Снова</button>
+            <button data-grade="hard">Сложно</button>
+            <button data-grade="good">Норм</button>
+            <button data-grade="easy">Легко</button>
           </div>
           <div class="quick-actions">
             <button class="primary-button" data-next-card>Следующая</button>
