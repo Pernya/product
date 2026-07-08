@@ -2334,10 +2334,254 @@ body::before {
   line-height: 1.45;
 }
 
+.learning-os {
+  display: grid;
+  grid-template-columns: minmax(260px, .9fr) minmax(0, 1.25fr) minmax(240px, .75fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.today-panel,
+.path-panel,
+.recall-panel {
+  border: 1px solid var(--atlas-line);
+  border-radius: 32px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+  padding: 22px;
+  overflow: hidden;
+}
+
+.today-panel h2,
+.path-panel h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: .9;
+  letter-spacing: -.07em;
+}
+
+.assignment-list {
+  display: grid;
+  gap: 9px;
+}
+
+.assignment-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 20px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .62);
+}
+
+.assignment-row span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  color: #0b0e0c;
+  background: var(--accent, var(--atlas-green));
+  font-weight: 950;
+}
+
+.assignment-row strong {
+  line-height: 1.05;
+}
+
+.assignment-row small {
+  color: var(--atlas-muted);
+  line-height: 1.25;
+}
+
+.skill-road {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 18px);
+  min-height: 134px;
+  padding: 16px 6px;
+  overflow-x: auto;
+}
+
+.skill-road::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 50%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--atlas-green), rgba(17, 21, 17, .10));
+}
+
+.skill-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 82px;
+  height: 82px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 50%;
+  color: var(--atlas-ink);
+  background: #f7f8ef;
+  box-shadow: 0 10px 30px rgba(15, 22, 17, .10);
+}
+
+.skill-node.unlocked {
+  background: var(--accent, var(--atlas-green));
+}
+
+.skill-node span {
+  max-width: 58px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.skill-node strong {
+  margin-top: -4px;
+  font-size: 13px;
+}
+
+.recall-panel {
+  color: #f7f8ef;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(183, 255, 60, .26), transparent 14rem),
+    linear-gradient(135deg, #0b0e0c, #1a241d);
+}
+
+.recall-panel h2 {
+  margin: 10px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(64px, 10vw, 118px);
+  line-height: .78;
+  letter-spacing: -.1em;
+}
+
+.recall-panel p {
+  color: rgba(247, 248, 239, .68);
+  line-height: 1.45;
+}
+
+.recall-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recall-modes span {
+  padding: 8px 10px;
+  border: 1px solid rgba(247, 248, 239, .14);
+  border-radius: 999px;
+  color: rgba(247, 248, 239, .74);
+  background: rgba(247, 248, 239, .07);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.course-playbook {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.course-playbook article {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 24px;
+  background: rgba(251, 251, 242, .78);
+  box-shadow: var(--atlas-tight);
+}
+
+.course-playbook span {
+  color: var(--atlas-blue);
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .14em;
+}
+
+.course-playbook strong {
+  font-size: 22px;
+  line-height: .95;
+  letter-spacing: -.045em;
+}
+
+.course-playbook small {
+  color: var(--atlas-muted);
+  line-height: 1.32;
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.lesson-meta span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--atlas-muted);
+  background: rgba(17, 21, 17, .06);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.brief-plan,
+.memory-board {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.brief-plan strong {
+  letter-spacing: -.03em;
+}
+
+.brief-plan span,
+.memory-board span {
+  padding: 10px 12px;
+  border-radius: 16px;
+  color: var(--atlas-muted);
+  background: rgba(17, 21, 17, .06);
+  font-size: 13px;
+}
+
+.grade-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grade-grid button {
+  min-height: 50px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 18px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .70);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.grade-grid button:nth-child(1) { background: rgba(255, 122, 26, .16); }
+.grade-grid button:nth-child(3) { background: rgba(183, 255, 60, .22); }
+.grade-grid button:nth-child(4) { background: rgba(45, 97, 255, .14); }
+
 @media (max-width: 1180px) {
   .command-bar { grid-template-columns: 220px 1fr; }
   .command-stats { display: none; }
   .atlas-grid,
+  .learning-os,
   .reader-grid,
   .studio-masthead,
   .trainer-grid { grid-template-columns: 1fr; }
@@ -2367,6 +2611,7 @@ body::before {
   .command-search input { min-height: 56px; }
   .course-dock { grid-auto-columns: 250px; }
   .atlas-landing,
+  .course-playbook,
   .export-lab { grid-template-columns: 1fr; }
   .landing-copy,
   .landing-console,
@@ -2536,6 +2781,10 @@ function setHash(slug, tab = "read") {
   history.replaceState(null, "", `#/d/${slug}/${tab}`);
 }
 
+function resetScroll() {
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+}
+
 function parseHash() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts[0] === "d") {
@@ -2611,6 +2860,38 @@ function providerStats(provider, items) {
   };
 }
 
+function nextActionLabel(item) {
+  if ((item.stats.cards || 0) > 0) return "Повторить карточки";
+  if ((item.stats.sections || 0) >= 8) return "Собрать чеклист";
+  return "Разобрать raw notes";
+}
+
+function reviewLoadLabel(item) {
+  const cards = item.stats.cards || 0;
+  if (cards >= 200) return "heavy review";
+  if (cards >= 50) return "active recall";
+  return "read track";
+}
+
+function lessonKind(section) {
+  const hay = `${section.title} ${section.summary || ""}`.toLowerCase();
+  if (/тест|экзам|вопрос|quiz|qa|q&a/.test(hay)) return "quiz";
+  if (/практи|задач|кейс|домаш|дз|project/.test(hay)) return "practice";
+  if (/глоссар|справочник|формул|метрик/.test(hay)) return "reference";
+  return "lesson";
+}
+
+function lessonStatus(index) {
+  if (index < 2) return "core";
+  if (index < 5) return "next";
+  return "queue";
+}
+
+function lessonEta(section) {
+  const chars = String(section.plain || section.markdown || "").length;
+  return Math.max(6, Math.min(45, Math.round(chars / 900) * 6 || 8));
+}
+
 function shell(inner) {
   const disciplines = state.data.disciplines;
   const total = stats();
@@ -2661,6 +2942,7 @@ function bindShell() {
     state.showAnswer = false;
     setHash();
     render();
+    resetScroll();
   });
   document.querySelectorAll("[data-open]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -2672,6 +2954,7 @@ function bindShell() {
       state.showAnswer = false;
       setHash(state.discipline, "read");
       render();
+      resetScroll();
     });
   });
   const input = document.querySelector("#globalSearch");
@@ -2737,6 +3020,48 @@ function renderHome() {
             `).join("")}
           </div>
         </section>
+      </section>
+      <section class="learning-os">
+        <article class="today-panel">
+          <div class="kicker">Today queue</div>
+          <h2>Следующие действия</h2>
+          <div class="assignment-list">
+            ${focus.slice(0, 4).map((item, idx) => `
+              <button class="assignment-row" data-open="${item.slug}" style="--accent:${item.color}">
+                <span>${String(idx + 1).padStart(2, "0")}</span>
+                <strong>${escapeHtml(nextActionLabel(item))}</strong>
+                <small>${escapeHtml(item.title)} · ${escapeHtml(reviewLoadLabel(item))}</small>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+        <article class="path-panel">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Guided path</div>
+              <h2>Skill tree без угадывания</h2>
+            </div>
+            <span class="status-chip">path view</span>
+          </div>
+          <div class="skill-road">
+            ${sorted.slice(0, 7).map((item, idx) => `
+              <button class="skill-node ${idx < 3 ? "unlocked" : ""}" data-open="${item.slug}" style="--accent:${item.color}">
+                <span>${escapeHtml(item.short)}</span>
+                <strong>${coveragePercent(item)}%</strong>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+        <article class="recall-panel">
+          <div class="kicker">Recall queue</div>
+          <h2>${total.cards}</h2>
+          <p>Карточки, экзамен и быстрый self-test вынесены отдельным режимом, чтобы чтение не смешивалось с повторением.</p>
+          <div class="recall-modes">
+            <span>Cards ${total.cards}</span>
+            <span>Exam ${state.data.disciplines.reduce((sum, item) => sum + item.stats.exam_cards, 0)}</span>
+            <span>Terms ${state.data.disciplines.reduce((sum, item) => sum + item.stats.term_cards, 0)}</span>
+          </div>
+        </article>
       </section>
       <section class="course-matrix">
         ${groups.map((group) => `
@@ -2842,6 +3167,7 @@ function renderDiscipline() {
         <button class="tab-button ${tab === "cards" ? "active" : ""}" data-tab="cards">Тренажер</button>
         <button class="tab-button ${tab === "export" ? "active" : ""}" data-tab="export">Экспорт</button>
       </div>
+      ${tab === "read" ? renderCoursePlaybook(item) : ""}
       ${tab === "cards" ? renderCards(item) : tab === "export" ? renderExport(item) : renderRead(item)}
     </section>
   `;
@@ -2851,10 +3177,38 @@ function renderDiscipline() {
       state.tab = button.dataset.tab;
       setHash(state.discipline, state.tab);
       render();
+      resetScroll();
     });
   });
   bindToc();
   bindCards(item);
+}
+
+function renderCoursePlaybook(item) {
+  return `
+    <section class="course-playbook">
+      <article>
+        <span>01</span>
+        <strong>Modules</strong>
+        <small>${item.stats.sections} тем в линейном пути</small>
+      </article>
+      <article>
+        <span>02</span>
+        <strong>Practice</strong>
+        <small>кейсы, задания, контрольные точки</small>
+      </article>
+      <article>
+        <span>03</span>
+        <strong>Recall</strong>
+        <small>${item.stats.cards || "нет"} карточек и self-test</small>
+      </article>
+      <article>
+        <span>04</span>
+        <strong>Status</strong>
+        <small>${escapeHtml(readinessText(item))}</small>
+      </article>
+    </section>
+  `;
 }
 
 function renderRead(item) {
@@ -2880,6 +3234,11 @@ function renderRead(item) {
               <span class="toc-num" style="background:${item.color}">${section.number}</span>
               <span>
                 <h3>${escapeHtml(section.title)}</h3>
+                <div class="lesson-meta">
+                  <span>${escapeHtml(lessonKind(section))}</span>
+                  <span>${escapeHtml(lessonStatus(idx))}</span>
+                  <span>${lessonEta(section)} мин</span>
+                </div>
                 <div class="summary">${escapeHtml(section.summary)}</div>
               </span>
               <span class="status-chip">${section.subsections.length} подпунктов</span>
@@ -2896,6 +3255,12 @@ function renderRead(item) {
           <span>${item.stats.sections} тем</span>
           <span>${item.stats.term_cards} терминов</span>
           <span>${item.stats.exam_cards} exam</span>
+        </div>
+        <div class="brief-plan">
+          <strong>Порядок работы</strong>
+          <span>1. Прочитать core-модули</span>
+          <span>2. Закрыть practice/quiz</span>
+          <span>3. Перейти в тренажер</span>
         </div>
       </aside>
     </div>
@@ -2948,6 +3313,12 @@ function renderCards(item) {
           <strong>Правильный ответ: ${escapeHtml(card.cloze_target)}</strong>
           <div>${inlineMd(card.answer)}</div>
         </div>
+        <div class="grade-grid" aria-label="Оценка ответа">
+          <button data-grade="again">Again</button>
+          <button data-grade="hard">Hard</button>
+          <button data-grade="good">Good</button>
+          <button data-grade="easy">Easy</button>
+        </div>
         <div class="quick-actions">
           <button class="primary-button" data-next-card>Следующая</button>
           <button class="action-link" data-show-answer>Показать ответ</button>
@@ -2960,6 +3331,11 @@ function renderCards(item) {
           <p class="muted">Прогресс хранится только в этом браузере. Vault не меняется.</p>
           <div class="progress-bar"><span style="width:${pct}%"></span></div>
           <p><strong>${pct}%</strong> текущей подборки</p>
+          <div class="memory-board">
+            <span><strong>${cards.length}</strong> в очереди</span>
+            <span><strong>${Math.max(1, Math.round(cards.length * .18))}</strong> сегодня</span>
+            <span><strong>${state.cardKind}</strong> режим</span>
+          </div>
         </div>
         <div class="quick-actions">
           <button class="tab-button ${state.cardKind === "all" ? "active" : ""}" data-card-kind="all">Все</button>
@@ -2994,6 +3370,16 @@ function bindCards(item) {
     state.showAnswer = false;
     localStorage.setItem(progressKey(item.slug), String(state.cardIndex));
     render();
+  });
+  document.querySelectorAll("[data-grade]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const cards = cardsFor(item);
+      state.cardIndex = cards.length ? (state.cardIndex + 1) % cards.length : 0;
+      state.answered = null;
+      state.showAnswer = false;
+      localStorage.setItem(progressKey(item.slug), String(state.cardIndex));
+      render();
+    });
   });
   document.querySelector("[data-reset-cards]")?.addEventListener("click", () => {
     state.cardIndex = 0;

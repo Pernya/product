@@ -1803,10 +1803,254 @@ body::before {
   line-height: 1.45;
 }
 
+.learning-os {
+  display: grid;
+  grid-template-columns: minmax(260px, .9fr) minmax(0, 1.25fr) minmax(240px, .75fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.today-panel,
+.path-panel,
+.recall-panel {
+  border: 1px solid var(--atlas-line);
+  border-radius: 32px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+  padding: 22px;
+  overflow: hidden;
+}
+
+.today-panel h2,
+.path-panel h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: .9;
+  letter-spacing: -.07em;
+}
+
+.assignment-list {
+  display: grid;
+  gap: 9px;
+}
+
+.assignment-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 20px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .62);
+}
+
+.assignment-row span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  color: #0b0e0c;
+  background: var(--accent, var(--atlas-green));
+  font-weight: 950;
+}
+
+.assignment-row strong {
+  line-height: 1.05;
+}
+
+.assignment-row small {
+  color: var(--atlas-muted);
+  line-height: 1.25;
+}
+
+.skill-road {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 18px);
+  min-height: 134px;
+  padding: 16px 6px;
+  overflow-x: auto;
+}
+
+.skill-road::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 50%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--atlas-green), rgba(17, 21, 17, .10));
+}
+
+.skill-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 82px;
+  height: 82px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 50%;
+  color: var(--atlas-ink);
+  background: #f7f8ef;
+  box-shadow: 0 10px 30px rgba(15, 22, 17, .10);
+}
+
+.skill-node.unlocked {
+  background: var(--accent, var(--atlas-green));
+}
+
+.skill-node span {
+  max-width: 58px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.skill-node strong {
+  margin-top: -4px;
+  font-size: 13px;
+}
+
+.recall-panel {
+  color: #f7f8ef;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(183, 255, 60, .26), transparent 14rem),
+    linear-gradient(135deg, #0b0e0c, #1a241d);
+}
+
+.recall-panel h2 {
+  margin: 10px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(64px, 10vw, 118px);
+  line-height: .78;
+  letter-spacing: -.1em;
+}
+
+.recall-panel p {
+  color: rgba(247, 248, 239, .68);
+  line-height: 1.45;
+}
+
+.recall-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recall-modes span {
+  padding: 8px 10px;
+  border: 1px solid rgba(247, 248, 239, .14);
+  border-radius: 999px;
+  color: rgba(247, 248, 239, .74);
+  background: rgba(247, 248, 239, .07);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.course-playbook {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.course-playbook article {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 24px;
+  background: rgba(251, 251, 242, .78);
+  box-shadow: var(--atlas-tight);
+}
+
+.course-playbook span {
+  color: var(--atlas-blue);
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .14em;
+}
+
+.course-playbook strong {
+  font-size: 22px;
+  line-height: .95;
+  letter-spacing: -.045em;
+}
+
+.course-playbook small {
+  color: var(--atlas-muted);
+  line-height: 1.32;
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.lesson-meta span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--atlas-muted);
+  background: rgba(17, 21, 17, .06);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.brief-plan,
+.memory-board {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.brief-plan strong {
+  letter-spacing: -.03em;
+}
+
+.brief-plan span,
+.memory-board span {
+  padding: 10px 12px;
+  border-radius: 16px;
+  color: var(--atlas-muted);
+  background: rgba(17, 21, 17, .06);
+  font-size: 13px;
+}
+
+.grade-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grade-grid button {
+  min-height: 50px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 18px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .70);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.grade-grid button:nth-child(1) { background: rgba(255, 122, 26, .16); }
+.grade-grid button:nth-child(3) { background: rgba(183, 255, 60, .22); }
+.grade-grid button:nth-child(4) { background: rgba(45, 97, 255, .14); }
+
 @media (max-width: 1180px) {
   .command-bar { grid-template-columns: 220px 1fr; }
   .command-stats { display: none; }
   .atlas-grid,
+  .learning-os,
   .reader-grid,
   .studio-masthead,
   .trainer-grid { grid-template-columns: 1fr; }
@@ -1836,6 +2080,7 @@ body::before {
   .command-search input { min-height: 56px; }
   .course-dock { grid-auto-columns: 250px; }
   .atlas-landing,
+  .course-playbook,
   .export-lab { grid-template-columns: 1fr; }
   .landing-copy,
   .landing-console,
