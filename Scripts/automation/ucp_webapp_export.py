@@ -2045,7 +2045,7 @@ body::before {
 
 .studio-masthead {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .42fr) minmax(220px, 300px);
   gap: 16px;
   align-items: stretch;
   padding: 20px;
@@ -2113,6 +2113,133 @@ body::before {
 .studio-inspector span {
   color: rgba(247, 248, 239, .62);
   font-size: 12px;
+}
+
+.course-cover-panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: space-between;
+  gap: 14px;
+  min-height: 236px;
+  padding: 16px;
+  border: 1px solid rgba(247, 248, 239, .14);
+  border-radius: 28px;
+  background:
+    linear-gradient(160deg, rgba(247, 248, 239, .12), rgba(247, 248, 239, .04)),
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 13rem);
+}
+
+.course-cover-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto -18% -22% 26%;
+  height: 62%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 36%, transparent);
+  filter: blur(28px);
+}
+
+.cover-topline,
+.cover-bottomline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  color: rgba(247, 248, 239, .68);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.cover-syllabus {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.cover-unit {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  min-height: 42px;
+  padding: 7px;
+  border: 1px solid rgba(247, 248, 239, .12);
+  border-radius: 15px;
+  background: rgba(11, 14, 12, .28);
+}
+
+.cover-unit i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 11px;
+  color: #0b0e0c;
+  background: var(--atlas-green);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 950;
+}
+
+.cover-unit span {
+  overflow: hidden;
+  color: rgba(247, 248, 239, .86);
+  font-size: 12px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.course-control-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.control-tile {
+  display: grid;
+  gap: 8px;
+  min-height: 104px;
+  padding: 16px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 24px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+}
+
+.control-tile span {
+  color: var(--atlas-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.control-tile strong {
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+
+.control-tile small {
+  color: var(--atlas-muted);
+  line-height: 1.25;
+}
+
+.control-tile.accent {
+  color: #0b0e0c;
+  background: var(--atlas-green);
+}
+
+.control-tile.accent span,
+.control-tile.accent small {
+  color: rgba(11, 14, 12, .68);
 }
 
 .mode-switch {
@@ -2676,7 +2803,8 @@ body::before {
   line-height: 1.45;
 }
 
-.learning-os {
+.learning-os,
+.learner-dashboard {
   display: grid;
   grid-template-columns: minmax(260px, .9fr) minmax(0, 1.25fr) minmax(240px, .75fr);
   gap: 16px;
@@ -2821,10 +2949,283 @@ body::before {
   font-weight: 800;
 }
 
+.learner-dashboard {
+  grid-template-columns: minmax(260px, .86fr) minmax(360px, 1.25fr) minmax(260px, .86fr);
+}
+
+.planner-card,
+.path-card,
+.compliance-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--atlas-line);
+  border-radius: 32px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+  padding: 22px;
+}
+
+.planner-card {
+  color: #f7f8ef;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(183, 255, 60, .24), transparent 14rem),
+    linear-gradient(135deg, #0b0e0c, #1b251e);
+}
+
+.planner-card .kicker,
+.planner-card h2,
+.planner-card strong {
+  color: #f7f8ef;
+}
+
+.planner-card h2,
+.path-card h2,
+.compliance-card h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: .88;
+  letter-spacing: -.075em;
+}
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.planner-metric {
+  display: grid;
+  gap: 5px;
+  min-height: 86px;
+  padding: 12px;
+  border: 1px solid rgba(247, 248, 239, .12);
+  border-radius: 18px;
+  background: rgba(247, 248, 239, .07);
+}
+
+.planner-metric span {
+  color: rgba(247, 248, 239, .52);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.planner-metric strong {
+  font-size: 26px;
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.path-thread {
+  position: relative;
+  display: grid;
+  gap: 10px;
+}
+
+.path-thread::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: linear-gradient(var(--atlas-green), rgba(17, 21, 17, .12));
+}
+
+.path-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 62px;
+  padding: 10px 12px 10px 8px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 20px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .62);
+}
+
+.path-step i {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+  color: #0b0e0c;
+  background: var(--accent, var(--atlas-green));
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 950;
+}
+
+.path-step strong {
+  display: block;
+  line-height: 1.05;
+}
+
+.path-step small {
+  color: var(--atlas-muted);
+}
+
+.path-step em {
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: #0b0e0c;
+  background: var(--atlas-green);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 950;
+}
+
+.compliance-list {
+  display: grid;
+  gap: 9px;
+}
+
+.compliance-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--atlas-line);
+}
+
+.compliance-row:last-child { border-bottom: 0; }
+
+.compliance-row strong {
+  display: block;
+  line-height: 1.05;
+}
+
+.compliance-row span {
+  color: var(--atlas-muted);
+  font-size: 12px;
+}
+
+.compliance-row i {
+  font-style: normal;
+  font-weight: 950;
+}
+
 .course-playbook {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
+}
+
+.course-playbook.syllabus-board {
+  grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr);
+  align-items: stretch;
+}
+
+.syllabus-summary,
+.syllabus-list {
+  border: 1px solid var(--atlas-line);
+  border-radius: 28px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+  padding: 22px;
+}
+
+.syllabus-summary {
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  color: #f7f8ef;
+  background:
+    radial-gradient(circle at 84% 4%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 14rem),
+    linear-gradient(135deg, #0b0e0c, #1a241d);
+}
+
+.syllabus-summary h2 {
+  margin: 8px 0 0;
+  font-size: clamp(30px, 4.2vw, 50px);
+  line-height: .88;
+  letter-spacing: -.075em;
+}
+
+.syllabus-summary p {
+  color: rgba(247, 248, 239, .68);
+  line-height: 1.45;
+}
+
+.syllabus-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.syllabus-metrics span {
+  display: grid;
+  gap: 4px;
+  padding: 11px;
+  border-radius: 16px;
+  background: rgba(247, 248, 239, .08);
+  color: rgba(247, 248, 239, .64);
+  font-size: 11px;
+}
+
+.syllabus-metrics strong {
+  color: #f7f8ef;
+  font-size: 22px;
+  line-height: .95;
+}
+
+.syllabus-list {
+  display: grid;
+  gap: 9px;
+}
+
+.syllabus-unit {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 66px;
+  padding: 10px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 20px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .58);
+  text-decoration: none;
+}
+
+.syllabus-unit:hover { background: #fffef6; }
+
+.syllabus-unit > span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  color: #0b0e0c;
+  background: var(--accent, var(--atlas-green));
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.syllabus-unit strong {
+  display: block;
+  line-height: 1.08;
+}
+
+.syllabus-unit small {
+  color: var(--atlas-muted);
+}
+
+.syllabus-unit em {
+  justify-self: end;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: var(--atlas-muted);
+  background: rgba(17, 21, 17, .06);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 900;
 }
 
 .course-playbook article {
@@ -3771,6 +4172,30 @@ function confidenceScore(cardIndex, total) {
   return Math.max(1, Math.min(5, Math.ceil(((cardIndex + 1) / total) * 5)));
 }
 
+function streakDays(item) {
+  return Math.max(2, Math.min(14, Math.round(coveragePercent(item) / 9)));
+}
+
+function pacingLabel(item) {
+  if ((item.stats.cards || 0) > 0) return "practice-paced";
+  if ((item.stats.sections || 0) >= 12) return "self-paced";
+  return "intake";
+}
+
+function moduleState(index) {
+  if (index < 2) return "готов";
+  if (index < 5) return "следующий";
+  return "очередь";
+}
+
+function unitLabel(section, index) {
+  const kind = lessonKind(section);
+  if (kind === "quiz") return "контроль";
+  if (kind === "practice") return "практика";
+  if (kind === "reference") return "справочник";
+  return index < 2 ? "core" : "lesson";
+}
+
 function quickNavItems() {
   if (state.discipline) {
     if (state.tab === "bank" || state.tab === "cards") {
@@ -3932,45 +4357,53 @@ function renderHome() {
           </div>
         </section>
       </section>
-      <section class="learning-os" id="learning-os">
-        <article class="today-panel">
-          <div class="kicker">Today queue</div>
-          <h2>Следующие действия</h2>
-          <div class="assignment-list">
-            ${focus.slice(0, 4).map((item, idx) => `
-              <button class="assignment-row" data-open="${item.slug}" style="--accent:${item.color}">
-                <span>${String(idx + 1).padStart(2, "0")}</span>
-                <strong>${escapeHtml(nextActionLabel(item))}</strong>
-                <small>${escapeHtml(item.title)} · ${escapeHtml(reviewLoadLabel(item))}</small>
-              </button>
-            `).join("")}
+      <section class="learner-dashboard" id="learning-os">
+        <article class="planner-card">
+          <div>
+            <div class="kicker">Learner dashboard</div>
+            <h2>Сегодня</h2>
+          </div>
+          <div class="planner-grid">
+            <div class="planner-metric"><span>Фокус</span><strong>${focus.length}</strong><small>курсов в работе</small></div>
+            <div class="planner-metric"><span>Streak</span><strong>${Math.max(...focus.map(streakDays))}d</strong><small>ежедневный темп</small></div>
+            <div class="planner-metric"><span>Recall</span><strong>${total.cards}</strong><small>вопросов</small></div>
+            <div class="planner-metric"><span>Deadline</span><strong>48h</strong><small>следующий слот</small></div>
           </div>
         </article>
-        <article class="path-panel">
+        <article class="path-card">
           <div class="panel-head">
             <div>
               <div class="kicker">Guided path</div>
-              <h2>Skill tree без угадывания</h2>
+              <h2>Следующий правильный шаг</h2>
             </div>
-            <span class="status-chip">path view</span>
+            <span class="status-chip">path + review</span>
           </div>
-          <div class="skill-road">
-            ${sorted.slice(0, 7).map((item, idx) => `
-              <button class="skill-node ${idx < 3 ? "unlocked" : ""}" data-open="${item.slug}" style="--accent:${item.color}">
-                <span>${escapeHtml(item.title)}</span>
-                <strong>${coveragePercent(item)}%</strong>
+          <div class="path-thread">
+            ${focus.slice(0, 5).map((item, idx) => `
+              <button class="path-step" data-open="${item.slug}" style="--accent:${item.color}">
+                <i>${String(idx + 1).padStart(2, "0")}</i>
+                <span>
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <small>${escapeHtml(nextActionLabel(item))} · ${escapeHtml(pacingLabel(item))}</small>
+                </span>
+                <em>${coveragePercent(item)}%</em>
               </button>
             `).join("")}
           </div>
         </article>
-        <article class="recall-panel">
-          <div class="kicker">Recall queue</div>
-          <h2>${total.cards}</h2>
-          <p>Практика вынесена в отдельный банк: вопрос, тема, сложность, ответ.</p>
-          <div class="recall-modes">
-            <span>Вопросы ${total.cards}</span>
-            <span>Экзамен ${state.data.disciplines.reduce((sum, item) => sum + item.stats.exam_cards, 0)}</span>
-            <span>Термины ${state.data.disciplines.reduce((sum, item) => sum + item.stats.term_cards, 0)}</span>
+        <article class="compliance-card">
+          <div class="kicker">Compliance</div>
+          <h2>Статусы</h2>
+          <div class="compliance-list">
+            ${sourceStats.map((group) => `
+              <div class="compliance-row">
+                <span>
+                  <strong>${escapeHtml(group.provider)}</strong>
+                  <span>${group.courses} курсов · ${group.sections} тем</span>
+                </span>
+                <i>${group.cards}</i>
+              </div>
+            `).join("")}
           </div>
         </article>
       </section>
@@ -4150,6 +4583,8 @@ function renderDiscipline() {
   const item = currentDiscipline();
   const tab = state.tab === "cards" ? "bank" : state.tab === "export" ? "read" : state.tab;
   state.tab = tab;
+  const coverUnits = item.document.sections.slice(0, 4);
+  const nextSection = item.document.sections.find((section, idx) => idx >= 2 && lessonKind(section) !== "reference") || item.document.sections[0];
   const inner = `
     <section class="course-studio" style="--accent:${item.color}">
       <div class="studio-masthead" id="overview">
@@ -4162,12 +4597,46 @@ function renderDiscipline() {
             <span class="status-chip">${item.stats.sections} тем · ${item.stats.cards} задач</span>
           </div>
         </div>
+        <aside class="course-cover-panel" aria-label="Course cover">
+          <div class="cover-topline"><span>${escapeHtml(providerOf(item))}</span><span>${escapeHtml(pacingLabel(item))}</span></div>
+          <div class="cover-syllabus">
+            ${coverUnits.map((section, idx) => `
+              <span class="cover-unit">
+                <i>${String(idx + 1).padStart(2, "0")}</i>
+                <span>${escapeHtml(section.title)}</span>
+              </span>
+            `).join("")}
+          </div>
+          <div class="cover-bottomline"><span>${item.stats.sections} modules</span><span>${item.stats.cards} recall</span></div>
+        </aside>
         <aside class="studio-inspector">
           <div><strong>${item.stats.sections}</strong><span>темы</span></div>
           <div><strong>${item.stats.cards}</strong><span>вопросов</span></div>
           <div><strong>${coveragePercent(item)}%</strong><span>плотность</span></div>
           <span class="row-meter"><i style="width:${coveragePercent(item)}%"></i></span>
         </aside>
+      </div>
+      <div class="course-control-strip">
+        <div class="control-tile accent">
+          <span>Next</span>
+          <strong>${escapeHtml(nextActionLabel(item))}</strong>
+          <small>${escapeHtml(nextSection?.title || "Открыть материал")}</small>
+        </div>
+        <div class="control-tile">
+          <span>Plan</span>
+          <strong>${escapeHtml(scheduleWindow(0))}</strong>
+          <small>${escapeHtml(pacingLabel(item))} · ${streakDays(item)} day streak</small>
+        </div>
+        <div class="control-tile">
+          <span>Recall</span>
+          <strong>${item.stats.cards}</strong>
+          <small>${item.stats.term_cards} терминов · ${item.stats.exam_cards} exam</small>
+        </div>
+        <div class="control-tile">
+          <span>Compliance</span>
+          <strong>${coveragePercent(item)}%</strong>
+          <small>${escapeHtml(complianceText(item))}</small>
+        </div>
       </div>
       <div class="mode-switch">
         <button class="tab-button ${tab === "read" ? "active" : ""}" data-tab="read">Материал</button>
