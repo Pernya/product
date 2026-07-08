@@ -1582,8 +1582,8 @@ body::before {
 .course-dock {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(230px, 280px);
-  gap: 10px;
+  grid-auto-columns: minmax(190px, 240px);
+  gap: 8px;
   margin: 14px 0 12px;
   padding-bottom: 6px;
   overflow-x: auto;
@@ -1592,16 +1592,16 @@ body::before {
 
 .dock-pill {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 42px;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
   align-items: center;
-  min-height: 76px;
-  padding: 10px;
+  min-height: 58px;
+  padding: 9px 11px;
   border: 1px solid var(--atlas-line);
-  border-radius: 24px;
+  border-radius: 18px;
   color: var(--atlas-ink);
   background: rgba(251, 251, 242, .74);
-  box-shadow: 0 8px 26px rgba(15, 22, 17, .06);
+  box-shadow: 0 6px 18px rgba(15, 22, 17, .05);
   transition: transform .18s ease, background .18s ease, border-color .18s ease;
 }
 
@@ -1687,26 +1687,20 @@ body::before {
 }
 
 .dock-code {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 15px;
-  color: #0b0e0c;
-  background: var(--accent, var(--atlas-green));
-  font-weight: 950;
-  letter-spacing: -.06em;
+  display: none;
 }
 
 .dock-pill i {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
   color: var(--atlas-ink);
   background: #eef1e8;
-  font-size: 11px;
+  font-size: 10px;
   font-style: normal;
   font-weight: 900;
 }
@@ -1947,10 +1941,10 @@ body::before {
 }
 
 .priority-row {
-  grid-template-columns: 52px minmax(0, 1fr) 130px;
-  min-height: 76px;
-  padding: 12px 14px;
-  border-radius: 24px;
+  grid-template-columns: 38px minmax(0, 1fr) 112px;
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 18px;
 }
 
 .priority-row:hover,
@@ -1960,19 +1954,19 @@ body::before {
   background: #fffef6;
 }
 
-.row-rank,
-.course-badge {
+.row-rank {
   display: grid;
   place-items: center;
-  border-radius: 16px;
+  border-radius: 12px;
   color: #0b0e0c;
   background: var(--accent, var(--atlas-green));
   font-weight: 950;
 }
 
 .row-rank {
-  width: 48px;
-  height: 48px;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
 }
 
 .row-meter {
@@ -2000,15 +1994,10 @@ body::before {
 }
 
 .course-row {
-  grid-template-columns: 58px minmax(220px, 1fr) 72px 80px minmax(130px, .36fr) 130px;
-  min-height: 92px;
-  padding: 14px;
-  border-radius: 26px;
-}
-
-.course-badge {
-  width: 54px;
-  height: 54px;
+  grid-template-columns: minmax(220px, 1fr) 64px 72px minmax(120px, .34fr) 112px;
+  min-height: 68px;
+  padding: 11px 12px;
+  border-radius: 18px;
 }
 
 .course-row-main p {
@@ -2025,7 +2014,7 @@ body::before {
 .row-stat {
   display: grid;
   justify-items: start;
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 950;
   line-height: .95;
   letter-spacing: -.06em;
@@ -2071,10 +2060,10 @@ body::before {
 
 .studio-masthead {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr) minmax(240px, 320px);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  gap: 16px;
   align-items: stretch;
-  padding: 18px;
+  padding: 20px;
   color: #f7f8ef;
   background:
     radial-gradient(circle at 78% 0%, color-mix(in srgb, var(--accent) 50%, transparent), transparent 20rem),
@@ -2082,15 +2071,7 @@ body::before {
 }
 
 .studio-code {
-  display: grid;
-  place-items: center;
-  min-height: 180px;
-  border-radius: 28px;
-  color: #0b0e0c;
-  background: var(--accent, var(--atlas-green));
-  font-size: clamp(42px, 7vw, 80px);
-  font-weight: 950;
-  letter-spacing: -.12em;
+  display: none;
 }
 
 .studio-copy {
@@ -2102,8 +2083,8 @@ body::before {
 
 .studio-copy .kicker { color: var(--atlas-green); }
 .studio-copy h1 {
-  max-width: 16ch;
-  font-size: clamp(38px, 5vw, 70px);
+  max-width: 22ch;
+  font-size: clamp(34px, 4.4vw, 58px);
   overflow-wrap: break-word;
   text-wrap: balance;
 }
