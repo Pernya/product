@@ -280,9 +280,29 @@ function confidenceScore(cardIndex, total) {
   return Math.max(1, Math.min(5, Math.ceil(((cardIndex + 1) / total) * 5)));
 }
 
+function quickNavItems() {
+  if (state.discipline) {
+    return [
+      ["overview", "Overview"],
+      ["playbook", "Playbook"],
+      ["schedule", "Schedule"],
+      ["project", "Project"],
+      ["material", "Material"],
+    ];
+  }
+  return [
+    ["dashboard", "Dashboard"],
+    ["learning-os", "Learning OS"],
+    ["operations", "Ops"],
+    ["mastery", "Mastery"],
+    ["courses", "Courses"],
+  ];
+}
+
 function shell(inner) {
   const disciplines = state.data.disciplines;
   const total = stats();
+  const jumpItems = quickNavItems();
   app.innerHTML = `
     <div class="atlas-shell">
       <header class="command-bar">
@@ -315,6 +335,9 @@ function shell(inner) {
             </button>
           `).join("")}
       </nav>
+      <nav class="section-jump" aria-label="Быстрая навигация по экрану">
+        ${jumpItems.map(([id, label]) => `<button class="jump-link" type="button" data-jump="${id}">${escapeHtml(label)}</button>`).join("")}
+      </nav>
       <main class="workspace">${inner}</main>
     </div>
   `;
@@ -345,6 +368,13 @@ function bindShell() {
       resetScroll();
     });
   });
+  document.querySelectorAll("[data-jump]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = document.getElementById(button.dataset.jump);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
   const input = document.querySelector("#globalSearch");
   input?.addEventListener("input", (event) => {
     state.query = event.target.value;
@@ -359,7 +389,7 @@ function renderHome() {
   const groups = groupedDisciplines();
   const sourceStats = groups.map((group) => providerStats(group.provider, group.items));
   shell(`
-    <section class="atlas-landing">
+    <section class="atlas-landing" id="dashboard">
       <div class="landing-copy">
         <div class="kicker">Read-only snapshot · HSE · BMSTU · UCP</div>
         <h1>Учебный атлас</h1>
@@ -409,7 +439,7 @@ function renderHome() {
           </div>
         </section>
       </section>
-      <section class="learning-os">
+      <section class="learning-os" id="learning-os">
         <article class="today-panel">
           <div class="kicker">Today queue</div>
           <h2>Следующие действия</h2>
@@ -451,7 +481,7 @@ function renderHome() {
           </div>
         </article>
       </section>
-      <section class="operations-board">
+      <section class="operations-board" id="operations">
         <article class="schedule-board">
           <div class="panel-head">
             <div>
@@ -504,7 +534,7 @@ function renderHome() {
           </div>
         </article>
       </section>
-      <section class="mastery-studio">
+      <section class="mastery-studio" id="mastery">
         <article class="mastery-map">
           <div class="panel-head">
             <div>
@@ -550,7 +580,7 @@ function renderHome() {
           </div>
         </article>
       </section>
-      <section class="course-matrix">
+      <section class="course-matrix" id="courses">
         ${groups.map((group) => `
           <div class="provider-lane">
             <div class="lane-title">
@@ -630,7 +660,7 @@ function renderDiscipline() {
   const tab = state.tab;
   const inner = `
     <section class="course-studio" style="--accent:${item.color}">
-      <div class="studio-masthead">
+      <div class="studio-masthead" id="overview">
         <div class="studio-code">${escapeHtml(item.short)}</div>
         <div class="studio-copy">
           <div class="kicker">${escapeHtml(providerOf(item))} · ${escapeHtml(sourceLabel(item))}</div>
@@ -673,7 +703,7 @@ function renderDiscipline() {
 
 function renderCoursePlaybook(item) {
   return `
-    <section class="course-playbook">
+    <section class="course-playbook" id="playbook">
       <article>
         <span>01</span>
         <strong>Modules</strong>
@@ -701,7 +731,7 @@ function renderCoursePlaybook(item) {
 function renderCourseTimeline(item) {
   const modules = item.document.sections.slice(0, 6);
   return `
-    <section class="course-timeline">
+    <section class="course-timeline" id="schedule">
       <div>
         <div class="kicker">Course schedule</div>
         <h2>Модули, условия, контроль</h2>
@@ -726,7 +756,7 @@ function renderCourseProjectLab(item) {
     .slice(0, 4);
   const selected = projectSections.length ? projectSections : item.document.sections.slice(0, 4);
   return `
-    <section class="course-project-lab">
+    <section class="course-project-lab" id="project">
       <article class="project-brief">
         <div class="kicker">Class project</div>
         <h2>${escapeHtml(practiceSignal(item))}</h2>
@@ -755,7 +785,7 @@ function renderRead(item) {
     ? item.document.sections.filter((section) => `${section.title} ${section.plain}`.toLowerCase().includes(state.query.trim().toLowerCase()))
     : item.document.sections;
   return `
-    <div class="reader-grid">
+    <div class="reader-grid" id="material">
       <aside class="lesson-rail">
         <div class="rail-label">Темы курса</div>
         ${item.document.sections.map((section) => `

@@ -1400,32 +1400,32 @@ button { border: 0; }
   .course-score { min-width: 0; }
 }
 
-/* Atlas UI v2: this intentionally replaces the old sidebar/card layout. */
+/* Atlas UI v3: learning cockpit with persistent section control. */
 :root {
-  --atlas-bg: #eef1e8;
-  --atlas-paper: #fbfbf2;
-  --atlas-paper-2: #f3f5ec;
-  --atlas-ink: #111511;
-  --atlas-muted: #667066;
-  --atlas-line: rgba(17, 21, 17, .13);
-  --atlas-line-strong: rgba(17, 21, 17, .26);
-  --atlas-black: #0b0e0c;
-  --atlas-green: #b7ff3c;
-  --atlas-blue: #2d61ff;
-  --atlas-orange: #ff7a1a;
-  --atlas-shadow: 0 22px 80px rgba(15, 22, 17, .14);
-  --atlas-tight: 0 10px 30px rgba(15, 22, 17, .09);
+  --atlas-bg: #e7eadf;
+  --atlas-paper: #fffcef;
+  --atlas-paper-2: #eef1e4;
+  --atlas-ink: #10120f;
+  --atlas-muted: #5f665b;
+  --atlas-line: rgba(16, 18, 15, .14);
+  --atlas-line-strong: rgba(16, 18, 15, .30);
+  --atlas-black: #090b09;
+  --atlas-green: #c8ff4c;
+  --atlas-blue: #2448ff;
+  --atlas-orange: #d96d22;
+  --atlas-shadow: 0 24px 90px rgba(16, 18, 15, .16);
+  --atlas-tight: 0 12px 34px rgba(16, 18, 15, .10);
   font-family: "Avenir Next", "IBM Plex Sans", "PT Sans", sans-serif;
 }
 
 body {
   color: var(--atlas-ink);
   background:
-    linear-gradient(90deg, rgba(17, 21, 17, .045) 1px, transparent 1px),
-    linear-gradient(rgba(17, 21, 17, .045) 1px, transparent 1px),
-    radial-gradient(circle at 0% 0%, rgba(45, 97, 255, .18), transparent 34rem),
-    radial-gradient(circle at 100% 12%, rgba(183, 255, 60, .24), transparent 34rem),
-    linear-gradient(135deg, #f6f3e9 0%, var(--atlas-bg) 45%, #e6eee2 100%);
+    linear-gradient(90deg, rgba(16, 18, 15, .040) 1px, transparent 1px),
+    linear-gradient(rgba(16, 18, 15, .040) 1px, transparent 1px),
+    radial-gradient(circle at 0% 0%, rgba(36, 72, 255, .16), transparent 34rem),
+    radial-gradient(circle at 100% 8%, rgba(200, 255, 76, .28), transparent 36rem),
+    linear-gradient(135deg, #f8f3e3 0%, var(--atlas-bg) 44%, #dde5d8 100%);
   background-size: 34px 34px, 34px 34px, auto, auto, auto;
 }
 
@@ -1437,10 +1437,23 @@ body::before {
 }
 
 .atlas-shell {
+  position: relative;
   width: min(1600px, 100%);
   min-height: 100svh;
   margin: 0 auto;
   padding: 18px clamp(12px, 2vw, 26px) 58px;
+}
+
+.atlas-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: min(36vw, 520px);
+  background:
+    radial-gradient(circle at 44% 14%, rgba(200, 255, 76, .22), transparent 18rem),
+    linear-gradient(180deg, rgba(9, 11, 9, .94), rgba(9, 11, 9, .76));
+  clip-path: polygon(0 0, 100% 0, 68% 100%, 0 100%);
 }
 
 .command-bar {
@@ -1571,7 +1584,7 @@ body::before {
   grid-auto-flow: column;
   grid-auto-columns: minmax(230px, 280px);
   gap: 10px;
-  margin: 14px 0 20px;
+  margin: 14px 0 12px;
   padding-bottom: 6px;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -1601,6 +1614,76 @@ body::before {
 .dock-pill.active {
   color: #f8fbf1;
   background: linear-gradient(135deg, var(--atlas-black), #1b221c);
+}
+
+.section-jump {
+  position: sticky;
+  top: 94px;
+  z-index: 36;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  color: #f7f8ef;
+  background: rgba(9, 11, 9, .88);
+  box-shadow: 0 16px 46px rgba(16, 18, 15, .14);
+  backdrop-filter: blur(20px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.section-jump::-webkit-scrollbar { display: none; }
+
+.section-jump::before {
+  content: "jump";
+  padding: 0 8px 0 10px;
+  color: rgba(247, 248, 239, .46);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.jump-link {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: rgba(247, 248, 239, .72);
+  background: rgba(255, 255, 255, .05);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 900;
+  transition: transform .16s ease, color .16s ease, background .16s ease;
+}
+
+.jump-link:hover {
+  transform: translateY(-1px);
+  color: #0b0e0c;
+  background: var(--atlas-green);
+}
+
+#dashboard,
+#learning-os,
+#operations,
+#mastery,
+#courses,
+#overview,
+#playbook,
+#schedule,
+#project,
+#material {
+  scroll-margin-top: 144px;
+}
+
+.lesson-card {
+  scroll-margin-top: 160px;
 }
 
 .dock-code {
@@ -3046,6 +3129,7 @@ body::before {
 @media (max-width: 1180px) {
   .command-bar { grid-template-columns: 220px 1fr; }
   .command-stats { display: none; }
+  .section-jump { top: 88px; }
   .atlas-grid,
   .learning-os,
   .mastery-studio,
@@ -3072,6 +3156,7 @@ body::before {
 
 @media (max-width: 760px) {
   .atlas-shell { padding: 10px 10px 42px; }
+  .atlas-shell::before { width: 76vw; opacity: .18; }
   .command-bar {
     position: static;
     grid-template-columns: 1fr;
@@ -3080,6 +3165,16 @@ body::before {
   .brand-lockup { min-height: 58px; }
   .command-search input { min-height: 56px; }
   .course-dock { grid-auto-columns: 250px; }
+  .section-jump {
+    position: static;
+    width: 100%;
+    border-radius: 22px;
+  }
+  .section-jump::before { display: none; }
+  .jump-link {
+    flex: 1 0 auto;
+    min-width: 112px;
+  }
   .atlas-landing,
   .course-playbook,
   .export-lab { grid-template-columns: 1fr; }
@@ -3410,9 +3505,29 @@ function confidenceScore(cardIndex, total) {
   return Math.max(1, Math.min(5, Math.ceil(((cardIndex + 1) / total) * 5)));
 }
 
+function quickNavItems() {
+  if (state.discipline) {
+    return [
+      ["overview", "Overview"],
+      ["playbook", "Playbook"],
+      ["schedule", "Schedule"],
+      ["project", "Project"],
+      ["material", "Material"],
+    ];
+  }
+  return [
+    ["dashboard", "Dashboard"],
+    ["learning-os", "Learning OS"],
+    ["operations", "Ops"],
+    ["mastery", "Mastery"],
+    ["courses", "Courses"],
+  ];
+}
+
 function shell(inner) {
   const disciplines = state.data.disciplines;
   const total = stats();
+  const jumpItems = quickNavItems();
   app.innerHTML = `
     <div class="atlas-shell">
       <header class="command-bar">
@@ -3445,6 +3560,9 @@ function shell(inner) {
             </button>
           `).join("")}
       </nav>
+      <nav class="section-jump" aria-label="Быстрая навигация по экрану">
+        ${jumpItems.map(([id, label]) => `<button class="jump-link" type="button" data-jump="${id}">${escapeHtml(label)}</button>`).join("")}
+      </nav>
       <main class="workspace">${inner}</main>
     </div>
   `;
@@ -3475,6 +3593,13 @@ function bindShell() {
       resetScroll();
     });
   });
+  document.querySelectorAll("[data-jump]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = document.getElementById(button.dataset.jump);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
   const input = document.querySelector("#globalSearch");
   input?.addEventListener("input", (event) => {
     state.query = event.target.value;
@@ -3489,7 +3614,7 @@ function renderHome() {
   const groups = groupedDisciplines();
   const sourceStats = groups.map((group) => providerStats(group.provider, group.items));
   shell(`
-    <section class="atlas-landing">
+    <section class="atlas-landing" id="dashboard">
       <div class="landing-copy">
         <div class="kicker">Read-only snapshot · HSE · BMSTU · UCP</div>
         <h1>Учебный атлас</h1>
@@ -3539,7 +3664,7 @@ function renderHome() {
           </div>
         </section>
       </section>
-      <section class="learning-os">
+      <section class="learning-os" id="learning-os">
         <article class="today-panel">
           <div class="kicker">Today queue</div>
           <h2>Следующие действия</h2>
@@ -3581,7 +3706,7 @@ function renderHome() {
           </div>
         </article>
       </section>
-      <section class="operations-board">
+      <section class="operations-board" id="operations">
         <article class="schedule-board">
           <div class="panel-head">
             <div>
@@ -3634,7 +3759,7 @@ function renderHome() {
           </div>
         </article>
       </section>
-      <section class="mastery-studio">
+      <section class="mastery-studio" id="mastery">
         <article class="mastery-map">
           <div class="panel-head">
             <div>
@@ -3680,7 +3805,7 @@ function renderHome() {
           </div>
         </article>
       </section>
-      <section class="course-matrix">
+      <section class="course-matrix" id="courses">
         ${groups.map((group) => `
           <div class="provider-lane">
             <div class="lane-title">
@@ -3760,7 +3885,7 @@ function renderDiscipline() {
   const tab = state.tab;
   const inner = `
     <section class="course-studio" style="--accent:${item.color}">
-      <div class="studio-masthead">
+      <div class="studio-masthead" id="overview">
         <div class="studio-code">${escapeHtml(item.short)}</div>
         <div class="studio-copy">
           <div class="kicker">${escapeHtml(providerOf(item))} · ${escapeHtml(sourceLabel(item))}</div>
@@ -3803,7 +3928,7 @@ function renderDiscipline() {
 
 function renderCoursePlaybook(item) {
   return `
-    <section class="course-playbook">
+    <section class="course-playbook" id="playbook">
       <article>
         <span>01</span>
         <strong>Modules</strong>
@@ -3831,7 +3956,7 @@ function renderCoursePlaybook(item) {
 function renderCourseTimeline(item) {
   const modules = item.document.sections.slice(0, 6);
   return `
-    <section class="course-timeline">
+    <section class="course-timeline" id="schedule">
       <div>
         <div class="kicker">Course schedule</div>
         <h2>Модули, условия, контроль</h2>
@@ -3856,7 +3981,7 @@ function renderCourseProjectLab(item) {
     .slice(0, 4);
   const selected = projectSections.length ? projectSections : item.document.sections.slice(0, 4);
   return `
-    <section class="course-project-lab">
+    <section class="course-project-lab" id="project">
       <article class="project-brief">
         <div class="kicker">Class project</div>
         <h2>${escapeHtml(practiceSignal(item))}</h2>
@@ -3885,7 +4010,7 @@ function renderRead(item) {
     ? item.document.sections.filter((section) => `${section.title} ${section.plain}`.toLowerCase().includes(state.query.trim().toLowerCase()))
     : item.document.sections;
   return `
-    <div class="reader-grid">
+    <div class="reader-grid" id="material">
       <aside class="lesson-rail">
         <div class="rail-label">Темы курса</div>
         ${item.document.sections.map((section) => `
