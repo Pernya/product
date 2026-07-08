@@ -2046,11 +2046,255 @@ body::before {
 .grade-grid button:nth-child(3) { background: rgba(183, 255, 60, .22); }
 .grade-grid button:nth-child(4) { background: rgba(45, 97, 255, .14); }
 
+.operations-board {
+  display: grid;
+  grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.12fr) minmax(300px, .86fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.schedule-board,
+.matrix-board,
+.cover-board,
+.course-timeline {
+  border: 1px solid var(--atlas-line);
+  border-radius: 32px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+  padding: 22px;
+  overflow: hidden;
+}
+
+.schedule-board h2,
+.matrix-board h2,
+.cover-board h2,
+.course-timeline h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: .9;
+  letter-spacing: -.07em;
+}
+
+.deadline-list,
+.training-matrix,
+.timeline-list {
+  display: grid;
+  gap: 8px;
+}
+
+.deadline-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 48px;
+  gap: 6px 12px;
+  align-items: center;
+  min-height: 68px;
+  padding: 11px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 20px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .62);
+  text-align: left;
+}
+
+.deadline-row span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 15px;
+  color: #0b0e0c;
+  background: var(--accent, var(--atlas-green));
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.deadline-row strong,
+.matrix-row strong {
+  line-height: 1.08;
+}
+
+.deadline-row small {
+  color: var(--atlas-muted);
+  line-height: 1.24;
+}
+
+.deadline-row i {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--atlas-muted);
+  background: rgba(17, 21, 17, .06);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 950;
+}
+
+.matrix-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 132px 84px;
+  gap: 10px;
+  align-items: center;
+  min-height: 54px;
+  padding: 9px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 17px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .58);
+  text-align: left;
+}
+
+.matrix-row span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 36px;
+  border-radius: 13px;
+  color: #0b0e0c;
+  background: var(--accent, var(--atlas-green));
+  font-size: 11px;
+  font-weight: 950;
+}
+
+.matrix-row i,
+.matrix-row em {
+  justify-self: start;
+  color: var(--atlas-muted);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 850;
+}
+
+.matrix-row em {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(17, 21, 17, .06);
+}
+
+.cover-board {
+  color: #f7f8ef;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(183, 255, 60, .22), transparent 18rem),
+    linear-gradient(135deg, #0b0e0c, #1b241d);
+}
+
+.cover-board .kicker { color: var(--atlas-green); }
+
+.cover-stack {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  min-height: 280px;
+  margin-top: 8px;
+}
+
+.cover-card {
+  min-height: 150px;
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid rgba(247, 248, 239, .14);
+  border-radius: 26px;
+  color: #f7f8ef;
+  background:
+    radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--accent) 52%, transparent), transparent 12rem),
+    linear-gradient(135deg, rgba(247, 248, 239, .10), rgba(247, 248, 239, .03));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .26);
+  text-align: left;
+  transform-origin: center bottom;
+}
+
+.cover-card span {
+  color: var(--atlas-green);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.cover-card strong {
+  max-width: 11ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: .86;
+  letter-spacing: -.08em;
+}
+
+.cover-card small {
+  color: rgba(247, 248, 239, .65);
+}
+
+.cover-1 { min-height: 180px; }
+.cover-2,
+.cover-3 {
+  min-height: 112px;
+  opacity: .86;
+}
+.cover-2 strong,
+.cover-3 strong { font-size: clamp(24px, 3vw, 36px); }
+
+.course-timeline {
+  display: grid;
+  grid-template-columns: minmax(250px, .62fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.course-timeline p {
+  margin: 0;
+  color: var(--atlas-muted);
+  line-height: 1.48;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: center;
+  min-height: 58px;
+  padding: 10px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 18px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .58);
+  text-decoration: none;
+}
+
+.completion-dot {
+  grid-row: span 2;
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(17, 21, 17, .20);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .60);
+}
+
+.completion-dot.done {
+  border-color: transparent;
+  background: var(--atlas-green);
+  box-shadow: inset 0 0 0 5px #0b0e0c;
+}
+
+.timeline-row strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline-row small {
+  color: var(--atlas-muted);
+}
+
 @media (max-width: 1180px) {
   .command-bar { grid-template-columns: 220px 1fr; }
   .command-stats { display: none; }
   .atlas-grid,
   .learning-os,
+  .operations-board,
+  .course-timeline,
   .reader-grid,
   .studio-masthead,
   .trainer-grid { grid-template-columns: 1fr; }
@@ -2082,6 +2326,9 @@ body::before {
   .atlas-landing,
   .course-playbook,
   .export-lab { grid-template-columns: 1fr; }
+  .matrix-row { grid-template-columns: 48px minmax(0, 1fr); }
+  .matrix-row i,
+  .matrix-row em { grid-column: 2; }
   .landing-copy,
   .landing-console,
   .mission-board,

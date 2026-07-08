@@ -235,6 +235,32 @@ function lessonEta(section) {
   return Math.max(6, Math.min(45, Math.round(chars / 900) * 6 || 8));
 }
 
+function scheduleWindow(index) {
+  if (index === 0) return "Сегодня";
+  if (index === 1) return "Завтра";
+  return `Sprint +${index + 1}`;
+}
+
+function complianceState(item) {
+  if ((item.stats.cards || 0) > 0 && (item.stats.sections || 0) >= 12) return "cert-ready";
+  if ((item.stats.sections || 0) >= 8) return "in-progress";
+  return "intake";
+}
+
+function complianceText(item) {
+  const state = complianceState(item);
+  if (state === "cert-ready") return "готов к зачёту";
+  if (state === "in-progress") return "нужно добить recall";
+  return "нужен intake";
+}
+
+function masteryBand(item) {
+  const pct = coveragePercent(item);
+  if (pct >= 90) return "mastery";
+  if (pct >= 55) return "progress";
+  return "draft";
+}
+
 function shell(inner) {
   const disciplines = state.data.disciplines;
   const total = stats();
@@ -406,6 +432,59 @@ function renderHome() {
           </div>
         </article>
       </section>
+      <section class="operations-board">
+        <article class="schedule-board">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Schedule</div>
+              <h2>План прохождения</h2>
+            </div>
+            <span class="status-chip">self-paced</span>
+          </div>
+          <div class="deadline-list">
+            ${focus.slice(0, 5).map((item, idx) => `
+              <button class="deadline-row" data-open="${item.slug}" style="--accent:${item.color}">
+                <span>${escapeHtml(scheduleWindow(idx))}</span>
+                <strong>${escapeHtml(nextActionLabel(item))}</strong>
+                <small>${escapeHtml(item.title)}</small>
+                <i>${coveragePercent(item)}%</i>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+        <article class="matrix-board">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Training matrix</div>
+              <h2>Статусы дисциплин</h2>
+            </div>
+            <span class="status-chip">compliance</span>
+          </div>
+          <div class="training-matrix">
+            ${sorted.slice(0, 8).map((item) => `
+              <button class="matrix-row" data-open="${item.slug}" style="--accent:${item.color}">
+                <span>${escapeHtml(item.short)}</span>
+                <strong>${escapeHtml(item.title)}</strong>
+                <i>${escapeHtml(complianceText(item))}</i>
+                <em>${escapeHtml(masteryBand(item))}</em>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+        <article class="cover-board">
+          <div class="kicker">Course covers</div>
+          <h2>Обложки дисциплин</h2>
+          <div class="cover-stack">
+            ${sorted.slice(0, 3).map((item, idx) => `
+              <button class="cover-card cover-${idx + 1}" data-open="${item.slug}" style="--accent:${item.color}">
+                <span>${escapeHtml(providerOf(item))}</span>
+                <strong>${escapeHtml(item.title)}</strong>
+                <small>${item.stats.sections} modules · ${item.stats.cards} recall cards</small>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+      </section>
       <section class="course-matrix">
         ${groups.map((group) => `
           <div class="provider-lane">
@@ -510,7 +589,7 @@ function renderDiscipline() {
         <button class="tab-button ${tab === "cards" ? "active" : ""}" data-tab="cards">Тренажер</button>
         <button class="tab-button ${tab === "export" ? "active" : ""}" data-tab="export">Экспорт</button>
       </div>
-      ${tab === "read" ? renderCoursePlaybook(item) : ""}
+      ${tab === "read" ? `${renderCoursePlaybook(item)}${renderCourseTimeline(item)}` : ""}
       ${tab === "cards" ? renderCards(item) : tab === "export" ? renderExport(item) : renderRead(item)}
     </section>
   `;
@@ -550,6 +629,28 @@ function renderCoursePlaybook(item) {
         <strong>Status</strong>
         <small>${escapeHtml(readinessText(item))}</small>
       </article>
+    </section>
+  `;
+}
+
+function renderCourseTimeline(item) {
+  const modules = item.document.sections.slice(0, 6);
+  return `
+    <section class="course-timeline">
+      <div>
+        <div class="kicker">Course schedule</div>
+        <h2>Модули, условия, контроль</h2>
+        <p>Линейный outline как в LMS: чтение, практика, тесты и completion-статусы видны до входа в длинный материал.</p>
+      </div>
+      <div class="timeline-list">
+        ${modules.map((section, idx) => `
+          <a href="#/d/${item.slug}/read" data-section="${section.id}" class="timeline-row">
+            <span class="completion-dot ${idx < 2 ? "done" : ""}"></span>
+            <strong>${escapeHtml(section.title)}</strong>
+            <small>${escapeHtml(lessonKind(section))} · ${lessonEta(section)} мин · ${escapeHtml(scheduleWindow(idx))}</small>
+          </a>
+        `).join("")}
+      </div>
     </section>
   `;
 }
