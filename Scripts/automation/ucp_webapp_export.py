@@ -451,15 +451,6 @@ def export_cards_for_disciplines() -> dict[str, list[dict[str, Any]]]:
     return exported
 
 
-def copy_download(source: Path | None, output_root: Path, slug: str, kind: str) -> str:
-    if source is None:
-        return ""
-    target = output_root / "downloads" / slug / f"{kind}.md"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, target)
-    return f"downloads/{slug}/{kind}.md"
-
-
 def build_content(output_root: Path) -> dict[str, Any]:
     cards_by_slug = export_cards_for_disciplines()
     disciplines: list[dict[str, Any]] = []
@@ -476,8 +467,6 @@ def build_content(output_root: Path) -> dict[str, Any]:
         else:
             document = parse_markdown_document("")
             source_kind = "empty"
-        base_download = copy_download(base_path, output_root, item["slug"], "base")
-        rag_download = copy_download(rag_path, output_root, item["slug"], "rag")
         cards = cards_by_slug.get(item["slug"], [])
         disciplines.append(
             {
@@ -487,7 +476,7 @@ def build_content(output_root: Path) -> dict[str, Any]:
                 "source_kind": source_kind,
                 "course_dir": str(course_dir.relative_to(VAULT_ROOT)) if course_dir.exists() else "",
                 "rag_path": str(rag_path.relative_to(VAULT_ROOT)) if rag_path else "",
-                "downloads": {"base": base_download, "rag": rag_download},
+                "downloads": {"base": "", "rag": ""},
                 "document": document,
                 "cards": cards,
                 "stats": {
@@ -1686,10 +1675,6 @@ body::before {
   scroll-margin-top: 160px;
 }
 
-.dock-code {
-  display: none;
-}
-
 .dock-pill i {
   display: inline-flex;
   align-items: center;
@@ -2070,10 +2055,6 @@ body::before {
     linear-gradient(135deg, #0b0e0c, #182119 66%, #243427);
 }
 
-.studio-code {
-  display: none;
-}
-
 .studio-copy {
   display: grid;
   align-content: end;
@@ -2160,6 +2141,10 @@ body::before {
   grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(230px, 300px);
   gap: 16px;
   align-items: start;
+}
+
+.reader-grid.brief-hidden {
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
 }
 
 .lesson-rail,
@@ -2276,6 +2261,42 @@ body::before {
   padding: 20px;
 }
 
+.brief-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.brief-toggle,
+.brief-restore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 999px;
+  color: var(--atlas-muted);
+  background: rgba(255, 255, 255, .66);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 900;
+  transition: transform .16s ease, color .16s ease, background .16s ease;
+}
+
+.brief-toggle:hover,
+.brief-restore:hover {
+  transform: translateY(-1px);
+  color: #0b0e0c;
+  background: var(--atlas-green);
+}
+
+.brief-restore {
+  justify-self: end;
+  margin-bottom: 2px;
+}
+
 .reader-brief h3 {
   margin: 7px 0 0;
   font-size: 34px;
@@ -2305,6 +2326,238 @@ body::before {
   grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
   gap: 16px;
   align-items: start;
+}
+
+.bank-view {
+  display: grid;
+  gap: 14px;
+}
+
+.bank-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  padding: 18px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 28px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+}
+
+.bank-toolbar h2 {
+  margin: 6px 0 0;
+  font-size: clamp(34px, 5vw, 62px);
+  line-height: .86;
+  letter-spacing: -.075em;
+}
+
+.bank-toolbar p {
+  max-width: 720px;
+  margin: 10px 0 0;
+  color: var(--atlas-muted);
+  line-height: 1.42;
+}
+
+.bank-controls {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+.segmented-control {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.segmented-control button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 999px;
+  color: var(--atlas-muted);
+  background: rgba(255, 255, 255, .66);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.segmented-control button.active {
+  color: #0b0e0c;
+  border-color: transparent;
+  background: var(--atlas-green);
+}
+
+.bank-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, .92fr) minmax(0, 1.08fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.problem-bank,
+.practice-panel {
+  border: 1px solid var(--atlas-line);
+  border-radius: 28px;
+  background: rgba(251, 251, 242, .82);
+  box-shadow: var(--atlas-tight);
+}
+
+.problem-bank {
+  display: grid;
+  gap: 6px;
+  max-height: calc(100svh - 188px);
+  padding: 10px;
+  overflow: auto;
+}
+
+.problem-bank-head,
+.problem-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 78px 86px;
+  gap: 10px;
+  align-items: center;
+}
+
+.problem-bank-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 36px;
+  padding: 0 10px;
+  color: var(--atlas-muted);
+  background: rgba(251, 251, 242, .94);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.problem-row {
+  min-height: 58px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  color: var(--atlas-ink);
+  background: rgba(255, 255, 255, .56);
+  cursor: pointer;
+  text-align: left;
+}
+
+.problem-row:hover,
+.problem-row.active {
+  border-color: var(--atlas-line-strong);
+  background: #fffef6;
+}
+
+.problem-row.active {
+  box-shadow: inset 4px 0 0 var(--accent, var(--atlas-green));
+}
+
+.problem-row span,
+.problem-row i,
+.problem-row em {
+  color: var(--atlas-muted);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 850;
+}
+
+.problem-row strong {
+  overflow: hidden;
+  line-height: 1.08;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.problem-row small {
+  grid-column: 2 / -1;
+  overflow: hidden;
+  color: var(--atlas-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.problem-row em,
+.difficulty-pill {
+  justify-self: start;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 950;
+}
+
+.difficulty-easy { color: #245126; background: rgba(183, 255, 60, .28); }
+.difficulty-medium { color: #805012; background: rgba(255, 183, 77, .24); }
+.difficulty-hard { color: #7c261d; background: rgba(255, 122, 26, .20); }
+
+.practice-panel {
+  position: sticky;
+  top: 168px;
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.practice-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.practice-panel h3 {
+  margin: 8px 0 0;
+  max-width: 18ch;
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: .92;
+  letter-spacing: -.065em;
+}
+
+.task-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.task-meta span {
+  display: grid;
+  gap: 5px;
+  min-height: 68px;
+  padding: 11px 12px;
+  border-radius: 17px;
+  color: var(--atlas-ink);
+  background: rgba(17, 21, 17, .055);
+  line-height: 1.22;
+}
+
+.task-meta strong {
+  color: var(--atlas-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.task-instruction {
+  margin: 0;
+  color: var(--atlas-muted);
+  line-height: 1.45;
+}
+
+.bank-progress {
+  display: grid;
+  gap: 7px;
+}
+
+.bank-progress span {
+  color: var(--atlas-muted);
+  font-size: 12px;
+  font-weight: 850;
 }
 
 .trainer-card {
@@ -2464,37 +2717,30 @@ body::before {
 
 .skill-road {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 2vw, 18px);
-  min-height: 134px;
-  padding: 16px 6px;
-  overflow-x: auto;
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  padding: 4px 0;
 }
 
 .skill-road::before {
-  content: "";
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  top: 50%;
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--atlas-green), rgba(17, 21, 17, .10));
+  display: none;
 }
 
 .skill-node {
   position: relative;
   z-index: 1;
   display: grid;
-  place-items: center;
-  flex: 0 0 82px;
-  height: 82px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
   border: 1px solid var(--atlas-line);
-  border-radius: 50%;
+  border-radius: 16px;
   color: var(--atlas-ink);
   background: #f7f8ef;
-  box-shadow: 0 10px 30px rgba(15, 22, 17, .10);
+  box-shadow: 0 6px 18px rgba(15, 22, 17, .07);
 }
 
 .skill-node.unlocked {
@@ -2502,16 +2748,15 @@ body::before {
 }
 
 .skill-node span {
-  max-width: 58px;
+  max-width: none;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 950;
   white-space: nowrap;
 }
 
 .skill-node strong {
-  margin-top: -4px;
   font-size: 13px;
 }
 
@@ -2679,32 +2924,32 @@ body::before {
 
 .mastery-lane {
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr) minmax(96px, .34fr);
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, .42fr) minmax(96px, .34fr);
+  gap: 10px;
   align-items: center;
-  min-height: 62px;
-  padding: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
   border: 1px solid var(--atlas-line);
-  border-radius: 20px;
+  border-radius: 16px;
   color: var(--atlas-ink);
   background: rgba(255, 255, 255, .60);
   text-align: left;
 }
 
 .mastery-lane span {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 42px;
-  border-radius: 15px;
-  color: #0b0e0c;
-  background: var(--accent, var(--atlas-green));
+  overflow: hidden;
+  color: var(--atlas-muted);
   font-size: 12px;
-  font-weight: 950;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mastery-lane strong {
+  overflow: hidden;
   line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mastery-lane i {
@@ -2953,28 +3198,16 @@ body::before {
 
 .matrix-row {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) 132px 84px;
+  grid-template-columns: minmax(0, 1fr) 132px 84px;
   gap: 10px;
   align-items: center;
-  min-height: 54px;
-  padding: 9px;
+  min-height: 46px;
+  padding: 9px 11px;
   border: 1px solid var(--atlas-line);
-  border-radius: 17px;
+  border-radius: 15px;
   color: var(--atlas-ink);
   background: rgba(255, 255, 255, .58);
   text-align: left;
-}
-
-.matrix-row span {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 36px;
-  border-radius: 13px;
-  color: #0b0e0c;
-  background: var(--accent, var(--atlas-green));
-  font-size: 11px;
-  font-weight: 950;
 }
 
 .matrix-row i,
@@ -3004,19 +3237,19 @@ body::before {
 .cover-stack {
   position: relative;
   display: grid;
-  gap: 10px;
-  min-height: 280px;
+  gap: 8px;
+  min-height: 0;
   margin-top: 8px;
 }
 
 .cover-card {
-  min-height: 150px;
+  min-height: 92px;
   display: grid;
   align-content: end;
-  gap: 8px;
-  padding: 18px;
+  gap: 5px;
+  padding: 14px;
   border: 1px solid rgba(247, 248, 239, .14);
-  border-radius: 26px;
+  border-radius: 20px;
   color: #f7f8ef;
   background:
     radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--accent) 52%, transparent), transparent 12rem),
@@ -3035,25 +3268,25 @@ body::before {
 }
 
 .cover-card strong {
-  max-width: 11ch;
+  max-width: none;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(30px, 4vw, 52px);
-  line-height: .86;
-  letter-spacing: -.08em;
+  font-size: clamp(22px, 2.7vw, 32px);
+  line-height: .92;
+  letter-spacing: -.06em;
 }
 
 .cover-card small {
   color: rgba(247, 248, 239, .65);
 }
 
-.cover-1 { min-height: 180px; }
+.cover-1 { min-height: 104px; }
 .cover-2,
 .cover-3 {
-  min-height: 112px;
+  min-height: 86px;
   opacity: .86;
 }
 .cover-2 strong,
-.cover-3 strong { font-size: clamp(24px, 3vw, 36px); }
+.cover-3 strong { font-size: clamp(20px, 2.2vw, 28px); }
 
 .course-timeline {
   display: grid;
@@ -3115,6 +3348,7 @@ body::before {
   .learning-os,
   .mastery-studio,
   .operations-board,
+  .bank-grid,
   .course-timeline,
   .course-project-lab,
   .reader-grid,
@@ -3129,10 +3363,16 @@ body::before {
     overflow-x: auto;
   }
   .course-row {
-    grid-template-columns: 58px minmax(0, 1fr) 72px 80px;
+    grid-template-columns: minmax(0, 1fr) 72px 80px;
   }
   .course-row .row-readiness,
   .course-row .row-meter { display: none; }
+  .bank-toolbar {
+    display: grid;
+    align-items: start;
+  }
+  .bank-controls { justify-items: start; }
+  .practice-panel { position: static; }
 }
 
 @media (max-width: 760px) {
@@ -3145,7 +3385,7 @@ body::before {
   }
   .brand-lockup { min-height: 58px; }
   .command-search input { min-height: 56px; }
-  .course-dock { grid-auto-columns: 250px; }
+  .course-dock { grid-auto-columns: 220px; }
   .section-jump {
     position: static;
     width: 100%;
@@ -3159,9 +3399,9 @@ body::before {
   .atlas-landing,
   .course-playbook,
   .export-lab { grid-template-columns: 1fr; }
-  .matrix-row { grid-template-columns: 48px minmax(0, 1fr); }
+  .matrix-row { grid-template-columns: minmax(0, 1fr); }
   .matrix-row i,
-  .matrix-row em { grid-column: 2; }
+  .matrix-row em { grid-column: 1; }
   .landing-copy,
   .landing-console,
   .mission-board,
@@ -3183,12 +3423,11 @@ body::before {
   }
   .priority-row .row-meter { grid-column: 1 / -1; width: 100%; }
   .course-row {
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
   .course-row .row-stat,
   .course-row .row-readiness,
   .course-row .row-meter { display: none; }
-  .studio-code { min-height: 110px; }
   .mode-switch {
     position: static;
     width: 100%;
@@ -3199,6 +3438,14 @@ body::before {
   }
   .lesson-card > summary .status-chip { display: none; }
   .section-body { padding: 0 18px 22px; }
+  .task-meta { grid-template-columns: 1fr; }
+  .problem-bank-head { display: none; }
+  .problem-row {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .problem-row i,
+  .problem-row em,
+  .problem-row small { grid-column: 2; }
   .choice-grid { grid-template-columns: 1fr; }
 }
 """
@@ -3222,6 +3469,8 @@ const state = {
   answered: null,
   showAnswer: false,
   cardKind: "all",
+  cardSort: "topic",
+  briefHidden: localStorage.getItem("ucp-miniapp-reader-brief") === "hidden",
 };
 
 const progressKey = (slug) => `ucp-miniapp-progress:${slug}`;
@@ -3243,8 +3492,14 @@ function inlineMd(value) {
   return text;
 }
 
+function stripPlantUmlBlocks(markdown) {
+  return String(markdown || "")
+    .replace(/```(?:plantuml|puml)\s*[\s\S]*?```/gi, "")
+    .replace(/@startuml[\s\S]*?@enduml/gi, "");
+}
+
 function renderMarkdown(markdown) {
-  const lines = String(markdown || "").split(/\r?\n/);
+  const lines = stripPlantUmlBlocks(markdown).split(/\r?\n/);
   const out = [];
   let list = null;
   let table = [];
@@ -3532,7 +3787,6 @@ function shell(inner) {
       <nav class="course-dock" aria-label="Все дисциплины">
           ${disciplines.map((item) => `
             <button class="dock-pill ${item.slug === state.discipline ? "active" : ""}" data-open="${item.slug}" style="--accent:${item.color}">
-              <span class="dock-code">${escapeHtml(item.short)}</span>
               <span>
                 <strong>${escapeHtml(item.title)}</strong>
                 <small>${escapeHtml(providerOf(item))} · ${item.stats.sections} тем · ${item.stats.cards} cards</small>
@@ -3670,7 +3924,7 @@ function renderHome() {
           <div class="skill-road">
             ${sorted.slice(0, 7).map((item, idx) => `
               <button class="skill-node ${idx < 3 ? "unlocked" : ""}" data-open="${item.slug}" style="--accent:${item.color}">
-                <span>${escapeHtml(item.short)}</span>
+                <span>${escapeHtml(item.title)}</span>
                 <strong>${coveragePercent(item)}%</strong>
               </button>
             `).join("")}
@@ -3718,7 +3972,6 @@ function renderHome() {
           <div class="training-matrix">
             ${sorted.slice(0, 8).map((item) => `
               <button class="matrix-row" data-open="${item.slug}" style="--accent:${item.color}">
-                <span>${escapeHtml(item.short)}</span>
                 <strong>${escapeHtml(item.title)}</strong>
                 <i>${escapeHtml(complianceText(item))}</i>
                 <em>${escapeHtml(masteryBand(item))}</em>
@@ -3752,8 +4005,8 @@ function renderHome() {
           <div class="mastery-lanes">
             ${sorted.slice(0, 6).map((item) => `
               <button class="mastery-lane" data-open="${item.slug}" style="--accent:${item.color}">
-                <span>${escapeHtml(item.short)}</span>
-                <strong>${escapeHtml(practiceSignal(item))}</strong>
+                <strong>${escapeHtml(item.title)}</strong>
+                <span>${escapeHtml(practiceSignal(item))}</span>
                 <i><b style="width:${coveragePercent(item)}%"></b></i>
               </button>
             `).join("")}
@@ -3766,7 +4019,7 @@ function renderHome() {
           <div class="project-prompts">
             ${focus.slice(0, 3).map((item) => `
               <button data-open="${item.slug}" style="--accent:${item.color}">
-                <strong>${escapeHtml(item.short)}</strong>
+                <strong>${escapeHtml(item.title)}</strong>
                 <span>${escapeHtml(practiceSignal(item))}</span>
               </button>
             `).join("")}
@@ -3809,7 +4062,6 @@ function renderHome() {
 function renderCourseCard(item) {
   return `
     <article class="course-row" data-open="${item.slug}" style="--accent:${item.color}">
-      <span class="course-badge">${escapeHtml(item.short)}</span>
       <div class="course-row-main">
         <strong>${escapeHtml(item.title)}</strong>
         <p>${escapeHtml(item.description)}</p>
@@ -3863,35 +4115,33 @@ function renderSearchResults() {
 
 function renderDiscipline() {
   const item = currentDiscipline();
-  const tab = state.tab;
+  const tab = state.tab === "cards" ? "bank" : state.tab === "export" ? "read" : state.tab;
+  state.tab = tab;
   const inner = `
     <section class="course-studio" style="--accent:${item.color}">
       <div class="studio-masthead" id="overview">
-        <div class="studio-code">${escapeHtml(item.short)}</div>
         <div class="studio-copy">
           <div class="kicker">${escapeHtml(providerOf(item))} · ${escapeHtml(sourceLabel(item))}</div>
           <h1>${escapeHtml(item.title)}</h1>
           <p>${escapeHtml(item.description)}</p>
           <div class="quick-actions">
-            ${item.downloads.base ? `<a class="action-link" href="${item.downloads.base}" download>Base MD</a>` : ""}
-            ${item.downloads.rag ? `<a class="action-link" href="${item.downloads.rag}" download>RAG MD</a>` : ""}
             <span class="status-chip">${escapeHtml(readinessText(item))}</span>
+            <span class="status-chip">${item.stats.sections} тем · ${item.stats.cards} задач</span>
           </div>
         </div>
         <aside class="studio-inspector">
           <div><strong>${item.stats.sections}</strong><span>темы</span></div>
-          <div><strong>${item.stats.cards}</strong><span>карточек</span></div>
+          <div><strong>${item.stats.cards}</strong><span>вопросов</span></div>
           <div><strong>${coveragePercent(item)}%</strong><span>плотность</span></div>
           <span class="row-meter"><i style="width:${coveragePercent(item)}%"></i></span>
         </aside>
       </div>
       <div class="mode-switch">
         <button class="tab-button ${tab === "read" ? "active" : ""}" data-tab="read">Материал</button>
-        <button class="tab-button ${tab === "cards" ? "active" : ""}" data-tab="cards">Тренажер</button>
-        <button class="tab-button ${tab === "export" ? "active" : ""}" data-tab="export">Экспорт</button>
+        <button class="tab-button ${tab === "bank" ? "active" : ""}" data-tab="bank">Банк</button>
       </div>
       ${tab === "read" ? `${renderCoursePlaybook(item)}${renderCourseTimeline(item)}${renderCourseProjectLab(item)}` : ""}
-      ${tab === "cards" ? renderCards(item) : tab === "export" ? renderExport(item) : renderRead(item)}
+      ${tab === "bank" ? renderBank(item) : renderRead(item)}
     </section>
   `;
   shell(inner);
@@ -3917,13 +4167,13 @@ function renderCoursePlaybook(item) {
       </article>
       <article>
         <span>02</span>
-        <strong>Practice</strong>
-        <small>кейсы, задания, контрольные точки</small>
+        <strong>Bank</strong>
+        <small>задачи, вопросы, сортировки</small>
       </article>
       <article>
         <span>03</span>
         <strong>Recall</strong>
-        <small>${item.stats.cards || "нет"} карточек и self-test</small>
+        <small>${item.stats.cards || "нет"} вопросов в банке</small>
       </article>
       <article>
         <span>04</span>
@@ -3990,8 +4240,9 @@ function renderRead(item) {
   const sections = state.query.trim()
     ? item.document.sections.filter((section) => `${section.title} ${section.plain}`.toLowerCase().includes(state.query.trim().toLowerCase()))
     : item.document.sections;
+  const briefHidden = state.briefHidden;
   return `
-    <div class="reader-grid" id="material">
+    <div class="reader-grid ${briefHidden ? "brief-hidden" : ""}" id="material">
       <aside class="lesson-rail">
         <div class="rail-label">Темы курса</div>
         ${item.document.sections.map((section) => `
@@ -4002,6 +4253,7 @@ function renderRead(item) {
         `).join("")}
       </aside>
       <main class="lesson-stack">
+        ${briefHidden ? `<button class="brief-restore" type="button" data-brief-toggle="show">Показать brief</button>` : ""}
         ${item.document.intro ? `<details class="lesson-card" open><summary><span class="toc-num">0</span><span><h3>Контекст курса</h3><div class="summary">Вводный блок из markdown-экспорта.</div></span><span class="status-chip">intro</span></summary><div class="section-body">${renderMarkdown(item.document.intro)}</div></details>` : ""}
         ${sections.map((section, idx) => `
           <details class="lesson-card" id="${section.id}" ${idx < 4 ? "open" : ""}>
@@ -4022,27 +4274,43 @@ function renderRead(item) {
           </details>
         `).join("") || `<div class="empty">По этому запросу разделов нет.</div>`}
       </main>
-      <aside class="reader-brief">
-        <div class="kicker">Brief</div>
-        <h3>Как читать</h3>
-        <p>Иди сверху вниз по темам, затем переходи в тренажер. Если карточек нет, значит курс пока находится на стадии raw/read-контура.</p>
-        <div class="brief-metrics">
-          <span>${item.stats.sections} тем</span>
-          <span>${item.stats.term_cards} терминов</span>
-          <span>${item.stats.exam_cards} exam</span>
-        </div>
-        <div class="brief-plan">
-          <strong>Порядок работы</strong>
-          <span>1. Прочитать core-модули</span>
-          <span>2. Закрыть practice/quiz</span>
-          <span>3. Перейти в тренажер</span>
-        </div>
-      </aside>
+      ${briefHidden ? "" : `
+        <aside class="reader-brief">
+          <div class="brief-head">
+            <div>
+              <div class="kicker">Brief</div>
+              <h3>Как читать</h3>
+            </div>
+            <button class="brief-toggle" type="button" data-brief-toggle="hide">Скрыть</button>
+          </div>
+        <p>Иди сверху вниз по темам, затем переходи в банк задач. Если вопросов нет, значит курс пока находится на стадии raw/read-контура.</p>
+          <div class="brief-metrics">
+            <span>${item.stats.sections} тем</span>
+            <span>${item.stats.term_cards} терминов</span>
+            <span>${item.stats.exam_cards} exam</span>
+          </div>
+          <div class="brief-plan">
+            <strong>Порядок работы</strong>
+            <span>1. Прочитать core-модули</span>
+            <span>2. Закрыть practice/quiz</span>
+            <span>3. Перейти в банк задач</span>
+          </div>
+        </aside>
+      `}
     </div>
   `;
 }
 
 function bindToc() {
+  document.querySelectorAll("[data-brief-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const scrollTop = window.scrollY;
+      state.briefHidden = button.dataset.briefToggle === "hide";
+      localStorage.setItem("ucp-miniapp-reader-brief", state.briefHidden ? "hidden" : "visible");
+      render();
+      requestAnimationFrame(() => window.scrollTo(0, scrollTop));
+    });
+  });
   document.querySelectorAll("[data-section]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
@@ -4054,85 +4322,188 @@ function bindToc() {
   });
 }
 
+function cardKindLabel(card) {
+  if (card.kind === "term") return "Термин";
+  if (card.kind === "exam") return "Экзамен";
+  return "Задача";
+}
+
+function cardDifficulty(card) {
+  if (card.kind === "term") return "Easy";
+  if ((card.answer || "").length > 900) return "Hard";
+  return "Medium";
+}
+
+function cardSourceLabel(card) {
+  const source = card.source_path || card.source || "";
+  const file = source.split("/").filter(Boolean).pop() || "";
+  return file.replace(/\.md$/i, "") || card.topic || "vault";
+}
+
+function cardSectionLabel(card) {
+  return String(card.topic || cardSourceLabel(card) || "Без раздела")
+    .replace(/^95\s+(Экзамен|Термины)\s*[-–]\s*/i, "")
+    .replace(/\s+UCP\s+test\s+bank$/i, "")
+    .trim() || "Без раздела";
+}
+
+function cardQuestion(card) {
+  const term = String(card.term || "").trim();
+  if (!term) return "Какой ответ нужно выбрать?";
+  if (/[?？]$/.test(term)) return term;
+  if (card.kind === "term") return `Какое ключевое слово пропущено в определении понятия «${term}»?`;
+  return `Какой термин или фрагмент пропущен в вопросе «${term}»?`;
+}
+
+function cardPracticePrompt(card) {
+  if (card.kind === "term") return "Выберите пропущенное слово в определении. После ответа сравните себя с полным объяснением.";
+  return "Выберите пропущенный фрагмент в экзаменационной формулировке. Сначала ответьте, потом откройте объяснение.";
+}
+
+function sortText() {
+  if (state.cardSort === "title") return "по названию";
+  if (state.cardSort === "difficulty") return "по сложности";
+  if (state.cardSort === "kind") return "по типу";
+  return "по теме";
+}
+
 function cardsFor(item) {
   let cards = item.cards || [];
   if (state.cardKind !== "all") cards = cards.filter((card) => card.kind === state.cardKind);
+  cards = [...cards];
+  if (state.cardSort === "title") {
+    cards.sort((a, b) => (a.term || "").localeCompare(b.term || "", "ru"));
+  } else if (state.cardSort === "difficulty") {
+    const rank = { Hard: 0, Medium: 1, Easy: 2 };
+    cards.sort((a, b) => (rank[cardDifficulty(a)] ?? 9) - (rank[cardDifficulty(b)] ?? 9) || (a.term || "").localeCompare(b.term || "", "ru"));
+  } else if (state.cardSort === "kind") {
+    cards.sort((a, b) => (a.kind || "").localeCompare(b.kind || "", "ru") || (a.topic || "").localeCompare(b.topic || "", "ru"));
+  } else {
+    cards.sort((a, b) => (a.topic || a.source_path || "").localeCompare(b.topic || b.source_path || "", "ru") || (a.term || "").localeCompare(b.term || "", "ru"));
+  }
   return cards;
 }
 
-function renderCards(item) {
+function renderBank(item) {
   const cards = cardsFor(item);
   const index = Math.max(0, Math.min(state.cardIndex, cards.length - 1));
   const card = cards[index];
-  if (!card) return `<div class="empty">Для этой дисциплины пока нет карточек.</div>`;
+  if (!card) return `
+    <section class="bank-view">
+      <div class="bank-toolbar">
+        <div>
+          <div class="kicker">Problem bank</div>
+          <h2>Банк задач</h2>
+          <p>Для этой дисциплины пока нет карточек. Сначала нужно собрать recall-контур.</p>
+        </div>
+      </div>
+    </section>
+  `;
   const pct = Math.round(((index + 1) / cards.length) * 100);
   const confidence = confidenceScore(index, cards.length);
   return `
-    <div class="trainer-grid">
-      <article class="trainer-card">
-        <div class="kicker">Карточка ${index + 1} из ${cards.length}</div>
-        <h3>${escapeHtml(card.term)}</h3>
-        <div class="card-source">
-          Дисциплина: ${escapeHtml(item.title)}<br>
-          Раздел: ${escapeHtml(card.topic || "без раздела")}<br>
-          Источник: ${escapeHtml(card.source_path || card.source || "Obsidian")}
+    <section class="bank-view">
+      <div class="bank-toolbar">
+        <div>
+          <div class="kicker">Problem bank</div>
+          <h2>Банк задач</h2>
+          <p>${cards.length} задач в текущей выборке · ${escapeHtml(sortText())}. Фильтры не меняют vault, только порядок тренировки в браузере.</p>
         </div>
-        <div class="cloze">${inlineMd(card.cloze)}</div>
-        <div class="choice-grid">
-          ${(card.choices || []).map((choice) => `
-            <button class="choice ${state.answered === choice.label ? (choice.correct === "true" ? "correct" : "wrong") : ""}" data-answer="${choice.label}">
-              <strong>${choice.label}.</strong> ${escapeHtml(choice.answer)}
+        <div class="bank-controls" aria-label="Фильтры банка">
+          <div class="segmented-control">
+            <button class="${state.cardKind === "all" ? "active" : ""}" data-card-kind="all">Все</button>
+            <button class="${state.cardKind === "term" ? "active" : ""}" data-card-kind="term">Термины</button>
+            <button class="${state.cardKind === "exam" ? "active" : ""}" data-card-kind="exam">Экзамен</button>
+          </div>
+          <div class="segmented-control">
+            <button class="${state.cardSort === "topic" ? "active" : ""}" data-card-sort="topic">Тема</button>
+            <button class="${state.cardSort === "title" ? "active" : ""}" data-card-sort="title">Название</button>
+            <button class="${state.cardSort === "difficulty" ? "active" : ""}" data-card-sort="difficulty">Сложность</button>
+            <button class="${state.cardSort === "kind" ? "active" : ""}" data-card-sort="kind">Тип</button>
+          </div>
+        </div>
+      </div>
+      <div class="bank-grid">
+        <aside class="problem-bank" aria-label="Список задач">
+          <div class="problem-bank-head">
+            <span>#</span>
+            <span>Вопрос</span>
+            <span>Тип</span>
+            <span>Сложность</span>
+          </div>
+          ${cards.map((problem, idx) => `
+            <button class="problem-row ${idx === index ? "active" : ""}" data-card-index="${idx}">
+              <span>${String(idx + 1).padStart(2, "0")}</span>
+              <strong>${escapeHtml(cardQuestion(problem))}</strong>
+              <i>${escapeHtml(cardKindLabel(problem))}</i>
+              <em class="difficulty-${cardDifficulty(problem).toLowerCase()}">${escapeHtml(cardDifficulty(problem))}</em>
+              <small>Раздел: ${escapeHtml(cardSectionLabel(problem))}</small>
             </button>
           `).join("")}
-        </div>
-        <div class="answer-panel ${(state.showAnswer || state.answered) ? "visible" : ""}">
-          <strong>Правильный ответ: ${escapeHtml(card.cloze_target)}</strong>
-          <div>${inlineMd(card.answer)}</div>
-        </div>
-        <div class="grade-grid" aria-label="Оценка ответа">
-          <button data-grade="again">Again</button>
-          <button data-grade="hard">Hard</button>
-          <button data-grade="good">Good</button>
-          <button data-grade="easy">Easy</button>
-        </div>
-        <div class="quick-actions">
-          <button class="primary-button" data-next-card>Следующая</button>
-          <button class="action-link" data-show-answer>Показать ответ</button>
-          <button class="action-link" data-reset-cards>Сначала</button>
-        </div>
-      </article>
-      <aside class="trainer-side">
-        <div>
-          <div class="kicker">Прогресс</div>
-          <p class="muted">Прогресс хранится только в этом браузере. Vault не меняется.</p>
-          <div class="progress-bar"><span style="width:${pct}%"></span></div>
-          <p><strong>${pct}%</strong> текущей подборки</p>
-          <div class="memory-board">
-            <span><strong>${cards.length}</strong> в очереди</span>
-            <span><strong>${Math.max(1, Math.round(cards.length * .18))}</strong> сегодня</span>
-            <span><strong>${state.cardKind}</strong> режим</span>
+        </aside>
+        <article class="practice-panel">
+          <div class="practice-head">
+            <div>
+              <div class="kicker">Task ${index + 1} / ${cards.length}</div>
+              <h3>${escapeHtml(cardQuestion(card))}</h3>
+            </div>
+            <span class="difficulty-pill difficulty-${cardDifficulty(card).toLowerCase()}">${escapeHtml(cardDifficulty(card))}</span>
+          </div>
+          <div class="task-meta">
+            <span><strong>Раздел</strong>${escapeHtml(cardSectionLabel(card))}</span>
+            <span><strong>Тип</strong>${escapeHtml(cardKindLabel(card))}</span>
+            <span><strong>Ожидается</strong>${escapeHtml(card.term || card.cloze_target || "ответ")}</span>
+          </div>
+          <p class="task-instruction">${escapeHtml(cardPracticePrompt(card))}</p>
+          <div class="cloze">${inlineMd(card.cloze)}</div>
+          <div class="choice-grid">
+            ${(card.choices || []).map((choice) => `
+              <button class="choice ${state.answered === choice.label ? (choice.correct === "true" ? "correct" : "wrong") : ""}" data-answer="${choice.label}">
+                <strong>${choice.label}.</strong> ${escapeHtml(choice.answer)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="answer-panel ${(state.showAnswer || state.answered) ? "visible" : ""}">
+            <strong>Правильный ответ: ${escapeHtml(card.cloze_target)}</strong>
+            <div>${inlineMd(card.answer)}</div>
+          </div>
+          <div class="bank-progress">
+            <div class="progress-bar"><span style="width:${pct}%"></span></div>
+            <span>${pct}% текущей выборки</span>
+          </div>
+          <div class="grade-grid" aria-label="Оценка ответа">
+            <button data-grade="again">Again</button>
+            <button data-grade="hard">Hard</button>
+            <button data-grade="good">Good</button>
+            <button data-grade="easy">Easy</button>
+          </div>
+          <div class="quick-actions">
+            <button class="primary-button" data-next-card>Следующая</button>
+            <button class="action-link" data-show-answer>Показать ответ</button>
+            <button class="action-link" data-reset-cards>Сначала</button>
           </div>
           <div class="confidence-scale" aria-label="Confidence rating">
             ${[1, 2, 3, 4, 5].map((value) => `
               <span class="${value <= confidence ? "filled" : ""}">${value}</span>
             `).join("")}
           </div>
-        </div>
-        <div class="quick-actions">
-          <button class="tab-button ${state.cardKind === "all" ? "active" : ""}" data-card-kind="all">Все</button>
-          <button class="tab-button ${state.cardKind === "term" ? "active" : ""}" data-card-kind="term">Термины</button>
-          <button class="tab-button ${state.cardKind === "exam" ? "active" : ""}" data-card-kind="exam">Экзамен</button>
-        </div>
-        <div class="muted">
-          Формат: в объяснении скрыто ключевое слово. Варианты собраны из ближайшего контекста источника, чтобы не было случайной каши.
-        </div>
-      </aside>
-    </div>
+        </article>
+      </div>
+    </section>
   `;
 }
 
 function bindCards(item) {
-  if (state.tab !== "cards") return;
+  if (state.tab !== "bank") return;
+  document.querySelectorAll("[data-card-index]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.cardIndex = Number(button.dataset.cardIndex || 0);
+      state.answered = null;
+      state.showAnswer = false;
+      localStorage.setItem(progressKey(item.slug), String(state.cardIndex));
+      render();
+    });
+  });
   document.querySelectorAll("[data-answer]").forEach((button) => {
     button.addEventListener("click", () => {
       state.answered = button.dataset.answer;
@@ -4178,37 +4549,15 @@ function bindCards(item) {
       render();
     });
   });
-}
-
-function renderExport(item) {
-  return `
-    <section class="export-lab">
-      <article class="export-card">
-        <div>
-          <div class="export-mark">MD</div>
-          <h4>База знаний</h4>
-          <p>Основной markdown-экспорт для чтения и переноса.</p>
-        </div>
-        ${item.downloads.base ? `<a class="primary-button" href="${item.downloads.base}" download>Скачать</a>` : `<span class="mini-pill">Собрано из vault-папки</span>`}
-      </article>
-      <article class="export-card">
-        <div>
-          <div class="export-mark">RAG</div>
-          <h4>RAG-версия</h4>
-          <p>Линейный формат для поиска, ИИ-помощника и контекстной загрузки.</p>
-        </div>
-        ${item.downloads.rag ? `<a class="primary-button" href="${item.downloads.rag}" download>Скачать</a>` : `<span class="empty">Нет файла</span>`}
-      </article>
-      <article class="export-card">
-        <div>
-          <div class="export-mark">JSON</div>
-          <h4>Данные webapp</h4>
-          <p>Read-only snapshot: разделы, карточки, ссылки на источники.</p>
-        </div>
-        <a class="primary-button" href="data/content.json" download>Скачать</a>
-      </article>
-    </section>
-  `;
+  document.querySelectorAll("[data-card-sort]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.cardSort = button.dataset.cardSort;
+      state.cardIndex = 0;
+      state.answered = null;
+      state.showAnswer = false;
+      render();
+    });
+  });
 }
 
 function render() {
@@ -4294,6 +4643,8 @@ VERCEL_JSON = {
 
 def write_static_app(output_root: Path, content: dict[str, Any]) -> dict[str, Any]:
     output_root.mkdir(parents=True, exist_ok=True)
+    if (output_root / "downloads").exists():
+        shutil.rmtree(output_root / "downloads")
     (output_root / "assets").mkdir(parents=True, exist_ok=True)
     (output_root / "data").mkdir(parents=True, exist_ok=True)
     write_text_atomic(output_root / "index.html", INDEX_HTML)

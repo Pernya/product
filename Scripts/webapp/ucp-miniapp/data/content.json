@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-08T14:37:06+03:00",
+  "generated_at": "2026-07-08T14:56:59+03:00",
   "title": "База знаний UCP · Obsidian WebApp",
   "mode": "read-only",
   "source": "Obsidian vault + local UCP source snapshots",
@@ -18,8 +18,8 @@
       "course_dir": "Технический продакт-менеджмент/ВШЭ/Архитектура предприятия",
       "rag_path": "Технический продакт-менеджмент/_source/ucp-site/2026-06-28/downloads__sap__rag-dannye-sap.md",
       "downloads": {
-        "base": "downloads/sap/base.md",
-        "rag": "downloads/sap/rag.md"
+        "base": "",
+        "rag": ""
       },
       "document": {
         "title": "База знаний: «Совершенствование архитектуры предприятия» (САП)",
@@ -15752,8 +15752,8 @@
       "course_dir": "Технический продакт-менеджмент/ВШЭ/Модели управления цифровым продуктом",
       "rag_path": "Технический продакт-менеджмент/_source/ucp-site/2026-06-28/downloads__mucp__rag-dannye-i-formuly-mucp.md",
       "downloads": {
-        "base": "downloads/mucp/base.md",
-        "rag": "downloads/mucp/rag.md"
+        "base": "",
+        "rag": ""
       },
       "document": {
         "title": "Полная база знаний — «Модели управления цифровым продуктом»",
@@ -18577,8 +18577,8 @@
       "course_dir": "Технический продакт-менеджмент/ВШЭ/Основы разработки ПО",
       "rag_path": "Технический продакт-менеджмент/_source/ucp-site/2026-06-28/downloads__lowcode__baza-znaniy-low-code-rag.md",
       "downloads": {
-        "base": "downloads/lowcode/base.md",
-        "rag": "downloads/lowcode/rag.md"
+        "base": "",
+        "rag": ""
       },
       "document": {
         "title": "База знаний · Low-code разработка",
@@ -22525,8 +22525,8 @@
       "course_dir": "Технический продакт-менеджмент/ВШЭ/Основы разработки ПО",
       "rag_path": "Технический продакт-менеджмент/_source/ucp-site/2026-06-28/downloads__dev__voprosy-i-otvety-razrabotka-po.md",
       "downloads": {
-        "base": "downloads/dev/base.md",
-        "rag": "downloads/dev/rag.md"
+        "base": "",
+        "rag": ""
       },
       "document": {
         "title": "База знаний: Основы разработки программного обеспечения",
@@ -27092,8 +27092,8 @@
       "course_dir": "Технический продакт-менеджмент/ВШЭ/Цифровые бизнес-модели",
       "rag_path": "Технический продакт-менеджмент/_source/ucp-site/2026-06-28/downloads__cbm__rag-dannye-cbm.md",
       "downloads": {
-        "base": "downloads/cbm/base.md",
-        "rag": "downloads/cbm/rag.md"
+        "base": "",
+        "rag": ""
       },
       "document": {
         "title": "База знаний к экзамену — «Цифровые бизнес-модели»",
@@ -27335,8 +27335,8 @@
       "course_dir": "Технический продакт-менеджмент/ВШЭ/Лидерство в корпоративной среде",
       "rag_path": "Технический продакт-менеджмент/_source/ucp-site/2026-06-29/downloads__leadership__rag-dannye-liderstvo.md",
       "downloads": {
-        "base": "downloads/leadership/base.md",
-        "rag": "downloads/leadership/rag.md"
+        "base": "",
+        "rag": ""
       },
       "document": {
         "title": "Полная база знаний — «Лидерство в корпоративной среде»",
