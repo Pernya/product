@@ -21,6 +21,7 @@ const state = {
   cardStatus: "all",
   cardDifficulty: "all",
   cardSort: "topic",
+  coverageFilter: "all",
   briefHidden: localStorage.getItem("ucp-miniapp-reader-brief") === "hidden",
 };
 
@@ -55,6 +56,14 @@ function escapeHtml(value) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
+}
+
+function pluralRu(count, one, few, many) {
+  const mod10 = Math.abs(count) % 10;
+  const mod100 = Math.abs(count) % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
 }
 
 function inlineMd(value) {
@@ -206,7 +215,7 @@ function writeReviewState(item, records) {
 
 function isCardDue(item, card) {
   const record = reviewState(item)[card.id];
-  return !record || String(record.due || "") <= dateKey();
+  return Boolean(record) && String(record.due || "") <= dateKey();
 }
 
 function dueCardsFor(item) {
@@ -258,6 +267,26 @@ function learningSummary() {
   const due = state.data.disciplines.reduce((sum, item) => sum + dueCardsFor(item).length, 0);
   const streak = streakInfo();
   return { due, streak: streak.streak, today: streak.today };
+}
+
+function coverageStatus(item) {
+  if (!item.stats.sections) return { key: "empty", label: "Пусто", tone: "bad" };
+  if (!item.stats.cards) return { key: "needs-cards", label: "Нужны карточки", tone: "warn" };
+  if (item.stats.cards < item.stats.sections * 3) return { key: "thin", label: "Мало вопросов", tone: "warn" };
+  return { key: "ready", label: "Готово", tone: "ok" };
+}
+
+function coverageSummary(items = state.data.disciplines) {
+  return items.reduce((summary, item) => {
+    const status = coverageStatus(item).key;
+    summary[status] = (summary[status] || 0) + 1;
+    return summary;
+  }, { ready: 0, "needs-cards": 0, thin: 0, empty: 0 });
+}
+
+function filterByCoverage(items) {
+  if (state.coverageFilter === "all") return items;
+  return items.filter((item) => coverageStatus(item).key === state.coverageFilter);
 }
 
 function nextReviewTarget() {
@@ -436,10 +465,12 @@ function renderHome() {
     return;
   }
 
-  const groups = groupedDisciplines();
+  const filteredItems = filterByCoverage(state.data.disciplines);
+  const groups = groupedDisciplines(filteredItems);
   const reviewTarget = nextReviewTarget();
   const next = reviewTarget ? null : nextStudyTarget();
   const learning = learningSummary();
+  const coverage = coverageSummary();
   shell(`
     <section class="page">
       <header class="page-heading">
@@ -471,29 +502,46 @@ function renderHome() {
         `}
         <div class="home-stats">
           <span><strong>${learning.due}</strong> сегодня</span>
-          <span><strong>${learning.streak}</strong> streak</span>
+          <span><strong>${learning.streak}</strong> ${pluralRu(learning.streak, "день", "дня", "дней")}</span>
           <span><strong>${learning.today}</strong> сделано</span>
-          <span><strong>${totals().cards}</strong> вопросов</span>
+          <span><strong>${coverage["needs-cards"]}</strong> требуют</span>
         </div>
       </section>
+      <nav class="coverage-filters" aria-label="Покрытие дисциплин">
+        <button class="${state.coverageFilter === "all" ? "active" : ""}" type="button" data-coverage="all">
+          Все <span>${state.data.disciplines.length}</span>
+        </button>
+        <button class="${state.coverageFilter === "ready" ? "active" : ""}" type="button" data-coverage="ready">
+          Готово <span>${coverage.ready}</span>
+        </button>
+        <button class="${state.coverageFilter === "needs-cards" ? "active" : ""}" type="button" data-coverage="needs-cards">
+          Нужны карточки <span>${coverage["needs-cards"]}</span>
+        </button>
+        <button class="${state.coverageFilter === "thin" ? "active" : ""}" type="button" data-coverage="thin">
+          Мало вопросов <span>${coverage.thin}</span>
+        </button>
+      </nav>
       <div class="course-list">
         <div class="course-list-head" aria-hidden="true">
           <span>Дисциплина</span>
+          <span>Статус</span>
           <span>Прогресс</span>
           <span>Темы</span>
           <span>Вопросы</span>
         </div>
-        ${groups.map((group) => `
+        ${groups.length ? groups.map((group) => `
           <section class="course-group">
             <h2>${escapeHtml(group.provider)}</h2>
             ${group.disciplines.map((item) => {
               const progress = courseProgress(item);
+              const status = coverageStatus(item);
               return `
                 <button class="course-list-row" type="button" data-open="${item.slug}">
                   <span>
                     <strong>${escapeHtml(item.title)}</strong>
                     <small>${escapeHtml(item.description)}</small>
                   </span>
+                  <span class="coverage-badge ${status.tone}">${escapeHtml(status.label)}</span>
                   <span class="course-progress-cell">
                     <i><b style="width:${progress.percent}%"></b></i>
                     <em>${progress.percent}%</em>
@@ -504,7 +552,7 @@ function renderHome() {
               `;
             }).join("")}
           </section>
-        `).join("")}
+        `).join("") : `<div class="empty-state">Нет дисциплин в этом статусе</div>`}
       </div>
     </section>
   `);
@@ -512,6 +560,13 @@ function renderHome() {
 }
 
 function bindHome() {
+  document.querySelectorAll("[data-coverage]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.coverageFilter = button.dataset.coverage;
+      render();
+    });
+  });
+
   document.querySelectorAll(".course-list-row[data-open], .search-row[data-open], .next-step[data-open]").forEach((button) => {
     button.addEventListener("click", () => {
       const reviewMode = button.dataset.review === "true";
@@ -581,6 +636,8 @@ function renderDiscipline() {
     return;
   }
   const progress = courseProgress(item);
+  const dueCount = dueCardsFor(item).length;
+  const coverage = coverageStatus(item);
 
   shell(`
     <section class="page course-page" style="--course-accent:${item.color}">
@@ -588,6 +645,7 @@ function renderDiscipline() {
         <div>
           <button class="breadcrumb" type="button" data-home>Все дисциплины</button>
           <p class="eyebrow">${escapeHtml(providerOf(item))}</p>
+          <span class="coverage-badge ${coverage.tone}">${escapeHtml(coverage.label)}</span>
           <h1>${escapeHtml(item.title)}</h1>
           <p>${escapeHtml(item.description)}</p>
         </div>
@@ -599,6 +657,7 @@ function renderDiscipline() {
           <dl class="course-totals">
             <div><dt>Темы</dt><dd>${progress.readDone}/${progress.sections}</dd></div>
             <div><dt>Вопросы</dt><dd>${progress.solvedCards}/${progress.cards}</dd></div>
+            <div><dt>Сегодня</dt><dd>${dueCount}</dd></div>
           </dl>
           ${progress.nextSection ? `
             <button class="continue-button" type="button" data-continue-section="${progress.nextSection.id}">
@@ -632,6 +691,7 @@ function renderRead(item) {
   const sections = item.document.sections;
   const done = sectionDoneIds(item);
   const progress = courseProgress(item);
+  const coverage = coverageStatus(item);
   return `
     <div class="reader-layout ${state.briefHidden ? "brief-hidden" : ""}">
       <aside class="outline-panel">
@@ -684,7 +744,9 @@ function renderRead(item) {
           <p>${progress.nextSection ? `Дальше: ${escapeHtml(progress.nextSection.title)}` : "Темы закрыты. Повторяйте вопросы."}</p>
           <dl>
             <div><dt>Прогресс</dt><dd>${progress.percent}%</dd></div>
+            <div><dt>Статус</dt><dd>${escapeHtml(coverage.label)}</dd></div>
             <div><dt>Темы</dt><dd>${progress.readDone}/${progress.sections}</dd></div>
+            <div><dt>Сегодня</dt><dd>${dueCardsFor(item).length}</dd></div>
             <div><dt>Термины</dt><dd>${item.stats.term_cards}</dd></div>
             <div><dt>Экзамен</dt><dd>${item.stats.exam_cards}</dd></div>
           </dl>
@@ -772,6 +834,7 @@ function setCardSolved(item, cardId, solved) {
   if (solved) ids.add(cardId);
   else ids.delete(cardId);
   localStorage.setItem(solvedKey(item.slug), JSON.stringify([...ids]));
+  if (!solved) clearCardReview(item, cardId);
 }
 
 function cardsFor(item) {
@@ -780,7 +843,11 @@ function cardsFor(item) {
   if (state.cardDifficulty !== "all") cards = cards.filter((card) => cardDifficulty(card) === state.cardDifficulty);
   if (state.cardStatus !== "all") {
     const solved = solvedCardIds(item);
-    cards = cards.filter((card) => state.cardStatus === "solved" ? solved.has(card.id) : !solved.has(card.id));
+    cards = cards.filter((card) => {
+      if (state.cardStatus === "solved") return solved.has(card.id);
+      if (state.cardStatus === "due") return isCardDue(item, card);
+      return !solved.has(card.id);
+    });
   }
   const query = state.cardQuery.trim().toLowerCase();
   if (query) {
@@ -803,6 +870,7 @@ function renderBank(item) {
   const index = cards.length ? Math.max(0, Math.min(state.cardIndex, cards.length - 1)) : 0;
   const card = cards[index];
   const solvedVisible = cards.filter((problem) => solved.has(problem.id)).length;
+  const dueCount = dueCardsFor(item).length;
 
   return `
     <section class="bank">
@@ -833,6 +901,7 @@ function renderBank(item) {
           <span>Статус</span>
           <select data-card-status>
             <option value="all" ${state.cardStatus === "all" ? "selected" : ""}>Все</option>
+            <option value="due" ${state.cardStatus === "due" ? "selected" : ""}>Сегодня</option>
             <option value="unsolved" ${state.cardStatus === "unsolved" ? "selected" : ""}>Не решено</option>
             <option value="solved" ${state.cardStatus === "solved" ? "selected" : ""}>Решено</option>
           </select>
@@ -849,7 +918,7 @@ function renderBank(item) {
       ${card ? `
         <div class="bank-progress">
           <i><b style="width:${cards.length ? Math.round((solvedVisible / cards.length) * 100) : 0}%"></b></i>
-          <span>${solvedVisible}/${cards.length}</span>
+          <span>${solvedVisible}/${cards.length} · ${dueCount} сегодня</span>
         </div>
         <div class="bank-layout">
           <aside class="problem-list">
@@ -901,8 +970,9 @@ function renderBank(item) {
               <span>${index + 1} / ${cards.length}</span>
               <div>
                 <button type="button" data-prev-card ${index === 0 ? "disabled" : ""}>Назад</button>
+                ${(state.showAnswer || state.answered) ? `<button type="button" data-review-again>Не помню</button>` : ""}
                 <button class="solved-toggle ${solved.has(card.id) ? "active" : ""}" type="button" data-toggle-solved>
-                  ${solved.has(card.id) ? "Решено" : "Отметить"}
+                  ${solved.has(card.id) ? "Помню" : "Помню"}
                 </button>
                 <button type="button" data-show-answer>Показать ответ</button>
                 <button class="primary" type="button" data-next-card ${index === cards.length - 1 ? "disabled" : ""}>Далее</button>
@@ -989,8 +1059,18 @@ function bindCards(item) {
 
   document.querySelectorAll("[data-answer]").forEach((button) => {
     button.addEventListener("click", () => {
+      const cards = cardsFor(item);
+      const card = cards[Math.max(0, Math.min(state.cardIndex, cards.length - 1))];
+      const selectedChoice = (card?.choices || []).find((choice) => choice.label === button.dataset.answer);
       state.answered = button.dataset.answer;
       state.showAnswer = true;
+      if (card && selectedChoice?.correct === "true") {
+        setCardSolved(item, card.id, true);
+        scheduleCardReview(item, card.id, true);
+      } else if (card) {
+        setCardSolved(item, card.id, false);
+        scheduleCardReview(item, card.id, false);
+      }
       render();
     });
   });
@@ -1004,8 +1084,20 @@ function bindCards(item) {
     const cards = cardsFor(item);
     const card = cards[Math.max(0, Math.min(state.cardIndex, cards.length - 1))];
     if (!card) return;
-    const solved = solvedCardIds(item);
-    setCardSolved(item, card.id, !solved.has(card.id));
+    setCardSolved(item, card.id, true);
+    scheduleCardReview(item, card.id, true);
+    state.cardIndex = 0;
+    state.answered = null;
+    state.showAnswer = false;
+    render();
+  });
+
+  document.querySelector("[data-review-again]")?.addEventListener("click", () => {
+    const cards = cardsFor(item);
+    const card = cards[Math.max(0, Math.min(state.cardIndex, cards.length - 1))];
+    if (!card) return;
+    setCardSolved(item, card.id, false);
+    scheduleCardReview(item, card.id, false);
     state.cardIndex = 0;
     state.answered = null;
     state.showAnswer = false;
