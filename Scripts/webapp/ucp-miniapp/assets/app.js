@@ -609,7 +609,7 @@ function renderBank(item) {
             <option value="solved" ${state.cardStatus === "solved" ? "selected" : ""}>Решено</option>
           </select>
         </label>
-        <label>
+        <label class="bank-sort">
           <span>Сортировка</span>
           <select data-card-sort>
             <option value="topic" ${state.cardSort === "topic" ? "selected" : ""}>По теме</option>

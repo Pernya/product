@@ -1232,6 +1232,10 @@ button {
   .bank-toolbar h2,
   .bank-search { grid-column: 1 / -1; }
 
+  .bank-sort {
+    grid-column: 1 / -1;
+  }
+
   .problem-head {
     display: none;
   }
