@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-07-08T21:10:42+03:00",
-  "status": "issues",
+  "generated_at": "2026-07-09T02:58:51+03:00",
+  "status": "ok",
   "scopes_total": 13,
-  "issues_total": 2,
+  "issues_total": 0,
   "scopes": [
     {
       "scope": "pa",
@@ -36,19 +36,8 @@
       "scope": "technobroker",
       "scope_title": "Техноброкер",
       "cards_checked": 10,
-      "issues_count": 1,
-      "issues": [
-        {
-          "index": 6,
-          "term": "Scorecard",
-          "issue": "less_than_4_choices",
-          "answers": [
-            "SQL",
-            "CI",
-            "QA"
-          ]
-        }
-      ]
+      "issues_count": 0,
+      "issues": []
     },
     {
       "scope": "marketing",
@@ -61,19 +50,8 @@
       "scope": "innovation",
       "scope_title": "Инновационное лидерство",
       "cards_checked": 10,
-      "issues_count": 1,
-      "issues": [
-        {
-          "index": 7,
-          "term": "Scorecard",
-          "issue": "less_than_4_choices",
-          "answers": [
-            "SQL",
-            "CI",
-            "QA"
-          ]
-        }
-      ]
+      "issues_count": 0,
+      "issues": []
     },
     {
       "scope": "research",
