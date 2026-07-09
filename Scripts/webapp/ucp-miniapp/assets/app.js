@@ -27,6 +27,28 @@ const state = {
 const progressKey = (slug) => `ucp-miniapp-progress:${slug}`;
 const solvedKey = (slug) => `ucp-miniapp-solved:${slug}`;
 const sectionDoneKey = (slug) => `ucp-miniapp-sections:${slug}`;
+const reviewKey = (slug) => `ucp-miniapp-review:${slug}`;
+const activityKey = "ucp-miniapp-activity";
+const dayMs = 24 * 60 * 60 * 1000;
+const reviewIntervals = [1, 3, 7, 14, 30, 60];
+
+function dateKey(date = new Date()) {
+  const local = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return local.toISOString().slice(0, 10);
+}
+
+function addDaysKey(days, from = new Date()) {
+  return dateKey(new Date(from.getFullYear(), from.getMonth(), from.getDate() + days));
+}
+
+function readStoredObject(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "{}");
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
+  }
+}
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -171,6 +193,79 @@ function setSectionDone(item, sectionId, done) {
   if (done) ids.add(sectionId);
   else ids.delete(sectionId);
   localStorage.setItem(sectionDoneKey(item.slug), JSON.stringify([...ids]));
+  if (done) recordStudyActivity();
+}
+
+function reviewState(item) {
+  return readStoredObject(reviewKey(item.slug));
+}
+
+function writeReviewState(item, records) {
+  localStorage.setItem(reviewKey(item.slug), JSON.stringify(records));
+}
+
+function isCardDue(item, card) {
+  const record = reviewState(item)[card.id];
+  return !record || String(record.due || "") <= dateKey();
+}
+
+function dueCardsFor(item) {
+  return [...(item.cards || [])].filter((card) => isCardDue(item, card));
+}
+
+function scheduleCardReview(item, cardId, remembered) {
+  const records = reviewState(item);
+  if (!remembered) {
+    records[cardId] = { level: 0, due: dateKey(), last: dateKey() };
+  } else {
+    const previous = records[cardId] || {};
+    const level = Math.min(Number(previous.level || 0) + 1, reviewIntervals.length);
+    const interval = reviewIntervals[Math.max(0, level - 1)] || reviewIntervals[reviewIntervals.length - 1];
+    records[cardId] = { level, due: addDaysKey(interval), last: dateKey() };
+  }
+  writeReviewState(item, records);
+  recordStudyActivity();
+}
+
+function clearCardReview(item, cardId) {
+  const records = reviewState(item);
+  delete records[cardId];
+  writeReviewState(item, records);
+}
+
+function recordStudyActivity() {
+  const activity = readStoredObject(activityKey);
+  const today = dateKey();
+  activity[today] = Number(activity[today] || 0) + 1;
+  localStorage.setItem(activityKey, JSON.stringify(activity));
+}
+
+function streakInfo() {
+  const activity = readStoredObject(activityKey);
+  const today = dateKey();
+  let cursor = activity[today] ? new Date() : new Date(Date.now() - dayMs);
+  let streak = 0;
+  for (;;) {
+    const key = dateKey(cursor);
+    if (!activity[key]) break;
+    streak += 1;
+    cursor = new Date(cursor.getTime() - dayMs);
+  }
+  return { streak, today: Number(activity[today] || 0) };
+}
+
+function learningSummary() {
+  const due = state.data.disciplines.reduce((sum, item) => sum + dueCardsFor(item).length, 0);
+  const streak = streakInfo();
+  return { due, streak: streak.streak, today: streak.today };
+}
+
+function nextReviewTarget() {
+  for (const item of state.data.disciplines) {
+    const card = dueCardsFor(item)[0];
+    if (card) return { item, card };
+  }
+  return null;
 }
 
 function courseProgress(item) {
@@ -179,9 +274,12 @@ function courseProgress(item) {
   const solved = solvedCardIds(item);
   const readDone = sections.filter((section) => doneSections.has(section.id)).length;
   const solvedCards = (item.cards || []).filter((card) => solved.has(card.id)).length;
-  const totalUnits = sections.length + (item.cards || []).length;
-  const doneUnits = readDone + solvedCards;
-  const percent = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+  const readPercent = sections.length ? readDone / sections.length : null;
+  const cardPercent = (item.cards || []).length ? solvedCards / (item.cards || []).length : null;
+  const progressParts = [readPercent, cardPercent].filter((value) => value !== null);
+  const percent = progressParts.length
+    ? Math.round((progressParts.reduce((sum, value) => sum + value, 0) / progressParts.length) * 100)
+    : 0;
   return {
     percent,
     readDone,
@@ -339,7 +437,9 @@ function renderHome() {
   }
 
   const groups = groupedDisciplines();
-  const next = nextStudyTarget();
+  const reviewTarget = nextReviewTarget();
+  const next = reviewTarget ? null : nextStudyTarget();
+  const learning = learningSummary();
   shell(`
     <section class="page">
       <header class="page-heading">
@@ -350,7 +450,13 @@ function renderHome() {
         <strong class="large-count">${state.data.disciplines.length}</strong>
       </header>
       <section class="home-console">
-        ${next ? `
+        ${reviewTarget ? `
+          <button class="next-step review" type="button" data-open="${reviewTarget.item.slug}" data-card-id="${reviewTarget.card.id}" data-review="true">
+            <span>Повторить</span>
+            <strong>${escapeHtml(reviewTarget.item.title)}</strong>
+            <small>${escapeHtml(cardQuestion(reviewTarget.card))}</small>
+          </button>
+        ` : next ? `
           <button class="next-step" type="button" data-open="${next.item.slug}" data-section="${next.progress.nextSection.id}">
             <span>Продолжить</span>
             <strong>${escapeHtml(next.item.title)}</strong>
@@ -364,9 +470,10 @@ function renderHome() {
           </div>
         `}
         <div class="home-stats">
-          <span><strong>${totals().sections}</strong> тем</span>
+          <span><strong>${learning.due}</strong> сегодня</span>
+          <span><strong>${learning.streak}</strong> streak</span>
+          <span><strong>${learning.today}</strong> сделано</span>
           <span><strong>${totals().cards}</strong> вопросов</span>
-          <span><strong>${groups.length}</strong> источника</span>
         </div>
       </section>
       <div class="course-list">
@@ -407,11 +514,13 @@ function renderHome() {
 function bindHome() {
   document.querySelectorAll(".course-list-row[data-open], .search-row[data-open], .next-step[data-open]").forEach((button) => {
     button.addEventListener("click", () => {
-      const tab = button.dataset.cardId ? "bank" : "read";
+      const reviewMode = button.dataset.review === "true";
+      const tab = button.dataset.cardId || reviewMode ? "bank" : "read";
       navigate(button.dataset.open, tab, button.dataset.section || null);
       if (button.dataset.cardId) {
         const item = currentDiscipline();
         state.cardKind = "all";
+        state.cardStatus = reviewMode ? "due" : "all";
         state.cardDifficulty = "all";
         state.cardSort = "topic";
         const index = cardsFor(item).findIndex((card) => card.id === button.dataset.cardId);

@@ -952,7 +952,7 @@ button {
 
 .bank-toolbar {
   display: grid;
-  grid-template-columns: minmax(115px, .8fr) minmax(180px, 1.2fr) 112px 122px 122px 150px;
+  grid-template-columns: minmax(140px, .8fr) minmax(180px, 1.2fr) 112px 122px 122px 150px;
   gap: 12px;
   align-items: end;
   padding: 14px;
@@ -965,6 +965,7 @@ button {
   margin: 0;
   font-size: 23px;
   letter-spacing: -.035em;
+  white-space: nowrap;
 }
 
 .bank-toolbar h2 span {
