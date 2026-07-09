@@ -19,12 +19,14 @@ const state = {
   showAnswer: false,
   cardKind: "all",
   cardStatus: "all",
+  cardDifficulty: "all",
   cardSort: "topic",
   briefHidden: localStorage.getItem("ucp-miniapp-reader-brief") === "hidden",
 };
 
 const progressKey = (slug) => `ucp-miniapp-progress:${slug}`;
 const solvedKey = (slug) => `ucp-miniapp-solved:${slug}`;
+const sectionDoneKey = (slug) => `ucp-miniapp-sections:${slug}`;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -155,6 +157,48 @@ function totals() {
   };
 }
 
+function sectionDoneIds(item) {
+  try {
+    const ids = JSON.parse(localStorage.getItem(sectionDoneKey(item.slug)) || "[]");
+    return new Set(Array.isArray(ids) ? ids : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function setSectionDone(item, sectionId, done) {
+  const ids = sectionDoneIds(item);
+  if (done) ids.add(sectionId);
+  else ids.delete(sectionId);
+  localStorage.setItem(sectionDoneKey(item.slug), JSON.stringify([...ids]));
+}
+
+function courseProgress(item) {
+  const sections = item.document.sections || [];
+  const doneSections = sectionDoneIds(item);
+  const solved = solvedCardIds(item);
+  const readDone = sections.filter((section) => doneSections.has(section.id)).length;
+  const solvedCards = (item.cards || []).filter((card) => solved.has(card.id)).length;
+  const totalUnits = sections.length + (item.cards || []).length;
+  const doneUnits = readDone + solvedCards;
+  const percent = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+  return {
+    percent,
+    readDone,
+    sections: sections.length,
+    solvedCards,
+    cards: (item.cards || []).length,
+    nextSection: sections.find((section) => !doneSections.has(section.id)) || sections[0] || null,
+  };
+}
+
+function nextStudyTarget() {
+  return state.data.disciplines
+    .map((item) => ({ item, progress: courseProgress(item) }))
+    .find(({ progress }) => progress.nextSection && progress.percent < 100)
+    || null;
+}
+
 function currentDiscipline() {
   return state.data.disciplines.find((item) => item.slug === state.discipline) || null;
 }
@@ -185,6 +229,7 @@ function navigate(slug = null, tab = "read", section = null) {
       state.cardQuery = "";
       state.cardKind = "all";
       state.cardStatus = "all";
+      state.cardDifficulty = "all";
       state.cardSort = "topic";
     }
   }
@@ -242,7 +287,7 @@ function shell(inner) {
               ${group.disciplines.map((item) => `
                 <button class="sidebar-course ${item.slug === state.discipline ? "active" : ""}" type="button" data-open="${item.slug}">
                   <span>${escapeHtml(item.title)}</span>
-                  <small>${item.stats.sections} · ${item.stats.cards}</small>
+                  <small>${courseProgress(item).percent}% · ${item.stats.sections} · ${item.stats.cards}</small>
                 </button>
               `).join("")}
             </section>
@@ -294,6 +339,7 @@ function renderHome() {
   }
 
   const groups = groupedDisciplines();
+  const next = nextStudyTarget();
   shell(`
     <section class="page">
       <header class="page-heading">
@@ -303,25 +349,53 @@ function renderHome() {
         </div>
         <strong class="large-count">${state.data.disciplines.length}</strong>
       </header>
+      <section class="home-console">
+        ${next ? `
+          <button class="next-step" type="button" data-open="${next.item.slug}" data-section="${next.progress.nextSection.id}">
+            <span>Продолжить</span>
+            <strong>${escapeHtml(next.item.title)}</strong>
+            <small>${escapeHtml(next.progress.nextSection.title)}</small>
+          </button>
+        ` : `
+          <div class="next-step is-static">
+            <span>Прогресс</span>
+            <strong>Все темы закрыты</strong>
+            <small>Перейдите в тренажёр для повторения.</small>
+          </div>
+        `}
+        <div class="home-stats">
+          <span><strong>${totals().sections}</strong> тем</span>
+          <span><strong>${totals().cards}</strong> вопросов</span>
+          <span><strong>${groups.length}</strong> источника</span>
+        </div>
+      </section>
       <div class="course-list">
         <div class="course-list-head" aria-hidden="true">
           <span>Дисциплина</span>
+          <span>Прогресс</span>
           <span>Темы</span>
           <span>Вопросы</span>
         </div>
         ${groups.map((group) => `
           <section class="course-group">
             <h2>${escapeHtml(group.provider)}</h2>
-            ${group.disciplines.map((item) => `
-              <button class="course-list-row" type="button" data-open="${item.slug}">
-                <span>
-                  <strong>${escapeHtml(item.title)}</strong>
-                  <small>${escapeHtml(item.description)}</small>
-                </span>
-                <b>${item.stats.sections}</b>
-                <b>${item.stats.cards}</b>
-              </button>
-            `).join("")}
+            ${group.disciplines.map((item) => {
+              const progress = courseProgress(item);
+              return `
+                <button class="course-list-row" type="button" data-open="${item.slug}">
+                  <span>
+                    <strong>${escapeHtml(item.title)}</strong>
+                    <small>${escapeHtml(item.description)}</small>
+                  </span>
+                  <span class="course-progress-cell">
+                    <i><b style="width:${progress.percent}%"></b></i>
+                    <em>${progress.percent}%</em>
+                  </span>
+                  <b>${item.stats.sections}</b>
+                  <b>${item.stats.cards}</b>
+                </button>
+              `;
+            }).join("")}
           </section>
         `).join("")}
       </div>
@@ -331,13 +405,14 @@ function renderHome() {
 }
 
 function bindHome() {
-  document.querySelectorAll(".course-list-row[data-open], .search-row[data-open]").forEach((button) => {
+  document.querySelectorAll(".course-list-row[data-open], .search-row[data-open], .next-step[data-open]").forEach((button) => {
     button.addEventListener("click", () => {
       const tab = button.dataset.cardId ? "bank" : "read";
       navigate(button.dataset.open, tab, button.dataset.section || null);
       if (button.dataset.cardId) {
         const item = currentDiscipline();
         state.cardKind = "all";
+        state.cardDifficulty = "all";
         state.cardSort = "topic";
         const index = cardsFor(item).findIndex((card) => card.id === button.dataset.cardId);
         state.cardIndex = Math.max(0, index);
@@ -396,6 +471,7 @@ function renderDiscipline() {
     navigate();
     return;
   }
+  const progress = courseProgress(item);
 
   shell(`
     <section class="page course-page" style="--course-accent:${item.color}">
@@ -406,10 +482,21 @@ function renderDiscipline() {
           <h1>${escapeHtml(item.title)}</h1>
           <p>${escapeHtml(item.description)}</p>
         </div>
-        <dl class="course-totals">
-          <div><dt>Темы</dt><dd>${item.stats.sections}</dd></div>
-          <div><dt>Вопросы</dt><dd>${item.stats.cards}</dd></div>
-        </dl>
+        <aside class="course-overview">
+          <div class="course-percent">${progress.percent}<span>%</span></div>
+          <div class="course-meter" aria-label="Прогресс ${progress.percent}%">
+            <i style="width:${progress.percent}%"></i>
+          </div>
+          <dl class="course-totals">
+            <div><dt>Темы</dt><dd>${progress.readDone}/${progress.sections}</dd></div>
+            <div><dt>Вопросы</dt><dd>${progress.solvedCards}/${progress.cards}</dd></div>
+          </dl>
+          ${progress.nextSection ? `
+            <button class="continue-button" type="button" data-continue-section="${progress.nextSection.id}">
+              Продолжить
+            </button>
+          ` : ""}
+        </aside>
       </header>
       <nav class="course-tabs" aria-label="Разделы дисциплины">
         <button class="${state.tab === "read" ? "active" : ""}" type="button" data-tab="read">Материалы</button>
@@ -424,6 +511,9 @@ function renderDiscipline() {
   document.querySelectorAll("[data-tab]").forEach((button) => {
     button.addEventListener("click", () => navigate(item.slug, button.dataset.tab));
   });
+  document.querySelector("[data-continue-section]")?.addEventListener("click", (event) => {
+    navigate(item.slug, "read", event.currentTarget.dataset.continueSection);
+  });
   bindReader(item);
   bindCards(item);
   if (state.section) scrollToSection(state.section, "auto");
@@ -431,14 +521,16 @@ function renderDiscipline() {
 
 function renderRead(item) {
   const sections = item.document.sections;
+  const done = sectionDoneIds(item);
+  const progress = courseProgress(item);
   return `
     <div class="reader-layout ${state.briefHidden ? "brief-hidden" : ""}">
       <aside class="outline-panel">
         <h2>Содержание</h2>
         <nav>
           ${sections.map((section) => `
-            <button type="button" data-section="${section.id}">
-              <span>${section.number}</span>
+            <button class="${done.has(section.id) ? "done" : ""} ${state.section === section.id ? "active" : ""}" type="button" data-section="${section.id}">
+              <span>${done.has(section.id) ? "✓" : section.number}</span>
               <strong>${escapeHtml(section.title)}</strong>
             </button>
           `).join("")}
@@ -456,7 +548,7 @@ function renderRead(item) {
           </details>
         ` : ""}
         ${sections.map((section, index) => `
-          <details class="lesson" id="${section.id}" ${index < 2 ? "open" : ""}>
+          <details class="lesson ${done.has(section.id) ? "done" : ""}" id="${section.id}" ${index < 2 || state.section === section.id ? "open" : ""}>
             <summary>
               <span>${section.number}</span>
               <div>
@@ -465,6 +557,12 @@ function renderRead(item) {
               </div>
             </summary>
             <div class="lesson-content">${renderMarkdown(section.markdown)}</div>
+            <footer class="lesson-actions">
+              <span>${done.has(section.id) ? "Пройдено" : "Не отмечено"}</span>
+              <button class="${done.has(section.id) ? "active" : ""}" type="button" data-toggle-section="${section.id}">
+                ${done.has(section.id) ? "Снять отметку" : "Отметить тему"}
+              </button>
+            </footer>
           </details>
         `).join("")}
       </main>
@@ -474,9 +572,10 @@ function renderRead(item) {
             <h2>Бриф</h2>
             <button type="button" data-brief="hide">Скрыть</button>
           </header>
-          <p>Пройдите темы по порядку, затем закрепите материал в тренажёре.</p>
+          <p>${progress.nextSection ? `Дальше: ${escapeHtml(progress.nextSection.title)}` : "Темы закрыты. Повторяйте вопросы."}</p>
           <dl>
-            <div><dt>Темы</dt><dd>${item.stats.sections}</dd></div>
+            <div><dt>Прогресс</dt><dd>${progress.percent}%</dd></div>
+            <div><dt>Темы</dt><dd>${progress.readDone}/${progress.sections}</dd></div>
             <div><dt>Термины</dt><dd>${item.stats.term_cards}</dd></div>
             <div><dt>Экзамен</dt><dd>${item.stats.exam_cards}</dd></div>
           </dl>
@@ -501,6 +600,15 @@ function bindReader(item) {
       const scrollTop = window.scrollY;
       state.briefHidden = button.dataset.brief === "hide";
       localStorage.setItem("ucp-miniapp-reader-brief", state.briefHidden ? "hidden" : "visible");
+      render();
+      requestAnimationFrame(() => window.scrollTo(0, scrollTop));
+    });
+  });
+  document.querySelectorAll("[data-toggle-section]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const scrollTop = window.scrollY;
+      const sectionId = button.dataset.toggleSection;
+      setSectionDone(item, sectionId, !sectionDoneIds(item).has(sectionId));
       render();
       requestAnimationFrame(() => window.scrollTo(0, scrollTop));
     });
@@ -560,6 +668,7 @@ function setCardSolved(item, cardId, solved) {
 function cardsFor(item) {
   let cards = [...(item.cards || [])];
   if (state.cardKind !== "all") cards = cards.filter((card) => card.kind === state.cardKind);
+  if (state.cardDifficulty !== "all") cards = cards.filter((card) => cardDifficulty(card) === state.cardDifficulty);
   if (state.cardStatus !== "all") {
     const solved = solvedCardIds(item);
     cards = cards.filter((card) => state.cardStatus === "solved" ? solved.has(card.id) : !solved.has(card.id));
@@ -584,11 +693,12 @@ function renderBank(item) {
   const solved = solvedCardIds(item);
   const index = cards.length ? Math.max(0, Math.min(state.cardIndex, cards.length - 1)) : 0;
   const card = cards[index];
+  const solvedVisible = cards.filter((problem) => solved.has(problem.id)).length;
 
   return `
     <section class="bank">
       <header class="bank-toolbar">
-        <h2>Задачи <span>${cards.length}</span></h2>
+        <h2>Тренажёр <span>${cards.length}</span></h2>
         <label class="bank-search">
           <span>Поиск</span>
           <input value="${escapeHtml(state.cardQuery)}" data-card-query placeholder="Вопрос или тема">
@@ -599,6 +709,15 @@ function renderBank(item) {
             <option value="all" ${state.cardKind === "all" ? "selected" : ""}>Все</option>
             <option value="term" ${state.cardKind === "term" ? "selected" : ""}>Термины</option>
             <option value="exam" ${state.cardKind === "exam" ? "selected" : ""}>Экзамен</option>
+          </select>
+        </label>
+        <label>
+          <span>Сложность</span>
+          <select data-card-difficulty>
+            <option value="all" ${state.cardDifficulty === "all" ? "selected" : ""}>Все</option>
+            <option value="easy" ${state.cardDifficulty === "easy" ? "selected" : ""}>Легко</option>
+            <option value="medium" ${state.cardDifficulty === "medium" ? "selected" : ""}>Средне</option>
+            <option value="hard" ${state.cardDifficulty === "hard" ? "selected" : ""}>Сложно</option>
           </select>
         </label>
         <label>
@@ -619,6 +738,10 @@ function renderBank(item) {
         </label>
       </header>
       ${card ? `
+        <div class="bank-progress">
+          <i><b style="width:${cards.length ? Math.round((solvedVisible / cards.length) * 100) : 0}%"></b></i>
+          <span>${solvedVisible}/${cards.length}</span>
+        </div>
         <div class="bank-layout">
           <aside class="problem-list">
             <div class="problem-head">
@@ -678,7 +801,16 @@ function renderBank(item) {
             </footer>
           </article>
         </div>
-      ` : `<div class="empty-state">В этой выборке нет вопросов</div>`}
+      ` : `
+        <section class="empty-bank">
+          <h3>${item.stats.cards ? "Нет вопросов" : "Вопросы ещё не собраны"}</h3>
+          <p>${item.stats.cards ? "Измените фильтры." : `${item.stats.sections} тем доступны в материалах.`}</p>
+          <div>
+            ${item.stats.cards ? `<button type="button" data-reset-cards>Сбросить</button>` : ""}
+            <button class="primary" type="button" data-open-read>Материалы</button>
+          </div>
+        </section>
+      `}
     </section>
   `;
 }
@@ -713,9 +845,27 @@ function bindCards(item) {
     rerenderAtStart();
   });
 
+  document.querySelector("[data-card-difficulty]")?.addEventListener("change", (event) => {
+    state.cardDifficulty = event.target.value;
+    rerenderAtStart();
+  });
+
   document.querySelector("[data-card-sort]")?.addEventListener("change", (event) => {
     state.cardSort = event.target.value;
     rerenderAtStart();
+  });
+
+  document.querySelector("[data-reset-cards]")?.addEventListener("click", () => {
+    state.cardQuery = "";
+    state.cardKind = "all";
+    state.cardStatus = "all";
+    state.cardDifficulty = "all";
+    state.cardSort = "topic";
+    rerenderAtStart();
+  });
+
+  document.querySelector("[data-open-read]")?.addEventListener("click", () => {
+    navigate(item.slug, "read");
   });
 
   document.querySelectorAll("[data-card-index]").forEach((button) => {
