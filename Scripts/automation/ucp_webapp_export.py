@@ -22,6 +22,7 @@ VAULT_ROOT = Path(os.getenv("OBSIDIAN_VAULT", str(SCRIPT_DIR.parents[1]))).resol
 TPM_ROOT = VAULT_ROOT / "Технический продакт-менеджмент"
 SOURCE_ROOT = TPM_ROOT / "_source" / "ucp-site"
 DEFAULT_OUTPUT_ROOT = VAULT_ROOT / "Scripts" / "webapp" / "ucp-miniapp"
+CANONICAL_APP_ROOT = DEFAULT_OUTPUT_ROOT
 LOCAL_TZ = ZoneInfo(os.getenv("AUTOPILOT_TIMEZONE", "Europe/Moscow"))
 
 sys.path.insert(0, str(SCRIPT_DIR))
@@ -154,6 +155,18 @@ def write_text_atomic(path: Path, content: str) -> None:
 
 def write_json(path: Path, payload: Any) -> None:
     write_text_atomic(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+
+def preserve_or_seed_asset(target: Path, relative_path: Path, fallback: str) -> None:
+    """Keep the maintained UI shell while refreshing generated course data."""
+    if target.exists():
+        return
+    canonical = CANONICAL_APP_ROOT / relative_path
+    if canonical.exists() and canonical.resolve() != target.resolve():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(canonical, target)
+        return
+    write_text_atomic(target, fallback)
 
 
 def newest_source(filename: str) -> Path | None:
@@ -5158,9 +5171,9 @@ def write_static_app(output_root: Path, content: dict[str, Any]) -> dict[str, An
         shutil.rmtree(output_root / "downloads")
     (output_root / "assets").mkdir(parents=True, exist_ok=True)
     (output_root / "data").mkdir(parents=True, exist_ok=True)
-    write_text_atomic(output_root / "index.html", INDEX_HTML)
-    write_text_atomic(output_root / "assets" / "app.css", APP_CSS)
-    write_text_atomic(output_root / "assets" / "app.js", APP_JS)
+    preserve_or_seed_asset(output_root / "index.html", Path("index.html"), INDEX_HTML)
+    preserve_or_seed_asset(output_root / "assets" / "app.css", Path("assets/app.css"), APP_CSS)
+    preserve_or_seed_asset(output_root / "assets" / "app.js", Path("assets/app.js"), APP_JS)
     write_json(output_root / "data" / "content.json", content)
     json.loads((output_root / "data" / "content.json").read_text(encoding="utf-8"))
     write_text_atomic(output_root / "README.md", README)

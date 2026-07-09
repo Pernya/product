@@ -180,6 +180,7 @@ function navigate(slug = null, tab = "read", section = null) {
   state.answered = null;
   state.showAnswer = false;
   render();
+  if (!section) requestAnimationFrame(() => window.scrollTo(0, 0));
 }
 
 function scrollToSection(sectionId, behavior = "smooth") {

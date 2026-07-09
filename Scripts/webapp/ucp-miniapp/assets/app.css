@@ -1155,6 +1155,15 @@ button {
   .bank-search {
     grid-column: 1 / -1;
   }
+
+  .task-panel {
+    order: 1;
+  }
+
+  .problem-list {
+    order: 2;
+    max-height: 360px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -1205,13 +1214,11 @@ button {
   }
 
   .bank-toolbar {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   .bank-toolbar h2,
-  .bank-search {
-    grid-column: auto;
-  }
+  .bank-search { grid-column: 1 / -1; }
 
   .problem-head {
     display: none;
