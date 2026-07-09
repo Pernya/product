@@ -742,7 +742,7 @@ button {
 
 .bank-toolbar {
   display: grid;
-  grid-template-columns: minmax(160px, 1fr) minmax(180px, 280px) 150px 170px;
+  grid-template-columns: minmax(130px, 1fr) minmax(170px, 240px) 125px 125px 155px;
   gap: 12px;
   align-items: end;
   padding: 14px;
@@ -829,6 +829,12 @@ button {
 .problem-row > span {
   color: var(--muted);
   font-size: 11px;
+}
+
+.problem-row .problem-index.solved {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 900;
 }
 
 .problem-row strong {
@@ -1039,6 +1045,12 @@ button {
   color: #fff;
   border-color: var(--accent);
   background: var(--accent);
+}
+
+.task-actions .solved-toggle.active {
+  color: #145c3d;
+  border-color: #9bcdb3;
+  background: var(--accent-soft);
 }
 
 .task-actions button:disabled {
@@ -1253,6 +1265,6 @@ button {
 
   .task-actions > div {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }

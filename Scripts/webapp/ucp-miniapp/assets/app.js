@@ -18,11 +18,13 @@ const state = {
   answered: null,
   showAnswer: false,
   cardKind: "all",
+  cardStatus: "all",
   cardSort: "topic",
   briefHidden: localStorage.getItem("ucp-miniapp-reader-brief") === "hidden",
 };
 
 const progressKey = (slug) => `ucp-miniapp-progress:${slug}`;
+const solvedKey = (slug) => `ucp-miniapp-solved:${slug}`;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -171,12 +173,21 @@ function parseRoute() {
 }
 
 function navigate(slug = null, tab = "read", section = null) {
+  const previousDiscipline = state.discipline;
   const hash = slug
     ? `#/d/${encodeURIComponent(slug)}/${tab}${section ? `/${encodeURIComponent(section)}` : ""}`
     : "#/";
   history.pushState(null, "", hash);
   parseRoute();
-  if (slug) state.cardIndex = Number(localStorage.getItem(progressKey(slug)) || 0);
+  if (slug) {
+    state.cardIndex = Number(localStorage.getItem(progressKey(slug)) || 0);
+    if (slug !== previousDiscipline) {
+      state.cardQuery = "";
+      state.cardKind = "all";
+      state.cardStatus = "all";
+      state.cardSort = "topic";
+    }
+  }
   state.answered = null;
   state.showAnswer = false;
   render();
@@ -530,9 +541,29 @@ function cardQuestion(card) {
   return `Объясните понятие «${term}»`;
 }
 
+function solvedCardIds(item) {
+  try {
+    const ids = JSON.parse(localStorage.getItem(solvedKey(item.slug)) || "[]");
+    return new Set(Array.isArray(ids) ? ids : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function setCardSolved(item, cardId, solved) {
+  const ids = solvedCardIds(item);
+  if (solved) ids.add(cardId);
+  else ids.delete(cardId);
+  localStorage.setItem(solvedKey(item.slug), JSON.stringify([...ids]));
+}
+
 function cardsFor(item) {
   let cards = [...(item.cards || [])];
   if (state.cardKind !== "all") cards = cards.filter((card) => card.kind === state.cardKind);
+  if (state.cardStatus !== "all") {
+    const solved = solvedCardIds(item);
+    cards = cards.filter((card) => state.cardStatus === "solved" ? solved.has(card.id) : !solved.has(card.id));
+  }
   const query = state.cardQuery.trim().toLowerCase();
   if (query) {
     cards = cards.filter((card) => `${cardQuestion(card)} ${card.term} ${card.topic} ${card.answer}`.toLowerCase().includes(query));
@@ -550,6 +581,7 @@ function cardsFor(item) {
 
 function renderBank(item) {
   const cards = cardsFor(item);
+  const solved = solvedCardIds(item);
   const index = cards.length ? Math.max(0, Math.min(state.cardIndex, cards.length - 1)) : 0;
   const card = cards[index];
 
@@ -570,6 +602,14 @@ function renderBank(item) {
           </select>
         </label>
         <label>
+          <span>Статус</span>
+          <select data-card-status>
+            <option value="all" ${state.cardStatus === "all" ? "selected" : ""}>Все</option>
+            <option value="unsolved" ${state.cardStatus === "unsolved" ? "selected" : ""}>Не решено</option>
+            <option value="solved" ${state.cardStatus === "solved" ? "selected" : ""}>Решено</option>
+          </select>
+        </label>
+        <label>
           <span>Сортировка</span>
           <select data-card-sort>
             <option value="topic" ${state.cardSort === "topic" ? "selected" : ""}>По теме</option>
@@ -586,7 +626,7 @@ function renderBank(item) {
             </div>
             ${cards.map((problem, problemIndex) => `
               <button class="problem-row ${problemIndex === index ? "active" : ""}" type="button" data-card-index="${problemIndex}">
-                <span>${problemIndex + 1}</span>
+                <span class="problem-index ${solved.has(problem.id) ? "solved" : ""}">${solved.has(problem.id) ? "✓" : problemIndex + 1}</span>
                 <strong>${escapeHtml(cardQuestion(problem))}</strong>
                 <em class="difficulty ${cardDifficulty(problem)}">${escapeHtml(difficultyLabel(cardDifficulty(problem)))}</em>
                 <small>${escapeHtml(cardSectionLabel(problem))}</small>
@@ -629,6 +669,9 @@ function renderBank(item) {
               <span>${index + 1} / ${cards.length}</span>
               <div>
                 <button type="button" data-prev-card ${index === 0 ? "disabled" : ""}>Назад</button>
+                <button class="solved-toggle ${solved.has(card.id) ? "active" : ""}" type="button" data-toggle-solved>
+                  ${solved.has(card.id) ? "Решено" : "Отметить"}
+                </button>
                 <button type="button" data-show-answer>Показать ответ</button>
                 <button class="primary" type="button" data-next-card ${index === cards.length - 1 ? "disabled" : ""}>Далее</button>
               </div>
@@ -665,6 +708,11 @@ function bindCards(item) {
     rerenderAtStart();
   });
 
+  document.querySelector("[data-card-status]")?.addEventListener("change", (event) => {
+    state.cardStatus = event.target.value;
+    rerenderAtStart();
+  });
+
   document.querySelector("[data-card-sort]")?.addEventListener("change", (event) => {
     state.cardSort = event.target.value;
     rerenderAtStart();
@@ -690,6 +738,18 @@ function bindCards(item) {
 
   document.querySelector("[data-show-answer]")?.addEventListener("click", () => {
     state.showAnswer = true;
+    render();
+  });
+
+  document.querySelector("[data-toggle-solved]")?.addEventListener("click", () => {
+    const cards = cardsFor(item);
+    const card = cards[Math.max(0, Math.min(state.cardIndex, cards.length - 1))];
+    if (!card) return;
+    const solved = solvedCardIds(item);
+    setCardSolved(item, card.id, !solved.has(card.id));
+    state.cardIndex = 0;
+    state.answered = null;
+    state.showAnswer = false;
     render();
   });
 
