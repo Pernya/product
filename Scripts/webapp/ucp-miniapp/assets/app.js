@@ -319,6 +319,46 @@ function courseProgress(item) {
   };
 }
 
+function courseModuleSize(sectionCount) {
+  if (sectionCount > 48) return 8;
+  if (sectionCount > 24) return 6;
+  return 4;
+}
+
+function courseModules(item) {
+  const sections = item.document.sections || [];
+  const done = sectionDoneIds(item);
+  const size = courseModuleSize(sections.length);
+  const modules = [];
+  for (let index = 0; index < sections.length; index += size) {
+    const moduleSections = sections.slice(index, index + size);
+    const doneCount = moduleSections.filter((section) => done.has(section.id)).length;
+    const nextSection = moduleSections.find((section) => !done.has(section.id)) || moduleSections[0];
+    const kinds = moduleSections.reduce((acc, section) => {
+      const kind = lessonKind(section);
+      acc[kind] = (acc[kind] || 0) + 1;
+      return acc;
+    }, {});
+    modules.push({
+      id: `m${modules.length + 1}`,
+      number: modules.length + 1,
+      title: `Модуль ${modules.length + 1}`,
+      sections: moduleSections,
+      doneCount,
+      nextSection,
+      percent: moduleSections.length ? Math.round((doneCount / moduleSections.length) * 100) : 0,
+      kind: Object.entries(kinds).sort((a, b) => b[1] - a[1])[0]?.[0] || "Материал",
+    });
+  }
+  return modules;
+}
+
+function courseLoadLabel(sectionCount) {
+  if (sectionCount > 30) return "Длинный курс";
+  if (sectionCount > 14) return "Средний курс";
+  return "Короткий курс";
+}
+
 function nextStudyTarget() {
   return state.data.disciplines
     .map((item) => ({ item, progress: courseProgress(item) }))
@@ -638,25 +678,40 @@ function renderDiscipline() {
   const progress = courseProgress(item);
   const dueCount = dueCardsFor(item).length;
   const coverage = coverageStatus(item);
+  const modules = courseModules(item);
 
   shell(`
     <section class="page course-page" style="--course-accent:${item.color}">
       <header class="course-heading">
-        <div>
+        <div class="course-copy">
           <button class="breadcrumb" type="button" data-home>Все дисциплины</button>
-          <p class="eyebrow">${escapeHtml(providerOf(item))}</p>
-          <span class="coverage-badge ${coverage.tone}">${escapeHtml(coverage.label)}</span>
+          <div class="course-statusline">
+            <p class="eyebrow">${escapeHtml(providerOf(item))}</p>
+            <span class="coverage-badge ${coverage.tone}">${escapeHtml(coverage.label)}</span>
+            <span>${escapeHtml(courseLoadLabel(progress.sections))}</span>
+          </div>
           <h1>${escapeHtml(item.title)}</h1>
-          <p>${escapeHtml(item.description)}</p>
+          <p class="course-description">${escapeHtml(item.description)}</p>
+          <div class="course-meta-strip" aria-label="Параметры дисциплины">
+            <span><b>${modules.length}</b><em>модулей</em></span>
+            <span><b>${progress.sections}</b><em>тем</em></span>
+            <span><b>${progress.cards}</b><em>вопросов</em></span>
+            <span><b>${dueCount}</b><em>сегодня</em></span>
+          </div>
         </div>
         <aside class="course-overview">
           <div class="course-percent">${progress.percent}<span>%</span></div>
           <div class="course-meter" aria-label="Прогресс ${progress.percent}%">
             <i style="width:${progress.percent}%"></i>
           </div>
+          <p class="course-next">
+            <span>Следующий шаг</span>
+            <strong>${progress.nextSection ? escapeHtml(progress.nextSection.title) : "Повторение карточек"}</strong>
+          </p>
           <dl class="course-totals">
             <div><dt>Темы</dt><dd>${progress.readDone}/${progress.sections}</dd></div>
             <div><dt>Вопросы</dt><dd>${progress.solvedCards}/${progress.cards}</dd></div>
+            <div><dt>Модули</dt><dd>${modules.length}</dd></div>
             <div><dt>Сегодня</dt><dd>${dueCount}</dd></div>
           </dl>
           ${progress.nextSection ? `
@@ -672,7 +727,7 @@ function renderDiscipline() {
           Тренажёр <span>${item.stats.cards}</span>
         </button>
       </nav>
-      ${state.tab === "bank" ? renderBank(item) : renderRead(item)}
+      ${state.tab === "bank" ? renderBank(item) : `${renderCoursePath(item)}${renderRead(item)}`}
     </section>
   `);
 
@@ -685,6 +740,38 @@ function renderDiscipline() {
   bindReader(item);
   bindCards(item);
   if (state.section) scrollToSection(state.section, "auto");
+}
+
+function renderCoursePath(item) {
+  const modules = courseModules(item);
+  const progress = courseProgress(item);
+  const activeSection = item.document.sections.find((section) => section.id === state.section) || progress.nextSection;
+  if (!modules.length) return "";
+  return `
+    <section class="course-path" aria-label="Маршрут курса">
+      <header>
+        <div>
+          <p class="eyebrow">Маршрут</p>
+          <h2>${activeSection ? escapeHtml(activeSection.title) : "Все темы закрыты"}</h2>
+        </div>
+        <span>${progress.readDone}/${progress.sections}</span>
+      </header>
+      <div class="module-track">
+        ${modules.map((module) => {
+          const isDone = module.percent === 100;
+          const isActive = module.sections.some((section) => section.id === activeSection?.id);
+          return `
+            <button class="module-step ${isDone ? "done" : ""} ${isActive ? "active" : ""}" type="button" data-section="${module.nextSection?.id || ""}">
+              <span>${module.number}</span>
+              <strong>${module.title}</strong>
+              <small>${module.kind} · ${module.doneCount}/${module.sections.length}</small>
+              <i><b style="width:${module.percent}%"></b></i>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `;
 }
 
 function renderRead(item) {
@@ -763,6 +850,7 @@ function bindReader(item) {
       const section = button.dataset.section;
       history.replaceState(null, "", `#/d/${encodeURIComponent(item.slug)}/read/${encodeURIComponent(section)}`);
       state.section = section;
+      render();
       scrollToSection(section);
     });
   });
