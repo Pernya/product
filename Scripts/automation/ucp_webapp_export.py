@@ -575,6 +575,9 @@ def clean_card_answer(value: str, max_len: int = 700) -> str:
     return text
 
 
+QUESTION_START_RE = re.compile(r"^(что|как|почему|чем|когда|зачем|какой|какая|какие|сколько|где)\b", re.I)
+
+
 def should_keep_card(term: str, answer: str) -> bool:
     term = clean_inline(term)
     answer = clean_card_answer(answer)
@@ -589,6 +592,18 @@ def should_keep_card(term: str, answer: str) -> bool:
         "контекст",
         "дедлайн",
         "переменные",
+        "ориентир",
+        "слабая",
+        "сильная",
+        "низкая",
+        "высокая",
+        "важно",
+        "акцент",
+        "частая ошибка",
+        "практическое продолжение главы",
+        "главный тезис",
+        "ключевая идея",
+        "основная логика",
     }
     if len(term) < 3 or len(term) > 140:
         return False
@@ -603,6 +618,25 @@ def should_keep_card(term: str, answer: str) -> bool:
     if re.fullmatch(r"[●➔•\-\s]+.*", term):
         return False
     return True
+
+
+def default_card_question(card: dict[str, Any]) -> str:
+    explicit = clean_inline(str(card.get("question") or ""))
+    if explicit:
+        return explicit if explicit.endswith("?") else explicit
+    term = clean_heading_text(str(card.get("term") or "")).strip()
+    topic = clean_heading_text(str(card.get("section_title") or card.get("topic") or "теме"))
+    if not term:
+        return "Выберите правильный ответ"
+    if term.endswith("?"):
+        return term
+    if QUESTION_START_RE.match(term):
+        return f"{term}?"
+    if re.fullmatch(r"[A-ZА-ЯЁ0-9][A-Za-zА-Яа-яЁё0-9+./-]{1,24}", term):
+        return f"Что такое {term}?"
+    if len(term.split()) <= 2:
+        return f"Что означает «{term}» в теме «{topic}»?"
+    return f"Как объяснить «{term}» в теме «{topic}»?"
 
 
 def course_dir_for_item(item: dict[str, str]) -> Path:
@@ -723,6 +757,8 @@ def generated_section_cards(slug: str, item_title: str, document: dict[str, Any]
         if re.search(r"\b(raw text|capture notes|primary sources|локальная сводка)\b", summary, flags=re.I):
             continue
         term = str(section.get("title") or "Тема")
+        if re.search(r"\b(автопрактика|домашние задания|чеклист освоения)\b", term, flags=re.I):
+            continue
         card = card_from_section(
             slug,
             item_title,
@@ -753,6 +789,21 @@ def attach_section_links(cards: list[dict[str, Any]], document: dict[str, Any]) 
         }
         for section in sections
     ]
+    def fallback_section(card: dict[str, Any]) -> dict[str, str] | None:
+        if not section_payload:
+            return None
+        topic = match_text(str(card.get("topic") or ""))
+        kind = str(card.get("kind") or "")
+        if "термин" in topic or "глоссар" in topic or kind == "term":
+            match = next((section for section in section_payload if re.search(r"глоссар|термин|справочник", section["title"], re.I)), None)
+            if match:
+                return match
+        if "экзам" in topic or "вопрос" in topic or kind == "exam":
+            match = next((section for section in section_payload if re.search(r"экзам|вопрос|шпаргал|контроль", section["title"], re.I)), None)
+            if match:
+                return match
+        return section_payload[0]
+
     for card in cards:
         if card.get("section_id") or not section_payload:
             continue
@@ -771,6 +822,11 @@ def attach_section_links(cards: list[dict[str, Any]], document: dict[str, Any]) 
         if best[1] and best[0] >= 16:
             card["section_id"] = best[1]["id"]
             card["section_title"] = best[1]["title"]
+        else:
+            fallback = fallback_section(card)
+            if fallback:
+                card["section_id"] = fallback["id"]
+                card["section_title"] = fallback["title"]
     return cards
 
 
@@ -784,14 +840,36 @@ def fallback_distractors(target: str) -> list[str]:
     return ["metric", "hypothesis", "segment", "workflow", "model", "risk", "value", "control"]
 
 
-def ensure_four_choices(choices: list[dict[str, str]], target: str, seed: str) -> list[dict[str, str]]:
+BAD_DISTRACTOR_WORDS = {
+    "это",
+    "этот",
+    "эта",
+    "эти",
+    "из-за",
+    "когда",
+    "почему",
+    "какой",
+    "какая",
+    "какие",
+    "сколько",
+}
+
+
+def ensure_four_choices(choices: list[dict[str, str]], target: str, seed: str, answer: str = "") -> list[dict[str, str]]:
     normalized_target = pa.normalize_review_token(target).lower()
+    answer_tokens = [pa.normalize_review_token(token).lower() for token in pa.review_tokens(answer)]
+    leading_answer_token = answer_tokens[0] if answer_tokens else ""
+    filter_leading_answer_token = bool(leading_answer_token and re.search(r"[а-яё]", leading_answer_token, re.I))
     deduped: list[dict[str, str]] = []
     seen: set[str] = set()
     for choice in choices:
         answer = str(choice.get("answer") or "").strip()
         key = pa.normalize_review_token(answer).lower()
         if not answer or key in seen:
+            continue
+        if choice.get("correct") != "true" and key in BAD_DISTRACTOR_WORDS:
+            continue
+        if choice.get("correct") != "true" and filter_leading_answer_token and key == leading_answer_token:
             continue
         deduped.append({"answer": answer, "correct": str(choice.get("correct") == "true").lower()})
         seen.add(key)
@@ -835,7 +913,12 @@ def finalize_cards(slug: str, cards: list[dict[str, Any]]) -> list[dict[str, Any
     for index, card in enumerate(cleaned):
         target = pa.choose_cloze_target(card)
         cloze = pa.cloze_text(str(card.get("answer") or ""), target)
-        choices = ensure_four_choices(pa.build_review_choices(cleaned, index, f"web-{slug}", target), target, f"web-{slug}|{index}")
+        choices = ensure_four_choices(
+            pa.build_review_choices(cleaned, index, f"web-{slug}", target),
+            target,
+            f"web-{slug}|{index}",
+            str(card.get("answer") or ""),
+        )
         exported_cards.append(
             {
                 "id": card["_key"][:12],
@@ -844,7 +927,7 @@ def finalize_cards(slug: str, cards: list[dict[str, Any]]) -> list[dict[str, Any
                 "subject": card.get("subject", ""),
                 "topic": card.get("topic", ""),
                 "term": card.get("term", ""),
-                "question": card.get("question", ""),
+                "question": default_card_question(card),
                 "answer": card.get("answer", ""),
                 "source": "",
                 "source_path": "",
