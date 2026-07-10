@@ -1417,6 +1417,23 @@ button {
   letter-spacing: -.045em;
 }
 
+.peek-topic {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--surface-muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.peek-topic:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
 .question-context {
   padding: 16px;
   border-radius: 8px;

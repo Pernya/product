@@ -121,10 +121,10 @@ function renderMarkdown(markdown) {
       closeList();
       continue;
     }
-    const heading = line.match(/^(#{3,5})\s+(.+)$/);
+    const heading = line.match(/^(#{2,5})\s+(.+)$/);
     if (heading) {
       closeList();
-      const level = Math.min(4, heading[1].length);
+      const level = Math.min(4, Math.max(3, heading[1].length));
       out.push(`<h${level}>${inlineMd(heading[2])}</h${level}>`);
       continue;
     }
@@ -893,13 +893,15 @@ function difficultyLabel(level) {
 }
 
 function cardSectionLabel(card) {
-  return String(card.topic || "Без темы")
+  return String(card.section_title || card.topic || "Без темы")
     .replace(/^95\s+(Экзамен|Термины)\s*[-–]\s*/i, "")
     .replace(/\s+UCP\s+test\s+bank$/i, "")
     .trim() || "Без темы";
 }
 
 function cardQuestion(card) {
+  const explicit = String(card.question || "").trim();
+  if (explicit) return explicit;
   const term = String(card.term || "").trim();
   if (!term) return "Выберите правильный ответ";
   if (/[?？]$/.test(term)) return term;
@@ -1027,6 +1029,7 @@ function renderBank(item) {
               <div>
                 <p>${escapeHtml(cardSectionLabel(card))}</p>
                 <h2>${escapeHtml(cardQuestion(card))}</h2>
+                ${card.section_id ? `<button class="peek-topic" type="button" data-open-card-section="${card.section_id}">Открыть тему</button>` : ""}
               </div>
               <span class="difficulty ${cardDifficulty(card)}">${escapeHtml(difficultyLabel(cardDifficulty(card)))}</span>
             </header>
@@ -1133,6 +1136,12 @@ function bindCards(item) {
 
   document.querySelector("[data-open-read]")?.addEventListener("click", () => {
     navigate(item.slug, "read");
+  });
+
+  document.querySelector("[data-open-card-section]")?.addEventListener("click", (event) => {
+    const sectionId = event.currentTarget.dataset.openCardSection;
+    navigate(item.slug, "read", sectionId);
+    scrollToSection(sectionId);
   });
 
   document.querySelectorAll("[data-card-index]").forEach((button) => {

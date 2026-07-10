@@ -199,6 +199,140 @@ def clean_inline(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+SERVICE_SECTION_RE = re.compile(
+    r"^##\s+(Источники|Связанные\s+(?:notes|заметки)|Инфографика|Опорные\s+слайды|"
+    r"Диаграмм[аы]|Схема(?:\s|$)|Review prompts)\b",
+    re.I,
+)
+SERVICE_NOTE_NAME_RE = re.compile(
+    r"(доска|kanban|источники|правила структуры|assignment board|output workbench|active drafts|"
+    r"карточки ispring)",
+    re.I,
+)
+SERVICE_SECTION_FOLDERS = {"Навигация", "Библиотека и ресурсы", "Повторение"}
+CORE_SECTION_FOLDERS = {
+    "Темы",
+    "Основы",
+    "Основы продукта",
+    "Метрики и аналитика",
+    "Эксперименты и причинность",
+    "Приоритизация и roadmap",
+    "Процессы и delivery",
+    "Практика",
+    "Практика и экзамен",
+    "Задания и кейсы",
+    "Classical ML",
+    "Data Layer",
+    "Deep Learning",
+    "MLOps",
+}
+
+
+def strip_plantuml_blocks(markdown: str) -> str:
+    text = re.sub(r"```(?:plantuml|puml)\s*[\s\S]*?```", "", markdown, flags=re.I)
+    return re.sub(r"@startuml[\s\S]*?@enduml", "", text, flags=re.I)
+
+
+def clean_heading_text(text: str) -> str:
+    text = re.sub(r"^[\s#>*`]+", "", text.strip())
+    text = re.sub(r"^[^\wА-Яа-яЁё0-9]+", "", text, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize_double_quote_bold(text: str) -> str:
+    text = re.sub(r'""([^"\n]{2,120})""', r"**\1**", text)
+    return re.sub(r'""([^"\n]{2,120})(?=[\s,.;:!?)]|$)', r"**\1**", text)
+
+
+def strip_service_sections(markdown: str) -> str:
+    lines = markdown.splitlines()
+    kept: list[str] = []
+    skipping = False
+    for line in lines:
+        if re.match(r"^##\s+", line):
+            skipping = bool(SERVICE_SECTION_RE.match(line))
+            if skipping:
+                continue
+        if not skipping:
+            kept.append(line)
+    return "\n".join(kept)
+
+
+def normalize_web_markdown(text: str, *, strip_title: bool = True) -> str:
+    text = strip_frontmatter(text).replace("\r\n", "\n")
+    text = re.sub(r"<!--[\s\S]*?-->", "", text)
+    text = strip_plantuml_blocks(text)
+    text = strip_service_sections(text)
+    text = re.sub(r"!\[\[[^\]]+\]\]\s*", "", text)
+    text = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", r"\2", text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", lambda match: Path(match.group(1)).name, text)
+    text = normalize_double_quote_bold(text)
+
+    normalized: list[str] = []
+    title_stripped = False
+    for raw_line in text.splitlines():
+        line = raw_line.rstrip()
+        stripped = line.strip()
+        if strip_title and not title_stripped and stripped.startswith("# "):
+            title_stripped = True
+            continue
+        if stripped.startswith("> [!"):
+            tail = re.sub(r"^>\s*\[![^\]]+\]\+?\s*", "", stripped).strip()
+            if tail:
+                normalized.append(f"> {tail}")
+            continue
+        line = re.sub(r"^>\s*\[![^\]]+\]\+?\s*", "> ", line)
+        if re.match(r"^\s*---+\s*$", line):
+            continue
+        if re.match(r"^\s*source:\s+", line, flags=re.I):
+            continue
+        definition = re.match(r"^([^:\n]{2,80})::\s*(.+)$", stripped)
+        if definition:
+            term = clean_heading_text(definition.group(1))
+            answer = definition.group(2).strip()
+            if term and answer:
+                normalized.append(f"- **{term}:** {answer}")
+            continue
+        heading = re.match(r"^(#{1,6})\s+(.+)$", line)
+        if heading:
+            level = max(3, min(5, len(heading.group(1)) + 1))
+            normalized.append(f"{'#' * level} {clean_heading_text(heading.group(2))}")
+            continue
+        normalized.append(line)
+
+    text = "\n".join(normalized)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def section_title_from_note(path: Path, course_dir: Path, raw: str) -> str:
+    heading = path.stem
+    for line in strip_frontmatter(raw).splitlines():
+        if line.startswith("# "):
+            heading = line[2:].strip() or heading
+            break
+    heading = clean_heading_text(heading)
+    rel = path.relative_to(course_dir)
+    folder = rel.parts[0] if len(rel.parts) > 1 else "Материал"
+    if folder in SERVICE_SECTION_FOLDERS:
+        return heading
+    return f"{folder} · {heading}" if folder != heading else heading
+
+
+def is_learning_note(path: Path, course_dir: Path) -> bool:
+    rel = path.relative_to(course_dir)
+    first = rel.parts[0] if rel.parts else ""
+    if first in SERVICE_SECTION_FOLDERS:
+        return False
+    if SERVICE_NOTE_NAME_RE.search(path.stem):
+        return False
+    if "Output Workbench" in rel.parts:
+        return False
+    if first in CORE_SECTION_FOLDERS:
+        return True
+    return len(rel.parts) == 1 and not SERVICE_NOTE_NAME_RE.search(path.stem)
+
+
 def excerpt(markdown: str, max_len: int = 180) -> str:
     lines: list[str] = []
     for raw in markdown.splitlines():
@@ -215,11 +349,11 @@ def excerpt(markdown: str, max_len: int = 180) -> str:
 
 
 def parse_markdown_document(text: str) -> dict[str, Any]:
-    text = strip_frontmatter(text).strip()
+    text = strip_service_sections(strip_plantuml_blocks(strip_frontmatter(text))).strip()
     lines = text.splitlines()
     title = "Материал"
     if lines and lines[0].startswith("# "):
-        title = lines[0][2:].strip()
+        title = clean_heading_text(lines[0][2:].strip())
         lines = lines[1:]
 
     h2_positions: list[tuple[int, str]] = []
@@ -233,14 +367,14 @@ def parse_markdown_document(text: str) -> dict[str, Any]:
     for number, (start, heading) in enumerate(h2_positions, 1):
         end = h2_positions[number][0] if number < len(h2_positions) else len(lines)
         body_lines = lines[start + 1 : end]
-        body = "\n".join(body_lines).strip()
-        subsections = [match.group(1).strip() for line in body_lines if (match := re.match(r"^###\s+(.+?)\s*$", line))]
+        body = normalize_web_markdown("\n".join(body_lines).strip(), strip_title=False)
+        subsections = [clean_heading_text(match.group(1).strip()) for line in body.splitlines() if (match := re.match(r"^#{3,5}\s+(.+?)\s*$", line))]
         section_id = f"s{number}"
         sections.append(
             {
                 "id": section_id,
                 "number": number,
-                "title": heading,
+                "title": clean_heading_text(heading),
                 "summary": excerpt(body),
                 "subsections": subsections[:24],
                 "markdown": body,
@@ -248,7 +382,7 @@ def parse_markdown_document(text: str) -> dict[str, Any]:
             }
         )
     if not sections:
-        body = "\n".join(lines).strip()
+        body = normalize_web_markdown("\n".join(lines).strip(), strip_title=False)
         sections.append(
             {
                 "id": "s1",
@@ -262,8 +396,8 @@ def parse_markdown_document(text: str) -> dict[str, Any]:
         )
     return {
         "title": title,
-        "intro": "\n".join(intro_lines).strip(),
-        "intro_plain": clean_inline("\n".join(intro_lines))[:6_000],
+        "intro": normalize_web_markdown("\n".join(intro_lines).strip(), strip_title=False),
+        "intro_plain": clean_inline(normalize_web_markdown("\n".join(intro_lines).strip(), strip_title=False))[:6_000],
         "sections": sections,
         "section_count": len(sections),
     }
@@ -336,42 +470,48 @@ def is_exportable_note(path: Path, course_dir: Path) -> bool:
 
 
 def build_vault_course_document(course_dir: Path, max_sections: int = 96) -> dict[str, Any]:
-    notes = sorted(
+    all_notes = sorted(
         (path for path in course_dir.rglob("*.md") if is_exportable_note(path, course_dir)),
         key=lambda path: note_priority(path, course_dir),
     )
-    intro_path = next((path for path in notes if "Обзор" in path.name or "Карта курса" in path.name), notes[0] if notes else None)
+    notes = [path for path in all_notes if is_learning_note(path, course_dir)]
+    intro_path = next(
+        (
+            path
+            for path in all_notes
+            if path.parent.name == "Навигация" and ("Карта курса" in path.name or "Обзор" in path.name)
+        ),
+        next((path for path in all_notes if "Карта курса" in path.name or "Обзор" in path.name), all_notes[0] if all_notes else None),
+    )
     intro = read_text(intro_path) if intro_path else ""
     sections: list[dict[str, Any]] = []
-    for number, path in enumerate(notes[:max_sections], 1):
-        rel = path.relative_to(course_dir)
+    for path in notes[:max_sections]:
         raw = strip_frontmatter(read_text(path)).strip()
-        heading = path.stem
-        if raw.startswith("# "):
-            heading = raw.splitlines()[0][2:].strip() or heading
-        folder = rel.parts[0] if len(rel.parts) > 1 else "Материал"
-        body = raw[:24_000]
+        body = normalize_web_markdown(raw, strip_title=True)[:24_000]
+        if len(clean_inline(body)) < 80:
+            continue
+        number = len(sections) + 1
         sections.append(
             {
                 "id": f"s{number}",
                 "number": number,
-                "title": f"{folder} · {heading}" if folder != heading else heading,
-                "summary": excerpt(raw),
+                "title": section_title_from_note(path, course_dir, raw),
+                "summary": excerpt(body),
                 "subsections": [
-                    match.group(1).strip()
-                    for line in raw.splitlines()
-                    if (match := re.match(r"^#{2,3}\s+(.+?)\s*$", line))
+                    clean_heading_text(match.group(1).strip())
+                    for line in body.splitlines()
+                    if (match := re.match(r"^#{3,5}\s+(.+?)\s*$", line))
                 ][:24],
                 "markdown": body,
-                "plain": clean_inline(raw)[:12_000],
+                "plain": clean_inline(body)[:12_000],
             }
         )
     if not sections:
         return parse_markdown_document("")
     return {
         "title": course_dir.name,
-        "intro": strip_frontmatter(intro).strip()[:18_000],
-        "intro_plain": clean_inline(intro)[:6_000],
+        "intro": normalize_web_markdown(intro, strip_title=True)[:18_000],
+        "intro_plain": clean_inline(normalize_web_markdown(intro, strip_title=True))[:6_000],
         "sections": sections,
         "section_count": len(sections),
     }
@@ -426,51 +566,306 @@ def card_kind(path: Path) -> str:
     return "term"
 
 
-def export_cards_for_disciplines() -> dict[str, list[dict[str, Any]]]:
-    grouped: dict[str, list[dict[str, Any]]] = {item["slug"]: [] for item in DISCIPLINES}
+def clean_card_answer(value: str, max_len: int = 700) -> str:
+    text = normalize_web_markdown(value, strip_title=False)
+    text = re.sub(r"\s*source:\s+.*$", "", text, flags=re.I | re.M)
+    text = clean_inline(text)
+    if len(text) > max_len:
+        return text[: max_len - 1].rstrip() + "…"
+    return text
+
+
+def should_keep_card(term: str, answer: str) -> bool:
+    term = clean_inline(term)
+    answer = clean_card_answer(answer)
+    bad_terms = {
+        "что считает",
+        "ошибка",
+        "пример",
+        "вывод",
+        "итог",
+        "задание",
+        "задача",
+        "контекст",
+        "дедлайн",
+        "переменные",
+    }
+    if len(term) < 3 or len(term) > 140:
+        return False
+    if term.lower().strip(" ?.!:;") in bad_terms:
+        return False
+    if len(answer) < 12:
+        return False
+    if re.search(r"\b(дедлайн|срок сдачи|generated-by|source)\b", term, flags=re.I):
+        return False
+    if re.search(r"\b(raw text|закрытые primary sources|исходных capture notes)\b", answer, flags=re.I):
+        return False
+    if re.fullmatch(r"[●➔•\-\s]+.*", term):
+        return False
+    return True
+
+
+def course_dir_for_item(item: dict[str, str]) -> Path:
+    return TPM_ROOT / item.get("course_dir", DISCIPLINE_SOURCE_DIRS.get(item["slug"], ""))
+
+
+def export_cards_for_disciplines(discipline_items: list[dict[str, str]]) -> dict[str, list[dict[str, Any]]]:
+    grouped: dict[str, list[dict[str, Any]]] = {item["slug"]: [] for item in discipline_items}
     card_paths = sorted(path for path in TPM_ROOT.rglob("95*.md") if path.is_file())
     for path in card_paths:
         slug = discipline_for_card(path)
-        if not slug:
+        if not slug or slug not in grouped:
             continue
         for card in pa.parse_flashcard_cards(path):
-            grouped[slug].append({**card, "kind": card_kind(path), "source_path": str(path.relative_to(VAULT_ROOT))})
+            if should_keep_card(str(card.get("term", "")), str(card.get("answer", ""))):
+                grouped[slug].append({**card, "kind": card_kind(path), "source_path": str(path.relative_to(VAULT_ROOT))})
 
-    exported: dict[str, list[dict[str, Any]]] = {}
-    for slug, cards in grouped.items():
-        cards.sort(key=lambda card: hashlib.sha1(f"{slug}|{card['source']}|{card['term']}".encode("utf-8")).hexdigest())
-        exported_cards: list[dict[str, Any]] = []
-        for index, card in enumerate(cards):
-            target = pa.choose_cloze_target(card)
-            cloze = pa.cloze_text(str(card.get("answer") or ""), target)
-            choices = pa.build_review_choices(cards, index, f"web-{slug}", target)
-            exported_cards.append(
-                {
-                    "id": hashlib.sha1(f"{slug}|{card['source']}|{card['term']}".encode("utf-8")).hexdigest()[:12],
-                    "discipline": slug,
-                    "kind": card.get("kind", "term"),
-                    "subject": card.get("subject", ""),
-                    "topic": card.get("topic", ""),
-                    "term": card.get("term", ""),
-                    "answer": card.get("answer", ""),
-                    "source": card.get("source_link", ""),
-                    "source_path": card.get("source_path", ""),
-                    "cloze_target": target,
-                    "cloze": cloze,
-                    "choices": choices,
-                }
-            )
-        exported[slug] = exported_cards
-    return exported
+    for item in discipline_items:
+        slug = item["slug"]
+        course_dir = course_dir_for_item(item)
+        if not course_dir.exists():
+            continue
+        term_notes = sorted(
+            path
+            for path in course_dir.rglob("*.md")
+            if path.is_file() and path.parent.name == "Повторение" and "Термины" in path.stem
+        )
+        for path in term_notes:
+            for card in pa.parse_flashcard_cards(path):
+                if should_keep_card(str(card.get("term", "")), str(card.get("answer", ""))):
+                    grouped[slug].append(
+                        {
+                            **card,
+                            "kind": "term",
+                            "subject": item["title"],
+                            "topic": path.stem.replace("Термины - ", "").strip() or item["title"],
+                            "source_path": str(path.relative_to(VAULT_ROOT)),
+                        }
+                    )
+    return grouped
+
+
+def first_sentence(text: str, max_len: int = 420) -> str:
+    plain = clean_inline(text)
+    parts = re.split(r"(?<=[.!?])\s+", plain)
+    value = " ".join(part for part in parts[:2] if part).strip() or plain
+    if len(value) > max_len:
+        value = value[: max_len - 1].rstrip() + "…"
+    return value
+
+
+def card_from_section(
+    slug: str,
+    item_title: str,
+    section: dict[str, Any],
+    term: str,
+    answer: str,
+    *,
+    kind: str = "term",
+    question: str = "",
+) -> dict[str, Any] | None:
+    term = clean_heading_text(term)
+    answer = clean_card_answer(answer)
+    if not should_keep_card(term, answer):
+        return None
+    section_title = str(section.get("title") or "Тема")
+    return {
+        "term": term,
+        "answer": answer,
+        "source": f"{slug}:{section.get('id', '')}:{term}",
+        "source_link": "",
+        "source_path": "",
+        "subject": item_title,
+        "topic": section_title,
+        "section_id": section.get("id", ""),
+        "section_title": section_title,
+        "kind": kind,
+        "question": question or f"Что означает «{term}» в теме «{section_title}»?",
+    }
+
+
+def definition_cards_from_section(slug: str, item_title: str, section: dict[str, Any], limit: int = 2) -> list[dict[str, Any]]:
+    cards: list[dict[str, Any]] = []
+    for line in str(section.get("markdown") or "").splitlines():
+        stripped = line.strip()
+        if "|" in stripped:
+            continue
+        candidates = [
+            re.match(r"^-\s+\*\*([^:*]{3,90}):\*\*\s+(.+)$", stripped),
+            re.match(r"^\*\*([^*]{3,90})\*\*\s+[—-]\s+(.+)$", stripped),
+            re.match(r"^([A-ZА-ЯЁ][^:.\n]{3,90})\s+[—-]\s+(.{24,})$", stripped),
+        ]
+        match = next((candidate for candidate in candidates if candidate), None)
+        if not match:
+            continue
+        card = card_from_section(slug, item_title, section, match.group(1), match.group(2))
+        if card:
+            cards.append(card)
+        if len(cards) >= limit:
+            break
+    return cards
+
+
+def generated_section_cards(slug: str, item_title: str, document: dict[str, Any], existing_count: int) -> list[dict[str, Any]]:
+    sections = document.get("sections") or []
+    if not sections:
+        return []
+    target_count = min(220, max(18, len(sections) * 2))
+    needed = max(0, target_count - existing_count)
+    if needed <= 0:
+        return []
+    cards: list[dict[str, Any]] = []
+    for section in sections:
+        cards.extend(definition_cards_from_section(slug, item_title, section, limit=2))
+        if len(cards) >= needed:
+            break
+        summary = first_sentence(str(section.get("summary") or section.get("plain") or ""))
+        if re.search(r"\b(raw text|capture notes|primary sources|локальная сводка)\b", summary, flags=re.I):
+            continue
+        term = str(section.get("title") or "Тема")
+        card = card_from_section(
+            slug,
+            item_title,
+            section,
+            term,
+            summary,
+            kind="exam",
+            question=f"Какой главный смысл раздела «{term}»?",
+        )
+        if card:
+            cards.append(card)
+        if len(cards) >= needed:
+            break
+    return cards[:needed]
+
+
+def match_text(value: str) -> str:
+    return re.sub(r"\s+", " ", clean_inline(value).lower()).strip()
+
+
+def attach_section_links(cards: list[dict[str, Any]], document: dict[str, Any]) -> list[dict[str, Any]]:
+    sections = document.get("sections") or []
+    section_payload = [
+        {
+            "id": section.get("id", ""),
+            "title": str(section.get("title") or ""),
+            "haystack": match_text(f"{section.get('title', '')} {section.get('summary', '')} {section.get('plain', '')[:6000]}"),
+        }
+        for section in sections
+    ]
+    for card in cards:
+        if card.get("section_id") or not section_payload:
+            continue
+        term = match_text(str(card.get("term") or ""))
+        topic = match_text(str(card.get("topic") or ""))
+        best: tuple[int, dict[str, str] | None] = (0, None)
+        for section in section_payload:
+            score = 0
+            if term and term in section["haystack"]:
+                score += 60
+            topic_words = [word for word in re.findall(r"[a-zа-яё0-9]{4,}", topic, flags=re.I) if len(word) > 3]
+            if topic_words:
+                score += sum(8 for word in topic_words[:6] if word in section["haystack"])
+            if score > best[0]:
+                best = (score, section)
+        if best[1] and best[0] >= 16:
+            card["section_id"] = best[1]["id"]
+            card["section_title"] = best[1]["title"]
+    return cards
+
+
+def fallback_distractors(target: str) -> list[str]:
+    if pa.is_review_acronym(target):
+        if re.search(r"[А-ЯЁ]", target):
+            return ["ОС", "СУБД", "ИПР", "ЦА", "ДЗ", "ИИ"]
+        return ["API", "SQL", "CRM", "SLA", "ETL", "KPI", "MVP", "LTV"]
+    if re.search(r"[А-Яа-яЁё]", target):
+        return ["метрика", "гипотеза", "сегмент", "ценность", "модель", "процесс", "риск", "контроль"]
+    return ["metric", "hypothesis", "segment", "workflow", "model", "risk", "value", "control"]
+
+
+def ensure_four_choices(choices: list[dict[str, str]], target: str, seed: str) -> list[dict[str, str]]:
+    normalized_target = pa.normalize_review_token(target).lower()
+    deduped: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for choice in choices:
+        answer = str(choice.get("answer") or "").strip()
+        key = pa.normalize_review_token(answer).lower()
+        if not answer or key in seen:
+            continue
+        deduped.append({"answer": answer, "correct": str(choice.get("correct") == "true").lower()})
+        seen.add(key)
+    if not any(choice["correct"] == "true" for choice in deduped):
+        deduped.append({"answer": target, "correct": "true"})
+        seen.add(normalized_target)
+    for option in fallback_distractors(target):
+        key = pa.normalize_review_token(option).lower()
+        if key == normalized_target or key in seen:
+            continue
+        deduped.append({"answer": option, "correct": "false"})
+        seen.add(key)
+        if len(deduped) >= 4:
+            break
+    deduped = deduped[:4]
+    deduped.sort(key=lambda choice: hashlib.sha1(f"{seed}|{choice['answer']}".encode("utf-8")).hexdigest())
+    return [
+        {"label": label, "answer": choice["answer"], "correct": choice["correct"]}
+        for label, choice in zip(["А", "Б", "В", "Г"], deduped)
+    ]
+
+
+def finalize_cards(slug: str, cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    cleaned: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for card in cards:
+        term = clean_heading_text(str(card.get("term") or ""))
+        answer = clean_card_answer(str(card.get("answer") or ""))
+        if not should_keep_card(term, answer):
+            continue
+        key = hashlib.sha1(
+            f"{slug}|{card.get('source') or card.get('source_path') or card.get('section_id')}|{term}|{answer}".encode("utf-8")
+        ).hexdigest()
+        if key in seen:
+            continue
+        seen.add(key)
+        cleaned.append({**card, "term": term, "answer": answer, "_key": key})
+
+    cleaned.sort(key=lambda card: card["_key"])
+    exported_cards: list[dict[str, Any]] = []
+    for index, card in enumerate(cleaned):
+        target = pa.choose_cloze_target(card)
+        cloze = pa.cloze_text(str(card.get("answer") or ""), target)
+        choices = ensure_four_choices(pa.build_review_choices(cleaned, index, f"web-{slug}", target), target, f"web-{slug}|{index}")
+        exported_cards.append(
+            {
+                "id": card["_key"][:12],
+                "discipline": slug,
+                "kind": card.get("kind", "term"),
+                "subject": card.get("subject", ""),
+                "topic": card.get("topic", ""),
+                "term": card.get("term", ""),
+                "question": card.get("question", ""),
+                "answer": card.get("answer", ""),
+                "source": "",
+                "source_path": "",
+                "section_id": card.get("section_id", ""),
+                "section_title": card.get("section_title", ""),
+                "cloze_target": target,
+                "cloze": cloze,
+                "choices": choices,
+            }
+        )
+    return exported_cards
 
 
 def build_content(output_root: Path) -> dict[str, Any]:
-    cards_by_slug = export_cards_for_disciplines()
+    discipline_items = [*DISCIPLINES, *discovered_disciplines()]
+    cards_by_slug = export_cards_for_disciplines(discipline_items)
     disciplines: list[dict[str, Any]] = []
-    for item in [*DISCIPLINES, *discovered_disciplines()]:
+    for item in discipline_items:
         base_path = newest_source(item["base_glob"])
         rag_path = newest_source(item["rag_glob"])
-        course_dir = TPM_ROOT / item.get("course_dir", DISCIPLINE_SOURCE_DIRS.get(item["slug"], ""))
+        course_dir = course_dir_for_item(item)
         if base_path:
             document = parse_markdown_document(read_text(base_path))
             source_kind = "ucp-source-snapshot"
@@ -480,7 +875,12 @@ def build_content(output_root: Path) -> dict[str, Any]:
         else:
             document = parse_markdown_document("")
             source_kind = "empty"
-        cards = cards_by_slug.get(item["slug"], [])
+        raw_cards = [*cards_by_slug.get(item["slug"], [])]
+        raw_cards = attach_section_links(raw_cards, document)
+        linked_count = sum(1 for card in raw_cards if card.get("section_id"))
+        raw_cards.extend(generated_section_cards(item["slug"], item["title"], document, linked_count))
+        raw_cards = attach_section_links(raw_cards, document)
+        cards = finalize_cards(item["slug"], raw_cards)
         disciplines.append(
             {
                 **item,
