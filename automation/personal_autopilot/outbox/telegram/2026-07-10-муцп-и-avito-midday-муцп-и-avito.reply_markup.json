@@ -1,0 +1,28 @@
+{
+  "inline_keyboard": [
+    [
+      {
+        "text": "1 Начать",
+        "callback_data": "ap:start:ap-0afba8bb76f1"
+      },
+      {
+        "text": "Открыть",
+        "callback_data": "ap:open:ap-0afba8bb76f1"
+      },
+      {
+        "text": "Готово",
+        "callback_data": "ap:done:ap-0afba8bb76f1"
+      }
+    ],
+    [
+      {
+        "text": "Отложить",
+        "callback_data": "ap:snooze:ap-0afba8bb76f1"
+      },
+      {
+        "text": "Заблокировано",
+        "callback_data": "ap:block:ap-0afba8bb76f1"
+      }
+    ]
+  ]
+}
