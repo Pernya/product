@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-10T17:51:59+03:00",
+  "generated_at": "2026-07-10T18:02:22+03:00",
   "dry_run": false,
-  "phase": "midday",
+  "phase": "evening",
   "selected_tasks": [
     {
       "task_id": "ap-44920703a85e",
@@ -40,7 +40,7 @@
   "telegram": {
     "status": "skipped",
     "reason": "already-sent",
-    "phase": "midday"
+    "phase": "evening"
   },
   "telegram_review_menu": {
     "status": "skipped",
