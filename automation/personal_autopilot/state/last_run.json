@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-10T21:58:41+03:00",
+  "generated_at": "2026-07-11T11:18:15+03:00",
   "dry_run": false,
-  "phase": "evening",
+  "phase": "morning",
   "selected_tasks": [
     {
       "task_id": "ap-44920703a85e",
@@ -40,7 +40,7 @@
   "telegram": {
     "status": "skipped",
     "reason": "already-sent",
-    "phase": "evening"
+    "phase": "morning"
   },
   "telegram_review_menu": {
     "status": "skipped",
@@ -82,6 +82,6 @@
     ]
   },
   "service_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации.md",
-  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-10.md",
+  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-11.md",
   "weekly_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/weekly/2026-W28.md"
 }
