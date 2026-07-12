@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-07-12T09:41:20+03:00",
+  "generated_at": "2026-07-12T09:57:20+03:00",
   "dry_run": false,
   "registry_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/15 Telegram control plane - registry.md",
   "health_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/16 Telegram control plane - health.md",
   "setup_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/17 Telegram control plane - setup.md",
   "write_surface": {
     "status": "degraded",
-    "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.telegram.org', port=443) at 0x10a0010a0>, 'Connection to api.telegram.org timed out. (connect timeout=30)'))",
+    "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.telegram.org', port=443) at 0x10aaa10a0>, 'Connection to api.telegram.org timed out. (connect timeout=30)'))",
     "chat_id": "-1003844098030"
   },
   "topics": {
     "status": "degraded",
-    "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.telegram.org', port=443) at 0x10a001430>, 'Connection to api.telegram.org timed out. (connect timeout=30)'))",
+    "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.telegram.org', port=443) at 0x10aaa1430>, 'Connection to api.telegram.org timed out. (connect timeout=30)'))",
     "write_surface": {
       "status": "degraded",
-      "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.telegram.org', port=443) at 0x10a001430>, 'Connection to api.telegram.org timed out. (connect timeout=30)'))",
+      "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.telegram.org', port=443) at 0x10aaa1430>, 'Connection to api.telegram.org timed out. (connect timeout=30)'))",
       "chat_id": "-1003844098030"
     },
     "topics": {
