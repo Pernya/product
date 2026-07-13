@@ -1,13 +1,18 @@
 {
-  "generated_at": "2026-07-13T17:38:19+03:00",
+  "generated_at": "2026-07-13T17:53:22+03:00",
   "dry_run": false,
   "registry_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/15 Telegram control plane - registry.md",
   "health_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/16 Telegram control plane - health.md",
   "setup_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/17 Telegram control plane - setup.md",
   "write_surface": {
-    "status": "degraded",
-    "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
-    "chat_id": "-1003844098030"
+    "chat_id": "-1003844098030",
+    "chat_type": "supergroup",
+    "title": "Education",
+    "is_forum": true,
+    "status": "ready",
+    "reason": "",
+    "bot_admin": true,
+    "can_manage_topics": true
   },
   "topics": {
     "status": "ready",
