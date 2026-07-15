@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-13T17:53:49+03:00",
+  "generated_at": "2026-07-15T13:58:24+03:00",
   "dry_run": false,
   "phase": "midday",
   "selected_tasks": [
@@ -38,14 +38,137 @@
   "stale": [],
   "demoted": [],
   "telegram": {
-    "status": "skipped",
-    "reason": "already-sent",
-    "phase": "midday"
+    "status": "partial",
+    "phase": "midday",
+    "topics": {
+      "Продуктовая аналитика": {
+        "status": "sent",
+        "chat_id": "-1003844098030",
+        "topic_name": "Продуктовая аналитика",
+        "response": {
+          "ok": true,
+          "result": {
+            "message_id": 127,
+            "from": {
+              "id": 8794872951,
+              "is_bot": true,
+              "first_name": "PernyaevSanal",
+              "username": "pernyaevPMBot"
+            },
+            "chat": {
+              "id": -1003844098030,
+              "title": "Education",
+              "is_forum": true,
+              "type": "supergroup"
+            },
+            "date": 1784113060,
+            "message_thread_id": 17,
+            "reply_to_message": {
+              "message_id": 17,
+              "from": {
+                "id": 8794872951,
+                "is_bot": true,
+                "first_name": "PernyaevSanal",
+                "username": "pernyaevPMBot"
+              },
+              "chat": {
+                "id": -1003844098030,
+                "title": "Education",
+                "is_forum": true,
+                "type": "supergroup"
+              },
+              "date": 1783187921,
+              "message_thread_id": 17,
+              "forum_topic_created": {
+                "name": "Продуктовая аналитика",
+                "icon_color": 7322096
+              },
+              "is_topic_message": true
+            },
+            "text": "Полуденная проверка\nТема: Продуктовая аналитика\n\nЧто это значит:\n- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.\n- Нажимай кнопки под сообщением; команды руками вводить не нужно.\n- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.\n\nЧто сделать:\n1. Результат: Продуктовая аналитика — карта метрики по текущему задание HSE\n   Первый шаг: Открыть практику продуктовой аналитики и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.\n   Проверка финиша: Есть product decision, а не пересказ задания.; Есть primary metric, denominator, segment и observation window.; Есть guardrails и decision rule.\n\nПовторение и карточки вынесены отдельно в тему `Повторение`.",
+            "reply_markup": {
+              "inline_keyboard": [
+                [
+                  {
+                    "text": "1 Начать",
+                    "callback_data": "ap:start:ap-44920703a85e"
+                  },
+                  {
+                    "text": "Открыть",
+                    "callback_data": "ap:open:ap-44920703a85e"
+                  },
+                  {
+                    "text": "Готово",
+                    "callback_data": "ap:done:ap-44920703a85e"
+                  }
+                ],
+                [
+                  {
+                    "text": "Отложить",
+                    "callback_data": "ap:snooze:ap-44920703a85e"
+                  },
+                  {
+                    "text": "Заблокировано",
+                    "callback_data": "ap:block:ap-44920703a85e"
+                  }
+                ]
+              ]
+            },
+            "is_topic_message": true,
+            "sender_tag": "бот"
+          }
+        },
+        "write_surface": {
+          "chat_id": "-1003844098030",
+          "chat_type": "supergroup",
+          "title": "Education",
+          "is_forum": true,
+          "status": "ready",
+          "reason": "",
+          "bot_admin": true,
+          "can_manage_topics": true
+        },
+        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-15-продуктовая-аналитика-midday-продуктовая-аналитик.md",
+        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-15-продуктовая-аналитика-midday-продуктовая-аналитик.reply_markup.json"
+      },
+      "МУЦП и Avito": {
+        "status": "degraded",
+        "chat_id": "-1003844098030",
+        "topic_name": "МУЦП и Avito",
+        "response": {
+          "ok": false,
+          "description": "request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/sendMessage (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))"
+        },
+        "write_surface": {
+          "chat_id": "-1003844098030",
+          "chat_type": "supergroup",
+          "title": "Education",
+          "is_forum": true,
+          "status": "ready",
+          "reason": "",
+          "bot_admin": true,
+          "can_manage_topics": true
+        },
+        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-15-муцп-и-avito-midday-муцп-и-avito.md",
+        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-15-муцп-и-avito-midday-муцп-и-avito.reply_markup.json"
+      },
+      "Цифровые бизнес-модели": {
+        "status": "degraded",
+        "reason": "getChat-failed:request-failed: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))",
+        "chat_id": "-1003844098030",
+        "topic_name": "Цифровые бизнес-модели",
+        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-15-цифровые-бизнес-модели-midday-цифровые-бизнес-моде.md",
+        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-15-цифровые-бизнес-модели-midday-цифровые-бизнес-моде.reply_markup.json"
+      }
+    }
   },
   "telegram_review_menu": {
-    "status": "skipped",
-    "reason": "already-sent",
-    "topic_name": "Повторение"
+    "status": "degraded",
+    "reason": "bot-missing-forum-topic-rights",
+    "chat_id": "-1003844098030",
+    "topic_name": "Повторение",
+    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-15-повторение-review-menu.md",
+    "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-15-повторение-review-menu.reply_markup.json"
   },
   "telegram_commands": [
     {
@@ -82,6 +205,6 @@
     ]
   },
   "service_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/13 Личный автопилот - фокус, дедлайны и эскалации.md",
-  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-13.md",
+  "daily_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/daily/2026-07-15.md",
   "weekly_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/weekly/2026-W29.md"
 }
