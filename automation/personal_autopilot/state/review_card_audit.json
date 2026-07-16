@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-07-16T23:50:44+03:00",
-  "status": "issues",
+  "generated_at": "2026-07-17T00:01:00+03:00",
+  "status": "ok",
   "scopes_total": 13,
-  "issues_total": 1,
+  "issues_total": 0,
   "scopes": [
     {
       "scope": "pa",
@@ -29,19 +29,8 @@
       "scope": "leadership",
       "scope_title": "Лидерство в корпоративной среде",
       "cards_checked": 10,
-      "issues_count": 1,
-      "issues": [
-        {
-          "index": 2,
-          "term": "Scorecard",
-          "issue": "less_than_4_choices",
-          "answers": [
-            "QA",
-            "CI",
-            "SQL"
-          ]
-        }
-      ]
+      "issues_count": 0,
+      "issues": []
     },
     {
       "scope": "technobroker",
