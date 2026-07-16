@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-16T13:08:44+03:00",
+  "generated_at": "2026-07-16T13:29:15+03:00",
   "dry_run": false,
   "phase": "midday",
   "selected_tasks": [
@@ -59,7 +59,7 @@
       },
       "Цифровые бизнес-модели": {
         "status": "degraded",
-        "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
+        "reason": "getChatAdministrators-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChatAdministrators?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
         "chat_id": "-1003844098030",
         "topic_name": "Цифровые бизнес-модели",
         "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-16-цифровые-бизнес-модели-midday-цифровые-бизнес-моде.md",
