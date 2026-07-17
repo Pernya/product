@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-17T13:12:03+03:00",
+  "generated_at": "2026-07-17T13:22:27+03:00",
   "dry_run": false,
   "phase": "midday",
   "selected_tasks": [
@@ -51,7 +51,7 @@
       },
       "МУЦП и Avito": {
         "status": "degraded",
-        "reason": "bot-missing-forum-topic-rights",
+        "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
         "chat_id": "-1003844098030",
         "topic_name": "МУЦП и Avito",
         "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-17-муцп-и-avito-midday-муцп-и-avito.md",
