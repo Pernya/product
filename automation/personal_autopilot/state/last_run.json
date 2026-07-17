@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-17T13:22:27+03:00",
+  "generated_at": "2026-07-17T13:33:49+03:00",
   "dry_run": false,
   "phase": "midday",
   "selected_tasks": [
@@ -38,12 +38,12 @@
   "stale": [],
   "demoted": [],
   "telegram": {
-    "status": "degraded",
+    "status": "partial",
     "phase": "midday",
     "topics": {
       "Продуктовая аналитика": {
         "status": "degraded",
-        "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
+        "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=30)",
         "chat_id": "-1003844098030",
         "topic_name": "Продуктовая аналитика",
         "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-17-продуктовая-аналитика-midday-продуктовая-аналитик.md",
@@ -51,17 +51,99 @@
       },
       "МУЦП и Avito": {
         "status": "degraded",
-        "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
+        "reason": "getChatAdministrators-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChatAdministrators?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
         "chat_id": "-1003844098030",
         "topic_name": "МУЦП и Avito",
         "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-17-муцп-и-avito-midday-муцп-и-avito.md",
         "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-17-муцп-и-avito-midday-муцп-и-avito.reply_markup.json"
       },
       "Цифровые бизнес-модели": {
-        "status": "degraded",
-        "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
+        "status": "sent",
         "chat_id": "-1003844098030",
         "topic_name": "Цифровые бизнес-модели",
+        "response": {
+          "ok": true,
+          "result": {
+            "message_id": 141,
+            "from": {
+              "id": 8794872951,
+              "is_bot": true,
+              "first_name": "PernyaevSanal",
+              "username": "pernyaevPMBot"
+            },
+            "chat": {
+              "id": -1003844098030,
+              "title": "Education",
+              "is_forum": true,
+              "type": "supergroup"
+            },
+            "date": 1784284425,
+            "message_thread_id": 20,
+            "reply_to_message": {
+              "message_id": 20,
+              "from": {
+                "id": 8794872951,
+                "is_bot": true,
+                "first_name": "PernyaevSanal",
+                "username": "pernyaevPMBot"
+              },
+              "chat": {
+                "id": -1003844098030,
+                "title": "Education",
+                "is_forum": true,
+                "type": "supergroup"
+              },
+              "date": 1783187922,
+              "message_thread_id": 20,
+              "forum_topic_created": {
+                "name": "Цифровые бизнес-модели",
+                "icon_color": 7322096
+              },
+              "is_topic_message": true
+            },
+            "text": "Полуденная проверка\nТема: Цифровые бизнес-модели\n\nЧто это значит:\n- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.\n- Нажимай кнопки под сообщением; команды руками вводить не нужно.\n- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.\n\nЧто сделать:\n1. Результат: ЦБМ — разбор трансформации бизнес-модели\n   Первый шаг: Открыть проект ЦБМ и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.\n   Проверка финиша: Есть before -> after модель.; Есть data feedback loop, а не только цифровой канал.; Есть monetization logic и failure mode.\n\nПовторение и карточки вынесены отдельно в тему `Повторение`.",
+            "reply_markup": {
+              "inline_keyboard": [
+                [
+                  {
+                    "text": "1 Начать",
+                    "callback_data": "ap:start:ap-6b7cbd28c090"
+                  },
+                  {
+                    "text": "Открыть",
+                    "callback_data": "ap:open:ap-6b7cbd28c090"
+                  },
+                  {
+                    "text": "Готово",
+                    "callback_data": "ap:done:ap-6b7cbd28c090"
+                  }
+                ],
+                [
+                  {
+                    "text": "Отложить",
+                    "callback_data": "ap:snooze:ap-6b7cbd28c090"
+                  },
+                  {
+                    "text": "Заблокировано",
+                    "callback_data": "ap:block:ap-6b7cbd28c090"
+                  }
+                ]
+              ]
+            },
+            "is_topic_message": true,
+            "sender_tag": "бот"
+          }
+        },
+        "write_surface": {
+          "chat_id": "-1003844098030",
+          "chat_type": "supergroup",
+          "title": "Education",
+          "is_forum": true,
+          "status": "ready",
+          "reason": "",
+          "bot_admin": true,
+          "can_manage_topics": true
+        },
         "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-17-цифровые-бизнес-модели-midday-цифровые-бизнес-моде.md",
         "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-17-цифровые-бизнес-модели-midday-цифровые-бизнес-моде.reply_markup.json"
       }
