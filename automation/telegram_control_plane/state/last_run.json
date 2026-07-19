@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-20T01:10:24+03:00",
+  "generated_at": "2026-07-20T01:25:32+03:00",
   "dry_run": false,
   "registry_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/15 Telegram control plane - registry.md",
   "health_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/16 Telegram control plane - health.md",
@@ -9,10 +9,10 @@
     "chat_type": "supergroup",
     "title": "Education",
     "is_forum": true,
-    "status": "ready",
-    "reason": "",
-    "bot_admin": true,
-    "can_manage_topics": true
+    "status": "degraded",
+    "reason": "bot-missing-forum-topic-rights",
+    "bot_admin": false,
+    "can_manage_topics": false
   },
   "topics": {
     "status": "ready",
