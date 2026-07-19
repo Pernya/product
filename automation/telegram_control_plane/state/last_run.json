@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-19T22:24:15+03:00",
+  "generated_at": "2026-07-19T22:39:26+03:00",
   "dry_run": false,
   "registry_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/15 Telegram control plane - registry.md",
   "health_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/16 Telegram control plane - health.md",
@@ -15,17 +15,17 @@
     "can_manage_topics": true
   },
   "topics": {
-    "status": "ready",
-    "reason": "",
+    "status": "degraded",
+    "reason": "bot-missing-forum-topic-rights",
     "write_surface": {
       "chat_id": "-1003844098030",
       "chat_type": "supergroup",
       "title": "Education",
       "is_forum": true,
-      "status": "ready",
-      "reason": "",
-      "bot_admin": true,
-      "can_manage_topics": true
+      "status": "degraded",
+      "reason": "bot-missing-forum-topic-rights",
+      "bot_admin": false,
+      "can_manage_topics": false
     },
     "topics": {
       "Autopilot": {
@@ -90,20 +90,7 @@
       }
     },
     "created": [],
-    "skipped": [
-      "Autopilot",
-      "Capture",
-      "Group Intel",
-      "HSE",
-      "Review",
-      "Повторение",
-      "Продуктовая аналитика",
-      "МУЦП и Avito",
-      "Цифровые бизнес-модели",
-      "Лидерство",
-      "Техноброкер",
-      "Задания и дедлайны"
-    ]
+    "skipped": []
   },
   "reader": {
     "status": "degraded",
