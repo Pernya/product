@@ -61,12 +61,12 @@
       "created_at": "2026-07-04T20:58:47+03:00"
     }
   },
-  "updated_at": "2026-07-19T19:22:57+03:00",
+  "updated_at": "2026-07-19T19:38:05+03:00",
   "write_surface": {
     "chat_id": "-1003844098030",
     "chat_type": "supergroup",
     "title": "Education"
   },
-  "status": "degraded",
-  "reason": "getChatAdministrators-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChatAdministrators?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))"
+  "status": "ready",
+  "reason": ""
 }
