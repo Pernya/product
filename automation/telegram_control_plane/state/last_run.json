@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-19T20:23:18+03:00",
+  "generated_at": "2026-07-19T20:38:29+03:00",
   "dry_run": false,
   "registry_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/15 Telegram control plane - registry.md",
   "health_note": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/Технический продакт-менеджмент/90 Сервисные материалы/16 Telegram control plane - health.md",
@@ -9,23 +9,16 @@
     "chat_type": "supergroup",
     "title": "Education",
     "is_forum": true,
-    "status": "ready",
-    "reason": "",
-    "bot_admin": true,
-    "can_manage_topics": true
+    "status": "degraded",
+    "reason": "getChatAdministrators-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChatAdministrators?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))"
   },
   "topics": {
-    "status": "ready",
-    "reason": "",
+    "status": "degraded",
+    "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
     "write_surface": {
-      "chat_id": "-1003844098030",
-      "chat_type": "supergroup",
-      "title": "Education",
-      "is_forum": true,
-      "status": "ready",
-      "reason": "",
-      "bot_admin": true,
-      "can_manage_topics": true
+      "status": "degraded",
+      "reason": "getChat-failed:request-failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot8794872951:AAGeR_v52RzDkSbdOi1xuToGm1r4qXHTjSw/getChat?chat_id=-1003844098030 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)')))",
+      "chat_id": "-1003844098030"
     },
     "topics": {
       "Autopilot": {
@@ -90,20 +83,7 @@
       }
     },
     "created": [],
-    "skipped": [
-      "Autopilot",
-      "Capture",
-      "Group Intel",
-      "HSE",
-      "Review",
-      "Повторение",
-      "Продуктовая аналитика",
-      "МУЦП и Avito",
-      "Цифровые бизнес-модели",
-      "Лидерство",
-      "Техноброкер",
-      "Задания и дедлайны"
-    ]
+    "skipped": []
   },
   "reader": {
     "status": "degraded",
