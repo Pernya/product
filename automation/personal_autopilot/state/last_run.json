@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-19T03:23:26+03:00",
+  "generated_at": "2026-07-19T11:47:29+03:00",
   "dry_run": false,
-  "phase": "evening",
+  "phase": "morning",
   "selected_tasks": [
     {
       "task_id": "ap-44920703a85e",
@@ -39,7 +39,7 @@
   "demoted": [],
   "telegram": {
     "status": "sent",
-    "phase": "evening",
+    "phase": "morning",
     "topics": {
       "Продуктовая аналитика": {
         "status": "sent",
@@ -48,7 +48,7 @@
         "response": {
           "ok": true,
           "result": {
-            "message_id": 152,
+            "message_id": 156,
             "from": {
               "id": 8794872951,
               "is_bot": true,
@@ -61,7 +61,7 @@
               "is_forum": true,
               "type": "supergroup"
             },
-            "date": 1784420584,
+            "date": 1784450842,
             "message_thread_id": 17,
             "reply_to_message": {
               "message_id": 17,
@@ -85,7 +85,7 @@
               },
               "is_topic_message": true
             },
-            "text": "Вечернее закрытие\nТема: Продуктовая аналитика\n\nЧто это значит:\n- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.\n- Нажимай кнопки под сообщением; команды руками вводить не нужно.\n- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.\n\nЧто сделать:\n1. Результат: Продуктовая аналитика — карта метрики по текущему задание HSE\n   Первый шаг: Открыть практику продуктовой аналитики и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.\n   Проверка финиша: Есть product decision, а не пересказ задания.; Есть primary metric, denominator, segment и observation window.; Есть guardrails и decision rule.\n\nПовторение и карточки вынесены отдельно в тему `Повторение`.",
+            "text": "Утренний запуск\nТема: Продуктовая аналитика\n\nЧто это значит:\n- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.\n- Нажимай кнопки под сообщением; команды руками вводить не нужно.\n- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.\n\nЧто сделать:\n1. Результат: Продуктовая аналитика — карта метрики по текущему задание HSE\n   Первый шаг: Открыть практику продуктовой аналитики и заполнить поля `Decision`, `OEC / primary metric`, `Guardrails` в metric charter.\n   Проверка финиша: Есть product decision, а не пересказ задания.; Есть primary metric, denominator, segment и observation window.; Есть guardrails и decision rule.\n\nПовторение и карточки вынесены отдельно в тему `Повторение`.",
             "reply_markup": {
               "inline_keyboard": [
                 [
@@ -128,8 +128,8 @@
           "bot_admin": true,
           "can_manage_topics": true
         },
-        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-продуктовая-аналитика-evening-продуктовая-аналитик.md",
-        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-продуктовая-аналитика-evening-продуктовая-аналитик.reply_markup.json"
+        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-продуктовая-аналитика-morning-продуктовая-аналитик.md",
+        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-продуктовая-аналитика-morning-продуктовая-аналитик.reply_markup.json"
       },
       "МУЦП и Avito": {
         "status": "sent",
@@ -138,7 +138,7 @@
         "response": {
           "ok": true,
           "result": {
-            "message_id": 153,
+            "message_id": 157,
             "from": {
               "id": 8794872951,
               "is_bot": true,
@@ -151,7 +151,7 @@
               "is_forum": true,
               "type": "supergroup"
             },
-            "date": 1784420587,
+            "date": 1784450844,
             "message_thread_id": 18,
             "reply_to_message": {
               "message_id": 18,
@@ -175,7 +175,7 @@
               },
               "is_topic_message": true
             },
-            "text": "Вечернее закрытие\nТема: МУЦП и Avito\n\nЧто это значит:\n- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.\n- Нажимай кнопки под сообщением; команды руками вводить не нужно.\n- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.\n\nЧто сделать:\n1. Результат: МУЦП / Avito — записка по продуктовому решению\n   Первый шаг: Открыть задание Avito и сформулировать problem statement без готового решения внутри формулировки.\n   Проверка финиша: Problem statement отделён от solution idea.; Есть evidence из PDF/Excel/docx.; Есть hypothesis, primary metric, guardrail и data sanity check.\n\nПовторение и карточки вынесены отдельно в тему `Повторение`.",
+            "text": "Утренний запуск\nТема: МУЦП и Avito\n\nЧто это значит:\n- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.\n- Нажимай кнопки под сообщением; команды руками вводить не нужно.\n- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.\n\nЧто сделать:\n1. Результат: МУЦП / Avito — записка по продуктовому решению\n   Первый шаг: Открыть задание Avito и сформулировать problem statement без готового решения внутри формулировки.\n   Проверка финиша: Problem statement отделён от solution idea.; Есть evidence из PDF/Excel/docx.; Есть hypothesis, primary metric, guardrail и data sanity check.\n\nПовторение и карточки вынесены отдельно в тему `Повторение`.",
             "reply_markup": {
               "inline_keyboard": [
                 [
@@ -218,8 +218,8 @@
           "bot_admin": true,
           "can_manage_topics": true
         },
-        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-муцп-и-avito-evening-муцп-и-avito.md",
-        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-муцп-и-avito-evening-муцп-и-avito.reply_markup.json"
+        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-муцп-и-avito-morning-муцп-и-avito.md",
+        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-муцп-и-avito-morning-муцп-и-avito.reply_markup.json"
       },
       "Цифровые бизнес-модели": {
         "status": "sent",
@@ -228,7 +228,7 @@
         "response": {
           "ok": true,
           "result": {
-            "message_id": 154,
+            "message_id": 158,
             "from": {
               "id": 8794872951,
               "is_bot": true,
@@ -241,7 +241,7 @@
               "is_forum": true,
               "type": "supergroup"
             },
-            "date": 1784420589,
+            "date": 1784450846,
             "message_thread_id": 20,
             "reply_to_message": {
               "message_id": 20,
@@ -265,7 +265,7 @@
               },
               "is_topic_message": true
             },
-            "text": "Вечернее закрытие\nТема: Цифровые бизнес-модели\n\nЧто это значит:\n- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.\n- Нажимай кнопки под сообщением; команды руками вводить не нужно.\n- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.\n\nЧто сделать:\n1. Результат: ЦБМ — разбор трансформации бизнес-модели\n   Первый шаг: Открыть проект ЦБМ и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.\n   Проверка финиша: Есть before -> after модель.; Есть data feedback loop, а не только цифровой канал.; Есть monetization logic и failure mode.\n\nПовторение и карточки вынесены отдельно в тему `Повторение`.",
+            "text": "Утренний запуск\nТема: Цифровые бизнес-модели\n\nЧто это значит:\n- Это не общий отчёт, а рабочий блок именно по этой дисциплине/работе.\n- Нажимай кнопки под сообщением; команды руками вводить не нужно.\n- `Готово` не закроет задачу, если в Obsidian не заполнен результат и финальный чеклист.\n\nЧто сделать:\n1. Результат: ЦБМ — разбор трансформации бизнес-модели\n   Первый шаг: Открыть проект ЦБМ и заполнить `Traditional model`, `Digital shift`, `Data loop` для одного кейса.\n   Проверка финиша: Есть before -> after модель.; Есть data feedback loop, а не только цифровой канал.; Есть monetization logic и failure mode.\n\nПовторение и карточки вынесены отдельно в тему `Повторение`.",
             "reply_markup": {
               "inline_keyboard": [
                 [
@@ -308,128 +308,15 @@
           "bot_admin": true,
           "can_manage_topics": true
         },
-        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-цифровые-бизнес-модели-evening-цифровые-бизнес-моде.md",
-        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-цифровые-бизнес-модели-evening-цифровые-бизнес-моде.reply_markup.json"
+        "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-цифровые-бизнес-модели-morning-цифровые-бизнес-моде.md",
+        "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-цифровые-бизнес-модели-morning-цифровые-бизнес-моде.reply_markup.json"
       }
     }
   },
   "telegram_review_menu": {
-    "status": "sent",
-    "chat_id": "-1003844098030",
-    "topic_name": "Повторение",
-    "response": {
-      "ok": true,
-      "result": {
-        "message_id": 155,
-        "from": {
-          "id": 8794872951,
-          "is_bot": true,
-          "first_name": "PernyaevSanal",
-          "username": "pernyaevPMBot"
-        },
-        "chat": {
-          "id": -1003844098030,
-          "title": "Education",
-          "is_forum": true,
-          "type": "supergroup"
-        },
-        "date": 1784420592,
-        "message_thread_id": 16,
-        "reply_to_message": {
-          "message_id": 16,
-          "from": {
-            "id": 8794872951,
-            "is_bot": true,
-            "first_name": "PernyaevSanal",
-            "username": "pernyaevPMBot"
-          },
-          "chat": {
-            "id": -1003844098030,
-            "title": "Education",
-            "is_forum": true,
-            "type": "supergroup"
-          },
-          "date": 1783187921,
-          "message_thread_id": 16,
-          "forum_topic_created": {
-            "name": "Повторение",
-            "icon_color": 7322096
-          },
-          "is_topic_message": true
-        },
-        "text": "Меню повторения\n\nКак пользоваться:\n- Выбери дисциплину кнопкой ниже.\n- Бот пришлёт карточку в режиме пропуска: в объяснении скрыто ключевое слово.\n- Варианты берутся из этой же дисциплины и ближайшего контекста источника.\n- Нажимай `Ответ А/Б/В/Г`, `Не знаю`, `Показать ответ` или `Позже`.\n- После ответа бот сам пришлёт следующую карточку.\n- Ничего писать командами не нужно.\n- Ответы и слабые места сохраняются в Obsidian.\n\nСегодня автопилот отложил повторение из-за практических задач:\n- 04 Python-библиотеки для анализа данных и ML\n- 06 Подготовка выборки и качество данных\n- 70 Цифровые бизнес-модели и платформенная стратегия",
-        "reply_markup": {
-          "inline_keyboard": [
-            [
-              {
-                "text": "Продуктовая аналитика",
-                "callback_data": "rv:start:pa:5"
-              },
-              {
-                "text": "МУЦП",
-                "callback_data": "rv:start:mucp:5"
-              }
-            ],
-            [
-              {
-                "text": "Цифровые бизнес-модели",
-                "callback_data": "rv:start:dbm:5"
-              },
-              {
-                "text": "Лидерство",
-                "callback_data": "rv:start:leadership:5"
-              }
-            ],
-            [
-              {
-                "text": "Техноброкер",
-                "callback_data": "rv:start:technobroker:5"
-              },
-              {
-                "text": "Маркетинг",
-                "callback_data": "rv:start:marketing:5"
-              }
-            ],
-            [
-              {
-                "text": "Исследования",
-                "callback_data": "rv:start:research:5"
-              },
-              {
-                "text": "Общая база продукта",
-                "callback_data": "rv:start:product-base:5"
-              }
-            ],
-            [
-              {
-                "text": "10 карточек: продуктовая аналитика",
-                "callback_data": "rv:start:pa:10"
-              }
-            ],
-            [
-              {
-                "text": "Настройки повторения",
-                "callback_data": "rv:settings"
-              }
-            ]
-          ]
-        },
-        "is_topic_message": true,
-        "sender_tag": "бот"
-      }
-    },
-    "write_surface": {
-      "chat_id": "-1003844098030",
-      "chat_type": "supergroup",
-      "title": "Education",
-      "is_forum": true,
-      "status": "ready",
-      "reason": "",
-      "bot_admin": true,
-      "can_manage_topics": true
-    },
-    "outbox": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-повторение-review-menu.md",
-    "reply_markup": "/Users/sanalpernyaev/Documents/Обсидиан/Обсидиан/automation/personal_autopilot/outbox/telegram/2026-07-19-повторение-review-menu.reply_markup.json"
+    "status": "skipped",
+    "reason": "already-sent",
+    "topic_name": "Повторение"
   },
   "telegram_commands": [
     {
